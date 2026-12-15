@@ -46,7 +46,7 @@ Read the file list from `index.json` rather than building paths: a provider move
 
 | Provider | Layout | Records | Size |
 |---|---|---|---|
-| `azure` | per region (85 files) | 84,051 | 40 MB |
+| `azure` | per region (84 files) | 84,051 | 40 MB |
 | `linode` | single file | 1,437 | 0.8 MB |
 
 Sizes measured 2026-12-15.
@@ -79,7 +79,7 @@ The source registry is [`sources/sources.yaml`](sources/sources.yaml); current h
 | `azure` | Microsoft Azure | API | `GET https://prices.azure.com/api/retail/prices`, Linux on-demand virtual machine meters |
 | `linode` | Linode (Akamai Cloud) | API | `GET /v4/linode/types`, `GET /v4/regions/availability` |
 
-Azure's Retail Prices API publishes no vCPU or memory figures, so Azure records have no `resources`; GPU families (NC, ND, NG, NV) are classed `RESOURCE_CLASS_GPU`. A full Azure collection is about 90 pages and takes 2 to 5 minutes.
+Azure's Retail Prices API publishes no vCPU or memory figures, so Azure records have no `resources`; GPU families (NC, ND, NG, NV) are classed `RESOURCE_CLASS_GPU`. A full Azure collection is about 90 pages: 88 s measured, about 5 minutes when the API throttles (HTTP 429) and the client backs off.
 
 ## Licences
 
