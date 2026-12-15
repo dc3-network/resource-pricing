@@ -167,12 +167,13 @@ func previousStatus(ctx context.Context, client *collector.HTTPClient, src strin
 
 	resp, gErr := client.Get(ctx, src, nil)
 
+	// Only status history (last_success) depends on this fetch, so an unreachable site never stops collection.
 	if gErr != nil {
-		if e, ok := gErr.(*collector.Error); ok && e.Status == http.StatusNotFound {
-			return status, nil
+		if e, ok := gErr.(*collector.Error); !ok || e.Status != http.StatusNotFound {
+			log.Warn("previous status unavailable; starting without status history", "class", gErr.Error())
 		}
 
-		return nil, ErrPrevious.WithVars(gErr.Error())
+		return status, nil
 	}
 
 	defer resp.Body.Close()
