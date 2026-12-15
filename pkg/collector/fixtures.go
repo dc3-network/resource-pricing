@@ -46,6 +46,7 @@ const (
 var (
 	ErrFixtureTooLarge = errors.New("fixture %s is %d bytes; trim it below %d")
 	ErrFixtureWrite    = errors.New("write fixture %s: %s")
+	ErrFixtureTrim     = errors.New("trim fixture %s: %s")
 
 	unsafeChars = regexp.MustCompile(`[^A-Za-z0-9._=-]+`)
 
@@ -111,11 +112,18 @@ func NewRecordClient(rec *RecordTransport) *HTTPClient {
 	return NewHTTPClient(WithTransport(rec), WithMaxPages(FixturePages))
 }
 
-// RecordTransport performs real requests and saves each successful response body as a fixture.
+// Trimmer is implemented by a collector whose raw responses are too large for fixtures. TrimFixture returns the part of a
+// response body the collector reads; the trimmed body is both recorded and handed to the collector, so recording exercises it.
+type Trimmer interface {
+	TrimFixture(req *http.Request, body []byte) ([]byte, error)
+}
+
+// RecordTransport performs real requests and saves each successful response body as a fixture, trimmed by Trim when set.
 // The HTTP client reports transport failures only as network_error, so the cause of a failed recording is kept in Err.
 type RecordTransport struct {
 	Dir  string
 	Base http.RoundTripper
+	Trim func(req *http.Request, body []byte) ([]byte, error)
 	Err  error
 }
 
@@ -134,6 +142,18 @@ func (t *RecordTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	}
 
 	name := FixtureName(req)
+
+	if t.Trim != nil {
+		trimmed, tErr := t.Trim(req, b)
+
+		if tErr != nil {
+			t.Err = ErrFixtureTrim.WithVars(name, tErr.Error())
+
+			return nil, t.Err
+		}
+
+		b = trimmed
+	}
 
 	if len(b) > MaxFixtureBytes {
 		t.Err = ErrFixtureTooLarge.WithVars(name, len(b), MaxFixtureBytes)

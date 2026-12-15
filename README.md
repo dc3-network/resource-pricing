@@ -78,13 +78,14 @@ The source registry is [`sources/sources.yaml`](sources/sources.yaml); current h
 | `azure` | Microsoft Azure | API | `GET https://prices.azure.com/api/retail/prices`, Linux on-demand virtual machine meters |
 | `linode` | Linode (Akamai Cloud) | API | `GET /v4/linode/types`, `GET /v4/regions/availability` |
 
-Azure's Retail Prices API publishes no vCPU or memory figures, so Azure records have no `resources`; GPU families (NC, ND, NG, NV) are classed `RESOURCE_CLASS_GPU`. A full Azure collection is about 90 pages: 88 s measured, about 5 minutes when the API throttles (HTTP 429) and the client backs off.
+Every instance record carries `resources` (vCPUs, memory and, for GPU instances, the GPU): an offer whose specs cannot be found is left out. Azure's price API has no specs, so they come from Microsoft's public VM size documentation ([MicrosoftDocs/azure-compute-docs](https://github.com/MicrosoftDocs/azure-compute-docs), CC BY 4.0), with constrained-vCPU and promotional sizes derived from their base size and the Azure pricing calculator's public data for sizes the documentation lacks. About 4% of priced Azure sizes are in neither and are not published. The collector fails with `format_changed`, keeping the previous files, if either source yields implausibly few sizes or fewer than 90% of priced offers resolve. A size given a partition of a GPU has `gpu.fraction` instead of `gpu.count`. GPU families (NC, ND, NG, NV) are classed `RESOURCE_CLASS_GPU`. A full Azure collection is about 90 pages: 88 s measured, about 5 minutes when the API throttles (HTTP 429) and the client backs off.
 
 ## Licences
 
 - Code: [AGPL-3.0-or-later](LICENSE).
 - Data: [Open Database License (ODbL) 1.0](licenses/ODbL-1.0.txt), also published at the site root and the root of the `data` branch.
 - Attribution: **"DC3 Network Inc."**
+- Azure instance specs are derived from [Microsoft's Azure virtual machine size documentation](https://learn.microsoft.com/azure/virtual-machines/sizes/overview), © Microsoft, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Adding a collector
 

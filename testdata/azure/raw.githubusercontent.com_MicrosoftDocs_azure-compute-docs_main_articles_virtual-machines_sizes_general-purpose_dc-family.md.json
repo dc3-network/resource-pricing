@@ -1,0 +1,43 @@
+[!INCLUDE [dc-family-summary](./includes/dc-family-summary.md)]
+
+[!INCLUDE [dc-family-workloads](./includes/dc-family-workloads.md)]
+
+[!INCLUDE [dcasv6-series-summary](./includes/dcasv6-series-summary.md)]
+
+[!INCLUDE [dcasv6-series-specs](./includes/dcasv6-series-specs.md)]
+
+[!INCLUDE [dcadsv6-series-summary](./includes/dcadsv6-series-summary.md)]
+
+[!INCLUDE [dcadsv6-series-specs](./includes/dcadsv6-series-specs.md)]
+
+[!INCLUDE [dcasv5-series-summary](./includes/dcasv5-series-summary.md)]
+
+[!INCLUDE [dcasv5-series-specs](./includes/dcasv5-series-specs.md)]
+
+[!INCLUDE [dcadsv5-series-summary](./includes/dcadsv5-series-summary.md)]
+
+[!INCLUDE [dcadsv5-series-specs](./includes/dcadsv5-series-specs.md)]
+
+[!INCLUDE [dcesv6-series-summary](./includes/dcesv6-series-summary.md)]
+
+[!INCLUDE [dcasccv5-series-summary](./includes/dcasccv5-series-summary.md)]
+
+[!INCLUDE [dcasccv5-series-specs](./includes/dcasccv5-series-specs.md)]
+
+[!INCLUDE [dcadsccv5-series-summary](./includes/dcadsccv5-series-summary.md)]
+
+[!INCLUDE [dcadsccv5-series-specs](./includes/dcadsccv5-series-specs.md)]
+
+[!INCLUDE [dcsv3-series-summary](./includes/dcsv3-series-summary.md)]
+
+[!INCLUDE [dcsv3-series-specs](./includes/dcsv3-series-specs.md)]
+
+[!INCLUDE [dcdsv3-series-summary](./includes/dcdsv3-series-summary.md)]
+
+[!INCLUDE [dcdsv3-series-specs](./includes/dcdsv3-series-specs.md)]
+
+[!INCLUDE [dcsv2-series-summary](./includes/dcsv2-series-summary.md)]
+
+[!INCLUDE [dcsv2-series-specs](./includes/dcsv2-series-specs.md)]
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

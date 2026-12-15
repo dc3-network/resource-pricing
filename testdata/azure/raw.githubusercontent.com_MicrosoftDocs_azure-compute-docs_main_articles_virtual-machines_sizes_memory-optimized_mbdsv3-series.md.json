@@ -1,0 +1,76 @@
+[!INCLUDE [mbdsv3-summary](./includes/mbdsv3-series-summary.md)]
+
+[!INCLUDE [mbdsv3-series-specs](./includes/mbdsv3-series-specs.md)]
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard_M16bds_v3 | 16 | 128 |
+| Standard_M32bds_v3 | 32 | 256 |
+| Standard_M48bds_v3 | 48 | 384 |
+| Standard_M64bds_v3 | 64 | 512 |
+| Standard_M96bds_v3 | 96 | 768 |
+| Standard_M128bds_v3 | 128 | 1,024 |
+| Standard_M176bds_v3 | 176 | 1,536 |
+| Standard_M64bds_1_v3 | 64 | 1397 |
+| Standard_M96bds_2_v3 | 96 | 1946 |
+| Standard_M128bds_3_v3 | 128 | 2794 |
+| Standard_M176bds_4_v3 | 176 | 3892 |
+
+| Size Name | Max Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Max Temp Disk Random Read (RR)<sup>1</sup> IOPS | Max Temp Disk Random Read (RR)<sup>1</sup> Throughput (MB/s) |
+| --- | --- | --- | --- | --- |
+| Standard_M16bds_v3 | 1 | 400 | 10,000 | 100 |
+| Standard_M32bds_v3 | 1 | 400 | 20,000 | 200 |
+| Standard_M48bds_v3 | 1 | 400 | 40,000 | 400 |
+| Standard_M64bds_v3 | 1 | 400 | 40,000 | 400 |
+| Standard_M96bds_v3 | 1 | 400 | 40,000 | 400 |
+| Standard_M128bds_v3 | 1 | 400 | 160,000 | 1600 |
+| Standard_M176bds_v3 | 1 | 400 | 160,000 | 1600 |
+| Standard_M64bds_1_v3 | 1 | 3000 | 40,000 | 400 |
+| Standard_M96bds_2_v3 | 1 | 4500 | 40,000 | 400 |
+| Standard_M128bds_3_v3 | 1 | 6000 | 160,000 | 1600 |
+| Standard_M176bds_4_v3 | 1 | 8000 | 160,000 | 1600 |
+
+| Size Name | Max Remote Storage Disks (Qty.) | Max Uncached Premium SSD IOPS | Max Uncached Premium SSD Throughput (MB/s) | Max Uncached Ultra Disk and Premium SSD v2 IOPS | Max Uncached Ultra Disk and Premium SSD v2 Throughput (MB/s) |
+| --- | --- | --- | --- | --- | --- |
+| Standard_M16bds_v3 | 64 | 44,000 | 1,000 |64,000 | 1,000 |
+| Standard_M32bds_v3 | 64 | 88,000 | 2,000 |88,000 | 2,000 |
+| Standard_M48bds_v3 | 64 | 88,000 | 2,000 |120,000 | 2,000 |
+| Standard_M64bds_v3 | 64 | 88,000 | 2,000 |160,000 | 2,000 |
+| Standard_M96bds_v3 | 64 | 260,000 | 4,000 |260,000 | 4,000 |
+| Standard_M128bds_v3 | 64 | 260,000 | 4,000 |400,000 | 4,000 |
+| Standard_M176bds_v3 | 64 | 260,000 | 6,000 |650,000 | 6,000 |
+| Standard_M64bds_1_v3 | 64 | 130,000 | 6,000 |160, 000 | 6,000 |
+| Standard_M96bds_2_v3 | 64 | 130,000 | 8,000 |260,000 | 8,000 |
+| Standard_M128bds_3_v3 | 64 | 260,000 | 8,000 |400,000 | 10,000 |
+| Standard_M176bds_4_v3 | 64 | 260,000 | 8,000 |650,000 | 10,000 |
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard_M16bds_v3 | 8 | 8,000 |
+| Standard_M32bds_v3 | 8 | 16,000 |
+| Standard_M48bds_v3 | 8 | 16,000 |
+| Standard_M64bds_v3 | 8 | 16,000 |
+| Standard_M96bds_v3 | 8 | 25,000 |
+| Standard_M128bds_v3 | 8 | 40,000 |
+| Standard_M176bds_v3 | 8 | 50,000 |
+| Standard_M64bds_1_v3 | 8 | 20,000 |
+| Standard_M96bds_2_v3 | 8 | 20,000 |
+| Standard_M128bds_3_v3 | 8 | 40,000 |
+| Standard_M176bds_4_v3 | 8 | 40,000 |
+
+|Feature name | Support status |
+| --- | --- |
+|[Premium Storage](../../premium-storage-performance.md)| Supported |
+|[Premium Storage caching](../../premium-storage-performance.md)| Supported |
+|[Live Migration](../../maintenance-and-updates.md#live-migration)| Supported |
+|[Memory Preserving Updates](../../maintenance-and-updates.md)| Not Supported |
+|[Generation 2 VMs](../../generation-2.md)| Supported |
+|[Generation 1 VMs](../../generation-2.md)| Not Supported |
+|[Accelerated Networking](/azure/virtual-network/create-virtual-machine-accelerated-networking)| Supported |
+|[Ephemeral OS Disk](../../ephemeral-os-disks.md)| Supported |
+|[Temporary local NVMe disks](../../enable-nvme-temp-faqs.yml)| Supported |
+|[Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization)| Not Supported |
+|[Hibernation](../../hibernate-resume.md)| Not Supported |
+|[Write Accelerator](/azure/virtual-machines/how-to-enable-write-accelerator)| Supported |
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

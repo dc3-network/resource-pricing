@@ -16,7 +16,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// Package azure collects Linux on-demand virtual machine prices from the unauthenticated Azure Retail Prices API.
+// Package azure collects Linux on-demand virtual machine prices from the unauthenticated Azure Retail Prices API, with the
+// vCPUs, memory and GPUs of each size from Microsoft's public documentation (see docs.go). Sizes without specs are left out.
 package azure
 
 import (
@@ -111,6 +112,29 @@ type candidate struct {
 }
 
 func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
+	offers, pErr := c.prices(ctx)
+
+	if pErr != nil {
+		return nil, pErr
+	}
+
+	specs, sErr := c.fetchSpecs(ctx)
+
+	if sErr != nil {
+		return nil, sErr
+	}
+
+	withSpecs, rErr := withResources(offers, specs)
+
+	if rErr != nil {
+		return nil, rErr
+	}
+
+	return &collector.Result{Offers: withSpecs}, nil
+}
+
+// prices pages through the price list and returns one offer per id, with global rows resolved by collector.ExpandGlobal.
+func (c *Collector) prices(ctx context.Context) ([]*model.CloudOffer, error) {
 	now := time.Now().UTC().Format(time.RFC3339)
 	byID := map[string]candidate{}
 	next := endpoint + "?" + url.Values{"$filter": {filter()}}.Encode()
@@ -171,7 +195,7 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	}
 
 	// The VM price list itself is Azure's region list: every region that sells a virtual machine appears in it.
-	return &collector.Result{Offers: collector.ExpandGlobal(offers, slices.Sorted(maps.Keys(regions)))}, nil
+	return collector.ExpandGlobal(offers, slices.Sorted(maps.Keys(regions))), nil
 }
 
 // filter is the OData filter for Linux on-demand virtual machine meters. Values are case sensitive.

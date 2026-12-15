@@ -1,0 +1,21 @@
+[!INCLUDE [ec-family-summary](./includes/ec-family-summary.md)]
+
+[!INCLUDE [ec-family-workloads](./includes/ec-family-workloads.md)]
+
+[!INCLUDE [ecasv6-series-summary](./includes/ecasv6-series-summary.md)]
+
+[!INCLUDE [ecasv6-series-specs](./includes/ecasv6-series-specs.md)]
+
+[!INCLUDE [ecadsv6-series-summary](./includes/ecadsv6-series-summary.md)]
+
+[!INCLUDE [ecadsv6-series-specs](./includes/ecadsv6-series-specs.md)]
+
+[!INCLUDE [ecasv5-ecadsv5-series-summary](./includes/ecasv5-ecadsv5-series-summary.md)]
+
+[!INCLUDE [ecasv5-ecadsv5-series-specs](./includes/ecasv5-ecadsv5-series-specs.md)]
+
+[!INCLUDE [ecasccv5-ecadsccv5-series-summary](./includes/ecasccv5-ecadsccv5-series-summary.md)]
+
+[!INCLUDE [ecasccv5-ecadsccv5-series-specs](./includes/ecasccv5-ecadsccv5-series-specs.md)]
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

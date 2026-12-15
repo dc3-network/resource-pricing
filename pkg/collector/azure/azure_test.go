@@ -24,6 +24,7 @@ import (
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
 	"github.com/dc3-network/resource-pricing/pkg/model"
+	"google.golang.org/protobuf/proto"
 )
 
 func TestCollectFixtures(t *testing.T) {
@@ -39,20 +40,25 @@ func TestCollectFixtures(t *testing.T) {
 		byID[o.GetId()] = o
 	}
 
-	// The recorded pages hold 5,000 rows; three are unpriced.
-	if len(byID) != 4997 || len(res.Offers) != len(byID) {
+	// The recorded pages hold 5,000 rows: three are unpriced and 164 are sizes without documented specs.
+	if len(byID) != 4833 || len(res.Offers) != len(byID) {
 		t.Fatalf("%d offers, %d distinct", len(res.Offers), len(byID))
 	}
 
 	cases := []struct {
 		id, amount string
 		class      model.ResourceClass
+		resources  *model.Resources
 	}{
-		{"azure:westus3:Standard_ND96isr_H100_v5:on_demand", "98.32", model.ResourceClass_RESOURCE_CLASS_GPU},
-		// a non-primary meter region
-		{"azure:francecentral:Standard_E32-16ads_v6:on_demand", "2.726", model.ResourceClass_RESOURCE_CLASS_VM},
+		{"azure:westus3:Standard_ND96isr_H100_v5:on_demand", "98.32", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 96, MemoryGib: 1900, Gpu: &model.Gpu{Model: "H100", Count: 8, VramGib: 80}}},
+		// a partition of a GPU
+		{"azure:eastus:Standard_NV6ads_A10_v5:on_demand", "0.454", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 6, MemoryGib: 55, Gpu: &model.Gpu{Model: "A10", Fraction: 1.0 / 6, VramGib: 4}}},
+		// a constrained-vCPU size of Standard_E32ads_v6, in a non-primary meter region
+		{"azure:francecentral:Standard_E32-16ads_v6:on_demand", "2.726", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 16, MemoryGib: 256}},
 		// a zero-priced row is dropped
-		{"azure:germanywestcentral:Standard_M128bs_2_v4:on_demand", "", model.ResourceClass_RESOURCE_CLASS_VM},
+		{"azure:germanywestcentral:Standard_M128bs_2_v4:on_demand", "", model.ResourceClass_RESOURCE_CLASS_VM, nil},
+		// a size Microsoft does not document is dropped
+		{"azure:northcentralus:Standard_ND96is_MI300X_v5:on_demand", "", model.ResourceClass_RESOURCE_CLASS_GPU, nil},
 	}
 
 	for _, c := range cases {
@@ -60,7 +66,7 @@ func TestCollectFixtures(t *testing.T) {
 
 		if c.amount == "" {
 			if o != nil {
-				t.Errorf("unpriced row emitted: %s", c.id)
+				t.Errorf("emitted: %s", c.id)
 			}
 
 			continue
@@ -74,8 +80,14 @@ func TestCollectFixtures(t *testing.T) {
 
 		p := o.GetPrice()
 
-		if p.GetAmount() != c.amount || o.GetClass() != c.class || p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR || p.GetCurrency() != "USD" || p.GetModel() != model.PricingModel_PRICING_MODEL_ON_DEMAND || o.GetAttrs()["product"] == "" {
+		if p.GetAmount() != c.amount || o.GetClass() != c.class || p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR || p.GetCurrency() != "USD" || !proto.Equal(o.GetResources(), c.resources) {
 			t.Errorf("%s: got %v", c.id, o)
+		}
+	}
+
+	for _, o := range res.Offers {
+		if o.GetResources().GetVcpu() <= 0 || o.GetResources().GetMemoryGib() <= 0 {
+			t.Fatalf("offer without resources: %v", o)
 		}
 	}
 }

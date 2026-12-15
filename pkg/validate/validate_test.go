@@ -28,7 +28,7 @@ import (
 func valid() *model.CloudOffer {
 	price := &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: "USD", Amount: "0.5", MonthlyCap: "360"}
 
-	return &model.CloudOffer{Id: "acme:r1:Big.Box:on_demand", Provider: "acme", Region: "r1", Sku: "Big.Box", Kind: model.OfferKind_OFFER_KIND_INSTANCE, Class: model.ResourceClass_RESOURCE_CLASS_VM, Pricing: &model.CloudOffer_Price{Price: price}, Source: "acme"}
+	return &model.CloudOffer{Id: "acme:r1:Big.Box:on_demand", Provider: "acme", Region: "r1", Sku: "Big.Box", Kind: model.OfferKind_OFFER_KIND_INSTANCE, Class: model.ResourceClass_RESOURCE_CLASS_VM, Resources: &model.Resources{Vcpu: 2, MemoryGib: 4}, Pricing: &model.CloudOffer_Price{Price: price}, Source: "acme"}
 }
 
 func TestCloudFileGuards(t *testing.T) {
@@ -37,11 +37,20 @@ func TestCloudFileGuards(t *testing.T) {
 	}
 
 	breakers := map[string]func(o *model.CloudOffer){
-		"zero amount":       func(o *model.CloudOffer) { o.GetPrice().Amount = "0" },
-		"negative cap":      func(o *model.CloudOffer) { o.GetPrice().MonthlyCap = "-1" },
-		"float amount":      func(o *model.CloudOffer) { o.GetPrice().Amount = "NaN" },
-		"bad id":            func(o *model.CloudOffer) { o.Id = "acme:R1:Big.Box:on_demand" },
-		"global region":     func(o *model.CloudOffer) { o.Id, o.Region = "acme:global:Big.Box:on_demand", "global" },
+		"zero amount":     func(o *model.CloudOffer) { o.GetPrice().Amount = "0" },
+		"negative cap":    func(o *model.CloudOffer) { o.GetPrice().MonthlyCap = "-1" },
+		"float amount":    func(o *model.CloudOffer) { o.GetPrice().Amount = "NaN" },
+		"bad id":          func(o *model.CloudOffer) { o.Id = "acme:R1:Big.Box:on_demand" },
+		"global region":   func(o *model.CloudOffer) { o.Id, o.Region = "acme:global:Big.Box:on_demand", "global" },
+		"no resources":    func(o *model.CloudOffer) { o.Resources = nil },
+		"no memory":       func(o *model.CloudOffer) { o.Resources.MemoryGib = 0 },
+		"gpu without gpu": func(o *model.CloudOffer) { o.Class = model.ResourceClass_RESOURCE_CLASS_GPU },
+		"gpu count and fraction": func(o *model.CloudOffer) {
+			o.Class, o.Resources.Gpu = model.ResourceClass_RESOURCE_CLASS_GPU, &model.Gpu{Count: 1, Fraction: 0.5}
+		},
+		"whole fraction": func(o *model.CloudOffer) {
+			o.Class, o.Resources.Gpu = model.ResourceClass_RESOURCE_CLASS_GPU, &model.Gpu{Fraction: 1}
+		},
 		"id/model mismatch": func(o *model.CloudOffer) { o.Id = "acme:r1:Big.Box:spot" },
 		"no pricing":        func(o *model.CloudOffer) { o.Pricing = nil },
 		"unspecified class": func(o *model.CloudOffer) { o.Class = model.ResourceClass_RESOURCE_CLASS_UNSPECIFIED },

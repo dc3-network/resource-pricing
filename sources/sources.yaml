@@ -22,7 +22,7 @@ sources:
     terms_url: https://www.microsoft.com/en-us/legal/terms-of-use
     redistribute: unknown
     enabled: true
-    notes: Linux on-demand VM meters (Windows, Cloud Services, dedicated hosts, spot and low priority excluded upstream and again per row). No vCPU or memory in the API, so resources are unset.
+    notes: Linux on-demand VM meters (Windows, Cloud Services, dedicated hosts, spot and low priority excluded upstream and again per row). Specs from github.com/MicrosoftDocs/azure-compute-docs (CC BY 4.0), then the pricing calculator's public data; sizes with neither are left out.
   - id: linode
     kind: cloud
     provider: linode

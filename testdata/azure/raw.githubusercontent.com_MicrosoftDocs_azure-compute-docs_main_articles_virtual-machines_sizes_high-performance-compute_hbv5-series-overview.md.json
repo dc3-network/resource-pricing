@@ -1,0 +1,22 @@
+| HBv5-series VM size             | NUMA domains | Cores per NUMA domain  |
+|---------------------------------|--------------|------------------------|
+
+| Hardware specifications          | HBv5-series VMs                                     |
+|----------------------------------|--------------------------------------------------   |
+| Cores                            | 368, 336, 288, 240, 192, 144, 96, 48 (SMT disabled) |
+| CPU                              | AMD EPYC 9004-series (EPYC 9V64H)                   |
+| CPU Frequency (non-AVX)          | 3.5 GHz base, 4 GHz peak boost(FMAX)                |
+| Memory                           | 432 GB (RAM per core depends on VM size)            |
+| Local Disk                       | 8 * 1.8 TB NVMe (block), 480 GB SSD (page file)     |
+| InfiniBand                       | 4 * 200 Gb/s NVIDIA ConnectX-7 NDR InfiniBand       |
+| Network                        | 200 Gb/s (180 Gb/s Azure Accelerated Networking)    |
+
+| Software specifications        | HBv5-series VMs                                            |
+|--------------------------------|-----------------------------------------------------------|
+| Max MPI Job Size               | 110,400 cores (300 VMs in a single virtual machine scale set with singlePlacementGroup=true) |
+| MPI Support                    | HPC-X, OpenMPI, MVAPICH2, MPICH  |
+| Additional Frameworks          | UCX, libfabric, PGAS, or other InfiniBand based runtimes                  |
+| Azure Storage Support          | Standard and Premium Disks (maximum 32 disks), Azure NetApp Files, Azure Files, Azure Managed Lustre File System             |
+| Supported and Validated OS     | Red Hat Enterprise Linux 8.10+, AlmaLinux 8.10+, Ubuntu 22.04+, SUSE Enterprise Linux 15 SP7+, Windows Server 2022  |
+| Recommended OS for Performance | AlmaLinux HPC 9.7, Ubuntu-HPC 24.04, Windows Server 2025    |
+| Orchestrator Support           | Azure CycleCloud, Azure Batch, Azure Kubernetes Service |

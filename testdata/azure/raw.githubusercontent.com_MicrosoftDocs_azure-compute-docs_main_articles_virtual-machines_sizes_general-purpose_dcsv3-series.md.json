@@ -1,0 +1,50 @@
+[!INCLUDE [dcsv3-summary](./includes/dcsv3-series-summary.md)]
+
+[!INCLUDE [dcsv3-series-specs](./includes/dcsv3-series-specs.md)]
+
+| Size Name | Cores (Qty.) | Memory (GiB) | EPC Memory (GiB) |
+| --- | --- | --- | --- |
+| Standard_DC1s_v3 | 1 | 8 | 4 |
+| Standard_DC2s_v3 | 2 | 16 | 8 |
+| Standard_DC4s_v3 | 4 | 32 | 16 |
+| Standard_DC8s_v3 | 8 | 64 | 32 |
+| Standard_DC16s_v3 | 16 | 128 | 64 |
+| Standard_DC24s_v3 | 24 | 192 | 128 |
+| Standard_DC32s_v3 | 32 | 256 | 192 |
+| Standard_DC48s_v3 | 48 | 384 | 256 |
+
+| Size Name | Max Remote Storage Disks (Qty.) |
+| --- | --- |
+| Standard_DC1s_v3 | 4 |
+| Standard_DC2s_v3 | 8 |
+| Standard_DC4s_v3 | 16 |
+| Standard_DC8s_v3 | 32 |
+| Standard_DC16s_v3 | 32 |
+| Standard_DC24s_v3 | 32 |
+| Standard_DC32s_v3 | 32 |
+| Standard_DC48s_v3 | 32 |
+
+| Size Name | Max NICs (Qty.) |
+| --- | --- |
+| Standard_DC1s_v3 | 2 |
+| Standard_DC2s_v3 | 2 |
+| Standard_DC4s_v3 | 4 |
+| Standard_DC8s_v3 | 8 |
+| Standard_DC16s_v3 | 8 |
+| Standard_DC24s_v3 | 8 |
+| Standard_DC32s_v3 | 8 |
+| Standard_DC48s_v3 | 8 |
+
+|Feature name | Support status |
+| --- | --- |
+|[Premium Storage](../../premium-storage-performance.md)| Supported |
+|[Premium Storage caching](../../premium-storage-performance.md)| Not Supported |
+|[Live Migration](../../maintenance-and-updates.md)| Not Supported |
+|[Memory Preserving Updates](../../maintenance-and-updates.md)| Not Supported |
+|[Generation 2 VMs](../../generation-2.md)| Supported |
+|[Generation 1 VMs](../../generation-2.md)| Not Supported |
+|[Accelerated Networking](/azure/virtual-network/create-vm-accelerated-networking-cli)| Not Supported |
+|[Ephemeral OS Disk](../../ephemeral-os-disks.md)| Supported |
+|[Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization)| Not Supported |
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

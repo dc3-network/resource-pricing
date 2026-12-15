@@ -110,6 +110,29 @@ func (c *HTTPClient) GetJSON(ctx context.Context, rawURL string, header http.Hea
 	return nil
 }
 
+// GetBytes fetches rawURL and returns its body, failing with decode_error when it exceeds limit bytes.
+func (c *HTTPClient) GetBytes(ctx context.Context, rawURL string, header http.Header, limit int64) ([]byte, error) {
+	resp, dErr := c.Get(ctx, rawURL, header)
+
+	if dErr != nil {
+		return nil, dErr
+	}
+
+	defer resp.Body.Close()
+
+	b, rErr := io.ReadAll(io.LimitReader(resp.Body, limit+1))
+
+	if rErr != nil {
+		return nil, Fail(ClassNetwork)
+	}
+
+	if int64(len(b)) > limit {
+		return nil, Fail(ClassDecode)
+	}
+
+	return b, nil
+}
+
 // Get performs a GET with retries. On success the caller owns the response body.
 func (c *HTTPClient) Get(ctx context.Context, rawURL string, header http.Header) (*http.Response, error) {
 	var last *Error

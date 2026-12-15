@@ -65,7 +65,7 @@ func (f *fixed) Collect(ctx context.Context) (*collector.Result, error) {
 }
 
 func cloudOffer(provider string, region string, sku string, amount string) *model.CloudOffer {
-	return &model.CloudOffer{Id: provider + ":" + region + ":" + sku + ":on_demand", Provider: provider, Region: region, Sku: sku, Kind: model.OfferKind_OFFER_KIND_INSTANCE, Class: model.ResourceClass_RESOURCE_CLASS_VM, Pricing: &model.CloudOffer_Price{Price: &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: "USD", Amount: amount}}, Source: provider}
+	return &model.CloudOffer{Id: provider + ":" + region + ":" + sku + ":on_demand", Provider: provider, Region: region, Sku: sku, Kind: model.OfferKind_OFFER_KIND_INSTANCE, Class: model.ResourceClass_RESOURCE_CLASS_VM, Resources: &model.Resources{Vcpu: 1, MemoryGib: 1}, Pricing: &model.CloudOffer_Price{Price: &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: "USD", Amount: amount}}, Source: provider}
 }
 
 func tree(t *testing.T, dir string) map[string]string {

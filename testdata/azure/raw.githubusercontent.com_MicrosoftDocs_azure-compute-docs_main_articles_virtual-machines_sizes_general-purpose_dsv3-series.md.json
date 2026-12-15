@@ -1,0 +1,56 @@
+[!INCLUDE [dsv3-summary](./includes/dsv3-series-summary.md)]
+
+[!INCLUDE [dsv3-series-specs](./includes/dsv3-series-specs.md)]
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard_D2s_v3 | 2 | 8 |
+| Standard_D4s_v3 | 4 | 16 |
+| Standard_D8s_v3 | 8 | 32 |
+| Standard_D16s_v3 | 16 | 64 |
+| Standard_D32s_v3 | 32 | 128 |
+| Standard_D48s_v3 | 48 | 192 |
+| Standard_D64s_v3 | 64 | 256 |
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Disk Cache Size (GiB) | Cached Disk Random Read IOPS | Cached Disk Sequential Read Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- |
+| Standard_D2s_v3 | 1 | 16   | 50   | 4,000 | 32 |
+| Standard_D4s_v3 | 1 | 32   | 100  | 8,000 | 64 |
+| Standard_D8s_v3 | 1 | 64   | 200  | 16,000 | 128 |
+| Standard_D16s_v3 | 1 | 128 | 400  | 32,000 | 256 |
+| Standard_D32s_v3 | 1 | 256 | 800  | 64,000 | 512 |
+| Standard_D48s_v3 | 1 | 384 | 1,200 | 96,000 | 768 |
+| Standard_D64s_v3 | 1 | 512 | 1,600 |128,000 | 1,024 |
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Premium SSD IOPS | Uncached Premium SSD Throughput (MBps) | Uncached Premium SSD Burst IOPS | Uncached Premium SSD Burst Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- |
+| Standard_D2s_v3 | 4 | 3,200 | 48 | 4,000 | 200 |
+| Standard_D4s_v3 | 8 | 6,400 | 96 | 8,000 | 200 |
+| Standard_D8s_v3 | 16 | 12,800 | 192 | 16,000 | 400 |
+| Standard_D16s_v3 | 32 | 25,600 | 384 | 32,000 | 800 |
+| Standard_D32s_v3 | 32 | 51,200 | 768 | 64,000 | 1,600 |
+| Standard_D48s_v3 | 32 | 76,800 | 1,152 | 80,000 | 2,000 |
+| Standard_D64s_v3 | 32 | 80,000 | 1,200 | 80,000 | 2,000 |
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard_D2s_v3 | 2 | 1,000 |
+| Standard_D4s_v3 | 2 | 2,000 |
+| Standard_D8s_v3 | 4 | 2,000 |
+| Standard_D16s_v3 | 8 | 2,000 |
+| Standard_D32s_v3 | 8 | 16,000 |
+| Standard_D48s_v3 | 8 | 24,000 |
+| Standard_D64s_v3 | 8 | 30,000 |
+
+|Feature name | Support status |
+| --- | --- |
+|[Premium Storage](../../premium-storage-performance.md)| Supported |
+|[Premium Storage caching](../../premium-storage-performance.md)| Supported |
+|[Live Migration](../../maintenance-and-updates.md#live-migration)| Supported |
+|[Memory Preserving Updates](../../maintenance-and-updates.md)| Supported |
+|[VM Generation Support](../../generation-2.md)| Generation 1 and 2 |
+|[Accelerated Networking](/azure/virtual-network/create-vm-accelerated-networking-cli)| Supported |
+|[Ephemeral OS Disks](../../ephemeral-os-disks.md)| Supported |
+|[Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization)| Supported |
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

@@ -22,7 +22,7 @@
         }
       ],
       "default": 0,
-      "description": "Memory per GPU."
+      "description": "Memory per GPU, or of the partition when fraction is set."
     }
   },
   "properties": {
@@ -38,7 +38,28 @@
           "type": "string"
         }
       ],
-      "default": 0
+      "default": 0,
+      "description": "Whole GPUs; 0 when the offer gets a partition of one GPU (see fraction)."
+    },
+    "fraction": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "enum": [
+            "Infinity",
+            "-Infinity",
+            "NaN"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "default": 0,
+      "description": "Share of one GPU, in (0, 1), for an offer that gets a partition of a GPU; unset otherwise."
     },
     "model": {
       "default": "",
@@ -62,7 +83,7 @@
         }
       ],
       "default": 0,
-      "description": "Memory per GPU."
+      "description": "Memory per GPU, or of the partition when fraction is set."
     }
   },
   "title": "Gpu",

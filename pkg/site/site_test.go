@@ -34,14 +34,14 @@ import (
 func TestBuild(t *testing.T) {
 	data, out := t.TempDir(), filepath.Join(t.TempDir(), "site")
 	price := &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: "USD", Amount: "0.5"}
-	offer := &model.CloudOffer{Id: "acme:r1:box:on_demand", Provider: "acme", Region: "r1", Sku: "box", Kind: model.OfferKind_OFFER_KIND_INSTANCE, Class: model.ResourceClass_RESOURCE_CLASS_VM, Pricing: &model.CloudOffer_Price{Price: price}, Source: "acme"}
+	offer := &model.CloudOffer{Id: "acme:r1:box:on_demand", Provider: "acme", Region: "r1", Sku: "box", Kind: model.OfferKind_OFFER_KIND_INSTANCE, Class: model.ResourceClass_RESOURCE_CLASS_VM, Resources: &model.Resources{Vcpu: 1, MemoryGib: 2}, Pricing: &model.CloudOffer_Price{Price: price}, Source: "acme"}
 	now := time.Date(2026, 12, 14, 7, 17, 0, 0, time.UTC)
 
 	if _, err := store.Write(data, store.CloudPath("acme", "r1"), &model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{offer}}); err != nil {
 		t.Fatal(err)
 	}
 
-	zeta := &model.CloudOffer{Id: "zeta:r1:box:on_demand", Provider: "zeta", Region: "r1", Sku: "box", Kind: offer.GetKind(), Class: offer.GetClass(), Pricing: offer.GetPricing(), Source: "zeta"}
+	zeta := &model.CloudOffer{Id: "zeta:r1:box:on_demand", Provider: "zeta", Region: "r1", Sku: "box", Kind: offer.GetKind(), Class: offer.GetClass(), Resources: offer.GetResources(), Pricing: offer.GetPricing(), Source: "zeta"}
 
 	if _, err := store.Write(data, store.CloudPath("zeta", "r1"), &model.CloudOfferFile{Provider: "zeta", Offers: []*model.CloudOffer{zeta}}); err != nil {
 		t.Fatal(err)

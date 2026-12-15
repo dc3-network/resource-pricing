@@ -1,0 +1,65 @@
+[!INCLUDE [eav4-summary](./includes/eav4-series-summary.md)]
+
+[!INCLUDE [eav4-series-specs](./includes/eav4-series-specs.md)]
+
+| Size Name | vCPUs (Qty.) | Memory (GB) |
+| --- | --- | --- |
+| Standard_E2a_v4 | 2 | 16 |
+| Standard_E4a_v4 | 4 | 32 |
+| Standard_E8a_v4 | 8 | 64 |
+| Standard_E16a_v4 | 16 | 128 |
+| Standard_E20a_v4 | 20 | 160 |
+| Standard_E32a_v4 | 32 | 256 |
+| Standard_E48a_v4 | 48 | 384 |
+| Standard_E64a_v4 | 64 | 512 |
+| Standard_E96a_v4 | 96 | 672 |
+
+| Size Name | Max Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Temp Disk Random Read (RR)<sup>1</sup> IOPS | Temp Disk Random Read (RR)<sup>1</sup> Throughput (MB/s) | Temp Disk Random Write (RW)<sup>1</sup> Throughput (MB/s) |
+| --- | --- | --- | --- | --- | --- |
+| Standard_E2a_v4 | 4 | 16 | 3000 | 46 | 23 |
+| Standard_E4a_v4 | 8 | 32 | 6000 | 93 | 46 |
+| Standard_E8a_v4 | 16 | 64 | 12000 | 187 | 93 |
+| Standard_E16a_v4 | 32 | 128 | 24000 | 375 | 187 |
+| Standard_E20a_v4 | 32 | 160 | 30000 | 468 | 234 |
+| Standard_E32a_v4 | 32 | 256 | 48000 | 750 | 375 |
+| Standard_E48a_v4 | 32 | 384 | 96000 | 1000 | 500 |
+| Standard_E64a_v4 | 32 | 512 | 96000 | 1000 | 500 |
+| Standard_E96a_v4 | 32 | 672 | 96000 | 1000 | 500 |
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Premium SSD IOPS | Uncached Premium SSD Throughput (MB/s) | Uncached Premium SSD Burst<sup>1</sup> IOPS | Uncached Premium SSD Burst<sup>1</sup> Throughput (MB/s) |
+| --- | --- | --- | --- | --- | --- |
+| Standard_E2a_v4 | 4 | 3200 | 48 | 4000 | 200 |
+| Standard_E4a_v4 | 8 | 6400 | 96 | 8000 | 200 |
+| Standard_E8a_v4 | 16 | 12800 | 192 | 16000 | 400 |
+| Standard_E16a_v4 | 32 | 25600 | 384 | 32000 | 800 |
+| Standard_E20a_v4 | 32 | 32000 | 480 | 40000 | 1000 |
+| Standard_E32a_v4 | 32 | 51200 | 768 | 64000 | 1600 |
+| Standard_E48a_v4 | 32 | 76800 | 1148 | 80000 | 2000 |
+| Standard_E64a_v4 | 32 | 80000 | 1200 | 80000 | 2000 |
+| Standard_E96a_v4 | 32 | 80000 | 1200 | 80000 | 2000 |
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard_E2a_v4 | 2 | 2000 |
+| Standard_E4a_v4 | 2 | 4000 |
+| Standard_E8a_v4 | 4 | 8000 |
+| Standard_E16a_v4 | 8 | 10000 |
+| Standard_E20a_v4 | 8 | 12000 |
+| Standard_E32a_v4 | 8 | 16000 |
+| Standard_E48a_v4 | 8 | 24000 |
+| Standard_E64a_v4 | 8 | 32000 |
+| Standard_E96a_v4 | 8 | 32000 |
+
+|Feature name | Support status |
+| --- | --- |
+|[Premium Storage](../../premium-storage-performance.md)| Not Supported |
+|[Premium Storage caching](../../premium-storage-performance.md)| Not Supported |
+|[Live Migration](../../maintenance-and-updates.md)| Supported |
+|[Memory Preserving Updates](../../maintenance-and-updates.md)| Supported |
+|[Generation 2 VMs](../../generation-2.md)| Supported |
+|[Generation 1 VMs](../../generation-2.md)| Supported |
+|[Accelerated Networking](/azure/virtual-network/create-vm-accelerated-networking-cli)| Supported |
+|[Ephemeral OS Disk](../../ephemeral-os-disks.md)| Supported |
+|[Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization)| Not Supported |
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

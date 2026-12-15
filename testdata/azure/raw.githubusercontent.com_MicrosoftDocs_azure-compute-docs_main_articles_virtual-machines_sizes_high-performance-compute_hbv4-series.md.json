@@ -1,0 +1,58 @@
+[!INCLUDE [hbv4-summary](./includes/hbv4-series-summary.md)]
+
+[!INCLUDE [hbv4-series-specs](./includes/hbv4-series-specs.md)]
+
+| Size Name | vCPUs (Qty.) | Memory (GB) | L3 Cache (MB) | Memory Bandwidth (GB/s) | Base CPU Frequency (GHz) |  Single-core Frequency Peak (GHz) | All-core Frequency Peak (GHz) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Standard_HB176rs_v4 | 176 | 768 | 2304 | 780 | 2.55 | 3.7 | 3.7 |
+| Standard_HB176-144rs_v4 | 144 | 768 | 2304 | 780 | 2.55 |  3.7 | 3.7 |
+| Standard_HB176-96rs_v4 | 96 | 768 | 2304 | 780 | 2.55 | 3.7 | 3.7 |
+| Standard_HB176-48rs_v4 | 48 | 768 | 2304 | 780 | 2.55 |  3.7 | 3.7 |
+| Standard_HB176-24rs_v4 | 24 | 768 | 2304 | 780 | 2.55 |  3.7 | 3.7 |
+
+| Size Name | Max Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Local Solid State Disks (Qty.) | Local Solid State Disk Size (GiB) |
+| --- | --- | --- | --- | --- |
+| Standard_HB176rs_v4 | 1 | 480 | 2 | 1800 |
+| Standard_HB176-144rs_v4 | 1 | 480 | 2 | 1800 |
+| Standard_HB176-96rs_v4 | 1 | 480 | 2 | 1800 |
+| Standard_HB176-48rs_v4 | 1 | 480 | 2 | 1800 |
+| Standard_HB176-24rs_v4 | 1 | 480 | 2 | 1800 |
+
+| Size Name | Max Remote Storage Disks (Qty.) |
+| --- | --- |
+| Standard_HB176rs_v4 | 32 |
+| Standard_HB176-144rs_v4 | 32 |
+| Standard_HB176-96rs_v4 | 32 |
+| Standard_HB176-48rs_v4 | 32 |
+| Standard_HB176-24rs_v4 | 32 |
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard_HB176rs_v4 | 8 | 80000 |
+| Standard_HB176-144rs_v4 | 8 | 80000 |
+| Standard_HB176-96rs_v4 | 8 | 80000 |
+| Standard_HB176-48rs_v4 | 8 | 80000 |
+| Standard_HB176-24rs_v4 | 8 | 80000 |
+
+| Size Name | Backend NICs (Qty.) | RDMA Performance (Gb/s) |
+| --- | --- | --- |
+| Standard_HB176rs_v4 | 1 | 400 |
+| Standard_HB176-144rs_v4 | 1 | 400 |
+| Standard_HB176-96rs_v4 | 1 | 400 |
+| Standard_HB176-48rs_v4 | 1 | 400 |
+| Standard_HB176-24rs_v4 | 1 | 400 |
+
+|Feature name | Support status |
+| --- | --- |
+|[Premium Storage](../../premium-storage-performance.md)| Supported |
+|[Premium Storage caching](../../premium-storage-performance.md)| Supported |
+|[Live Migration](../../maintenance-and-updates.md)| Not Supported |
+|[Memory Preserving Updates](../../maintenance-and-updates.md)| Not Supported |
+|[Generation 2 VMs](../../generation-2.md)| Supported |
+|[Generation 1 VMs](../../generation-2.md)| Not Supported |
+|[Accelerated Networking](/azure/virtual-network/create-vm-accelerated-networking-cli)| Supported |
+|[Ephemeral OS Disk](../../ephemeral-os-disks.md)| Supported |
+|[Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization)| Not Supported |
+|[Backend Network](./hbv4-series-overview.md#infiniband-networking)| InfiniBand NDR |
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

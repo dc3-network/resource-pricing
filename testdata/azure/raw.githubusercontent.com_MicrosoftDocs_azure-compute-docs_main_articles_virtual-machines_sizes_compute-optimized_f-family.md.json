@@ -1,0 +1,43 @@
+[!INCLUDE [f-family-summary](./includes/f-family-summary.md)]
+
+[!INCLUDE [f-family-workloads](./includes/f-family-workloads.md)]
+
+[!INCLUDE [fasv7-series-summary](./includes/fasv7-series-summary.md)]
+
+[!INCLUDE [fasv7-series-specs](./includes/fasv7-series-specs.md)]
+
+[!INCLUDE [fadsv7-series-summary](./includes/fadsv7-series-summary.md)]
+
+[!INCLUDE [fadsv7-series-specs](./includes/fadsv7-series-specs.md)]
+
+[!INCLUDE [famsv7-series-summary](./includes/famsv7-series-summary.md)]
+
+[!INCLUDE [famsv7-series-specs](./includes/famsv7-series-specs.md)]
+
+[!INCLUDE [famdsv7-series-summary](./includes/famdsv7-series-summary.md)]
+
+[!INCLUDE [falsv7-series-summary](./includes/falsv7-series-summary.md)]
+
+[!INCLUDE [falsv7-series-specs](./includes/falsv7-series-specs.md)]
+
+[!INCLUDE [faldsv7-series-summary](./includes/faldsv7-series-summary.md)]
+
+[!INCLUDE [faldsv7-series-specs](./includes/faldsv7-series-specs.md)]
+
+[!INCLUDE [fasv6-series-summary](./includes/fasv6-series-summary.md)]
+
+[!INCLUDE [fasv6-series-specs](./includes/fasv6-series-specs.md)]
+
+[!INCLUDE [falsv6-series-summary](./includes/falsv6-series-summary.md)]
+
+[!INCLUDE [falsv6-series-specs](./includes/falsv6-series-specs.md)]
+
+[!INCLUDE [famsv6-series-summary](./includes/famsv6-series-summary.md)]
+
+[!INCLUDE [famsv6-series-specs](./includes/famsv6-series-specs.md)]
+
+[!INCLUDE [fsv2-series-summary](./includes/fsv2-series-summary.md)]
+
+[!INCLUDE [fsv2-series-specs](./includes/fsv2-series-specs.md)]
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

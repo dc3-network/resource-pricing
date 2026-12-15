@@ -37,13 +37,17 @@ jobs:
             go.sum
             tools/go.sum
       - run: go tool mage data:fetch
+      # GITHUB_TOKEN (contents: read) lifts the GitHub API rate limit for reading Microsoft's public size documentation (azure).
       - name: Collect all daily sources
         if: inputs.source == ''
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: go tool mage collect:all
       - name: Collect one source
         if: inputs.source != ''
         env:
           COLLECT_SOURCE: ${{ inputs.source }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: go tool mage collect:source
       - run: go tool mage validate:data
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

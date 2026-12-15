@@ -1,0 +1,57 @@
+[!INCLUDE [m-family-summary](./includes/m-family-summary.md)]
+
+[!INCLUDE [m-family-workloads](./includes/m-family-workloads.md)]
+
+[!INCLUDE [mpsv4-series](./includes/mpsv4-series-summary.md)]
+
+[!INCLUDE [mpsv4-series-specs](./includes/mpsv4-series-specs.md)]
+
+[!INCLUDE [mpdsv4-series](./includes/mpdsv4-series-summary.md)]
+
+[!INCLUDE [mpdsv4-series-specs](./includes/mpdsv4-series-specs.md)]
+
+[!INCLUDE [mbsv3-series](./includes/mbsv3-series-summary.md)]
+
+[!INCLUDE [mbsv3-series-specs](./includes/mbsv3-series-specs.md)]
+
+[!INCLUDE [mbdsv3-series](./includes/mbdsv3-series-summary.md)]
+
+[!INCLUDE [mbdsv3-series-specs](./includes/mbdsv3-series-specs.md)]
+
+[!INCLUDE [msv3-mm-series](./includes/msv3-mm-series-summary.md)]
+
+[!INCLUDE [msv3-mm-series-specs](./includes/msv3-mm-series-specs.md)]
+
+[!INCLUDE [mdsv3-series](./includes/mdsv3-mm-series-summary.md)]
+
+[!INCLUDE [mdsv3-mm-series-specs](./includes/mdsv3-mm-series-specs.md)]
+
+[!INCLUDE [msv3-hm-series](./includes/msv3-hm-series-summary.md)]
+
+[!INCLUDE [msv3-hm-series-specs](./includes/msv3-hm-series-specs.md)]
+
+[!INCLUDE [mdsv3-series](./includes/mdsv3-hm-series-summary.md)]
+
+[!INCLUDE [mdsv3-hm-series-specs](./includes/mdsv3-hm-series-specs.md)]
+
+[!INCLUDE [mdsv3-vhm-series](./includes/mdsv3-vhm-series-summary.md)]
+
+[!INCLUDE [mdsv3-vhm-series-specs](./includes/mdsv3-vhm-series-specs.md)]
+
+[!INCLUDE [msv2-mm-series-summary](./includes/msv2-mm-series-summary.md)]
+
+[!INCLUDE [msv2-mm-series-specs](./includes/msv2-mm-series-specs.md)]
+
+[!INCLUDE [mdsv2-mm-series-summary](./includes/mdsv2-mm-series-summary.md)]
+
+[!INCLUDE [mdsv2-mm-series-specs](./includes/mdsv2-mm-series-specs.md)]
+
+[!INCLUDE [mv2-series-summary](./includes/mv2-series-summary.md)]
+
+[!INCLUDE [mv2-series-specs](./includes/mv2-series-specs.md)]
+
+[!INCLUDE [m-series-summary](./includes/m-series-summary.md)]
+
+[!INCLUDE [m-series-specs](./includes/m-series-specs.md)]
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

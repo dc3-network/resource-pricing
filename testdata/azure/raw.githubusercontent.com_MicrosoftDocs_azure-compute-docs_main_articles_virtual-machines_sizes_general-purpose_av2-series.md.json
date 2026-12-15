@@ -1,0 +1,56 @@
+[!INCLUDE [av2-summary](./includes/av2-series-summary.md)]
+
+[!INCLUDE [av2-series-specs](./includes/av2-series-specs.md)]
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard_A1_v2 | 1 | 2 |
+| Standard_A2_v2 | 2 | 4 |
+| Standard_A4_v2 | 4 | 8 |
+| Standard_A8_v2 | 8 | 16 |
+| Standard_A2m_v2 | 2 | 16 |
+| Standard_A4m_v2 | 4 | 32 |
+| Standard_A8m_v2 | 8 | 64 |
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Temp Disk Random Read IOPS | Temp Disk Sequential Read Throughput (MBps) | Temp Disk Sequential Write Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- |
+| Standard_A1_v2 | 1 | 10 | 1,000 | 20 | 10 |
+| Standard_A2_v2 | 1 | 20 | 2,000 | 40 | 20 |
+| Standard_A4_v2 | 1 | 40 | 4,000 | 80 | 40 |
+| Standard_A8_v2 | 1 | 80 | 8,000 | 160 | 80 |
+| Standard_A2m_v2 | 1 | 20 | 2,000 | 40 | 20 |
+| Standard_A4m_v2 | 1 | 40 | 4,000 | 80 | 40 |
+| Standard_A8m_v2 | 1 | 80 | 8,000 | 160 | 80 |
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Premium SSD IOPS |
+| --- | --- | --- |
+| Standard_A1_v2 | 2 | 1,000 |
+| Standard_A2_v2 | 4 | 2,000 |
+| Standard_A4_v2 | 8 | 4,000 |
+| Standard_A8_v2 | 16 | 8,000 |
+| Standard_A2m_v2 | 4 | 2,000 |
+| Standard_A4m_v2 | 8 | 4,000 |
+| Standard_A8m_v2 | 16 | 8,000 |
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard_A1_v2 | 2 | 250 |
+| Standard_A2_v2 | 2 | 500 |
+| Standard_A4_v2 | 4 | 1,000 |
+| Standard_A8_v2 | 8 | 2,000 |
+| Standard_A2m_v2 | 2 | 500 |
+| Standard_A4m_v2 | 4 | 1,000 |
+| Standard_A8m_v2 | 8 | 2,000 |
+
+|Feature name | Support status |
+| --- | --- |
+|[Premium Storage](../../premium-storage-performance.md)| Not Supported |
+|[Premium Storage caching](../../premium-storage-performance.md)| Not Supported |
+|[Live Migration](../../maintenance-and-updates.md#live-migration)| Supported |
+|[Memory Preserving Updates](../../maintenance-and-updates.md)| Supported |
+|[VM Generation Support](../../generation-2.md)| Generation 1 |
+|[Accelerated Networking](/azure/virtual-network/create-vm-accelerated-networking-cli)| Not Supported |
+|[Ephemeral OS Disks](../../ephemeral-os-disks.md)| Not Supported |
+|[Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization)| Not Supported |
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

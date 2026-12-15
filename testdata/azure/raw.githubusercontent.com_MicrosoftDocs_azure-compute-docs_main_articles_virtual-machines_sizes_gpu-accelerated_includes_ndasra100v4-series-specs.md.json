@@ -1,0 +1,8 @@
+| Part | Quantity <br><sup>Count Units</sup> | Specs <br><sup>SKU ID, Performance Units, etc.</sup>  |
+|---|---|---|
+| Processor      |  96 vCPUs     | AMD EPYC 7V12 (Rome) [x86-64] |
+| Memory         |  900 GiB        |    |
+| Local Storage  |  1 Disk         |  6,000 GiB  |
+| Remote Storage |  32 Disks  | 80,000 IOPS <br> 800 MBps |
+| Network        |  8 NICs        |  24,000 Mbps |
+| Accelerators   |  8 GPUs            | Nvidia A100 GPU (40GB)    |

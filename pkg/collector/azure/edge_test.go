@@ -157,17 +157,17 @@ func TestCollectPagesAndDeduplicates(t *testing.T) {
 	older, newer := row("Standard_D2_v5", "0.1"), row("Standard_D2_v5", "0.2")
 	newer.EffectiveStartDate = "2026-02-01T00:00:00Z"
 	client := replay(t, page{Items: []item{newer, row("Standard_D4_v5", "0.4")}, NextPageLink: "https://prices.azure.com:443/api/retail/prices?$skip=1000"}, page{Items: []item{older}})
-	res, cErr := New(client).Collect(context.Background())
+	offers, cErr := New(client).(*Collector).prices(context.Background())
 
 	if cErr != nil {
 		t.Fatal(cErr)
 	}
 
-	if len(res.Offers) != 2 {
-		t.Fatalf("got %d offers", len(res.Offers))
+	if len(offers) != 2 {
+		t.Fatalf("got %d offers", len(offers))
 	}
 
-	for _, o := range res.Offers {
+	for _, o := range offers {
 		if o.GetSku() == "Standard_D2_v5" && o.GetPrice().GetAmount() != "0.2" {
 			t.Fatalf("kept the older price: %v", o)
 		}
@@ -180,7 +180,7 @@ func TestCollectResolvesGlobalRows(t *testing.T) {
 	westus.ArmRegionName = "westus"
 	dup, only := row("Standard_D2_v5", "0.5"), row("Standard_DS15_v2", "1.023")
 	dup.ArmRegionName, only.ArmRegionName = "Global", "Global"
-	res, cErr := New(replay(t, page{Items: []item{regional, westus, dup, only}})).Collect(context.Background())
+	offers, cErr := New(replay(t, page{Items: []item{regional, westus, dup, only}})).(*Collector).prices(context.Background())
 
 	if cErr != nil {
 		t.Fatal(cErr)
@@ -188,7 +188,7 @@ func TestCollectResolvesGlobalRows(t *testing.T) {
 
 	got := map[string]string{}
 
-	for _, o := range res.Offers {
+	for _, o := range offers {
 		got[o.GetId()] = o.GetPrice().GetAmount()
 	}
 
@@ -202,7 +202,7 @@ func TestCollectResolvesGlobalRows(t *testing.T) {
 func TestCollectRejectsForeignNextLink(t *testing.T) {
 	client := replay(t, page{Items: []item{row("Standard_D2_v5", "0.1")}, NextPageLink: "https://evil.example/steal"})
 
-	if _, cErr := New(client).Collect(context.Background()); cErr == nil || cErr.Error() != collector.ClassParse {
+	if _, cErr := New(client).(*Collector).prices(context.Background()); cErr == nil || cErr.Error() != collector.ClassParse {
 		t.Fatalf("got %v", cErr)
 	}
 }

@@ -1,0 +1,48 @@
+[!INCLUDE [dcas_cc_v5-summary](./includes/dcasccv5-series-summary.md)]
+
+[!INCLUDE [dcas_cc_v5-series-specs](./includes/dcasccv5-series-specs.md)]
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard_DC4as_cc_v5 | 4 | 16 |
+| Standard_DC8as_cc_v5 | 8 | 32 |
+| Standard_DC16as_cc_v5 | 16 | 64 |
+| Standard_DC32as_cc_v5 | 32 | 128 |
+| Standard_DC48as_cc_v5 | 48 | 192 |
+| Standard_DC64as_cc_v5 | 64 | 256 |
+| Standard_DC96as_cc_v5 | 96 | 384 |
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Premium SSD IOPS | Uncached Premium SSD Throughput (MBps) |
+| --- | --- | --- | --- |
+| Standard_DC4as_cc_v5 | 8 | 6,400 | 144 |
+| Standard_DC8as_cc_v5 | 16 | 12,800 | 200 |
+| Standard_DC16as_cc_v5 | 32 | 25,600 | 384 |
+| Standard_DC32as_cc_v5 | 32 | 51,200 | 768 |
+| Standard_DC48as_cc_v5 | 32 | 76,800 | 1,152 |
+| Standard_DC64as_cc_v5 | 32 | 80,000 | 1,200 |
+| Standard_DC96as_cc_v5 | 32 | 80,000 | 1,600 |
+
+| Size Name | Max NICs (Qty.) |
+| --- | --- |
+| Standard_DC4as_cc_v5 | 2 |
+| Standard_DC8as_cc_v5 | 4 |
+| Standard_DC16as_cc_v5 | 4 |
+| Standard_DC32as_cc_v5 | 8 |
+| Standard_DC48as_cc_v5 | 8 |
+| Standard_DC64as_cc_v5 | 8 |
+| Standard_DC96as_cc_v5 | 8 |
+
+|Feature name | Support status |
+| --- | --- |
+|[Trusted Launch](../../trusted-launch.md)| Not Supported |
+|[Premium Storage](../../premium-storage-performance.md)| Supported |
+|[Premium Storage caching](../../premium-storage-performance.md)| Supported |
+|[Live Migration](../../maintenance-and-updates.md)| Not Supported |
+|[Memory Preserving Updates](../../maintenance-and-updates.md)| Not Supported |
+|[Generation 2 VMs](../../generation-2.md)| Supported |
+|[Generation 1 VMs](../../generation-2.md)| Not Supported |
+|[Accelerated Networking](/azure/virtual-network/create-vm-accelerated-networking-cli)| Supported |
+|[Ephemeral OS Disk](../../ephemeral-os-disks.md)| Not Supported |
+|[Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization)| Supported |
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

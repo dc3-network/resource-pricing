@@ -1,0 +1,51 @@
+[!INCLUDE [ecadsv6-summary](./includes/ecadsv6-series-summary.md)]
+
+[!INCLUDE [ecadv6-series-specs](./includes/ecadsv6-series-specs.md)]
+
+| Size Name | vCPUs (Qty.) | Memory (GB) |
+| --- | --- | --- |
+| Standard_EC2ads_v6 | 2 | 16 |
+| Standard_EC4ads_v6 | 4 | 32 |
+| Standard_EC8ads_v6 | 8 | 64 |
+| Standard_EC16ads_v6 | 16 | 128 |
+| Standard_EC32ads_v6 | 32 | 256 |
+| Standard_EC48ads_v6 | 48 | 384 |
+| Standard_EC64ads_v6 | 64 | 512 |
+| Standard_EC96ads_v6 | 96 | 672 |
+
+| Size Name | Max Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Temp Disk Random Read (RR)<sup>1</sup> IOPS | Temp Disk Random Read (RR)<sup>1</sup> Throughput (MB/s) |
+| --- | --- | --- | --- | --- |
+| Standard_EC2ads_v6 | 1 | 75 | 9000 | 125 |
+| Standard_EC4ads_v6 | 1 | 150 | 19000 | 250 |
+| Standard_EC8ads_v6 | 1 | 300 | 38000 | 500 |
+| Standard_EC16ads_v6 | 1 | 600 | 75000 | 1000 |
+| Standard_EC32ads_v6 | 1 | 1200 | 150000 | 2000 |
+| Standard_EC48ads_v6 | 1 | 1800 | 225000 | 3000 |
+| Standard_EC64ads_v6 | 1 | 2400 | 300000 | 4000 |
+| Standard_EC96ads_v6 | 1 | 3600 | 450000 | 4000 |
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard_EC2ads_v6 | 2 | 12500 |
+| Standard_EC4ads_v6 | 2 | 12500 |
+| Standard_EC8ads_v6 | 4 | 12500 |
+| Standard_EC16ads_v6 | 8 | 12500 |
+| Standard_EC32ads_v6 | 8 | 16000 |
+| Standard_EC48ads_v6 | 8 | 24000 |
+| Standard_EC64ads_v6 | 8 | 30000 |
+| Standard_EC96ads_v6 | 8 | 34000 |
+
+|Feature name | Support status |
+| --- | --- |
+|[Premium Storage](../../premium-storage-performance.md)| Supported |
+|[Premium Storage caching](../../premium-storage-performance.md)| Supported |
+|[Live Migration](../../maintenance-and-updates.md#live-migration)| Not Supported |
+|[Memory Preserving Updates](../../maintenance-and-updates.md)| Not Supported |
+|[Generation 2 VMs](../../generation-2.md)| Supported |
+|[Generation 1 VMs](../../generation-2.md)| Not Supported |
+|[Accelerated Networking](/azure/virtual-network/create-vm-accelerated-networking-cli)| Not Supported |
+|[Ephemeral OS Disk](../../ephemeral-os-disks.md)| Supported |
+|[Temporary local NVMe disks](../../enable-nvme-temp-faqs.yml)| Supported |
+|[Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization)| Not Supported |
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

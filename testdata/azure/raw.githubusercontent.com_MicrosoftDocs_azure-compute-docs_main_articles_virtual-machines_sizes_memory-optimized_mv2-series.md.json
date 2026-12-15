@@ -1,0 +1,50 @@
+[!INCLUDE [mv2-summary](./includes/mv2-series-summary.md)]
+
+[!INCLUDE [mv2-series-specs](./includes/mv2-series-specs.md)]
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard_M208s_v2 | 208 | 2,850 |
+| Standard_M208ms_v2 | 208 | 5,700 |
+| Standard_M416s_v2 | 416 | 5,700 |
+| Standard_M416s_8_v2 | 416 | 7,600 |
+| Standard_M416ms_v2 | 416 | 11,400 |
+
+| Size Name | Max Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Max Temp Disk Random Read (RR)<sup>1</sup> IOPS | Max Temp Disk Random Read (RR)<sup>1</sup> Throughput (MB/s) | Max Temp Disk Cache Size (GiB) |
+| --- | --- | --- | --- | --- | --- |
+| Standard_M208s_v2 | 1 | 4,096 | 80,000 | 800 | 7,040 |
+| Standard_M208ms_v2 | 1 | 4,096 | 80,000 | 800 | 7,040 |
+| Standard_M416s_v2 | 1 | 8,192 | 250,000 | 1,600 | 14,080 |
+| Standard_M416s_8_v2 | 1 | 4,096 | 250,000 | 1,600 | 14,080 |
+| Standard_M416ms_v2 | 1 | 8,192 | 250,000 | 1,600 | 14,080 |
+
+| Size Name | Max Remote Storage Disks (Qty.) | Max Uncached Premium SSD IOPS | Max Uncached Premium SSD Throughput (MB/s) |
+| --- | --- | --- | --- |
+| Standard_M208s_v2 | 64 | 40,000 | 1,000 |
+| Standard_M208ms_v2 | 64 | 40,000 | 1,000 |
+| Standard_M416s_v2 | 64 | 80,000 | 2,000 |
+| Standard_M416s_8_v2 | 64 | 80,000 | 2,000 |
+| Standard_M416ms_v2 | 64 | 80,000 | 2,000 |
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard_M208s_v2 | 8 | 16,000 |
+| Standard_M208ms_v2 | 8 | 16,000 |
+| Standard_M416s_v2 | 8 | 32,000 |
+| Standard_M416s_8_v2 | 8 | 32,000 |
+| Standard_M416ms_v2 | 8 | 32,000 |
+
+|Feature name | Support status |
+| --- | --- |
+|[Premium Storage](../../premium-storage-performance.md)| Supported |
+|[Premium Storage caching](../../premium-storage-performance.md)| Supported |
+|[Live Migration](../../maintenance-and-updates.md)| Restricted Support |
+|[Memory Preserving Updates](../../maintenance-and-updates.md)| Not Supported |
+|[Generation 2 VMs](../../generation-2.md)| Supported |
+|[Generation 1 VMs](../../generation-2.md)| Not Supported |
+|[Accelerated Networking](/azure/virtual-network/create-virtual-machine-accelerated-networking)| Supported |
+|[Ephemeral OS Disk](../../ephemeral-os-disks.md)| Supported |
+|[Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization)| Not Supported |
+|[Hibernation](../../hibernate-resume.md)| Not Supported |
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

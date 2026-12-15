@@ -1,0 +1,29 @@
+[!INCLUDE [nd-family-summary](./includes/nd-family-summary.md)]
+
+[!INCLUDE [nd-family-workloads](./includes/nd-family-workloads.md)]
+
+[!INCLUDE [nd-series-summary](./includes/nd-series-summary.md)]
+
+[!INCLUDE [nd-series-specs](./includes/nd-series-specs.md)]
+
+[!INCLUDE [ndv2-series-summary](./includes/ndv2-series-summary.md)]
+
+[!INCLUDE [ndv2-series-specs](./includes/ndv2-series-specs.md)]
+
+[!INCLUDE [nd-a100-v4-series-summary](./includes/ndasra100v4-series-summary.md)]
+
+[!INCLUDE [nd-a100-v4-series-specs](./includes/ndasra100v4-series-specs.md)]
+
+[!INCLUDE [ndm-a100-v4-series-summary](./includes/ndma100v4-series-summary.md)]
+
+[!INCLUDE [ndm-a100-v4-series-specs](./includes/ndma100v4-series-specs.md)]
+
+[!INCLUDE [nd-h100-v5-series-summary](./includes/ndh100v5-series-summary.md)]
+
+[!INCLUDE [nd-h100-v5-series-specs](./includes/ndh100v5-series-specs.md)]
+
+[!INCLUDE [nd-mi300x-v5-series-summary](./includes/ndmi300xv5-series-summary.md)]
+
+[!INCLUDE [nd-mi300x-v5-series-specs](./includes/ndmi300xv5-series-specs.md)]
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

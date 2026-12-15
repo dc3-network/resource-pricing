@@ -1,0 +1,44 @@
+[!INCLUDE [mdsv3-vhm-summary](./includes/mdsv3-vhm-series-summary.md)]
+
+[!INCLUDE [mdsv3-vhm-series-specs](./includes/mdsv3-vhm-series-specs.md)]
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard_M896ixds_32_v3 | 896 | 30,400 |
+| Standard_M896ixds_24_v3 | 896 | 23088 |
+| Standard_M1792ixds_32_v3 | 1,792 | 30,400 |
+
+| Size Name | Max Temp Storage Disks (Qty.) | Temp Disk Size (GiB) |
+| --- | --- | --- |
+| Standard_M896ixds_32_v3 | 1 | 4,096 |
+|  Standard_M896ixds_24_v3 | 1 | 4,096 |
+| Standard_M1792ixds_32_v3 | 1 | 4,096 |
+
+| Size Name | Max Remote Storage Disks (Qty.) | Max Uncached Premium SSD IOPS | Max Uncached Premium SSD Throughput (MB/s) | Max Uncached Ultra Disk and Premium SSD v2 IOPS | Max Uncached Ultra Disk and Premium SSD v2 Throughput (MB/s) |
+| --- | --- | --- | --- | --- | --- |
+| Standard_M896ixds_32_v3 | 64 | 110,000 | 8,000 | 200,000 | 8,000 |
+|  Standard_M896ixds_24_v3 | 64 | 110,000 | 8,000 | 200,000 | 8,000 |
+| Standard_M1792ixds_32_v3 | 64 | 110,000 | 8,000 | 200,000 | 8,000 |
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard_M896ixds_32_v3 | 8 | 185,000 |
+| Standard_M896ixds_24_v3 | 8 | 185,000 |
+| Standard_M1792ixds_32_v3 | 8 | 185,000 |
+
+|Feature name | Support status |
+| --- | --- |
+|[Premium Storage](../../premium-storage-performance.md)| Supported |
+|[Premium Storage caching](../../premium-storage-performance.md)| Supported |
+|[Live Migration](../../maintenance-and-updates.md#live-migration)| Not Supported |
+|[Memory Preserving Updates](../../maintenance-and-updates.md)| Not Supported |
+|[Generation 2 VMs](../../generation-2.md)| Supported |
+|[Generation 1 VMs](../../generation-2.md)| Not Supported |
+|[Accelerated Networking](/azure/virtual-network/create-virtual-machine-accelerated-networking)| Supported |
+|[Ephemeral OS Disk](../../ephemeral-os-disks.md)| Supported |
+|[Temporary local NVMe disks](../../enable-nvme-temp-faqs.yml)| Supported |
+|[Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization)| Not Supported |
+|[Hibernation](../../hibernate-resume.md)| Not Supported |
+|[Write Accelerator](/azure/virtual-machines/how-to-enable-write-accelerator)| Supported |
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]
