@@ -51,7 +51,7 @@ func (Proto) Breaking() error {
 		ref = env.Get(EnvBaseRef, "main")
 	}
 
-	if err := sh.Run("git", "cat-file", "-e", ref+":proto"); err != nil {
+	if _, err := sh.Exec(nil, nil, nil, "git", "cat-file", "-e", ref+":proto"); err != nil {
 		fmt.Println("skipping buf breaking: " + ref + " has no proto/ directory yet")
 
 		return nil
