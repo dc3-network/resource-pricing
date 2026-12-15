@@ -124,7 +124,7 @@ func (Data) Compact() error {
 		return nil
 	}
 
-	head, hErr := sh.Output("git", "commit-tree", cutoff+"^{tree}", "-m", "data: compacted history up to "+cutoff)
+	head, hErr := replay(cutoff, "", "data: compacted history up to "+cutoff)
 
 	if hErr != nil {
 		return hErr
@@ -137,7 +137,7 @@ func (Data) Compact() error {
 	}
 
 	for _, c := range strings.Fields(newer) {
-		next, rErr := replay(c, head)
+		next, rErr := replay(c, head, "")
 
 		if rErr != nil {
 			return rErr
@@ -155,8 +155,9 @@ func (Data) Compact() error {
 	return nil
 }
 
-// replay recreates commit c on top of parent, keeping its tree, author, dates and message.
-func replay(c string, parent string) (string, error) {
+// replay recreates commit c on top of parent (none for a root commit), keeping its tree, author and dates,
+// and its message unless msg is set.
+func replay(c string, parent string, msg string) (string, error) {
 	meta, mErr := sh.Output("git", "log", "-1", "--format=%an%x00%ae%x00%aI%x00%cI%x00%B", c)
 
 	if mErr != nil {
@@ -165,8 +166,17 @@ func replay(c string, parent string) (string, error) {
 
 	f := strings.SplitN(meta, "\x00", 5)
 	envs := map[string]string{"GIT_AUTHOR_NAME": f[0], "GIT_AUTHOR_EMAIL": f[1], "GIT_AUTHOR_DATE": f[2], "GIT_COMMITTER_NAME": f[0], "GIT_COMMITTER_EMAIL": f[1], "GIT_COMMITTER_DATE": f[3]}
+	args := []string{"commit-tree", c + "^{tree}", "-m", f[4]}
 
-	return sh.OutputWith(envs, "git", "commit-tree", c+"^{tree}", "-p", parent, "-m", f[4])
+	if msg != "" {
+		args[3] = msg
+	}
+
+	if parent != "" {
+		args = append(args, "-p", parent)
+	}
+
+	return sh.OutputWith(envs, "git", args...)
 }
 
 // fetchData shallow-fetches the data branch into FETCH_HEAD and reports whether it exists.
