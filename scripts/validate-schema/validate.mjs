@@ -32,6 +32,8 @@ const SCHEMA_DIR = 'v1/schema/';
 const INDEX_SCHEMA = 'dc3.pricing.v1.Index.schema.json';
 const STATUS_SCHEMA = 'dc3.pricing.v1.Status.schema.json';
 const CHANGES_SCHEMA = 'dc3.pricing.v1.ChangeSet.schema.json';
+const READ_ATTEMPTS = 6;
+const READ_RETRY_MS = 10000;
 
 class DirSite {
   constructor(root) {
@@ -74,14 +76,23 @@ class UrlSite {
     return 'site ' + this.base;
   }
 
+  // Retries briefly: a fresh Pages deployment can take a moment to reach every edge.
   async read(path) {
-    const res = await fetch(this.base + path, { headers: { Origin: 'https://example.com' } });
+    for (let attempt = 1; ; attempt++) {
+      const res = await fetch(this.base + path, { headers: { Origin: 'https://example.com' } });
 
-    if (!res.ok) {
-      throw new Error('GET ' + this.base + path + ': HTTP ' + res.status);
+      if (res.ok) {
+        return { text: await res.text(), headers: res.headers };
+      }
+
+      if (attempt >= READ_ATTEMPTS) {
+        throw new Error('GET ' + this.base + path + ': HTTP ' + res.status);
+      }
+
+      await new Promise((resolve) => {
+        setTimeout(resolve, READ_RETRY_MS);
+      });
     }
-
-    return { text: await res.text(), headers: res.headers };
   }
 
   // Change files are not listed in index.json, so URL mode validates only indexed files.
