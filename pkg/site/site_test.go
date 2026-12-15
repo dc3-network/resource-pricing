@@ -1,0 +1,114 @@
+// resource-pricing: a public dataset of cloud and hardware list prices.
+// Copyright (C) 2026 DC3 Network Inc.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+package site
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/dc3-network/resource-pricing/pkg/model"
+	"github.com/dc3-network/resource-pricing/pkg/store"
+	"github.com/dc3-network/resource-pricing/pkg/validate"
+	"google.golang.org/protobuf/types/known/timestamppb"
+)
+
+func TestBuild(t *testing.T) {
+	data, out := t.TempDir(), filepath.Join(t.TempDir(), "site")
+	price := &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: "USD", Amount: "0.5"}
+	offer := &model.CloudOffer{Id: "acme:r1:box:on_demand", Provider: "acme", Region: "r1", Sku: "box", Kind: model.OfferKind_OFFER_KIND_INSTANCE, Class: model.ResourceClass_RESOURCE_CLASS_VM, Pricing: &model.CloudOffer_Price{Price: price}, Source: "acme"}
+	now := time.Date(2026, 12, 14, 7, 17, 0, 0, time.UTC)
+
+	if _, err := store.Write(data, store.CloudPath("acme"), &model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{offer}}); err != nil {
+		t.Fatal(err)
+	}
+
+	status := &model.Status{Sources: []*model.SourceStatus{{Id: "acme", State: model.SourceState_SOURCE_STATE_OK, LastAttempt: timestamppb.New(now), LastSuccess: timestamppb.New(now), Records: 1}, {Id: "broken", State: model.SourceState_SOURCE_STATE_FAILED, LastAttempt: timestamppb.New(now), Message: "http_status 503"}}}
+
+	if _, err := store.Write(data, "status.json", status); err != nil {
+		t.Fatal(err)
+	}
+
+	schemas, lErr := validate.LoadSchemas("../../schema")
+
+	if lErr != nil {
+		t.Fatal(lErr)
+	}
+
+	cfg := Config{DataDir: data, SchemaDir: "../../schema", StatusFile: filepath.Join(data, "status.json"), LicenseFile: "../../licenses/ODbL-1.0.txt", OutDir: out, Schemas: schemas, Now: now}
+
+	if err := Build(cfg); err != nil {
+		t.Fatal(err)
+	}
+
+	index := &model.Index{}
+
+	if ok, err := store.Load(out, "v1/index.json", index); !ok || err != nil {
+		t.Fatalf("index.json: %v", err)
+	}
+
+	f := index.GetFiles()
+
+	if len(f) != 1 || f[0].GetPath() != "cloud/acme.json" || f[0].GetRecords() != 1 || f[0].GetProvider() != "acme" || len(f[0].GetSha256()) != 64 || f[0].GetSchema() != "schema/dc3.pricing.v1.CloudOfferFile.schema.json" {
+		t.Fatalf("index files: %v", f)
+	}
+
+	if index.GetLicense() != "ODbL-1.0" || index.GetAttribution() != "DC3 Network Inc." || index.GetGeneratedAt().AsTime() != now {
+		t.Fatalf("index header: %v", index)
+	}
+
+	for _, p := range []string{"LICENSE", "v1/status.json", "v1/cloud/acme.json", "v1/schema/dc3.pricing.v1.CloudOfferFile.schema.json", "v1/schema/google.protobuf.Timestamp.schema.json"} {
+		if _, err := os.Stat(filepath.Join(out, p)); err != nil {
+			t.Errorf("missing %s", p)
+		}
+	}
+
+	html, rErr := os.ReadFile(filepath.Join(out, "index.html"))
+
+	if rErr != nil {
+		t.Fatal(rErr)
+	}
+
+	for _, want := range []string{`class="ok">OK<`, `class="failed">FAILED<`, `href="v1/cloud/acme.json"`, "DC3 Network Inc.", `href="LICENSE"`} {
+		if !strings.Contains(string(html), want) {
+			t.Errorf("index.html lacks %s", want)
+		}
+	}
+}
+
+func TestBuildRejectsInvalidData(t *testing.T) {
+	data := t.TempDir()
+
+	if err := store.WriteBytes(data, "v1/cloud/acme.json", []byte(`{"provider": "acme", "offers": []}`+"\n")); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := store.WriteBytes(data, "status.json", []byte("{}\n")); err != nil {
+		t.Fatal(err)
+	}
+
+	schemas, _ := validate.LoadSchemas("../../schema")
+	cfg := Config{DataDir: data, SchemaDir: "../../schema", StatusFile: filepath.Join(data, "status.json"), LicenseFile: "../../licenses/ODbL-1.0.txt", OutDir: filepath.Join(t.TempDir(), "site"), Schemas: schemas, Now: time.Now()}
+
+	if err := Build(cfg); err == nil {
+		t.Fatal("a file with no records was published")
+	}
+}

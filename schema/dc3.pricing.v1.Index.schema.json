@@ -1,0 +1,46 @@
+{
+  "$id": "dc3.pricing.v1.Index.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Manifest of the published dataset: /v1/index.json.",
+  "patternProperties": {
+    "^(generatedAt)$": {
+      "$ref": "google.protobuf.Timestamp.schema.json",
+      "description": "Build time. Treat the data as stale when this is more than 48 hours old."
+    },
+    "^(schemaVersion)$": {
+      "default": "",
+      "description": "Matches the package version and the URL prefix.",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "attribution": {
+      "default": "",
+      "type": "string"
+    },
+    "files": {
+      "description": "Published data files, sorted by path.",
+      "items": {
+        "$ref": "dc3.pricing.v1.IndexFile.schema.json"
+      },
+      "type": "array"
+    },
+    "generated_at": {
+      "$ref": "google.protobuf.Timestamp.schema.json",
+      "description": "Build time. Treat the data as stale when this is more than 48 hours old."
+    },
+    "license": {
+      "default": "",
+      "description": "SPDX identifier of the data licence.",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "",
+      "description": "Matches the package version and the URL prefix.",
+      "type": "string"
+    }
+  },
+  "title": "Index",
+  "type": "object"
+}

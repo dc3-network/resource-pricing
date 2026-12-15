@@ -1,0 +1,66 @@
+{
+  "$id": "dc3.pricing.v1.MarketAggregate.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Aggregate statistics over a volatile market. Amounts are decimal strings.",
+  "properties": {
+    "currency": {
+      "default": "",
+      "type": "string"
+    },
+    "median": {
+      "default": "",
+      "type": "string"
+    },
+    "min": {
+      "default": "",
+      "type": "string"
+    },
+    "offers": {
+      "anyOf": [
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        },
+        {
+          "pattern": "^-?[0-9]+$",
+          "type": "string"
+        }
+      ],
+      "default": 0,
+      "description": "Number of market offers aggregated."
+    },
+    "p25": {
+      "default": "",
+      "type": "string"
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "pattern": "^PRICE_UNIT_UNSPECIFIED$",
+          "type": "string"
+        },
+        {
+          "enum": [
+            "PRICE_UNIT_SECOND",
+            "PRICE_UNIT_HOUR",
+            "PRICE_UNIT_MONTH",
+            "PRICE_UNIT_GIB_MONTH",
+            "PRICE_UNIT_GIB"
+          ],
+          "type": "string"
+        },
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        }
+      ],
+      "default": 0,
+      "title": "Price Unit"
+    }
+  },
+  "title": "Market Aggregate",
+  "type": "object"
+}

@@ -1,0 +1,128 @@
+{
+  "$id": "dc3.pricing.v1.CloudOffer.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One public list price for a cloud compute offer.",
+  "properties": {
+    "attrs": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Free-form provider attributes.",
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "class": {
+      "anyOf": [
+        {
+          "pattern": "^RESOURCE_CLASS_UNSPECIFIED$",
+          "type": "string"
+        },
+        {
+          "enum": [
+            "RESOURCE_CLASS_VM",
+            "RESOURCE_CLASS_BAREMETAL",
+            "RESOURCE_CLASS_GPU",
+            "RESOURCE_CLASS_CONTAINER"
+          ],
+          "type": "string"
+        },
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        }
+      ],
+      "default": 0,
+      "title": "Resource Class"
+    },
+    "component": {
+      "anyOf": [
+        {
+          "pattern": "^COMPONENT_UNSPECIFIED$",
+          "type": "string"
+        },
+        {
+          "enum": [
+            "COMPONENT_VCPU",
+            "COMPONENT_MEMORY_GIB",
+            "COMPONENT_GPU",
+            "COMPONENT_STORAGE_GIB",
+            "COMPONENT_EGRESS_GIB",
+            "COMPONENT_IPV4"
+          ],
+          "type": "string"
+        },
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        }
+      ],
+      "default": 0,
+      "description": "Set only when kind is OFFER_KIND_COMPONENT.",
+      "title": "Component"
+    },
+    "id": {
+      "default": "",
+      "description": "Stable identifier: \u003cprovider\u003e:\u003cregion\u003e:\u003csku\u003e:\u003cmodel\u003e[:\u003cqualifier\u003e].",
+      "type": "string"
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "pattern": "^OFFER_KIND_UNSPECIFIED$",
+          "type": "string"
+        },
+        {
+          "enum": [
+            "OFFER_KIND_INSTANCE",
+            "OFFER_KIND_COMPONENT",
+            "OFFER_KIND_MARKET_AGGREGATE"
+          ],
+          "type": "string"
+        },
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        }
+      ],
+      "default": 0,
+      "title": "Offer Kind"
+    },
+    "market": {
+      "$ref": "dc3.pricing.v1.MarketAggregate.schema.json"
+    },
+    "price": {
+      "$ref": "dc3.pricing.v1.Price.schema.json"
+    },
+    "provider": {
+      "default": "",
+      "description": "Provider identifier, shared with the DC3 Latency Atlas.",
+      "type": "string"
+    },
+    "region": {
+      "default": "",
+      "description": "The provider's own region code, or \"global\".",
+      "type": "string"
+    },
+    "resources": {
+      "$ref": "dc3.pricing.v1.Resources.schema.json"
+    },
+    "sku": {
+      "default": "",
+      "description": "Instance type or plan, spelled as the provider spells it.",
+      "type": "string"
+    },
+    "source": {
+      "default": "",
+      "description": "Source registry id that produced the record (sources/sources.yaml).",
+      "type": "string"
+    }
+  },
+  "title": "Cloud Offer",
+  "type": "object"
+}

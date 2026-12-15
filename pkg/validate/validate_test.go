@@ -1,0 +1,104 @@
+// resource-pricing: a public dataset of cloud and hardware list prices.
+// Copyright (C) 2026 DC3 Network Inc.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+package validate
+
+import (
+	"testing"
+
+	"github.com/dc3-network/resource-pricing/pkg/model"
+	"github.com/dc3-network/resource-pricing/pkg/store"
+)
+
+func valid() *model.CloudOffer {
+	price := &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: "USD", Amount: "0.5", MonthlyCap: "360"}
+
+	return &model.CloudOffer{Id: "acme:r1:Big.Box:on_demand", Provider: "acme", Region: "r1", Sku: "Big.Box", Kind: model.OfferKind_OFFER_KIND_INSTANCE, Class: model.ResourceClass_RESOURCE_CLASS_VM, Pricing: &model.CloudOffer_Price{Price: price}, Source: "acme"}
+}
+
+func TestCloudFileGuards(t *testing.T) {
+	if err := CloudFile(&model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{valid()}}); err != nil {
+		t.Fatalf("valid file rejected: %v", err)
+	}
+
+	breakers := map[string]func(o *model.CloudOffer){
+		"zero amount":       func(o *model.CloudOffer) { o.GetPrice().Amount = "0" },
+		"negative cap":      func(o *model.CloudOffer) { o.GetPrice().MonthlyCap = "-1" },
+		"float amount":      func(o *model.CloudOffer) { o.GetPrice().Amount = "NaN" },
+		"bad id":            func(o *model.CloudOffer) { o.Id = "acme:R1:Big.Box:on_demand" },
+		"id/model mismatch": func(o *model.CloudOffer) { o.Id = "acme:r1:Big.Box:spot" },
+		"no pricing":        func(o *model.CloudOffer) { o.Pricing = nil },
+		"unspecified class": func(o *model.CloudOffer) { o.Class = model.ResourceClass_RESOURCE_CLASS_UNSPECIFIED },
+		"stray component":   func(o *model.CloudOffer) { o.Component = model.Component_COMPONENT_GPU },
+		"bad currency":      func(o *model.CloudOffer) { o.GetPrice().Currency = "usd" },
+	}
+
+	for name, brk := range breakers {
+		o := valid()
+		brk(o)
+
+		if err := CloudFile(&model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{o}}); err == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+
+	dup := &model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{valid(), valid()}}
+
+	if err := CloudFile(dup); err == nil {
+		t.Error("duplicate ids accepted")
+	}
+
+	if err := CloudFile(&model.CloudOfferFile{Provider: "acme"}); err == nil || err.(*GuardError).Class != ClassNoRecords {
+		t.Error("empty file accepted")
+	}
+}
+
+func TestCountDrop(t *testing.T) {
+	if CountDrop(100, 70) != nil || CountDrop(0, 1) != nil || CountDrop(100, 69) == nil {
+		t.Fatal("count drop threshold is not 30%")
+	}
+}
+
+func TestSchemaRejectsWrongShape(t *testing.T) {
+	schemas, lErr := LoadSchemas("../../schema")
+
+	if lErr != nil {
+		t.Fatal(lErr)
+	}
+
+	file := &model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{valid()}}
+	b, mErr := store.Marshal(file)
+
+	if mErr != nil {
+		t.Fatal(mErr)
+	}
+
+	if err := schemas.Validate(SchemaFile(file), b); err != nil {
+		t.Fatalf("valid file rejected: %v", err)
+	}
+
+	for _, bad := range []string{`{"provider": 1}`, `{"offers": [{"price": {"amount": 0.5}}]}`, `{"offers": [{"kind": "NOT_A_KIND"}]}`, `{"unknown": true}`} {
+		if err := schemas.Validate(SchemaFile(file), []byte(bad)); err == nil {
+			t.Errorf("schema accepted %s", bad)
+		}
+	}
+
+	if err := schemas.Validate(SchemaFile(&model.Index{}), []byte(`{"generated_at": "yesterday"}`)); err == nil {
+		t.Error("schema accepted a non-RFC 3339 timestamp")
+	}
+}

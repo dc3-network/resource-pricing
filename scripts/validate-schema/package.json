@@ -1,0 +1,15 @@
+{
+  "name": "resource-pricing-validate-schema",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Validates published resource-pricing data against the published JSON Schema without the Go code that wrote it.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

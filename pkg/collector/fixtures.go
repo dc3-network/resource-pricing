@@ -1,0 +1,124 @@
+// resource-pricing: a public dataset of cloud and hardware list prices.
+// Copyright (C) 2026 DC3 Network Inc.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+package collector
+
+import (
+	"bytes"
+	"io"
+	"net/http"
+	"os"
+	"path/filepath"
+	"regexp"
+	"slices"
+	"strings"
+
+	"github.com/smoxy-io/goSDK/util/errors"
+)
+
+// MaxFixtureBytes is the size limit of one recorded fixture.
+const MaxFixtureBytes = 1 << 20
+
+var (
+	ErrFixtureTooLarge = errors.New("fixture %s is %d bytes; trim it below %d")
+	ErrFixtureWrite    = errors.New("write fixture %s: %s")
+
+	unsafeChars = regexp.MustCompile(`[^A-Za-z0-9._=-]+`)
+
+	// credentialParams are query parameters that never become part of a fixture name.
+	credentialParams = []string{"access_token", "api_key", "apikey", "key", "token"}
+)
+
+// FixtureName maps a request to a fixture file name built from host, path and query. Credential parameters are dropped.
+func FixtureName(req *http.Request) string {
+	q := req.URL.Query()
+
+	for name := range q {
+		if slices.Contains(credentialParams, strings.ToLower(name)) {
+			q.Del(name)
+		}
+	}
+
+	name := req.URL.Host + req.URL.EscapedPath()
+
+	if enc := q.Encode(); enc != "" {
+		name += "__" + enc
+	}
+
+	return strings.Trim(unsafeChars.ReplaceAllString(name, "_"), "_") + ".json"
+}
+
+// ReplayTransport serves responses from recorded fixtures in Dirs and never touches the network. A missing fixture is a 404.
+type ReplayTransport struct {
+	Dirs []string
+}
+
+func (t *ReplayTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	b, status := []byte(nil), http.StatusNotFound
+
+	for _, dir := range t.Dirs {
+		if found, rErr := os.ReadFile(filepath.Join(dir, FixtureName(req))); rErr == nil {
+			b, status = found, http.StatusOK
+
+			break
+		}
+	}
+
+	header := http.Header{"Content-Type": []string{"application/json"}}
+
+	return &http.Response{StatusCode: status, Header: header, Body: io.NopCloser(bytes.NewReader(b)), ContentLength: int64(len(b)), Request: req}, nil
+}
+
+// RecordTransport performs real requests and saves each successful response body as a fixture.
+type RecordTransport struct {
+	Dir  string
+	Base http.RoundTripper
+}
+
+func (t *RecordTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	resp, dErr := t.Base.RoundTrip(req)
+
+	if dErr != nil || resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return resp, dErr
+	}
+
+	b, rErr := io.ReadAll(resp.Body)
+	resp.Body.Close()
+
+	if rErr != nil {
+		return nil, rErr
+	}
+
+	name := FixtureName(req)
+
+	if len(b) > MaxFixtureBytes {
+		return nil, ErrFixtureTooLarge.WithVars(name, len(b), MaxFixtureBytes)
+	}
+
+	if err := os.MkdirAll(t.Dir, 0o755); err != nil {
+		return nil, ErrFixtureWrite.WithVars(name, err.Error())
+	}
+
+	if err := os.WriteFile(filepath.Join(t.Dir, name), b, 0o644); err != nil {
+		return nil, ErrFixtureWrite.WithVars(name, err.Error())
+	}
+
+	resp.Body = io.NopCloser(bytes.NewReader(b))
+
+	return resp, nil
+}

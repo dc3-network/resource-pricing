@@ -1,0 +1,144 @@
+// resource-pricing: a public dataset of cloud and hardware list prices.
+// Copyright (C) 2026 DC3 Network Inc.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+syntax = "proto3";
+
+package dc3.pricing.v1;
+
+option go_package = "github.com/dc3-network/resource-pricing/pkg/model;model";
+
+// What a cloud offer record prices.
+enum OfferKind {
+  OFFER_KIND_UNSPECIFIED = 0;
+  // A complete instance type or plan.
+  OFFER_KIND_INSTANCE = 1;
+  // One billable component (vCPU, memory, GPU, ...) of a composed instance.
+  OFFER_KIND_COMPONENT = 2;
+  // Aggregate statistics over a volatile market, per GPU model.
+  OFFER_KIND_MARKET_AGGREGATE = 3;
+}
+
+// The class of compute resource.
+enum ResourceClass {
+  RESOURCE_CLASS_UNSPECIFIED = 0;
+  RESOURCE_CLASS_VM = 1;
+  RESOURCE_CLASS_BAREMETAL = 2;
+  RESOURCE_CLASS_GPU = 3;
+  RESOURCE_CLASS_CONTAINER = 4;
+}
+
+// The billable component of a COMPONENT record.
+enum Component {
+  COMPONENT_UNSPECIFIED = 0;
+  COMPONENT_VCPU = 1;
+  COMPONENT_MEMORY_GIB = 2;
+  COMPONENT_GPU = 3;
+  COMPONENT_STORAGE_GIB = 4;
+  COMPONENT_EGRESS_GIB = 5;
+  COMPONENT_IPV4 = 6;
+}
+
+// How a price is offered.
+enum PricingModel {
+  PRICING_MODEL_UNSPECIFIED = 0;
+  PRICING_MODEL_ON_DEMAND = 1;
+  PRICING_MODEL_SPOT = 2;
+  PRICING_MODEL_RESERVED = 3;
+}
+
+// The unit a price amount is charged per.
+enum PriceUnit {
+  PRICE_UNIT_UNSPECIFIED = 0;
+  PRICE_UNIT_SECOND = 1;
+  PRICE_UNIT_HOUR = 2;
+  PRICE_UNIT_MONTH = 3;
+  PRICE_UNIT_GIB_MONTH = 4;
+  PRICE_UNIT_GIB = 5;
+}
+
+// One published cloud provider file: /v1/cloud/<provider>.json.
+message CloudOfferFile {
+  // Provider identifier, shared with the DC3 Latency Atlas (e.g. "linode").
+  string provider = 1;
+  // Offers sorted by id.
+  repeated CloudOffer offers = 2;
+}
+
+// One public list price for a cloud compute offer.
+message CloudOffer {
+  // Stable identifier: <provider>:<region>:<sku>:<model>[:<qualifier>].
+  string id = 1;
+  // Provider identifier, shared with the DC3 Latency Atlas.
+  string provider = 2;
+  // The provider's own region code, or "global".
+  string region = 3;
+  // Instance type or plan, spelled as the provider spells it.
+  string sku = 4;
+  OfferKind kind = 5;
+  ResourceClass class = 6;
+  // Set only when kind is OFFER_KIND_COMPONENT.
+  Component component = 7;
+  Resources resources = 8;
+  // Exactly one is set.
+  oneof pricing {
+    Price price = 9;
+    MarketAggregate market = 10;
+  }
+  // Free-form provider attributes.
+  map<string, string> attrs = 11;
+  // Source registry id that produced the record (sources/sources.yaml).
+  string source = 12;
+}
+
+// Resources included in an offer.
+message Resources {
+  double vcpu = 1;
+  double memory_gib = 2;
+  double storage_gib = 3;
+  Gpu gpu = 4;
+}
+
+// GPUs included in an offer.
+message Gpu {
+  string model = 1;
+  int32 count = 2;
+  // Memory per GPU.
+  double vram_gib = 3;
+}
+
+// A single list price. Amounts are decimal strings and exclude tax.
+message Price {
+  PricingModel model = 1;
+  PriceUnit unit = 2;
+  // ISO 4217 code, in the source currency.
+  string currency = 3;
+  string amount = 4;
+  // Monthly ceiling on usage-based billing, in the same currency; unset when there is none.
+  string monthly_cap = 5;
+}
+
+// Aggregate statistics over a volatile market. Amounts are decimal strings.
+message MarketAggregate {
+  PriceUnit unit = 1;
+  string currency = 2;
+  string min = 3;
+  string p25 = 4;
+  string median = 5;
+  // Number of market offers aggregated.
+  int32 offers = 6;
+}

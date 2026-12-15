@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later; Copyright (C) 2026 DC3 Network Inc. The data on this site is licensed under ODbL-1.0. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC3 Resource Pricing</title>
+<style>
+:root{
+  --dc3-blue:#2381d9;
+  --dc3-blue-hover:#1e70bd;
+  --dc3-green:#5bbf90;
+  --background:#0b0b0b;
+  --foreground:#f4f4f5;
+  --card:#141414;
+  --muted:#1c1c1c;
+  --muted-foreground:#9f9f9f;
+  --secondary:#232323;
+  --destructive:#e5484d;
+  --border:rgba(255,255,255,.10);
+  --radius:.625rem;
+  --font-sans:'Inter',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-mono:ui-monospace,Menlo,Monaco,Consolas,'Courier New',monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--foreground);font-family:var(--font-sans);line-height:1.5}
+main{max-width:72rem;margin:0 auto;padding:2rem 1rem 3rem}
+header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+header img{width:48px;height:48px}
+h1{font-size:1.5rem;margin:0}
+h2{font-size:1.05rem;margin:0 0 .75rem}
+p{margin:.25rem 0;color:var(--muted-foreground)}
+a{color:var(--dc3-blue);text-decoration:none}
+a:hover{color:var(--dc3-blue-hover);text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--border);border-radius:calc(var(--radius) + 4px);padding:1.25rem;margin-bottom:1rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--border);white-space:nowrap}
+th{color:var(--muted-foreground);font-weight:500;background:var(--muted)}
+tr:last-child td{border-bottom:0}
+.mono{font-family:var(--font-mono)}
+.num{text-align:right}
+.ok{color:var(--dc3-green)}
+.failed{color:var(--destructive)}
+.other{color:var(--muted-foreground)}
+.button{display:inline-block;background:var(--dc3-blue);color:var(--foreground);padding:.45rem .9rem;border-radius:var(--radius);margin-top:.75rem}
+.button:hover{background:var(--dc3-blue-hover);color:var(--foreground);text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="https://dc3.network"><img alt="DC3 Network" src="https://img1.wsimg.com/isteam/ip/78f97465-3662-471c-9e49-9488184d5f18/logo.png/:/rs=w:86,h:86,cg:true,m/cr=w:86,h:86/qt=q:95"></a>
+<div>
+<h1>Resource Pricing</h1>
+<p>Public cloud and hardware list prices, collected daily from each provider's public sources.</p>
+</div>
+</header>
+
+<section class="card">
+<h2>Dataset</h2>
+<p>Generated <span class="mono">{{ts .Index.GeneratedAt}}</span>, schema <span class="mono">{{.Index.SchemaVersion}}</span>. Treat the data as stale when it is more than 48 hours old.</p>
+<p>Data &copy; {{.Index.Attribution}}, licensed under the <a href="LICENSE">Open Database License (ODbL 1.0)</a>. Code licensed under <a href="https://github.com/dc3-network/resource-pricing/blob/main/LICENSE">AGPL-3.0-or-later</a>.</p>
+<a class="button" href="v1/index.json">v1/index.json</a>
+</section>
+
+<section class="card">
+<h2>Files</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Path</th><th>Provider</th><th class="num">Records</th><th class="num">Bytes</th><th>SHA-256</th><th>Schema</th></tr></thead>
+<tbody>
+{{- range .Index.Files}}
+<tr><td class="mono"><a href="v1/{{.Path}}">{{.Path}}</a></td><td>{{.Provider}}</td><td class="mono num">{{.Records}}</td><td class="mono num">{{.Bytes}}</td><td class="mono" title="{{.Sha256}}">{{short .Sha256}}</td><td class="mono"><a href="v1/{{.Schema}}">schema</a></td></tr>
+{{- else}}
+<tr><td colspan="6" class="other">No data files published yet.</td></tr>
+{{- end}}
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="card">
+<h2>Sources</h2>
+<p>Full health record: <a class="mono" href="v1/status.json">v1/status.json</a>. Source registry: <a href="https://github.com/dc3-network/resource-pricing/blob/main/sources/sources.yaml">sources.yaml</a>.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Source</th><th>State</th><th>Last success</th><th class="num">Records</th><th>Message</th></tr></thead>
+<tbody>
+{{- range .Status.Sources}}
+{{- $s := state .State}}
+<tr><td>{{.Id}}</td><td class="{{if eq $s "OK"}}ok{{else if eq $s "FAILED"}}failed{{else}}other{{end}}">{{$s}}</td><td class="mono">{{ts .LastSuccess}}</td><td class="mono num">{{.Records}}</td><td class="mono">{{.Message}}</td></tr>
+{{- end}}
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</body>
+</html>

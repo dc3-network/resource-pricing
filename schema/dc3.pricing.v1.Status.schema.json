@@ -1,0 +1,17 @@
+{
+  "$id": "dc3.pricing.v1.Status.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Per-source health: /v1/status.json.",
+  "properties": {
+    "sources": {
+      "description": "Sources sorted by id.",
+      "items": {
+        "$ref": "dc3.pricing.v1.SourceStatus.schema.json"
+      },
+      "type": "array"
+    }
+  },
+  "title": "Status",
+  "type": "object"
+}

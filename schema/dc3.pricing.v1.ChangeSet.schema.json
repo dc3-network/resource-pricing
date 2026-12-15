@@ -1,0 +1,22 @@
+{
+  "$id": "dc3.pricing.v1.ChangeSet.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Record changes for one UTC day: /v1/changes/\u003cyyyy\u003e/\u003cyyyy-mm-dd\u003e.json.",
+  "properties": {
+    "changes": {
+      "description": "Changes sorted by id.",
+      "items": {
+        "$ref": "dc3.pricing.v1.Change.schema.json"
+      },
+      "type": "array"
+    },
+    "date": {
+      "default": "",
+      "description": "UTC date, YYYY-MM-DD.",
+      "type": "string"
+    }
+  },
+  "title": "Change Set",
+  "type": "object"
+}

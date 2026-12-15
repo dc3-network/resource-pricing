@@ -1,0 +1,74 @@
+{
+  "$id": "dc3.pricing.v1.SourceStatus.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Health of one source.",
+  "patternProperties": {
+    "^(lastAttempt)$": {
+      "$ref": "google.protobuf.Timestamp.schema.json"
+    },
+    "^(lastSuccess)$": {
+      "$ref": "google.protobuf.Timestamp.schema.json"
+    }
+  },
+  "properties": {
+    "id": {
+      "default": "",
+      "description": "Source registry id.",
+      "type": "string"
+    },
+    "last_attempt": {
+      "$ref": "google.protobuf.Timestamp.schema.json"
+    },
+    "last_success": {
+      "$ref": "google.protobuf.Timestamp.schema.json"
+    },
+    "message": {
+      "default": "",
+      "description": "A fixed error class plus the HTTP status code, or a note on an accepted run.",
+      "type": "string"
+    },
+    "records": {
+      "anyOf": [
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        },
+        {
+          "pattern": "^-?[0-9]+$",
+          "type": "string"
+        }
+      ],
+      "default": 0,
+      "description": "Records in the currently published file."
+    },
+    "state": {
+      "anyOf": [
+        {
+          "pattern": "^SOURCE_STATE_UNSPECIFIED$",
+          "type": "string"
+        },
+        {
+          "enum": [
+            "SOURCE_STATE_OK",
+            "SOURCE_STATE_STALE",
+            "SOURCE_STATE_FAILED",
+            "SOURCE_STATE_SKIPPED_NO_CREDENTIALS",
+            "SOURCE_STATE_DISABLED"
+          ],
+          "type": "string"
+        },
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        }
+      ],
+      "default": 0,
+      "title": "Source State"
+    }
+  },
+  "title": "Source Status",
+  "type": "object"
+}

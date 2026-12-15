@@ -1,0 +1,130 @@
+// resource-pricing: a public dataset of cloud and hardware list prices.
+// Copyright (C) 2026 DC3 Network Inc.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+syntax = "proto3";
+
+package dc3.pricing.v1;
+
+import "dc3/pricing/v1/cloud.proto";
+import "dc3/pricing/v1/hardware.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/dc3-network/resource-pricing/pkg/model;model";
+
+// The kind of a published data file.
+enum FileKind {
+  FILE_KIND_UNSPECIFIED = 0;
+  FILE_KIND_CLOUD = 1;
+  FILE_KIND_HARDWARE = 2;
+}
+
+// Health of one source.
+enum SourceState {
+  SOURCE_STATE_UNSPECIFIED = 0;
+  SOURCE_STATE_OK = 1;
+  // Failing for more than 3 days; the previous file is still published.
+  SOURCE_STATE_STALE = 2;
+  // The last attempt failed; the previous file is still published.
+  SOURCE_STATE_FAILED = 3;
+  // A required credential is not configured.
+  SOURCE_STATE_SKIPPED_NO_CREDENTIALS = 4;
+  SOURCE_STATE_DISABLED = 5;
+}
+
+// How a record changed between two runs.
+enum ChangeType {
+  CHANGE_TYPE_UNSPECIFIED = 0;
+  CHANGE_TYPE_ADDED = 1;
+  CHANGE_TYPE_REMOVED = 2;
+  CHANGE_TYPE_CHANGED = 3;
+}
+
+// Manifest of the published dataset: /v1/index.json.
+message Index {
+  // Matches the package version and the URL prefix.
+  string schema_version = 1;
+  // Build time. Treat the data as stale when this is more than 48 hours old.
+  google.protobuf.Timestamp generated_at = 2;
+  // SPDX identifier of the data licence.
+  string license = 3;
+  string attribution = 4;
+  // Published data files, sorted by path.
+  repeated IndexFile files = 5;
+}
+
+// One published data file.
+message IndexFile {
+  // Path relative to /v1/.
+  string path = 1;
+  FileKind kind = 2;
+  // Provider (cloud) or vendor (hardware).
+  string provider = 3;
+  int32 records = 4;
+  uint32 bytes = 5;
+  // Lowercase hex SHA-256 of the file.
+  string sha256 = 6;
+  // Path, relative to /v1/, of the JSON Schema the file validates against.
+  string schema = 7;
+}
+
+// Per-source health: /v1/status.json.
+message Status {
+  // Sources sorted by id.
+  repeated SourceStatus sources = 1;
+}
+
+// Health of one source.
+message SourceStatus {
+  // Source registry id.
+  string id = 1;
+  SourceState state = 2;
+  google.protobuf.Timestamp last_attempt = 3;
+  google.protobuf.Timestamp last_success = 4;
+  // Records in the currently published file.
+  int32 records = 5;
+  // A fixed error class plus the HTTP status code, or a note on an accepted run.
+  string message = 6;
+}
+
+// Record changes for one UTC day: /v1/changes/<yyyy>/<yyyy-mm-dd>.json.
+message ChangeSet {
+  // UTC date, YYYY-MM-DD.
+  string date = 1;
+  // Changes sorted by id.
+  repeated Change changes = 2;
+}
+
+// One record change.
+message Change {
+  string id = 1;
+  ChangeType change = 2;
+  // Unset for CHANGE_TYPE_ADDED.
+  Record old = 3;
+  // Unset for CHANGE_TYPE_REMOVED.
+  Record new = 4;
+  // Set when a price amount moved by more than 50%.
+  bool large_price_move = 5;
+}
+
+// A record of any published data file kind.
+message Record {
+  oneof record {
+    CloudOffer offer = 1;
+    HardwarePrice hardware = 2;
+  }
+}

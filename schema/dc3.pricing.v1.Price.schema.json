@@ -1,0 +1,79 @@
+{
+  "$id": "dc3.pricing.v1.Price.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A single list price. Amounts are decimal strings and exclude tax.",
+  "patternProperties": {
+    "^(monthlyCap)$": {
+      "default": "",
+      "description": "Monthly ceiling on usage-based billing, in the same currency; unset when there is none.",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "amount": {
+      "default": "",
+      "type": "string"
+    },
+    "currency": {
+      "default": "",
+      "description": "ISO 4217 code, in the source currency.",
+      "type": "string"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "pattern": "^PRICING_MODEL_UNSPECIFIED$",
+          "type": "string"
+        },
+        {
+          "enum": [
+            "PRICING_MODEL_ON_DEMAND",
+            "PRICING_MODEL_SPOT",
+            "PRICING_MODEL_RESERVED"
+          ],
+          "type": "string"
+        },
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        }
+      ],
+      "default": 0,
+      "title": "Pricing Model"
+    },
+    "monthly_cap": {
+      "default": "",
+      "description": "Monthly ceiling on usage-based billing, in the same currency; unset when there is none.",
+      "type": "string"
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "pattern": "^PRICE_UNIT_UNSPECIFIED$",
+          "type": "string"
+        },
+        {
+          "enum": [
+            "PRICE_UNIT_SECOND",
+            "PRICE_UNIT_HOUR",
+            "PRICE_UNIT_MONTH",
+            "PRICE_UNIT_GIB_MONTH",
+            "PRICE_UNIT_GIB"
+          ],
+          "type": "string"
+        },
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        }
+      ],
+      "default": 0,
+      "title": "Price Unit"
+    }
+  },
+  "title": "Price",
+  "type": "object"
+}

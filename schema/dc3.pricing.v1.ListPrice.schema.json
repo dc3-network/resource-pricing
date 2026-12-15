@@ -1,0 +1,85 @@
+{
+  "$id": "dc3.pricing.v1.ListPrice.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A hardware list price. Amounts are decimal strings and exclude tax.",
+  "patternProperties": {
+    "^(amountMax)$": {
+      "default": "",
+      "description": "Upper bound, set when the source publishes a range.",
+      "type": "string"
+    },
+    "^(quantityBasis)$": {
+      "anyOf": [
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        },
+        {
+          "pattern": "^-?[0-9]+$",
+          "type": "string"
+        }
+      ],
+      "default": 0,
+      "description": "Units per order the price applies to (e.g. 1000 for Intel RCP)."
+    }
+  },
+  "properties": {
+    "amount": {
+      "default": "",
+      "type": "string"
+    },
+    "amount_max": {
+      "default": "",
+      "description": "Upper bound, set when the source publishes a range.",
+      "type": "string"
+    },
+    "currency": {
+      "default": "",
+      "description": "ISO 4217 code, in the source currency.",
+      "type": "string"
+    },
+    "quantity_basis": {
+      "anyOf": [
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        },
+        {
+          "pattern": "^-?[0-9]+$",
+          "type": "string"
+        }
+      ],
+      "default": 0,
+      "description": "Units per order the price applies to (e.g. 1000 for Intel RCP)."
+    },
+    "type": {
+      "anyOf": [
+        {
+          "pattern": "^LIST_PRICE_TYPE_UNSPECIFIED$",
+          "type": "string"
+        },
+        {
+          "enum": [
+            "LIST_PRICE_TYPE_RCP",
+            "LIST_PRICE_TYPE_MSRP",
+            "LIST_PRICE_TYPE_LIST",
+            "LIST_PRICE_TYPE_ASKING"
+          ],
+          "type": "string"
+        },
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        }
+      ],
+      "default": 0,
+      "title": "List Price Type"
+    }
+  },
+  "title": "List Price",
+  "type": "object"
+}

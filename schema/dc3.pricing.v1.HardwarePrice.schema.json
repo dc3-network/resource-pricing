@@ -1,0 +1,94 @@
+{
+  "$id": "dc3.pricing.v1.HardwarePrice.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One public list price for a hardware product.",
+  "patternProperties": {
+    "^(asOf)$": {
+      "default": "",
+      "description": "Set only on manual/ records: a fixed date (YYYY-MM-DD) chosen by the PR author.",
+      "type": "string"
+    },
+    "^(sourceUrl)$": {
+      "default": "",
+      "description": "Set only on manual/ records.",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "as_of": {
+      "default": "",
+      "description": "Set only on manual/ records: a fixed date (YYYY-MM-DD) chosen by the PR author.",
+      "type": "string"
+    },
+    "category": {
+      "anyOf": [
+        {
+          "pattern": "^HARDWARE_CATEGORY_UNSPECIFIED$",
+          "type": "string"
+        },
+        {
+          "enum": [
+            "HARDWARE_CATEGORY_CPU",
+            "HARDWARE_CATEGORY_GPU",
+            "HARDWARE_CATEGORY_SERVER",
+            "HARDWARE_CATEGORY_MEMORY",
+            "HARDWARE_CATEGORY_SSD",
+            "HARDWARE_CATEGORY_NIC"
+          ],
+          "type": "string"
+        },
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        }
+      ],
+      "default": 0,
+      "title": "Hardware Category"
+    },
+    "id": {
+      "default": "",
+      "description": "Stable identifier: \u003cvendor\u003e:\u003ccategory\u003e:\u003cmodel-slug\u003e.",
+      "type": "string"
+    },
+    "model": {
+      "default": "",
+      "type": "string"
+    },
+    "mpn": {
+      "default": "",
+      "description": "Manufacturer part number, when published.",
+      "type": "string"
+    },
+    "price": {
+      "$ref": "dc3.pricing.v1.ListPrice.schema.json"
+    },
+    "source": {
+      "default": "",
+      "description": "Source registry id that produced the record (sources/sources.yaml).",
+      "type": "string"
+    },
+    "source_url": {
+      "default": "",
+      "description": "Set only on manual/ records.",
+      "type": "string"
+    },
+    "specs": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Free-form specifications; values are strings.",
+      "propertyNames": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "vendor": {
+      "default": "",
+      "type": "string"
+    }
+  },
+  "title": "Hardware Price",
+  "type": "object"
+}
