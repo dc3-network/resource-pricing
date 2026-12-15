@@ -20,6 +20,8 @@ package collector
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
 	"io"
 	"net/http"
 	"os"
@@ -27,12 +29,19 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/smoxy-io/goSDK/util/errors"
 )
 
-// MaxFixtureBytes is the size limit of one recorded fixture.
-const MaxFixtureBytes = 1 << 20
+const (
+	// MaxFixtureBytes is the size limit of one recorded fixture.
+	MaxFixtureBytes = 1 << 20
+	// FixturePages caps the pages recorded per listing, so large paginated sources stay small in testdata; replay applies the same cap.
+	FixturePages = 5
+	// maxFixtureName bounds a fixture name without its extension, well under the common 255-byte file name limit.
+	maxFixtureName = 160
+)
 
 var (
 	ErrFixtureTooLarge = errors.New("fixture %s is %d bytes; trim it below %d")
@@ -60,7 +69,15 @@ func FixtureName(req *http.Request) string {
 		name += "__" + enc
 	}
 
-	return strings.Trim(unsafeChars.ReplaceAllString(name, "_"), "_") + ".json"
+	name = strings.Trim(unsafeChars.ReplaceAllString(name, "_"), "_")
+
+	// A long query (an OData filter) would exceed the file name limit: keep a readable prefix and a hash of the whole name.
+	if len(name) > maxFixtureName {
+		sum := sha256.Sum256([]byte(name))
+		name = name[:maxFixtureName-17] + "_" + hex.EncodeToString(sum[:8])
+	}
+
+	return name + ".json"
 }
 
 // ReplayTransport serves responses from recorded fixtures in Dirs and never touches the network. A missing fixture is a 404.
@@ -82,6 +99,16 @@ func (t *ReplayTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	header := http.Header{"Content-Type": []string{"application/json"}}
 
 	return &http.Response{StatusCode: status, Header: header, Body: io.NopCloser(bytes.NewReader(b)), ContentLength: int64(len(b)), Request: req}, nil
+}
+
+// NewReplayClient returns a client that serves every request from the fixtures in dirs, without delays or rate limits.
+func NewReplayClient(dirs ...string) *HTTPClient {
+	return NewHTTPClient(WithTransport(&ReplayTransport{Dirs: dirs}), WithBackoff(time.Millisecond), WithRateLimit(1000), WithMaxPages(FixturePages))
+}
+
+// NewRecordClient returns a client that records each successful response into rec.Dir.
+func NewRecordClient(rec *RecordTransport) *HTTPClient {
+	return NewHTTPClient(WithTransport(rec), WithMaxPages(FixturePages))
 }
 
 // RecordTransport performs real requests and saves each successful response body as a fixture.

@@ -150,9 +150,15 @@ func describe(rel string, b []byte, m proto.Message, kind model.FileKind) *model
 	}
 
 	sum := sha256.Sum256(b)
-	provider := strings.TrimSuffix(strings.SplitN(strings.SplitN(rel, "/", 2)[1], "/", 2)[0], ".json")
+	// rel is <kind>/<provider>.json, or <kind>/<provider>/<region>.json for a provider published by region.
+	parts := strings.Split(strings.TrimSuffix(rel, ".json"), "/")
+	f := &model.IndexFile{Path: rel, Kind: kind, Provider: parts[1], Records: int32(records), Bytes: uint32(len(b)), Sha256: hex.EncodeToString(sum[:]), Schema: "schema/" + validate.SchemaFile(m)}
 
-	return &model.IndexFile{Path: rel, Kind: kind, Provider: provider, Records: int32(records), Bytes: uint32(len(b)), Sha256: hex.EncodeToString(sum[:]), Schema: "schema/" + validate.SchemaFile(m)}
+	if len(parts) == 3 {
+		f.Region = parts[2]
+	}
+
+	return f
 }
 
 func copySchemas(cfg Config) error {

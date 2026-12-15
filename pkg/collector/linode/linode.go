@@ -158,7 +158,7 @@ func fetchAll[T any](ctx context.Context, client *collector.HTTPClient, path str
 
 		out = append(out, p.Data...)
 
-		if p.Page >= p.Pages {
+		if p.Page >= p.Pages || client.PageCapReached(n) {
 			return out, nil
 		}
 	}

@@ -12,6 +12,17 @@
 # enabled       false disables the source
 # notes         optional; e.g. why a source was switched to manual
 sources:
+  - id: azure
+    kind: cloud
+    provider: azure
+    method: api
+    cadence: daily
+    required_env: []
+    docs_url: https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices
+    terms_url: https://www.microsoft.com/en-us/legal/terms-of-use
+    redistribute: unknown
+    enabled: true
+    notes: Linux on-demand VM meters (Windows, Cloud Services, dedicated hosts, spot and low priority excluded upstream and again per row). No vCPU or memory in the API, so resources are unset.
   - id: linode
     kind: cloud
     provider: linode

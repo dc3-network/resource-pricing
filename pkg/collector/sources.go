@@ -102,6 +102,8 @@ func LoadSources(path string) ([]Source, error) {
 	}
 
 	seen := map[string]bool{}
+	// files maps each built source's output (kind/provider) to its id: two built sources must never write the same file.
+	files := map[string]string{}
 
 	for _, s := range f.Sources {
 		switch {
@@ -117,9 +119,15 @@ func LoadSources(path string) ([]Source, error) {
 			return nil, ErrSourcesInvalid.WithVars(s.ID + ": cadence must be daily or hourly")
 		case !slices.Contains([]string{RedistributeYes, RedistributeUnknown, RedistributeNo}, s.Redistribute):
 			return nil, ErrSourcesInvalid.WithVars(s.ID + ": redistribute must be yes, unknown or no")
+		case s.Built() && files[s.Kind+"/"+s.Provider] != "":
+			return nil, ErrSourcesInvalid.WithVars(s.ID + ": writes the same " + s.Kind + " file as " + files[s.Kind+"/"+s.Provider])
 		}
 
 		seen[s.ID] = true
+
+		if s.Built() {
+			files[s.Kind+"/"+s.Provider] = s.ID
+		}
 	}
 
 	slices.SortFunc(f.Sources, func(a Source, b Source) int {

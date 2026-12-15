@@ -32,6 +32,7 @@ Base URL: `https://dc3-network.github.io/resource-pricing/`
 | `/v1/index.json` | Manifest: every data file with its record count, size, SHA-256 and schema |
 | `/v1/status.json` | Health of every source |
 | `/v1/cloud/<provider>.json` | One `CloudOfferFile` per provider |
+| `/v1/cloud/<provider>/<region>.json` | One `CloudOfferFile` per region, used instead when a provider's single file would exceed 20 MB |
 | `/v1/hardware/<vendor>.json` | One `HardwarePriceFile` per vendor |
 | `/v1/changes/<yyyy>/<yyyy-mm-dd>.json` | Records added, removed or changed that UTC day |
 | `/v1/schema/` | JSON Schema for every file |
@@ -40,6 +41,15 @@ Base URL: `https://dc3-network.github.io/resource-pricing/`
 ```sh
 curl -s https://dc3-network.github.io/resource-pricing/v1/cloud/linode.json | jq '.offers[] | select(.region == "us-east") | {sku, amount: .price.amount}'
 ```
+
+Read the file list from `index.json` rather than building paths: a provider moves to per-region files once its single file would exceed 20 MB, and back when it shrinks. Each per-region entry carries `region`.
+
+| Provider | Layout | Records | Size |
+|---|---|---|---|
+| `azure` | per region (85 files) | 84,051 | 40 MB |
+| `linode` | single file | 1,437 | 0.8 MB |
+
+Sizes measured 2026-12-15.
 
 Pages serves every file with `Access-Control-Allow-Origin: *`, so browsers can fetch the data directly.
 
@@ -66,7 +76,10 @@ The source registry is [`sources/sources.yaml`](sources/sources.yaml); current h
 
 | Source | Provider | Method | Endpoint |
 |---|---|---|---|
+| `azure` | Microsoft Azure | API | `GET https://prices.azure.com/api/retail/prices`, Linux on-demand virtual machine meters |
 | `linode` | Linode (Akamai Cloud) | API | `GET /v4/linode/types`, `GET /v4/regions/availability` |
+
+Azure's Retail Prices API publishes no vCPU or memory figures, so Azure records have no `resources`; GPU families (NC, ND, NG, NV) are classed `RESOURCE_CLASS_GPU`. A full Azure collection is about 90 pages and takes 2 to 5 minutes.
 
 ## Licences
 
@@ -78,8 +91,8 @@ The source registry is [`sources/sources.yaml`](sources/sources.yaml); current h
 
 1. Add the source to [`sources/sources.yaml`](sources/sources.yaml).
 2. Create `pkg/collector/<source>/`: implement `collector.Collector`, call `collector.Register` in `init`, and import the package from [`pkg/collector/all`](pkg/collector/all/all.go). Keep provider response structs private to the package; emit only `dc3.pricing.v1` messages, with amounts as decimal strings and ids that never depend on response order or fetch time.
-3. Make every request through the shared `collector.HTTPClient`. Never put a URL, header or upstream body into an error.
-4. Record fixtures with `go tool mage fixtures:record <source>` (each file must stay under 1 MB) and add a fixture test in the package. Tests never touch the network.
+3. Make every request through the shared `collector.HTTPClient`. Never put a URL, header or upstream body into an error. Up to four collectors run at once and share the client's per-host rate limits, so keep per-run state inside `Collect`.
+4. Record fixtures with `go tool mage fixtures:record <source>` (each file must stay under 1 MB) and add a fixture test in the package that builds its client with `collector.NewReplayClient`. Tests never touch the network. Recording and replay stop after `collector.FixturePages` pages of each listing, so a paginating collector must end its loop when `client.PageCapReached(page)` is true.
 5. Run `go tool mage all`.
 
 If the collector needs a secret, list it under `required_env`; without it the source is skipped (`SKIPPED_NO_CREDENTIALS`) and the run still succeeds. Maintainers add the secret to the `collect` environment.

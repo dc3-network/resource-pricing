@@ -29,7 +29,7 @@ import (
 
 // TestCollectFixtures parses the recorded API responses in testdata/linode without touching the network.
 func TestCollectFixtures(t *testing.T) {
-	client := collector.NewHTTPClient(collector.WithTransport(&collector.ReplayTransport{Dirs: []string{"../../../testdata/linode"}}), collector.WithBackoff(time.Millisecond), collector.WithRateLimit(1000))
+	client := collector.NewReplayClient("../../../testdata/linode")
 	res, cErr := New(client).Collect(context.Background())
 
 	if cErr != nil {

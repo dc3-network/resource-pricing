@@ -80,6 +80,8 @@ message IndexFile {
   string sha256 = 6;
   // Path, relative to /v1/, of the JSON Schema the file validates against.
   string schema = 7;
+  // Region of a file in a provider published by region (cloud/<provider>/<region>.json); unset otherwise.
+  string region = 8;
 }
 
 // Per-source health: /v1/status.json.
