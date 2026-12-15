@@ -120,7 +120,8 @@ func TestCollectReplayEndToEnd(t *testing.T) {
 
 	index := &model.Index{}
 
-	if ok, err := store.Load(out, "v1/index.json", index); !ok || err != nil || len(index.GetFiles()) != 1 {
+	// Every registered collector has fixtures, so each publishes one file.
+	if ok, err := store.Load(out, "v1/index.json", index); !ok || err != nil || len(index.GetFiles()) != len(collector.IDs()) {
 		t.Fatalf("index: %v %v %v", ok, err, index)
 	}
 

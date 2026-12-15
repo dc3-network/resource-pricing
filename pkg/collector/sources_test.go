@@ -31,7 +31,7 @@ import (
 const goodSource = `
   - id: %s
     kind: cloud
-    provider: acme
+    provider: %s
     method: api
     cadence: daily
     required_env: [ACME_KEY]
@@ -65,23 +65,30 @@ func TestLoadSourcesSortsAndParses(t *testing.T) {
 
 func TestLoadSourcesRejects(t *testing.T) {
 	good := strings.ReplaceAll(goodSource, "%s", "a")
+	sameProvider := strings.ReplaceAll(strings.ReplaceAll(goodSource, "id: %s", "id: b"), "%s", "a")
 	cases := map[string]string{
 		"duplicate id": good + good,
 		"missing id":   strings.ReplaceAll(good, "id: a", "id: ''"),
 		"bad kind":     strings.ReplaceAll(good, "kind: cloud", "kind: storage"),
-		"no provider":  strings.ReplaceAll(good, "provider: acme", "provider: ''"),
+		"no provider":  strings.ReplaceAll(good, "provider: a", "provider: ''"),
 		"bad method":   strings.ReplaceAll(good, "method: api", "method: email"),
 		"bad cadence":  strings.ReplaceAll(good, "cadence: daily", "cadence: weekly"),
 		"bad terms":    strings.ReplaceAll(good, "redistribute: unknown", "redistribute: maybe"),
 		"invalid yaml": good + "\n  - [",
 		"non-bool":     strings.ReplaceAll(good, "enabled: true", "enabled: yes please"),
 		"unknown key":  strings.ReplaceAll(good, "required_env:", "requried_env:"),
+		"same file":    good + sameProvider,
 	}
 
 	for name, body := range cases {
 		if _, err := LoadSources(writeSources(t, body)); err == nil {
 			t.Errorf("%s: accepted", name)
 		}
+	}
+
+	// A disabled source may share its provider with the source that replaced it.
+	if _, err := LoadSources(writeSources(t, good+strings.ReplaceAll(sameProvider, "enabled: true", "enabled: false"))); err != nil {
+		t.Errorf("disabled duplicate rejected: %v", err)
 	}
 
 	if _, err := LoadSources(filepath.Join(t.TempDir(), "absent.yaml")); err == nil {

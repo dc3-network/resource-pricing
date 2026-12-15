@@ -64,6 +64,11 @@
       ],
       "default": 0
     },
+    "region": {
+      "default": "",
+      "description": "Region of a file in a provider published by region (cloud/\u003cprovider\u003e/\u003cregion\u003e.json); unset otherwise.",
+      "type": "string"
+    },
     "schema": {
       "default": "",
       "description": "Path, relative to /v1/, of the JSON Schema the file validates against.",

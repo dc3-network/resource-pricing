@@ -118,7 +118,7 @@ func collect(ctx context.Context, args []string) error {
 		return lErr
 	}
 
-	var opts []collector.Option
+	client := collector.NewHTTPClient()
 
 	if *replay != "" {
 		dirs, gErr := filepath.Glob(filepath.Join(*replay, "*"))
@@ -127,10 +127,9 @@ func collect(ctx context.Context, args []string) error {
 			return gErr
 		}
 
-		opts = append(opts, collector.WithTransport(&collector.ReplayTransport{Dirs: dirs}), collector.WithBackoff(time.Millisecond), collector.WithRateLimit(1000))
+		client = collector.NewReplayClient(dirs...)
 	}
 
-	client := collector.NewHTTPClient(opts...)
 	prev, pErr := previousStatus(ctx, client, *previous)
 
 	if pErr != nil {
@@ -267,7 +266,7 @@ func recordFixtures(ctx context.Context, args []string) error {
 	}
 
 	rec := &collector.RecordTransport{Dir: filepath.Join(*dir, *source), Base: http.DefaultTransport}
-	c, ok := collector.Build(collector.NewHTTPClient(collector.WithTransport(rec)))[*source]
+	c, ok := collector.Build(collector.NewRecordClient(rec))[*source]
 
 	if !ok {
 		return pipeline.ErrUnknownSource.WithVars(*source, strings.Join(collector.IDs(), ", "))

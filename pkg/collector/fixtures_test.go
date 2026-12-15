@@ -42,6 +42,16 @@ func TestFixtureNameDropsCredentials(t *testing.T) {
 	}
 }
 
+func TestFixtureNameBoundsLength(t *testing.T) {
+	long := "https://api.example.com/v1/prices?filter=" + strings.Repeat("x", 300)
+	a, _ := http.NewRequest(http.MethodGet, long, nil)
+	b, _ := http.NewRequest(http.MethodGet, long+"y", nil)
+
+	if len(FixtureName(a)) > maxFixtureName+len(".json") || FixtureName(a) == FixtureName(b) || !strings.HasPrefix(FixtureName(a), "api.example.com_v1_prices__filter=xxx") {
+		t.Fatalf("names: %s / %s", FixtureName(a), FixtureName(b))
+	}
+}
+
 func TestRecordThenReplay(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {

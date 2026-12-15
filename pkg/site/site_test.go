@@ -41,6 +41,13 @@ func TestBuild(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	// zeta is published by region.
+	zeta := &model.CloudOffer{Id: "zeta:r1:box:on_demand", Provider: "zeta", Region: "r1", Sku: "box", Kind: offer.GetKind(), Class: offer.GetClass(), Pricing: offer.GetPricing(), Source: "zeta"}
+
+	if _, err := store.Write(data, store.CloudRegionPath("zeta", "r1"), &model.CloudOfferFile{Provider: "zeta", Offers: []*model.CloudOffer{zeta}}); err != nil {
+		t.Fatal(err)
+	}
+
 	status := &model.Status{Sources: []*model.SourceStatus{{Id: "acme", State: model.SourceState_SOURCE_STATE_OK, LastAttempt: timestamppb.New(now), LastSuccess: timestamppb.New(now), Records: 1}, {Id: "broken", State: model.SourceState_SOURCE_STATE_FAILED, LastAttempt: timestamppb.New(now), Message: "http_status 503"}}}
 
 	if _, err := store.Write(data, "status.json", status); err != nil {
@@ -67,8 +74,12 @@ func TestBuild(t *testing.T) {
 
 	f := index.GetFiles()
 
-	if len(f) != 1 || f[0].GetPath() != "cloud/acme.json" || f[0].GetRecords() != 1 || f[0].GetProvider() != "acme" || len(f[0].GetSha256()) != 64 || f[0].GetSchema() != "schema/dc3.pricing.v1.CloudOfferFile.schema.json" {
+	if len(f) != 2 || f[0].GetPath() != "cloud/acme.json" || f[0].GetRecords() != 1 || f[0].GetProvider() != "acme" || f[0].GetRegion() != "" || len(f[0].GetSha256()) != 64 || f[0].GetSchema() != "schema/dc3.pricing.v1.CloudOfferFile.schema.json" {
 		t.Fatalf("index files: %v", f)
+	}
+
+	if f[1].GetPath() != "cloud/zeta/r1.json" || f[1].GetProvider() != "zeta" || f[1].GetRegion() != "r1" {
+		t.Fatalf("region file entry: %v", f[1])
 	}
 
 	if index.GetLicense() != "ODbL-1.0" || index.GetAttribution() != "DC3 Network Inc." || index.GetGeneratedAt().AsTime() != now {
@@ -87,7 +98,7 @@ func TestBuild(t *testing.T) {
 		t.Fatal(rErr)
 	}
 
-	for _, want := range []string{`class="ok">OK<`, `class="failed">FAILED<`, `href="v1/cloud/acme.json"`, "DC3 Network Inc.", `href="LICENSE"`} {
+	for _, want := range []string{`class="ok">OK<`, `class="failed">FAILED<`, `href="v1/cloud/acme.json"`, `href="v1/cloud/zeta/r1.json"`, "DC3 Network Inc.", `href="LICENSE"`} {
 		if !strings.Contains(string(html), want) {
 			t.Errorf("index.html lacks %s", want)
 		}

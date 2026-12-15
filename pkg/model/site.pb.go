@@ -299,7 +299,9 @@ type IndexFile struct {
 	// Lowercase hex SHA-256 of the file.
 	Sha256 string `protobuf:"bytes,6,opt,name=sha256,proto3" json:"sha256,omitempty"`
 	// Path, relative to /v1/, of the JSON Schema the file validates against.
-	Schema        string `protobuf:"bytes,7,opt,name=schema,proto3" json:"schema,omitempty"`
+	Schema string `protobuf:"bytes,7,opt,name=schema,proto3" json:"schema,omitempty"`
+	// Region of a file in a provider published by region (cloud/<provider>/<region>.json); unset otherwise.
+	Region        string `protobuf:"bytes,8,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -379,6 +381,13 @@ func (x *IndexFile) GetSha256() string {
 func (x *IndexFile) GetSchema() string {
 	if x != nil {
 		return x.Schema
+	}
+	return ""
+}
+
+func (x *IndexFile) GetRegion() string {
+	if x != nil {
+		return x.Region
 	}
 	return ""
 }
@@ -745,7 +754,7 @@ const file_dc3_pricing_v1_site_proto_rawDesc = "" +
 	"\fgenerated_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\vgeneratedAt\x12\x18\n" +
 	"\alicense\x18\x03 \x01(\tR\alicense\x12 \n" +
 	"\vattribution\x18\x04 \x01(\tR\vattribution\x12/\n" +
-	"\x05files\x18\x05 \x03(\v2\x19.dc3.pricing.v1.IndexFileR\x05files\"\xc9\x01\n" +
+	"\x05files\x18\x05 \x03(\v2\x19.dc3.pricing.v1.IndexFileR\x05files\"\xe1\x01\n" +
 	"\tIndexFile\x12\x12\n" +
 	"\x04path\x18\x01 \x01(\tR\x04path\x12,\n" +
 	"\x04kind\x18\x02 \x01(\x0e2\x18.dc3.pricing.v1.FileKindR\x04kind\x12\x1a\n" +
@@ -753,7 +762,8 @@ const file_dc3_pricing_v1_site_proto_rawDesc = "" +
 	"\arecords\x18\x04 \x01(\x05R\arecords\x12\x14\n" +
 	"\x05bytes\x18\x05 \x01(\rR\x05bytes\x12\x16\n" +
 	"\x06sha256\x18\x06 \x01(\tR\x06sha256\x12\x16\n" +
-	"\x06schema\x18\a \x01(\tR\x06schema\"@\n" +
+	"\x06schema\x18\a \x01(\tR\x06schema\x12\x16\n" +
+	"\x06region\x18\b \x01(\tR\x06region\"@\n" +
 	"\x06Status\x126\n" +
 	"\asources\x18\x01 \x03(\v2\x1c.dc3.pricing.v1.SourceStatusR\asources\"\x83\x02\n" +
 	"\fSourceStatus\x12\x0e\n" +

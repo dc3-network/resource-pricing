@@ -28,6 +28,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
@@ -44,6 +45,9 @@ const staleAfter = 72 * time.Hour
 
 // collectTimeout bounds one collector run.
 const collectTimeout = 20 * time.Minute
+
+// maxParallel is how many collectors run at once.
+const maxParallel = 4
 
 var (
 	ErrUnknownSource = errors.New("unknown source %q; known sources: %s")
@@ -71,7 +75,8 @@ type Config struct {
 }
 
 // Run collects the selected sources and returns the new status. A failing source never fails the run;
-// only configuration errors do.
+// only configuration errors do. Sources are collected concurrently, then validated and written one at a time in id order,
+// so the data tree and the day's change set never depend on which collector finished first.
 func Run(ctx context.Context, cfg Config) (*model.Status, error) {
 	if err := checkConfig(cfg); err != nil {
 		return nil, err
@@ -89,6 +94,7 @@ func Run(ctx context.Context, cfg Config) (*model.Status, error) {
 
 	r := &run{cfg: cfg, now: timestamppb.New(cfg.Now.UTC().Truncate(time.Second))}
 	out := &model.Status{}
+	var jobs []*job
 
 	for _, src := range cfg.Sources {
 		if (cfg.Only != "" && src.ID != cfg.Only) || (cfg.Only == "" && src.Cadence != cfg.Cadence) {
@@ -99,8 +105,14 @@ func Run(ctx context.Context, cfg Config) (*model.Status, error) {
 			continue
 		}
 
-		st := r.source(ctx, src, prev[src.ID])
-		cfg.Log.Info("source done", "source", src.ID, "state", st.GetState().String(), "records", st.GetRecords(), "message", st.GetMessage())
+		jobs = append(jobs, r.start(src, prev[src.ID]))
+	}
+
+	r.collect(ctx, jobs)
+
+	for _, j := range jobs {
+		st := r.finish(j)
+		cfg.Log.Info("source done", "source", j.src.ID, "state", st.GetState().String(), "records", st.GetRecords(), "message", st.GetMessage())
 		out.Sources = append(out.Sources, st)
 	}
 
@@ -159,38 +171,85 @@ type run struct {
 	now *timestamppb.Timestamp
 }
 
-// source runs one source and returns its status.
-func (r *run) source(ctx context.Context, src collector.Source, prev *model.SourceStatus) *model.SourceStatus {
-	st := &model.SourceStatus{Id: src.ID, LastAttempt: r.now, LastSuccess: prev.GetLastSuccess()}
-	existing, count := r.existing(src)
-	st.Records = int32(count)
+// job is one selected source. A job without a collector was settled by start and is not collected.
+type job struct {
+	src   collector.Source
+	st    *model.SourceStatus
+	c     collector.Collector
+	prior published
+	res   *collector.Result
+	err   error
+}
+
+// start settles disabled and credential-less sources and prepares the rest for collection.
+func (r *run) start(src collector.Source, prev *model.SourceStatus) *job {
+	prior := load(r.cfg.DataDir, src)
+	j := &job{src: src, prior: prior, st: &model.SourceStatus{Id: src.ID, LastAttempt: r.now, LastSuccess: prev.GetLastSuccess(), Records: int32(len(prior.records))}}
 
 	if !src.Built() {
-		st.State = model.SourceState_SOURCE_STATE_DISABLED
+		j.st.State = model.SourceState_SOURCE_STATE_DISABLED
 
-		return st
+		return j
 	}
 
 	c := r.collectorFor(src)
 
 	if missing := collector.MissingEnv(c); len(missing) > 0 && !r.cfg.IgnoreCredentials {
-		st.State = model.SourceState_SOURCE_STATE_SKIPPED_NO_CREDENTIALS
-		st.Message = "missing " + strings.Join(missing, ", ")
+		j.st.State = model.SourceState_SOURCE_STATE_SKIPPED_NO_CREDENTIALS
+		j.st.Message = "missing " + strings.Join(missing, ", ")
 
+		return j
+	}
+
+	j.c = c
+
+	return j
+}
+
+// collect runs the collectors of jobs, at most maxParallel at a time. Collectors share the client's per-host rate limits.
+func (r *run) collect(ctx context.Context, jobs []*job) {
+	var wg sync.WaitGroup
+
+	sem := make(chan struct{}, maxParallel)
+
+	for _, j := range jobs {
+		if j.c == nil {
+			continue
+		}
+
+		wg.Go(func() {
+			sem <- struct{}{}
+			defer func() { <-sem }()
+
+			cctx, cancel := context.WithTimeout(ctx, collectTimeout)
+			defer cancel()
+
+			j.res, j.err = j.c.Collect(cctx)
+		})
+	}
+
+	wg.Wait()
+}
+
+// finish validates and writes the records of a collected job and returns its status.
+func (r *run) finish(j *job) *model.SourceStatus {
+	st := j.st
+
+	if j.c == nil {
 		return st
 	}
 
-	cctx, cancel := context.WithTimeout(ctx, collectTimeout)
-	defer cancel()
-
-	res, cErr := c.Collect(cctx)
-
-	if cErr != nil {
-		return r.fail(st, cErr)
+	if j.err != nil {
+		return r.fail(st, j.err)
 	}
 
-	file, records := buildFile(src, res)
-	moves, wErr := r.write(src, file, records, existing, count)
+	files, records, eErr := encode(j.src, j.res)
+
+	if eErr != nil {
+		return r.fail(st, eErr)
+	}
+
+	moves, wErr := r.write(files, records, j.prior)
 
 	if wErr != nil {
 		return r.fail(st, wErr)
@@ -207,28 +266,6 @@ func (r *run) source(ctx context.Context, src collector.Source, prev *model.Sour
 	return st
 }
 
-// existing loads the currently published records of src.
-func (r *run) existing(src collector.Source) ([]*model.Record, int) {
-	var records []*model.Record
-
-	switch src.FileKind() {
-	case model.FileKind_FILE_KIND_CLOUD:
-		f := &model.CloudOfferFile{}
-
-		if ok, lErr := store.Load(r.cfg.DataDir, store.CloudPath(src.Provider), f); ok && lErr == nil {
-			records = store.CloudRecords(f)
-		}
-	case model.FileKind_FILE_KIND_HARDWARE:
-		f := &model.HardwarePriceFile{}
-
-		if ok, lErr := store.Load(r.cfg.DataDir, store.HardwarePath(src.Provider), f); ok && lErr == nil {
-			records = store.HardwareRecords(f)
-		}
-	}
-
-	return records, len(records)
-}
-
 func (r *run) collectorFor(src collector.Source) collector.Collector {
 	if src.Method == collector.MethodManual {
 		return &manual{src: src, dir: r.cfg.ManualDir}
@@ -237,28 +274,47 @@ func (r *run) collectorFor(src collector.Source) collector.Collector {
 	return r.cfg.Collectors[src.ID]
 }
 
-// write validates the new file, writes it and records its changes. It returns the number of large price moves.
-func (r *run) write(src collector.Source, file proto.Message, records []*model.Record, existing []*model.Record, count int) (int, error) {
-	b, mErr := store.Marshal(file)
+// write validates the new files, writes them, removes the files they replace and records the changes.
+// It returns the number of large price moves. Nothing is written unless every file passes.
+func (r *run) write(files []dataFile, records []*model.Record, prior published) (int, error) {
+	for _, f := range files {
+		if err := validate.FileSize(f.rel, len(f.b)); err != nil {
+			return 0, err
+		}
 
-	if mErr != nil {
-		return 0, mErr
+		if err := r.cfg.Schemas.Validate(validate.SchemaFile(f.msg), f.b); err != nil {
+			return 0, err
+		}
+
+		if err := guards(f.msg); err != nil {
+			return 0, err
+		}
 	}
 
-	if err := r.cfg.Schemas.Validate(validate.SchemaFile(file), b); err != nil {
-		return 0, err
-	}
-
-	if err := guards(file); err != nil {
-		return 0, err
-	}
+	count := len(prior.records)
 
 	if err := validate.CountDrop(count, len(records)); err != nil {
 		return 0, err
 	}
 
-	if err := store.WriteBytes(r.cfg.DataDir, filePath(src), b); err != nil {
-		return 0, err
+	written := make(map[string]bool, len(files))
+
+	for _, f := range files {
+		if err := store.WriteBytes(r.cfg.DataDir, f.rel, f.b); err != nil {
+			return 0, err
+		}
+
+		written[f.rel] = true
+	}
+
+	for _, rel := range prior.paths {
+		if written[rel] {
+			continue
+		}
+
+		if err := store.Remove(r.cfg.DataDir, rel); err != nil {
+			return 0, err
+		}
 	}
 
 	// A source's first import is not a change.
@@ -266,7 +322,7 @@ func (r *run) write(src collector.Source, file proto.Message, records []*model.R
 		return 0, nil
 	}
 
-	changes := store.Diff(existing, records)
+	changes := store.Diff(prior.records, records)
 
 	if len(changes) == 0 {
 		return 0, nil
@@ -336,33 +392,6 @@ func detail(err error) string {
 	}
 
 	return err.Error()
-}
-
-func filePath(src collector.Source) string {
-	if src.FileKind() == model.FileKind_FILE_KIND_HARDWARE {
-		return store.HardwarePath(src.Provider)
-	}
-
-	return store.CloudPath(src.Provider)
-}
-
-// buildFile sorts the collected records by id and wraps them in the file message for src.
-func buildFile(src collector.Source, res *collector.Result) (proto.Message, []*model.Record) {
-	if src.FileKind() == model.FileKind_FILE_KIND_HARDWARE {
-		slices.SortFunc(res.Prices, func(a *model.HardwarePrice, b *model.HardwarePrice) int {
-			return strings.Compare(a.GetId(), b.GetId())
-		})
-		f := &model.HardwarePriceFile{Vendor: src.Provider, Prices: res.Prices}
-
-		return f, store.HardwareRecords(f)
-	}
-
-	slices.SortFunc(res.Offers, func(a *model.CloudOffer, b *model.CloudOffer) int {
-		return strings.Compare(a.GetId(), b.GetId())
-	})
-	f := &model.CloudOfferFile{Provider: src.Provider, Offers: res.Offers}
-
-	return f, store.CloudRecords(f)
 }
 
 func guards(file proto.Message) error {

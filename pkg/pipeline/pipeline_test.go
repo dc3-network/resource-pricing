@@ -35,6 +35,7 @@ import (
 	"time"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
+	_ "github.com/dc3-network/resource-pricing/pkg/collector/all"
 	"github.com/dc3-network/resource-pricing/pkg/collector/linode"
 	"github.com/dc3-network/resource-pricing/pkg/model"
 	"github.com/dc3-network/resource-pricing/pkg/store"
@@ -49,7 +50,9 @@ type harness struct {
 	t       *testing.T
 	data    string
 	schemas *validate.Schemas
-	sources []collector.Source
+	// sources is the linode entry of sources.yaml; registry is the whole file.
+	sources  []collector.Source
+	registry []collector.Source
 }
 
 func newHarness(t *testing.T) *harness {
@@ -65,14 +68,16 @@ func newHarness(t *testing.T) *harness {
 		t.Fatal(lErr)
 	}
 
-	return &harness{t: t, data: t.TempDir(), schemas: schemas, sources: sources}
+	i := slices.IndexFunc(sources, func(s collector.Source) bool { return s.ID == linode.ID })
+
+	return &harness{t: t, data: t.TempDir(), schemas: schemas, sources: sources[i : i+1], registry: sources}
 }
 
 // run collects linode from fixtures in dir.
 func (h *harness) run(dir string, now time.Time, prev *model.Status) *model.Status {
 	h.t.Helper()
 
-	client := collector.NewHTTPClient(collector.WithTransport(&collector.ReplayTransport{Dirs: []string{dir}}), collector.WithBackoff(time.Millisecond), collector.WithRateLimit(1000))
+	client := collector.NewReplayClient(dir)
 	cfg := Config{DataDir: h.data, ManualDir: filepath.Join(root, "manual"), LicenseFile: filepath.Join(root, "licenses", "ODbL-1.0.txt"), Schemas: h.schemas, Sources: h.sources, Collectors: map[string]collector.Collector{linode.ID: linode.New(client)}, Previous: prev, Now: now, Cadence: collector.Daily, Log: slog.New(slog.NewTextHandler(io.Discard, nil))}
 	status, rErr := Run(context.Background(), cfg)
 
@@ -379,7 +384,7 @@ func TestMissingCredentialsSkip(t *testing.T) {
 // TestRegistryMatchesSources keeps the collector declarations and sources.yaml in agreement.
 func TestRegistryMatchesSources(t *testing.T) {
 	h := newHarness(t)
-	cfg := Config{Sources: h.sources, Collectors: collector.Build(collector.NewHTTPClient())}
+	cfg := Config{Sources: h.registry, Collectors: collector.Build(collector.NewHTTPClient())}
 
 	if err := checkConfig(cfg); err != nil {
 		t.Fatal(err)

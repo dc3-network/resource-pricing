@@ -48,6 +48,7 @@ type HTTPClient struct {
 	attempts int
 	backoff  time.Duration
 	perHost  rate.Limit
+	maxPages int
 	mu       sync.Mutex
 	limiters map[string]*rate.Limiter
 }
@@ -70,6 +71,11 @@ func WithRateLimit(perSecond float64) Option {
 	return func(c *HTTPClient) { c.perHost = rate.Limit(perSecond) }
 }
 
+// WithMaxPages makes paginating collectors stop after n pages of each listing; fixture recording and replay only.
+func WithMaxPages(n int) Option {
+	return func(c *HTTPClient) { c.maxPages = n }
+}
+
 // NewHTTPClient returns a client with the default policy.
 func NewHTTPClient(opts ...Option) *HTTPClient {
 	c := &HTTPClient{client: &http.Client{Timeout: defaultTimeout}, attempts: defaultAttempts, backoff: defaultBackoff, perHost: defaultRatePerHost, limiters: map[string]*rate.Limiter{}}
@@ -79,6 +85,12 @@ func NewHTTPClient(opts ...Option) *HTTPClient {
 	}
 
 	return c
+}
+
+// PageCapReached reports whether a paginating collector must stop after page (1-based) because the client caps pages.
+// Production clients have no cap; collectors still apply their own safety limit.
+func (c *HTTPClient) PageCapReached(page int) bool {
+	return c.maxPages > 0 && page >= c.maxPages
 }
 
 // GetJSON fetches rawURL and stream-decodes the JSON body into v. Failures are classified *Error values that never include the URL or body.
@@ -140,7 +152,7 @@ func (c *HTTPClient) try(ctx context.Context, rawURL string, header http.Header)
 	req.Header.Set("User-Agent", UserAgent)
 	req.Header.Set("Accept", "application/json")
 
-	if err := c.limiter(req.URL.Host).Wait(ctx); err != nil {
+	if err := c.limiter(req.URL.Hostname()).Wait(ctx); err != nil {
 		return nil, 0, Fail(ClassTimeout)
 	}
 

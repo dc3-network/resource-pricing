@@ -20,6 +20,7 @@ package validate
 
 import (
 	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/dc3-network/resource-pricing/pkg/decimal"
@@ -32,10 +33,15 @@ const (
 	ClassNoRecords = "no_records"
 	ClassRecord    = "invalid_record"
 	ClassCountDrop = "record_count_drop"
+	ClassTooLarge  = "file_too_large"
 )
 
-// maxDropPercent is the largest accepted record-count drop against the previous file.
-const maxDropPercent = 30
+const (
+	// maxDropPercent is the largest accepted record-count drop against the previous file.
+	maxDropPercent = 30
+	// MaxFileBytes is the size budget of one data file. A cloud provider file over it is published as one file per region.
+	MaxFileBytes = 20 << 20
+)
 
 var (
 	idPattern       = regexp.MustCompile(`^([a-z0-9-]+):([a-z0-9-]+):([^:\s]+):(on_demand|spot|reserved|market)(:[a-z0-9_.-]+)?$`)
@@ -183,6 +189,15 @@ func HardwareFile(f *model.HardwarePriceFile) error {
 		}
 
 		seen[p.GetId()] = true
+	}
+
+	return nil
+}
+
+// FileSize rejects a data file over MaxFileBytes.
+func FileSize(rel string, n int) error {
+	if n > MaxFileBytes {
+		return guard(ClassTooLarge, rel+" is "+strconv.Itoa(n)+" bytes")
 	}
 
 	return nil

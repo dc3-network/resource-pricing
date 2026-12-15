@@ -110,6 +110,35 @@ func CloudPath(provider string) string {
 	return path.Join(Version, "cloud", provider+".json")
 }
 
+// CloudRegionPath is the data-tree path of one region file of a provider published by region.
+func CloudRegionPath(provider string, region string) string {
+	return path.Join(Version, "cloud", provider, region+".json")
+}
+
+// CloudRegionPaths lists the region files of provider under root, sorted.
+func CloudRegionPaths(root string, provider string) ([]string, error) {
+	dir := path.Join(Version, "cloud", provider)
+	entries, rErr := os.ReadDir(filepath.Join(root, filepath.FromSlash(dir)))
+
+	if os.IsNotExist(rErr) {
+		return nil, nil
+	}
+
+	if rErr != nil {
+		return nil, ErrIO.WithVars("read", dir, rErr.Error())
+	}
+
+	var rels []string
+
+	for _, e := range entries {
+		if !e.IsDir() && !strings.HasPrefix(e.Name(), ".") && strings.HasSuffix(e.Name(), ".json") {
+			rels = append(rels, path.Join(dir, e.Name()))
+		}
+	}
+
+	return rels, nil
+}
+
 // HardwarePath is the data-tree path of a vendor file.
 func HardwarePath(vendor string) string {
 	return path.Join(Version, "hardware", vendor+".json")
@@ -185,6 +214,20 @@ func WriteBytes(root string, rel string, b []byte) error {
 	if err := os.Rename(tmp.Name(), target); err != nil {
 		return ErrIO.WithVars("rename", rel, err.Error())
 	}
+
+	return nil
+}
+
+// Remove deletes root/rel, and its directory when that leaves it empty.
+func Remove(root string, rel string) error {
+	target := filepath.Join(root, filepath.FromSlash(rel))
+
+	if err := os.Remove(target); err != nil && !os.IsNotExist(err) {
+		return ErrIO.WithVars("remove", rel, err.Error())
+	}
+
+	// Removing a directory that still holds files fails, and is meant to.
+	_ = os.Remove(filepath.Dir(target))
 
 	return nil
 }

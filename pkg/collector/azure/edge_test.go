@@ -1,0 +1,182 @@
+// resource-pricing: a public dataset of cloud and hardware list prices.
+// Copyright (C) 2026 DC3 Network Inc.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+package azure
+
+import (
+	"context"
+	"encoding/json"
+	"net/http"
+	"net/url"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/dc3-network/resource-pricing/pkg/collector"
+	"github.com/dc3-network/resource-pricing/pkg/model"
+)
+
+func row(sku string, price string) item {
+	return item{CurrencyCode: "USD", RetailPrice: json.Number(price), ArmRegionName: "eastus", ArmSkuName: sku, ProductName: "Virtual Machines D Series", MeterName: "D2", UnitOfMeasure: hourly, Type: "Consumption", IsPrimaryMeterRegion: true, EffectiveStartDate: "2026-01-01T00:00:00Z"}
+}
+
+func TestOfferFiltersRows(t *testing.T) {
+	edit := func(f func(*item)) item {
+		it := row("Standard_D2_v5", "0.1")
+		f(&it)
+
+		return it
+	}
+	dropped := map[string]item{
+		"windows":        edit(func(it *item) { it.ProductName = "Virtual Machines D Series Windows" }),
+		"windows short":  edit(func(it *item) { it.ProductName = "Virtual Machines NCCadsv5 Srs Win" }),
+		"cloud services": edit(func(it *item) { it.ProductName = "Basv2 Series Cloud Services" }),
+		"dedicated host": edit(func(it *item) { it.ProductName = "Dsv5 Series DedicatedHost" }),
+		"spot":           edit(func(it *item) { it.MeterName = "D2 Spot" }),
+		"low priority":   edit(func(it *item) { it.MeterName = "D2 Low Priority" }),
+		"reservation":    edit(func(it *item) { it.Type = "Reservation" }),
+		"per month":      edit(func(it *item) { it.UnitOfMeasure = "1/Month" }),
+		"no sku":         edit(func(it *item) { it.ArmSkuName = " " }),
+		"no region":      edit(func(it *item) { it.ArmRegionName = "" }),
+		"zero price":     edit(func(it *item) { it.RetailPrice = "0.0" }),
+		"negative price": edit(func(it *item) { it.RetailPrice = "-1" }),
+	}
+
+	for name, it := range dropped {
+		if o, oErr := offer(it); o != nil || oErr != nil {
+			t.Errorf("%s: kept (%v, %v)", name, o, oErr)
+		}
+	}
+
+	if _, oErr := offer(edit(func(it *item) { it.RetailPrice = "1/2" })); oErr == nil || oErr.Error() != collector.ClassParse {
+		t.Errorf("bad amount: %v", oErr)
+	}
+}
+
+func TestOfferNormalizes(t *testing.T) {
+	it := row("Standard_NM16ads_MA35D  ", "1.5E-2")
+	it.ArmRegionName = "Global"
+	o, _ := offer(it)
+
+	if o.GetId() != "azure:global:Standard_NM16ads_MA35D:on_demand" || o.GetPrice().GetAmount() != "0.015" || o.GetClass() != model.ResourceClass_RESOURCE_CLASS_VM {
+		t.Fatalf("got %v", o)
+	}
+
+	for sku, class := range map[string]model.ResourceClass{"Standard_NC24ads_A100_v4": model.ResourceClass_RESOURCE_CLASS_GPU, "Standard_ND96isr_H100_v5": model.ResourceClass_RESOURCE_CLASS_GPU, "Standard_NG8ads_V620_v1": model.ResourceClass_RESOURCE_CLASS_GPU, "Standard_NV36ads_A10_v5": model.ResourceClass_RESOURCE_CLASS_GPU, "Standard_NP10s": model.ResourceClass_RESOURCE_CLASS_VM, "Basic_A1": model.ResourceClass_RESOURCE_CLASS_VM} {
+		if o, _ := offer(row(sku, "1")); o.GetClass() != class {
+			t.Errorf("%s: class %v", sku, o.GetClass())
+		}
+	}
+}
+
+func TestFilterMirrorsExclusions(t *testing.T) {
+	f := filter()
+
+	if !strings.HasPrefix(f, "serviceName eq 'Virtual Machines' and priceType eq 'Consumption' and ") || strings.Count(f, "eq false") != len(excluded) {
+		t.Fatalf("filter: %s", f)
+	}
+}
+
+func TestNextPage(t *testing.T) {
+	for link, ok := range map[string]bool{"": true, "https://prices.azure.com:443/api/retail/prices?$skip=1000": true, "https://prices.azure.com/api/retail/prices?$skip=1000": true, "http://prices.azure.com/api/retail/prices": false, "https://evil.example/api/retail/prices": false, "https://prices.azure.com.evil.example/x": false, "%zz": false} {
+		if _, err := nextPage(link); (err == nil) != ok {
+			t.Errorf("%q: %v", link, err)
+		}
+	}
+}
+
+func TestPreferredIsATotalOrder(t *testing.T) {
+	now := "2026-06-01T00:00:00Z"
+	base := row("Standard_D2_v5", "0.2")
+	cand := func(f func(*item)) candidate {
+		it := base
+		f(&it)
+		o, _ := offer(it)
+
+		return candidate{it: it, offer: o}
+	}
+	// Each candidate is preferred over every later one.
+	ranked := []candidate{
+		cand(func(it *item) { it.EffectiveStartDate = "2026-05-01T00:00:00Z" }),
+		cand(func(it *item) {}),
+		cand(func(it *item) { it.RetailPrice = "0.3" }),
+		cand(func(it *item) { it.RetailPrice = "0.3"; it.ProductName = "Virtual Machines Z Series" }),
+		cand(func(it *item) { it.EffectiveStartDate = "2026-07-01T00:00:00Z" }),
+		cand(func(it *item) { it.EffectiveStartDate = "2026-08-01T00:00:00Z" }),
+		cand(func(it *item) { it.IsPrimaryMeterRegion = false }),
+	}
+
+	for i, a := range ranked {
+		for j, b := range ranked {
+			if i != j && preferred(a, b, now) != (i < j) {
+				t.Errorf("preferred(%d, %d) = %v", i, j, preferred(a, b, now))
+			}
+		}
+	}
+}
+
+// replay writes pages as fixtures for the URLs the collector requests: the filtered endpoint, then each page's next link.
+func replay(t *testing.T, pages ...page) *collector.HTTPClient {
+	t.Helper()
+
+	dir := t.TempDir()
+	link := endpoint + "?" + url.Values{"$filter": {filter()}}.Encode()
+
+	for _, p := range pages {
+		req, _ := http.NewRequest(http.MethodGet, link, nil)
+		b, _ := json.Marshal(p)
+
+		if err := os.WriteFile(filepath.Join(dir, collector.FixtureName(req)), b, 0o644); err != nil {
+			t.Fatal(err)
+		}
+
+		link = p.NextPageLink
+	}
+
+	return collector.NewReplayClient(dir)
+}
+
+func TestCollectPagesAndDeduplicates(t *testing.T) {
+	older, newer := row("Standard_D2_v5", "0.1"), row("Standard_D2_v5", "0.2")
+	newer.EffectiveStartDate = "2026-02-01T00:00:00Z"
+	client := replay(t, page{Items: []item{newer, row("Standard_D4_v5", "0.4")}, NextPageLink: "https://prices.azure.com:443/api/retail/prices?$skip=1000"}, page{Items: []item{older}})
+	res, cErr := New(client).Collect(context.Background())
+
+	if cErr != nil {
+		t.Fatal(cErr)
+	}
+
+	if len(res.Offers) != 2 {
+		t.Fatalf("got %d offers", len(res.Offers))
+	}
+
+	for _, o := range res.Offers {
+		if o.GetSku() == "Standard_D2_v5" && o.GetPrice().GetAmount() != "0.2" {
+			t.Fatalf("kept the older price: %v", o)
+		}
+	}
+}
+
+func TestCollectRejectsForeignNextLink(t *testing.T) {
+	client := replay(t, page{Items: []item{row("Standard_D2_v5", "0.1")}, NextPageLink: "https://evil.example/steal"})
+
+	if _, cErr := New(client).Collect(context.Background()); cErr == nil || cErr.Error() != collector.ClassParse {
+		t.Fatalf("got %v", cErr)
+	}
+}

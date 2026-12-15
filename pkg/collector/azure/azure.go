@@ -1,0 +1,264 @@
+// resource-pricing: a public dataset of cloud and hardware list prices.
+// Copyright (C) 2026 DC3 Network Inc.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+// Package azure collects Linux on-demand virtual machine prices from the unauthenticated Azure Retail Prices API.
+package azure
+
+import (
+	"context"
+	"encoding/json"
+	"net/url"
+	"regexp"
+	"strings"
+	"time"
+
+	"github.com/dc3-network/resource-pricing/pkg/collector"
+	"github.com/dc3-network/resource-pricing/pkg/decimal"
+	"github.com/dc3-network/resource-pricing/pkg/model"
+)
+
+const (
+	// ID is the source registry id.
+	ID       = "azure"
+	provider = "azure"
+	host     = "prices.azure.com"
+	endpoint = "https://" + host + "/api/retail/prices"
+	hourly   = "1 Hour"
+	// maxPages bounds pagination; the filtered listing is about 90 pages of 1,000 rows.
+	maxPages = 500
+)
+
+// excluded rows: Windows, classic Cloud Services roles, dedicated hosts, spot and low-priority meters. The same list builds the
+// upstream $filter and is applied again to every row, so a filter the API stops honouring cannot leak rows into the file.
+var excluded = []struct{ field, text string }{
+	{"productName", " Win"},
+	{"productName", "Cloud Services"},
+	{"productName", "CloudServices"},
+	{"productName", "Dedicated Host"},
+	{"productName", "DedicatedHost"},
+	{"meterName", "Spot"},
+	{"meterName", "Low Priority"},
+}
+
+// gpuSku matches the GPU families: NC, ND, NG and NV. NP (FPGA) and NM (media accelerator) are not GPUs.
+var gpuSku = regexp.MustCompile(`^Standard_N[CDGV]`)
+
+func init() {
+	collector.Register(ID, New)
+}
+
+type Collector struct {
+	client *collector.HTTPClient
+}
+
+func New(client *collector.HTTPClient) collector.Collector {
+	return &Collector{client: client}
+}
+
+func (c *Collector) ID() string                 { return ID }
+func (c *Collector) Kind() model.FileKind       { return model.FileKind_FILE_KIND_CLOUD }
+func (c *Collector) Provider() string           { return provider }
+func (c *Collector) Cadence() collector.Cadence { return collector.Daily }
+func (c *Collector) RequiredEnv() []string      { return nil }
+
+type page struct {
+	Items        []item `json:"Items"`
+	NextPageLink string `json:"NextPageLink"`
+}
+
+type item struct {
+	CurrencyCode         string      `json:"currencyCode"`
+	RetailPrice          json.Number `json:"retailPrice"`
+	ArmRegionName        string      `json:"armRegionName"`
+	ArmSkuName           string      `json:"armSkuName"`
+	ProductName          string      `json:"productName"`
+	MeterName            string      `json:"meterName"`
+	UnitOfMeasure        string      `json:"unitOfMeasure"`
+	Type                 string      `json:"type"`
+	IsPrimaryMeterRegion bool        `json:"isPrimaryMeterRegion"`
+	EffectiveStartDate   string      `json:"effectiveStartDate"`
+}
+
+func (it item) field(name string) string {
+	if name == "meterName" {
+		return it.MeterName
+	}
+
+	return it.ProductName
+}
+
+// candidate is a kept row and the offer it becomes.
+type candidate struct {
+	it    item
+	offer *model.CloudOffer
+}
+
+func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
+	now := time.Now().UTC().Format(time.RFC3339)
+	byID := map[string]candidate{}
+	next := endpoint + "?" + url.Values{"$filter": {filter()}}.Encode()
+
+	for n := 1; next != ""; n++ {
+		if n > maxPages {
+			return nil, collector.Fail(collector.ClassParse)
+		}
+
+		var p page
+
+		if err := c.client.GetJSON(ctx, next, nil, &p); err != nil {
+			return nil, err
+		}
+
+		for _, it := range p.Items {
+			o, oErr := offer(it)
+
+			if oErr != nil {
+				return nil, oErr
+			}
+
+			if o == nil {
+				continue
+			}
+
+			cand := candidate{it: it, offer: o}
+
+			if prev, seen := byID[o.GetId()]; seen && !preferred(cand, prev, now) {
+				continue
+			}
+
+			byID[o.GetId()] = cand
+		}
+
+		nextLink, lErr := nextPage(p.NextPageLink)
+
+		if lErr != nil {
+			return nil, lErr
+		}
+
+		next = nextLink
+
+		if c.client.PageCapReached(n) {
+			break
+		}
+	}
+
+	offers := make([]*model.CloudOffer, 0, len(byID))
+
+	for _, cand := range byID {
+		offers = append(offers, cand.offer)
+	}
+
+	return &collector.Result{Offers: offers}, nil
+}
+
+// filter is the OData filter for Linux on-demand virtual machine meters. Values are case sensitive.
+func filter() string {
+	clauses := []string{"serviceName eq 'Virtual Machines'", "priceType eq 'Consumption'"}
+
+	for _, x := range excluded {
+		clauses = append(clauses, "contains("+x.field+", '"+x.text+"') eq false")
+	}
+
+	return strings.Join(clauses, " and ")
+}
+
+// nextPage accepts only a next link that stays on the API host, since it is followed as given.
+func nextPage(link string) (string, error) {
+	if link == "" {
+		return "", nil
+	}
+
+	u, pErr := url.Parse(link)
+
+	if pErr != nil || u.Scheme != "https" || u.Hostname() != host {
+		return "", collector.Fail(collector.ClassParse)
+	}
+
+	return link, nil
+}
+
+// offer converts a row, or returns nil for a row outside the dataset: excluded, not hourly, unpriced or without a sku or region.
+func offer(it item) (*model.CloudOffer, error) {
+	for _, x := range excluded {
+		if strings.Contains(it.field(x.field), x.text) {
+			return nil, nil
+		}
+	}
+
+	sku := strings.TrimSpace(it.ArmSkuName)
+	// The API spells the no-region rows "Global"; region codes are otherwise lowercase.
+	region := strings.ToLower(strings.TrimSpace(it.ArmRegionName))
+
+	if it.Type != "Consumption" || it.UnitOfMeasure != hourly || sku == "" || region == "" {
+		return nil, nil
+	}
+
+	amount, aErr := decimal.Normalize(it.RetailPrice.String())
+
+	if aErr != nil {
+		return nil, collector.Fail(collector.ClassParse)
+	}
+
+	if !decimal.Positive(amount) {
+		return nil, nil
+	}
+
+	o := &model.CloudOffer{
+		Id:       provider + ":" + region + ":" + sku + ":on_demand",
+		Provider: provider,
+		Region:   region,
+		Sku:      sku,
+		Kind:     model.OfferKind_OFFER_KIND_INSTANCE,
+		Class:    model.ResourceClass_RESOURCE_CLASS_VM,
+		Pricing:  &model.CloudOffer_Price{Price: &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: it.CurrencyCode, Amount: amount}},
+		Attrs:    map[string]string{"product": it.ProductName},
+		Source:   ID,
+	}
+
+	if gpuSku.MatchString(sku) {
+		o.Class = model.ResourceClass_RESOURCE_CLASS_GPU
+	}
+
+	return o, nil
+}
+
+// preferred reports whether a should replace b, a candidate for the same offer id. The order is total, so the kept row never
+// depends on row order: a primary meter region first, then the latest price in effect at now (RFC 3339, as the API spells dates)
+// or else the earliest future one, then the lower amount, then the product name.
+func preferred(a candidate, b candidate, now string) bool {
+	aStart, bStart := a.it.EffectiveStartDate, b.it.EffectiveStartDate
+
+	switch {
+	case a.it.IsPrimaryMeterRegion != b.it.IsPrimaryMeterRegion:
+		return a.it.IsPrimaryMeterRegion
+	case (aStart <= now) != (bStart <= now):
+		return aStart <= now
+	case aStart != bStart:
+		return (aStart > bStart) == (aStart <= now)
+	}
+
+	// Amounts were normalized by offer, so they parse.
+	aAmount, _ := decimal.Parse(a.offer.GetPrice().GetAmount())
+	bAmount, _ := decimal.Parse(b.offer.GetPrice().GetAmount())
+
+	if c := aAmount.Cmp(bAmount); c != 0 {
+		return c < 0
+	}
+
+	return a.it.ProductName < b.it.ProductName
+}

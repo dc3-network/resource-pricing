@@ -53,6 +53,10 @@ func File(schemas *Schemas, rel string, b []byte) error {
 		return guard(ClassSchema, "unexpected data file "+rel)
 	}
 
+	if err := FileSize(rel, len(b)); err != nil {
+		return err
+	}
+
 	if err := schemas.Validate(SchemaFile(m), b); err != nil {
 		return err
 	}
