@@ -85,9 +85,11 @@ func (t *ReplayTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 }
 
 // RecordTransport performs real requests and saves each successful response body as a fixture.
+// The HTTP client reports transport failures only as network_error, so the cause of a failed recording is kept in Err.
 type RecordTransport struct {
 	Dir  string
 	Base http.RoundTripper
+	Err  error
 }
 
 func (t *RecordTransport) RoundTrip(req *http.Request) (*http.Response, error) {
@@ -107,15 +109,21 @@ func (t *RecordTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	name := FixtureName(req)
 
 	if len(b) > MaxFixtureBytes {
-		return nil, ErrFixtureTooLarge.WithVars(name, len(b), MaxFixtureBytes)
+		t.Err = ErrFixtureTooLarge.WithVars(name, len(b), MaxFixtureBytes)
+
+		return nil, t.Err
 	}
 
 	if err := os.MkdirAll(t.Dir, 0o755); err != nil {
-		return nil, ErrFixtureWrite.WithVars(name, err.Error())
+		t.Err = ErrFixtureWrite.WithVars(name, err.Error())
+
+		return nil, t.Err
 	}
 
 	if err := os.WriteFile(filepath.Join(t.Dir, name), b, 0o644); err != nil {
-		return nil, ErrFixtureWrite.WithVars(name, err.Error())
+		t.Err = ErrFixtureWrite.WithVars(name, err.Error())
+
+		return nil, t.Err
 	}
 
 	resp.Body = io.NopCloser(bytes.NewReader(b))

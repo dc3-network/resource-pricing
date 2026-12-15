@@ -79,3 +79,45 @@ func TestCheckOpensOneIssue(t *testing.T) {
 		t.Fatal("a duplicate issue was opened")
 	}
 }
+
+func TestHealthyOpensNothingAndErrorsSurface(t *testing.T) {
+	posted := false
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /v1/status.json", func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = io.WriteString(w, `{"sources":[{"id":"linode","state":"SOURCE_STATE_OK"},{"id":"aws","state":"SOURCE_STATE_SKIPPED_NO_CREDENTIALS"}]}`)
+	})
+	mux.HandleFunc("GET /repos/o/r/actions/workflows", func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = io.WriteString(w, `{"workflows":[{"path":".github/workflows/collect-daily.yml","state":"active"}]}`)
+	})
+	mux.HandleFunc("GET /repos/o/r/issues", func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = io.WriteString(w, "[]")
+	})
+	mux.HandleFunc("POST /repos/o/r/issues", func(w http.ResponseWriter, _ *http.Request) {
+		posted = true
+		w.WriteHeader(http.StatusCreated)
+	})
+
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+
+	log := slog.New(slog.NewTextHandler(io.Discard, nil))
+	cfg := Config{StatusURL: srv.URL + "/v1/status.json", Repo: "o/r", Token: "t", Workflows: []string{".github/workflows/collect-daily.yml"}, APIBase: srv.URL, Log: log}
+
+	if err := Check(context.Background(), cfg); err != nil || posted {
+		t.Fatalf("healthy: err %v, touched issues %v", err, posted)
+	}
+
+	// An unreadable status.json is itself a problem worth an issue.
+	cfg.StatusURL = srv.URL + "/missing.json"
+
+	if err := Check(context.Background(), cfg); err != nil || !posted {
+		t.Fatalf("missing status: err %v, issue %v", err, posted)
+	}
+
+	// GitHub API failures fail the job instead of passing silently.
+	cfg.Repo = "o/other"
+
+	if err := Check(context.Background(), cfg); err == nil {
+		t.Fatal("API error swallowed")
+	}
+}

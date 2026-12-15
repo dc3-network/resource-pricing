@@ -19,6 +19,7 @@
 package collector
 
 import (
+	"bytes"
 	"os"
 	"slices"
 	"strings"
@@ -93,7 +94,10 @@ func LoadSources(path string) ([]Source, error) {
 
 	var f sourcesFile
 
-	if err := yaml.Unmarshal(b, &f); err != nil {
+	dec := yaml.NewDecoder(bytes.NewReader(b))
+	dec.KnownFields(true)
+
+	if err := dec.Decode(&f); err != nil {
 		return nil, ErrSourcesInvalid.WithVars(err.Error())
 	}
 

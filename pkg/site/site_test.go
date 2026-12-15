@@ -112,3 +112,59 @@ func TestBuildRejectsInvalidData(t *testing.T) {
 		t.Fatal("a file with no records was published")
 	}
 }
+
+func TestBudgetAndInputErrors(t *testing.T) {
+	dir := t.TempDir()
+
+	if err := store.WriteBytes(dir, "a/b.bin", make([]byte, 2048)); err != nil {
+		t.Fatal(err)
+	}
+
+	if checkBudget(dir, 4096) != nil || checkBudget(dir, 1024) == nil {
+		t.Fatal("budget check")
+	}
+
+	schemas, _ := validate.LoadSchemas("../../schema")
+	base := Config{DataDir: t.TempDir(), SchemaDir: "../../schema", LicenseFile: "../../licenses/ODbL-1.0.txt", Schemas: schemas, Now: time.Now()}
+
+	noStatus := base
+	noStatus.StatusFile, noStatus.OutDir = filepath.Join(t.TempDir(), "absent.json"), filepath.Join(t.TempDir(), "s1")
+
+	if err := Build(noStatus); err == nil {
+		t.Error("missing status accepted")
+	}
+
+	stray := base
+	stray.DataDir, stray.OutDir = t.TempDir(), filepath.Join(t.TempDir(), "s2")
+	stray.StatusFile = filepath.Join(stray.DataDir, "status.json")
+	_ = store.WriteBytes(stray.DataDir, "status.json", []byte("{}\n"))
+	_ = store.WriteBytes(stray.DataDir, "v1/elsewhere/x.json", []byte("{}\n"))
+
+	if err := Build(stray); err == nil {
+		t.Error("unexpected data file published")
+	}
+
+	noSchema := base
+	noSchema.SchemaDir, noSchema.StatusFile, noSchema.OutDir = t.TempDir(), stray.StatusFile, filepath.Join(t.TempDir(), "s3")
+
+	if err := Build(noSchema); err == nil {
+		t.Error("site built without schema files")
+	}
+}
+
+func TestEmptyDataTreeBuilds(t *testing.T) {
+	schemas, _ := validate.LoadSchemas("../../schema")
+	data := t.TempDir()
+	_ = store.WriteBytes(data, "status.json", []byte("{}\n"))
+	out := filepath.Join(t.TempDir(), "site")
+
+	if err := Build(Config{DataDir: data, SchemaDir: "../../schema", StatusFile: filepath.Join(data, "status.json"), LicenseFile: "../../licenses/ODbL-1.0.txt", OutDir: out, Schemas: schemas, Now: time.Now()}); err != nil {
+		t.Fatal(err)
+	}
+
+	html, _ := os.ReadFile(filepath.Join(out, "index.html"))
+
+	if !strings.Contains(string(html), "No data files published yet.") {
+		t.Fatal("empty index page")
+	}
+}

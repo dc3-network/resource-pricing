@@ -19,7 +19,11 @@
 package store
 
 import (
+	"os"
+	"path/filepath"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/dc3-network/resource-pricing/pkg/model"
 )
@@ -76,5 +80,114 @@ func TestDiffAndMerge(t *testing.T) {
 	// a: removed then re-added unchanged; b: changed then reverted; d: added then removed. Only c remains.
 	if len(cs.GetChanges()) != 1 || cs.GetChanges()[0].GetId() != "c" {
 		t.Fatalf("got %v", cs.GetChanges())
+	}
+}
+
+func TestLoadAndWrite(t *testing.T) {
+	root := t.TempDir()
+	f := &model.CloudOfferFile{}
+
+	if ok, err := Load(root, CloudPath("acme"), f); ok || err != nil {
+		t.Fatalf("missing file: %v %v", ok, err)
+	}
+
+	b, wErr := Write(root, CloudPath("acme"), &model.CloudOfferFile{Provider: "acme"})
+
+	if wErr != nil || string(b) != "{\n  \"provider\": \"acme\"\n}\n" {
+		t.Fatalf("write: %q %v", b, wErr)
+	}
+
+	p := filepath.Join(root, "v1", "cloud", "acme.json")
+	old := time.Now().Add(-time.Hour)
+
+	if err := os.Chtimes(p, old, old); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := WriteBytes(root, CloudPath("acme"), b); err != nil {
+		t.Fatal(err)
+	}
+
+	if info, _ := os.Stat(p); !info.ModTime().Equal(old) {
+		t.Fatal("identical content was rewritten")
+	}
+
+	if info, _ := os.Stat(p); info.Mode().Perm() != 0o644 {
+		t.Fatalf("mode %v", info.Mode().Perm())
+	}
+
+	if ok, err := Load(root, CloudPath("acme"), f); !ok || err != nil || f.GetProvider() != "acme" {
+		t.Fatalf("load: %v %v %v", ok, err, f)
+	}
+
+	if err := WriteBytes(root, "v1/bad.json", []byte(`{"provider": "acme", "surprise": 1}`)); err != nil {
+		t.Fatal(err)
+	}
+
+	if _, err := Load(root, "v1/bad.json", f); err == nil {
+		t.Fatal("unknown field accepted")
+	}
+
+	if err := os.WriteFile(filepath.Join(root, "file"), nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := WriteBytes(root, "file/child.json", b); err == nil {
+		t.Fatal("write under a file succeeded")
+	}
+}
+
+func TestPathsAndMessages(t *testing.T) {
+	if got := ChangesPath(time.Date(2026, 1, 2, 23, 59, 0, 0, time.FixedZone("x", -5*3600))); got != "v1/changes/2026/2026-01-03.json" {
+		t.Fatalf("ChangesPath uses local date: %s", got)
+	}
+
+	if HardwarePath("intel") != "v1/hardware/intel.json" {
+		t.Fatal(HardwarePath("intel"))
+	}
+
+	kinds := map[string]model.FileKind{"cloud/a.json": model.FileKind_FILE_KIND_CLOUD, "cloud/aws/us-east-1.json": model.FileKind_FILE_KIND_CLOUD, "hardware/b.json": model.FileKind_FILE_KIND_HARDWARE, "changes/2026/2026-01-01.json": model.FileKind_FILE_KIND_UNSPECIFIED}
+
+	for rel, want := range kinds {
+		if m, k := MessageFor(rel); m == nil || k != want {
+			t.Errorf("%s: %v %v", rel, m, k)
+		}
+	}
+
+	if m, _ := MessageFor("index.json"); m != nil {
+		t.Fatal("unknown path mapped")
+	}
+}
+
+func TestWalkData(t *testing.T) {
+	root := t.TempDir()
+
+	if err := WalkData(root, func(string, []byte) error { return nil }); err != nil {
+		t.Fatalf("missing v1 dir: %v", err)
+	}
+
+	for _, rel := range []string{"v1/cloud/a.json", "v1/.hidden.json", "v1/cloud/notes.txt", "v1/changes/2026/2026-01-01.json", "LICENSE"} {
+		if err := WriteBytes(root, rel, []byte("{}")); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	var seen []string
+
+	if err := WalkData(root, func(rel string, _ []byte) error { seen = append(seen, rel); return nil }); err != nil {
+		t.Fatal(err)
+	}
+
+	if strings.Join(seen, ",") != "changes/2026/2026-01-01.json,cloud/a.json" {
+		t.Fatalf("seen %v", seen)
+	}
+}
+
+func TestRecordHelpers(t *testing.T) {
+	market := &model.Record{Record: &model.Record_Offer{Offer: &model.CloudOffer{Id: "m", Pricing: &model.CloudOffer_Market{Market: &model.MarketAggregate{Median: "2.5"}}}}}
+	hw := HardwareRecords(&model.HardwarePriceFile{Prices: []*model.HardwarePrice{{Id: "intel:cpu:x", Price: &model.ListPrice{Amount: "100"}}}})
+
+	if RecordAmount(market) != "2.5" || RecordID(hw[0]) != "intel:cpu:x" || RecordAmount(hw[0]) != "100" {
+		t.Fatal("record helpers")
 	}
 }

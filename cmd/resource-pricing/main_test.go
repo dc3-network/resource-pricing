@@ -1,0 +1,132 @@
+// resource-pricing: a public dataset of cloud and hardware list prices.
+// Copyright (C) 2026 DC3 Network Inc.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+package main
+
+import (
+	"context"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"testing"
+	"time"
+
+	"github.com/dc3-network/resource-pricing/pkg/collector"
+	"github.com/dc3-network/resource-pricing/pkg/model"
+	"github.com/dc3-network/resource-pricing/pkg/store"
+)
+
+func TestPreviousStatus(t *testing.T) {
+	good := `{"sources": [{"id": "linode", "state": "SOURCE_STATE_OK", "records": 3}]}`
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/good":
+			_, _ = w.Write([]byte(good))
+		case "/broken":
+			_, _ = w.Write([]byte(`{"sources": "nope"}`))
+		case "/down":
+			w.WriteHeader(http.StatusServiceUnavailable)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+
+	client := collector.NewHTTPClient(collector.WithTransport(srv.Client().Transport), collector.WithBackoff(time.Millisecond))
+	ctx := context.Background()
+
+	st, gErr := previousStatus(ctx, client, srv.URL+"/good")
+
+	if gErr != nil || len(st.GetSources()) != 1 || st.GetSources()[0].GetRecords() != 3 {
+		t.Fatalf("good: %v %v", st, gErr)
+	}
+
+	for _, path := range []string{"/missing", "/broken", "/down"} {
+		if st, err := previousStatus(ctx, client, srv.URL+path); err != nil || len(st.GetSources()) != 0 {
+			t.Errorf("%s: want empty history, got %v %v", path, st, err)
+		}
+	}
+
+	if st, err := previousStatus(ctx, client, ""); err != nil || len(st.GetSources()) != 0 {
+		t.Errorf("empty: %v %v", st, err)
+	}
+
+	dir := t.TempDir()
+
+	if _, err := store.Write(dir, "status.json", &model.Status{Sources: []*model.SourceStatus{{Id: "x"}}}); err != nil {
+		t.Fatal(err)
+	}
+
+	if st, err := previousStatus(ctx, client, filepath.Join(dir, "status.json")); err != nil || st.GetSources()[0].GetId() != "x" {
+		t.Errorf("file: %v %v", st, err)
+	}
+
+	_ = os.WriteFile(filepath.Join(dir, "bad.json"), []byte("{"), 0o644)
+
+	if _, err := previousStatus(ctx, client, filepath.Join(dir, "bad.json")); err == nil {
+		t.Error("an explicitly given corrupt file was accepted")
+	}
+}
+
+func TestUsageErrors(t *testing.T) {
+	ctx := context.Background()
+
+	for name, args := range map[string][]string{"no command": nil, "unknown command": {"explode"}, "collect without --status-out": {"collect"}, "bad --now": {"site", "--now", "yesterday"}, "bad flag": {"collect", "--nope"}} {
+		if err := run(ctx, args); err == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+}
+
+// TestCollectReplayEndToEnd runs the collect, validate-data and site commands over the recorded fixtures.
+func TestCollectReplayEndToEnd(t *testing.T) {
+	root := "../.."
+	tmp := t.TempDir()
+	data, status, out := filepath.Join(tmp, "data"), filepath.Join(tmp, "status.json"), filepath.Join(tmp, "site")
+	common := []string{"--schema", root + "/schema", "--license", root + "/licenses/ODbL-1.0.txt"}
+	collect := append([]string{"collect", "--sources", root + "/sources/sources.yaml", "--manual", root + "/manual", "--replay", root + "/testdata", "--data", data, "--status-out", status, "--now", "2026-12-14T07:17:00Z"}, common...)
+
+	if err := run(context.Background(), collect); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := run(context.Background(), append(collect, "--source", "nope")); err == nil {
+		t.Fatal("unknown --source accepted")
+	}
+
+	if err := run(context.Background(), []string{"validate-data", "--schema", root + "/schema", "--data", data}); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := run(context.Background(), append([]string{"site", "--data", data, "--status", status, "--out", out, "--now", "2026-12-14T07:20:00Z"}, common...)); err != nil {
+		t.Fatal(err)
+	}
+
+	index := &model.Index{}
+
+	if ok, err := store.Load(out, "v1/index.json", index); !ok || err != nil || len(index.GetFiles()) != 1 {
+		t.Fatalf("index: %v %v %v", ok, err, index)
+	}
+
+	_ = store.WriteBytes(data, "v1/cloud/linode.json", []byte(`{"provider": "linode"}`+"\n"))
+
+	if err := run(context.Background(), []string{"validate-data", "--schema", root + "/schema", "--data", data}); err == nil {
+		t.Fatal("validate-data accepted an empty provider file")
+	}
+}

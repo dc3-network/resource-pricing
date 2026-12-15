@@ -86,7 +86,7 @@ func collect(ctx context.Context, args []string) error {
 	manualDir := fs.String("manual", "manual", "hand-curated source files")
 	license := fs.String("license", "licenses/ODbL-1.0.txt", "data licence text")
 	statusOut := fs.String("status-out", "", "where to write the new status.json")
-	previous := fs.String("previous-status", "", "previous status.json: a URL or a file; missing means none")
+	previous := fs.String("previous-status", "", "previous status.json: a URL or a file; a missing or unreadable URL means no history")
 	only := fs.String("source", "", "collect only this source id")
 	cadence := fs.String("cadence", string(collector.Daily), "collect sources of this cadence")
 	replay := fs.String("replay", "", "serve upstream responses from the fixtures under this directory (testdata) instead of the network")
@@ -157,7 +157,7 @@ func previousStatus(ctx context.Context, client *collector.HTTPClient, src strin
 		return status, nil
 	}
 
-	if !strings.HasPrefix(src, "https://") {
+	if !strings.Contains(src, "://") {
 		if _, err := store.Load(filepath.Dir(src), filepath.Base(src), status); err != nil {
 			return nil, ErrPrevious.WithVars(err.Error())
 		}
@@ -165,15 +165,31 @@ func previousStatus(ctx context.Context, client *collector.HTTPClient, src strin
 		return status, nil
 	}
 
-	resp, gErr := client.Get(ctx, src, nil)
+	// Only status history (last_success) depends on the published status, so an unreachable or unreadable one never stops collection.
+	b, fErr := fetch(ctx, client, src)
 
-	// Only status history (last_success) depends on this fetch, so an unreachable site never stops collection.
-	if gErr != nil {
-		if e, ok := gErr.(*collector.Error); !ok || e.Status != http.StatusNotFound {
-			log.Warn("previous status unavailable; starting without status history", "class", gErr.Error())
+	if fErr != nil {
+		if e, ok := fErr.(*collector.Error); !ok || e.Status != http.StatusNotFound {
+			log.Warn("previous status unavailable; starting without status history", "class", fErr.Error())
 		}
 
-		return status, nil
+		return &model.Status{}, nil
+	}
+
+	if err := store.Unmarshal(b, status); err != nil {
+		log.Warn("previous status unreadable; starting without status history", "error", err.Error())
+
+		return &model.Status{}, nil
+	}
+
+	return status, nil
+}
+
+func fetch(ctx context.Context, client *collector.HTTPClient, src string) ([]byte, error) {
+	resp, gErr := client.Get(ctx, src, nil)
+
+	if gErr != nil {
+		return nil, gErr
 	}
 
 	defer resp.Body.Close()
@@ -181,14 +197,10 @@ func previousStatus(ctx context.Context, client *collector.HTTPClient, src strin
 	b, rErr := io.ReadAll(resp.Body)
 
 	if rErr != nil {
-		return nil, ErrPrevious.WithVars(rErr.Error())
+		return nil, collector.Fail(collector.ClassNetwork)
 	}
 
-	if err := store.Unmarshal(b, status); err != nil {
-		return nil, ErrPrevious.WithVars(err.Error())
-	}
-
-	return status, nil
+	return b, nil
 }
 
 func validateData(_ context.Context, args []string) error {
@@ -262,6 +274,10 @@ func recordFixtures(ctx context.Context, args []string) error {
 	}
 
 	res, cErr := c.Collect(ctx)
+
+	if rec.Err != nil {
+		return rec.Err
+	}
 
 	if cErr != nil {
 		return cErr

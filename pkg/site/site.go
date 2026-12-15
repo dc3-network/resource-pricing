@@ -109,7 +109,7 @@ func Build(cfg Config) error {
 		return err
 	}
 
-	return checkBudget(cfg.OutDir)
+	return checkBudget(cfg.OutDir, MaxSiteBytes)
 }
 
 // copyData copies every data file under DataDir/v1, validating each one, and returns the index entries of the cloud and hardware files.
@@ -205,7 +205,7 @@ func copyFile(src string, dst string) error {
 	return store.WriteBytes(filepath.Dir(dst), filepath.Base(dst), b)
 }
 
-func checkBudget(dir string) error {
+func checkBudget(dir string, limit int64) error {
 	var total int64
 
 	wErr := filepath.WalkDir(dir, func(_ string, d fs.DirEntry, walkErr error) error {
@@ -228,8 +228,8 @@ func checkBudget(dir string) error {
 		return ErrBuild.WithVars(wErr.Error())
 	}
 
-	if total > MaxSiteBytes {
-		return ErrOverBudget.WithVars(total, MaxSiteBytes)
+	if total > limit {
+		return ErrOverBudget.WithVars(total, limit)
 	}
 
 	return nil
