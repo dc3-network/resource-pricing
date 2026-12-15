@@ -71,7 +71,7 @@ enum PriceUnit {
   PRICE_UNIT_GIB = 5;
 }
 
-// One published cloud provider file: /v1/cloud/<provider>.json.
+// One published cloud file: the offers of one provider in one region, /v1/cloud/<provider>/<region>.json.
 message CloudOfferFile {
   // Provider identifier, shared with the DC3 Latency Atlas (e.g. "linode").
   string provider = 1;
@@ -85,7 +85,7 @@ message CloudOffer {
   string id = 1;
   // Provider identifier, shared with the DC3 Latency Atlas.
   string provider = 2;
-  // The provider's own region code, or "global".
+  // The provider's own region code. Never "global": a globally priced offer is published once per region the provider sells in.
   string region = 3;
   // Instance type or plan, spelled as the provider spells it.
   string sku = 4;

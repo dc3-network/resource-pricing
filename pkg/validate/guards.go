@@ -39,7 +39,7 @@ const (
 const (
 	// maxDropPercent is the largest accepted record-count drop against the previous file.
 	maxDropPercent = 30
-	// MaxFileBytes is the size budget of one data file. A cloud provider file over it is published as one file per region.
+	// MaxFileBytes is the size budget of one data file.
 	MaxFileBytes = 20 << 20
 )
 
@@ -101,6 +101,8 @@ func cloudOffer(o *model.CloudOffer) string {
 		return "id does not match <provider>:<region>:<sku>:<model>[:<qualifier>]"
 	case m[1] != o.GetProvider() || m[2] != o.GetRegion() || m[3] != o.GetSku():
 		return "id segments differ from provider, region or sku"
+	case o.GetRegion() == "global":
+		return "region is global; publish one record per region the provider sells in"
 	case o.GetSource() == "":
 		return "source is empty"
 	case o.GetKind() == model.OfferKind_OFFER_KIND_UNSPECIFIED:

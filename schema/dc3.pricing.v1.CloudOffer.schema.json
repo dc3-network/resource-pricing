@@ -106,7 +106,7 @@
     },
     "region": {
       "default": "",
-      "description": "The provider's own region code, or \"global\".",
+      "description": "The provider's own region code. Never \"global\": a globally priced offer is published once per region the provider sells in.",
       "type": "string"
     },
     "resources": {

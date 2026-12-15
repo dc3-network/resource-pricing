@@ -87,24 +87,24 @@ func TestLoadAndWrite(t *testing.T) {
 	root := t.TempDir()
 	f := &model.CloudOfferFile{}
 
-	if ok, err := Load(root, CloudPath("acme"), f); ok || err != nil {
+	if ok, err := Load(root, CloudPath("acme", "r1"), f); ok || err != nil {
 		t.Fatalf("missing file: %v %v", ok, err)
 	}
 
-	b, wErr := Write(root, CloudPath("acme"), &model.CloudOfferFile{Provider: "acme"})
+	b, wErr := Write(root, CloudPath("acme", "r1"), &model.CloudOfferFile{Provider: "acme"})
 
 	if wErr != nil || string(b) != "{\n  \"provider\": \"acme\"\n}\n" {
 		t.Fatalf("write: %q %v", b, wErr)
 	}
 
-	p := filepath.Join(root, "v1", "cloud", "acme.json")
+	p := filepath.Join(root, "v1", "cloud", "acme", "r1.json")
 	old := time.Now().Add(-time.Hour)
 
 	if err := os.Chtimes(p, old, old); err != nil {
 		t.Fatal(err)
 	}
 
-	if err := WriteBytes(root, CloudPath("acme"), b); err != nil {
+	if err := WriteBytes(root, CloudPath("acme", "r1"), b); err != nil {
 		t.Fatal(err)
 	}
 
@@ -116,7 +116,7 @@ func TestLoadAndWrite(t *testing.T) {
 		t.Fatalf("mode %v", info.Mode().Perm())
 	}
 
-	if ok, err := Load(root, CloudPath("acme"), f); !ok || err != nil || f.GetProvider() != "acme" {
+	if ok, err := Load(root, CloudPath("acme", "r1"), f); !ok || err != nil || f.GetProvider() != "acme" {
 		t.Fatalf("load: %v %v %v", ok, err, f)
 	}
 

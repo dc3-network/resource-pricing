@@ -219,7 +219,7 @@ func TestCanonicalIgnoresProtojsonWhitespace(t *testing.T) {
 	h := newHarness(t)
 	h.run(filepath.Join(root, "testdata", linode.ID), day1, nil)
 
-	b, rErr := os.ReadFile(filepath.Join(h.data, store.CloudPath("linode")))
+	b, rErr := os.ReadFile(filepath.Join(h.data, store.CloudPath("linode", "us-east")))
 
 	if rErr != nil {
 		t.Fatal(rErr)
@@ -306,7 +306,7 @@ func TestCountDropGuard(t *testing.T) {
 		t.Fatalf("want FAILED by the count-drop guard, got %v", st)
 	}
 
-	if after := h.snapshot(); after[filepath.FromSlash("/"+store.CloudPath("linode"))] != before[filepath.FromSlash("/"+store.CloudPath("linode"))] {
+	if after := h.snapshot(); after[filepath.FromSlash("/"+store.CloudPath("linode", "us-east"))] != before[filepath.FromSlash("/"+store.CloudPath("linode", "us-east"))] {
 		t.Fatal("rejected file overwrote the previous one")
 	}
 }

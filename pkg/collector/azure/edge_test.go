@@ -21,6 +21,7 @@ package azure
 import (
 	"context"
 	"encoding/json"
+	"maps"
 	"net/http"
 	"net/url"
 	"os"
@@ -170,6 +171,31 @@ func TestCollectPagesAndDeduplicates(t *testing.T) {
 		if o.GetSku() == "Standard_D2_v5" && o.GetPrice().GetAmount() != "0.2" {
 			t.Fatalf("kept the older price: %v", o)
 		}
+	}
+}
+
+// TestCollectResolvesGlobalRows drops a global row for a sku priced regionally and expands a global-only sku into every region.
+func TestCollectResolvesGlobalRows(t *testing.T) {
+	regional, westus := row("Standard_D2_v5", "0.1"), row("Standard_D4_v5", "0.2")
+	westus.ArmRegionName = "westus"
+	dup, only := row("Standard_D2_v5", "0.5"), row("Standard_DS15_v2", "1.023")
+	dup.ArmRegionName, only.ArmRegionName = "Global", "Global"
+	res, cErr := New(replay(t, page{Items: []item{regional, westus, dup, only}})).Collect(context.Background())
+
+	if cErr != nil {
+		t.Fatal(cErr)
+	}
+
+	got := map[string]string{}
+
+	for _, o := range res.Offers {
+		got[o.GetId()] = o.GetPrice().GetAmount()
+	}
+
+	want := map[string]string{"azure:eastus:Standard_D2_v5:on_demand": "0.1", "azure:westus:Standard_D4_v5:on_demand": "0.2", "azure:eastus:Standard_DS15_v2:on_demand": "1.023", "azure:westus:Standard_DS15_v2:on_demand": "1.023"}
+
+	if !maps.Equal(got, want) {
+		t.Fatalf("got %v", got)
 	}
 }
 

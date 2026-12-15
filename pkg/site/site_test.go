@@ -37,14 +37,13 @@ func TestBuild(t *testing.T) {
 	offer := &model.CloudOffer{Id: "acme:r1:box:on_demand", Provider: "acme", Region: "r1", Sku: "box", Kind: model.OfferKind_OFFER_KIND_INSTANCE, Class: model.ResourceClass_RESOURCE_CLASS_VM, Pricing: &model.CloudOffer_Price{Price: price}, Source: "acme"}
 	now := time.Date(2026, 12, 14, 7, 17, 0, 0, time.UTC)
 
-	if _, err := store.Write(data, store.CloudPath("acme"), &model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{offer}}); err != nil {
+	if _, err := store.Write(data, store.CloudPath("acme", "r1"), &model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{offer}}); err != nil {
 		t.Fatal(err)
 	}
 
-	// zeta is published by region.
 	zeta := &model.CloudOffer{Id: "zeta:r1:box:on_demand", Provider: "zeta", Region: "r1", Sku: "box", Kind: offer.GetKind(), Class: offer.GetClass(), Pricing: offer.GetPricing(), Source: "zeta"}
 
-	if _, err := store.Write(data, store.CloudRegionPath("zeta", "r1"), &model.CloudOfferFile{Provider: "zeta", Offers: []*model.CloudOffer{zeta}}); err != nil {
+	if _, err := store.Write(data, store.CloudPath("zeta", "r1"), &model.CloudOfferFile{Provider: "zeta", Offers: []*model.CloudOffer{zeta}}); err != nil {
 		t.Fatal(err)
 	}
 
@@ -74,7 +73,7 @@ func TestBuild(t *testing.T) {
 
 	f := index.GetFiles()
 
-	if len(f) != 2 || f[0].GetPath() != "cloud/acme.json" || f[0].GetRecords() != 1 || f[0].GetProvider() != "acme" || f[0].GetRegion() != "" || len(f[0].GetSha256()) != 64 || f[0].GetSchema() != "schema/dc3.pricing.v1.CloudOfferFile.schema.json" {
+	if len(f) != 2 || f[0].GetPath() != "cloud/acme/r1.json" || f[0].GetRecords() != 1 || f[0].GetProvider() != "acme" || f[0].GetRegion() != "r1" || len(f[0].GetSha256()) != 64 || f[0].GetSchema() != "schema/dc3.pricing.v1.CloudOfferFile.schema.json" {
 		t.Fatalf("index files: %v", f)
 	}
 
@@ -86,7 +85,7 @@ func TestBuild(t *testing.T) {
 		t.Fatalf("index header: %v", index)
 	}
 
-	for _, p := range []string{"LICENSE", "v1/status.json", "v1/cloud/acme.json", "v1/schema/dc3.pricing.v1.CloudOfferFile.schema.json", "v1/schema/google.protobuf.Timestamp.schema.json"} {
+	for _, p := range []string{"LICENSE", "v1/status.json", "v1/cloud/acme/r1.json", "v1/schema/dc3.pricing.v1.CloudOfferFile.schema.json", "v1/schema/google.protobuf.Timestamp.schema.json"} {
 		if _, err := os.Stat(filepath.Join(out, p)); err != nil {
 			t.Errorf("missing %s", p)
 		}
@@ -98,7 +97,7 @@ func TestBuild(t *testing.T) {
 		t.Fatal(rErr)
 	}
 
-	for _, want := range []string{`class="ok">OK<`, `class="failed">FAILED<`, `href="v1/cloud/acme.json"`, `href="v1/cloud/zeta/r1.json"`, "DC3 Network Inc.", `href="LICENSE"`} {
+	for _, want := range []string{`class="ok">OK<`, `class="failed">FAILED<`, `href="v1/cloud/acme/r1.json"`, `href="v1/cloud/zeta/r1.json"`, "DC3 Network Inc.", `href="LICENSE"`} {
 		if !strings.Contains(string(html), want) {
 			t.Errorf("index.html lacks %s", want)
 		}
@@ -108,7 +107,7 @@ func TestBuild(t *testing.T) {
 func TestBuildRejectsInvalidData(t *testing.T) {
 	data := t.TempDir()
 
-	if err := store.WriteBytes(data, "v1/cloud/acme.json", []byte(`{"provider": "acme", "offers": []}`+"\n")); err != nil {
+	if err := store.WriteBytes(data, "v1/cloud/acme/r1.json", []byte(`{"provider": "acme", "offers": []}`+"\n")); err != nil {
 		t.Fatal(err)
 	}
 

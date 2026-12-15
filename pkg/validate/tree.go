@@ -19,6 +19,8 @@
 package validate
 
 import (
+	"strings"
+
 	"github.com/dc3-network/resource-pricing/pkg/model"
 	"github.com/dc3-network/resource-pricing/pkg/store"
 )
@@ -45,6 +47,23 @@ func DataTree(root string, schemas *Schemas, report func(rel string, problem err
 	return invalid
 }
 
+// cloudLocation checks that a cloud file sits at cloud/<provider>/<region>.json and holds only that provider and region.
+func cloudLocation(rel string, f *model.CloudOfferFile) error {
+	parts := strings.Split(strings.TrimSuffix(rel, ".json"), "/")
+
+	if len(parts) != 3 || parts[1] != f.GetProvider() {
+		return guard(ClassRecord, rel+": a cloud file must be cloud/<provider>/<region>.json")
+	}
+
+	for _, o := range f.GetOffers() {
+		if o.GetRegion() != parts[2] {
+			return guard(ClassRecord, o.GetId()+": region differs from file "+rel)
+		}
+	}
+
+	return nil
+}
+
 // File validates one data file at rel (relative to /v1/).
 func File(schemas *Schemas, rel string, b []byte) error {
 	m, _ := store.MessageFor(rel)
@@ -67,6 +86,10 @@ func File(schemas *Schemas, rel string, b []byte) error {
 
 	switch f := m.(type) {
 	case *model.CloudOfferFile:
+		if err := cloudLocation(rel, f); err != nil {
+			return err
+		}
+
 		return CloudFile(f)
 	case *model.HardwarePriceFile:
 		return HardwareFile(f)

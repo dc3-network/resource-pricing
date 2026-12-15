@@ -325,7 +325,7 @@ func (PriceUnit) EnumDescriptor() ([]byte, []int) {
 	return file_dc3_pricing_v1_cloud_proto_rawDescGZIP(), []int{4}
 }
 
-// One published cloud provider file: /v1/cloud/<provider>.json.
+// One published cloud file: the offers of one provider in one region, /v1/cloud/<provider>/<region>.json.
 type CloudOfferFile struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Provider identifier, shared with the DC3 Latency Atlas (e.g. "linode").
@@ -387,7 +387,7 @@ type CloudOffer struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// Provider identifier, shared with the DC3 Latency Atlas.
 	Provider string `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
-	// The provider's own region code, or "global".
+	// The provider's own region code. Never "global": a globally priced offer is published once per region the provider sells in.
 	Region string `protobuf:"bytes,3,opt,name=region,proto3" json:"region,omitempty"`
 	// Instance type or plan, spelled as the provider spells it.
 	Sku   string        `protobuf:"bytes,4,opt,name=sku,proto3" json:"sku,omitempty"`

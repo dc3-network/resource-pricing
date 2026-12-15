@@ -22,8 +22,10 @@ package azure
 import (
 	"context"
 	"encoding/json"
+	"maps"
 	"net/url"
 	"regexp"
+	"slices"
 	"strings"
 	"time"
 
@@ -158,12 +160,18 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	}
 
 	offers := make([]*model.CloudOffer, 0, len(byID))
+	regions := map[string]bool{}
 
 	for _, cand := range byID {
 		offers = append(offers, cand.offer)
+
+		if r := cand.offer.GetRegion(); r != collector.Global {
+			regions[r] = true
+		}
 	}
 
-	return &collector.Result{Offers: offers}, nil
+	// The VM price list itself is Azure's region list: every region that sells a virtual machine appears in it.
+	return &collector.Result{Offers: collector.ExpandGlobal(offers, slices.Sorted(maps.Keys(regions)))}, nil
 }
 
 // filter is the OData filter for Linux on-demand virtual machine meters. Values are case sensitive.
@@ -201,7 +209,7 @@ func offer(it item) (*model.CloudOffer, error) {
 	}
 
 	sku := strings.TrimSpace(it.ArmSkuName)
-	// The API spells the no-region rows "Global"; region codes are otherwise lowercase.
+	// The API spells its few global rows "Global"; region codes are otherwise lowercase. ExpandGlobal resolves them.
 	region := strings.ToLower(strings.TrimSpace(it.ArmRegionName))
 
 	if it.Type != "Consumption" || it.UnitOfMeasure != hourly || sku == "" || region == "" {

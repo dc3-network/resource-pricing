@@ -31,25 +31,24 @@ Base URL: `https://dc3-network.github.io/resource-pricing/`
 |---|---|
 | `/v1/index.json` | Manifest: every data file with its record count, size, SHA-256 and schema |
 | `/v1/status.json` | Health of every source |
-| `/v1/cloud/<provider>.json` | One `CloudOfferFile` per provider |
-| `/v1/cloud/<provider>/<region>.json` | One `CloudOfferFile` per region, used instead when a provider's single file would exceed 20 MB |
+| `/v1/cloud/<provider>/<region>.json` | One `CloudOfferFile` per provider and region |
 | `/v1/hardware/<vendor>.json` | One `HardwarePriceFile` per vendor |
 | `/v1/changes/<yyyy>/<yyyy-mm-dd>.json` | Records added, removed or changed that UTC day |
 | `/v1/schema/` | JSON Schema for every file |
 | `/LICENSE` | Data licence (ODbL 1.0) |
 
 ```sh
-curl -s https://dc3-network.github.io/resource-pricing/v1/cloud/linode.json | jq '.offers[] | select(.region == "us-east") | {sku, amount: .price.amount}'
+curl -s https://dc3-network.github.io/resource-pricing/v1/cloud/linode/us-east.json | jq '.offers[] | {sku, amount: .price.amount}'
 ```
 
-Read the file list from `index.json` rather than building paths: a provider moves to per-region files once its single file would exceed 20 MB, and back when it shrinks. Each per-region entry carries `region`.
+Every cloud record has a concrete region: a provider that prices an offer once for all regions has that price published in each region it sells in, marked `"attrs": {"price_scope": "global"}`. List a provider's regions from the `index.json` entries with its `provider`; each carries `region`.
 
-| Provider | Layout | Records | Size |
+| Provider | Region files | Records | Size |
 |---|---|---|---|
-| `azure` | per region (84 files) | 84,051 | 40 MB |
-| `linode` | single file | 1,437 | 0.8 MB |
+| `azure` | 84 | 84,051 | 40 MB |
+| `linode` | 33 | 1,437 | 0.8 MB |
 
-Sizes measured 2026-12-15.
+Measured 2026-12-15.
 
 Pages serves every file with `Access-Control-Allow-Origin: *`, so browsers can fetch the data directly.
 
@@ -90,7 +89,7 @@ Azure's Retail Prices API publishes no vCPU or memory figures, so Azure records 
 ## Adding a collector
 
 1. Add the source to [`sources/sources.yaml`](sources/sources.yaml).
-2. Create `pkg/collector/<source>/`: implement `collector.Collector`, call `collector.Register` in `init`, and import the package from [`pkg/collector/all`](pkg/collector/all/all.go). Keep provider response structs private to the package; emit only `dc3.pricing.v1` messages, with amounts as decimal strings and ids that never depend on response order or fetch time.
+2. Create `pkg/collector/<source>/`: implement `collector.Collector`, call `collector.Register` in `init`, and import the package from [`pkg/collector/all`](pkg/collector/all/all.go). Keep provider response structs private to the package; emit only `dc3.pricing.v1` messages, with amounts as decimal strings and ids that never depend on response order or fetch time. A record in region `global` is rejected: for a provider that publishes global prices, fetch its region (or availability) list and pass both to `collector.ExpandGlobal`.
 3. Make every request through the shared `collector.HTTPClient`. Never put a URL, header or upstream body into an error. Up to four collectors run at once and share the client's per-host rate limits, so keep per-run state inside `Collect`.
 4. Record fixtures with `go tool mage fixtures:record <source>` (each file must stay under 1 MB) and add a fixture test in the package that builds its client with `collector.NewReplayClient`. Tests never touch the network. Recording and replay stop after `collector.FixturePages` pages of each listing, so a paginating collector must end its loop when `client.PageCapReached(page)` is true.
 5. Run `go tool mage all`.

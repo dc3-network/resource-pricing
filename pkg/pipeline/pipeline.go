@@ -36,7 +36,6 @@ import (
 	"github.com/dc3-network/resource-pricing/pkg/store"
 	"github.com/dc3-network/resource-pricing/pkg/validate"
 	"github.com/smoxy-io/goSDK/util/errors"
-	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
@@ -277,16 +276,9 @@ func (r *run) collectorFor(src collector.Source) collector.Collector {
 // write validates the new files, writes them, removes the files they replace and records the changes.
 // It returns the number of large price moves. Nothing is written unless every file passes.
 func (r *run) write(files []dataFile, records []*model.Record, prior published) (int, error) {
+	// The same checks validate:data runs over the whole tree.
 	for _, f := range files {
-		if err := validate.FileSize(f.rel, len(f.b)); err != nil {
-			return 0, err
-		}
-
-		if err := r.cfg.Schemas.Validate(validate.SchemaFile(f.msg), f.b); err != nil {
-			return 0, err
-		}
-
-		if err := guards(f.msg); err != nil {
+		if err := validate.File(r.cfg.Schemas, strings.TrimPrefix(f.rel, store.Version+"/"), f.b); err != nil {
 			return 0, err
 		}
 	}
@@ -392,15 +384,4 @@ func detail(err error) string {
 	}
 
 	return err.Error()
-}
-
-func guards(file proto.Message) error {
-	switch f := file.(type) {
-	case *model.CloudOfferFile:
-		return validate.CloudFile(f)
-	case *model.HardwarePriceFile:
-		return validate.HardwareFile(f)
-	}
-
-	return collector.Fail(collector.ClassInternal)
 }

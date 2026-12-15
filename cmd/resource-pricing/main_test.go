@@ -120,12 +120,24 @@ func TestCollectReplayEndToEnd(t *testing.T) {
 
 	index := &model.Index{}
 
-	// Every registered collector has fixtures, so each publishes one file.
-	if ok, err := store.Load(out, "v1/index.json", index); !ok || err != nil || len(index.GetFiles()) != len(collector.IDs()) {
-		t.Fatalf("index: %v %v %v", ok, err, index)
+	if ok, err := store.Load(out, "v1/index.json", index); !ok || err != nil {
+		t.Fatalf("index: %v %v", ok, err)
 	}
 
-	_ = store.WriteBytes(data, "v1/cloud/linode.json", []byte(`{"provider": "linode"}`+"\n"))
+	// Every registered collector has fixtures, so each publishes at least one region file.
+	providers := map[string]bool{}
+
+	for _, f := range index.GetFiles() {
+		providers[f.GetProvider()] = f.GetRegion() != "" && f.GetPath() == "cloud/"+f.GetProvider()+"/"+f.GetRegion()+".json"
+	}
+
+	for _, id := range collector.IDs() {
+		if !providers[id] {
+			t.Errorf("no region files for %s", id)
+		}
+	}
+
+	_ = store.WriteBytes(data, "v1/cloud/linode/us-east.json", []byte(`{"provider": "linode"}`+"\n"))
 
 	if err := run(context.Background(), []string{"validate-data", "--schema", root + "/schema", "--data", data}); err == nil {
 		t.Fatal("validate-data accepted an empty provider file")
