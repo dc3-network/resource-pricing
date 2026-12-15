@@ -1,0 +1,80 @@
+{
+  "$id": "dc3.pricing.v1.IndexFile.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One published data file.",
+  "properties": {
+    "bytes": {
+      "anyOf": [
+        {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "pattern": "^[0-9]+$",
+          "type": "string"
+        }
+      ],
+      "default": 0
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "pattern": "^FILE_KIND_UNSPECIFIED$",
+          "type": "string"
+        },
+        {
+          "enum": [
+            "FILE_KIND_CLOUD",
+            "FILE_KIND_HARDWARE"
+          ],
+          "type": "string"
+        },
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        }
+      ],
+      "default": 0,
+      "title": "File Kind"
+    },
+    "path": {
+      "default": "",
+      "description": "Path relative to /v1/.",
+      "type": "string"
+    },
+    "provider": {
+      "default": "",
+      "description": "Provider (cloud) or vendor (hardware).",
+      "type": "string"
+    },
+    "records": {
+      "anyOf": [
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        },
+        {
+          "pattern": "^-?[0-9]+$",
+          "type": "string"
+        }
+      ],
+      "default": 0
+    },
+    "schema": {
+      "default": "",
+      "description": "Path, relative to /v1/, of the JSON Schema the file validates against.",
+      "type": "string"
+    },
+    "sha256": {
+      "default": "",
+      "description": "Lowercase hex SHA-256 of the file.",
+      "type": "string"
+    }
+  },
+  "title": "Index File",
+  "type": "object"
+}

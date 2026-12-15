@@ -1,0 +1,21 @@
+{
+  "$id": "dc3.pricing.v1.HardwarePriceFile.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One published hardware vendor file: /v1/hardware/\u003cvendor\u003e.json.",
+  "properties": {
+    "prices": {
+      "description": "Prices sorted by id.",
+      "items": {
+        "$ref": "dc3.pricing.v1.HardwarePrice.schema.json"
+      },
+      "type": "array"
+    },
+    "vendor": {
+      "default": "",
+      "type": "string"
+    }
+  },
+  "title": "Hardware Price File",
+  "type": "object"
+}

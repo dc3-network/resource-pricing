@@ -1,0 +1,57 @@
+{
+  "$id": "dc3.pricing.v1.Change.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One record change.",
+  "patternProperties": {
+    "^(largePriceMove)$": {
+      "default": false,
+      "description": "Set when a price amount moved by more than 50%.",
+      "type": "boolean"
+    }
+  },
+  "properties": {
+    "change": {
+      "anyOf": [
+        {
+          "pattern": "^CHANGE_TYPE_UNSPECIFIED$",
+          "type": "string"
+        },
+        {
+          "enum": [
+            "CHANGE_TYPE_ADDED",
+            "CHANGE_TYPE_REMOVED",
+            "CHANGE_TYPE_CHANGED"
+          ],
+          "type": "string"
+        },
+        {
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "type": "integer"
+        }
+      ],
+      "default": 0,
+      "title": "Change Type"
+    },
+    "id": {
+      "default": "",
+      "type": "string"
+    },
+    "large_price_move": {
+      "default": false,
+      "description": "Set when a price amount moved by more than 50%.",
+      "type": "boolean"
+    },
+    "new": {
+      "$ref": "dc3.pricing.v1.Record.schema.json",
+      "description": "Unset for CHANGE_TYPE_REMOVED."
+    },
+    "old": {
+      "$ref": "dc3.pricing.v1.Record.schema.json",
+      "description": "Unset for CHANGE_TYPE_ADDED."
+    }
+  },
+  "title": "Change",
+  "type": "object"
+}

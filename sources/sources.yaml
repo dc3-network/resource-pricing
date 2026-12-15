@@ -1,0 +1,25 @@
+# Source registry. One entry per source; see README "Adding a collector".
+#
+# id            unique source id; also the collector registry id and status.json id
+# kind          cloud | hardware
+# provider      provider (cloud) or vendor (hardware) whose file the source writes
+# method        api | scrape | manual (manual reads manual/<id>.json)
+# cadence       daily | hourly
+# required_env  environment variables (secrets in the `collect` environment) the collector needs
+# docs_url      upstream API or page documentation
+# terms_url     upstream terms governing the data
+# redistribute  yes | unknown | no (informational; `no` is not built)
+# enabled       false disables the source
+# notes         optional; e.g. why a source was switched to manual
+sources:
+  - id: linode
+    kind: cloud
+    provider: linode
+    method: api
+    cadence: daily
+    required_env: []
+    docs_url: https://techdocs.akamai.com/linode-api/reference/get-linode-types
+    terms_url: https://www.linode.com/legal-tos/
+    redistribute: unknown
+    enabled: true
+    notes: Plans per region from GET /v4/regions/availability (unauthenticated); region_prices overrides applied.

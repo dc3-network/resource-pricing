@@ -1,0 +1,91 @@
+<p align="center">
+  <a href="https://dc3.network" target="_blank">
+    <img alt="DC3 Network" src="https://img1.wsimg.com/isteam/ip/78f97465-3662-471c-9e49-9488184d5f18/logo.png/:/rs=w:86,h:86,cg:true,m/cr=w:86,h:86/qt=q:95" />
+  </a>
+</p>
+
+---
+
+<div align="center">
+
+![GitHub Release](https://img.shields.io/github/v/release/dc3-network/resource-pricing?style=for-the-badge)
+![GitHub License](https://img.shields.io/github/license/dc3-network/resource-pricing?style=for-the-badge)
+
+![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/dc3-network/resource-pricing?style=for-the-badge)
+
+</div>
+
+# resource-pricing
+
+A public, versioned JSON dataset of **public list prices** for cloud compute (VMs, bare metal, GPU instances, container machines) and server hardware (CPUs, GPUs, servers). Prices are collected from each provider's public sources by scheduled GitHub Actions and served from GitHub Pages. There is no server and no database.
+
+- Cloud prices are on-demand, Linux, shared-tenancy list prices: never account-specific or negotiated prices.
+- Amounts are decimal strings in the source currency, excluding tax. There is no currency conversion.
+- `provider` and `region` use the same identifiers as the DC3 Latency Atlas, so the two datasets join on `provider:region`.
+
+## Data
+
+Base URL: `https://dc3-network.github.io/resource-pricing/`
+
+| Path | Content |
+|---|---|
+| `/v1/index.json` | Manifest: every data file with its record count, size, SHA-256 and schema |
+| `/v1/status.json` | Health of every source |
+| `/v1/cloud/<provider>.json` | One `CloudOfferFile` per provider |
+| `/v1/hardware/<vendor>.json` | One `HardwarePriceFile` per vendor |
+| `/v1/changes/<yyyy>/<yyyy-mm-dd>.json` | Records added, removed or changed that UTC day |
+| `/v1/schema/` | JSON Schema for every file |
+| `/LICENSE` | Data licence (ODbL 1.0) |
+
+```sh
+curl -s https://dc3-network.github.io/resource-pricing/v1/cloud/linode.json | jq '.offers[] | select(.region == "us-east") | {sku, amount: .price.amount}'
+```
+
+Pages serves every file with `Access-Control-Allow-Origin: *`, so browsers can fetch the data directly.
+
+Data files are byte-identical between runs when prices have not changed, so the history of the [`data` branch](https://github.com/dc3-network/resource-pricing/tree/data) is the price history.
+
+## JSON Schema
+
+Every published file is one top-level protobuf message of package `dc3.pricing.v1`, defined in [`proto/dc3/pricing/v1`](proto/dc3/pricing/v1). The Go types and the JSON Schema (draft 2020-12) are generated from those definitions and published at `/v1/schema/dc3.pricing.v1.<Message>.schema.json`; each entry of `index.json` names its schema in `schema`. Schemas reference each other by relative `$ref`, so load the whole `schema/` directory into any draft 2020-12 validator. The validator this repo runs after every deploy is independent of the Go code that writes the data and reads the published schema directly:
+
+```sh
+npm ci --prefix scripts/validate-schema
+node scripts/validate-schema/validate.mjs --url https://dc3-network.github.io/resource-pricing/
+```
+
+`/v1` only ever changes additively (`buf breaking` runs in CI). A breaking change ships as `dc3.pricing.v2` under `/v2`, alongside `/v1`.
+
+## Freshness
+
+`index.json` carries `generated_at`. **Treat the data as stale when `generated_at` is more than 48 hours old.** Per-source health, including the last successful collection, is in `status.json`: a source that fails keeps its previous file and is marked `FAILED`, then `STALE` after three days.
+
+## Sources
+
+The source registry is [`sources/sources.yaml`](sources/sources.yaml); current health is at [`/v1/status.json`](https://dc3-network.github.io/resource-pricing/v1/status.json) and on the [index page](https://dc3-network.github.io/resource-pricing/).
+
+| Source | Provider | Method | Endpoint |
+|---|---|---|---|
+| `linode` | Linode (Akamai Cloud) | API | `GET /v4/linode/types`, `GET /v4/regions/availability` |
+
+## Licences
+
+- Code: [AGPL-3.0-or-later](LICENSE).
+- Data: [Open Database License (ODbL) 1.0](licenses/ODbL-1.0.txt), also published at the site root and the root of the `data` branch.
+- Attribution: **"DC3 Network Inc."**
+
+## Adding a collector
+
+1. Add the source to [`sources/sources.yaml`](sources/sources.yaml).
+2. Create `pkg/collector/<source>/`: implement `collector.Collector`, call `collector.Register` in `init`, and import the package from [`pkg/collector/all`](pkg/collector/all/all.go). Keep provider response structs private to the package; emit only `dc3.pricing.v1` messages, with amounts as decimal strings and ids that never depend on response order or fetch time.
+3. Make every request through the shared `collector.HTTPClient`. Never put a URL, header or upstream body into an error.
+4. Record fixtures with `go tool mage fixtures:record <source>` (each file must stay under 1 MB) and add a fixture test in the package. Tests never touch the network.
+5. Run `go tool mage all`.
+
+If the collector needs a secret, list it under `required_env`; without it the source is skipped (`SKIPPED_NO_CREDENTIALS`) and the run still succeeds. Maintainers add the secret to the `collect` environment.
+
+To change the data contract, edit `proto/`, run `go tool mage proto:generate` and commit the regenerated `pkg/model` and `schema/`. Never edit either by hand.
+
+## Contributing
+
+Contributions need a signed Contributor License Agreement before a pull request can merge. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CLA.md](CLA.md).

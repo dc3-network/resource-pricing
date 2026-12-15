@@ -1,0 +1,293 @@
+// resource-pricing: a public dataset of cloud and hardware list prices.
+// Copyright (C) 2026 DC3 Network Inc.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+// Command resource-pricing collects public list prices into the data tree and builds the published site.
+package main
+
+import (
+	"context"
+	"flag"
+	"io"
+	"log/slog"
+	"net/http"
+	"os"
+	"os/signal"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"github.com/dc3-network/resource-pricing/pkg/collector"
+	_ "github.com/dc3-network/resource-pricing/pkg/collector/all"
+	"github.com/dc3-network/resource-pricing/pkg/heartbeat"
+	"github.com/dc3-network/resource-pricing/pkg/model"
+	"github.com/dc3-network/resource-pricing/pkg/pipeline"
+	"github.com/dc3-network/resource-pricing/pkg/site"
+	"github.com/dc3-network/resource-pricing/pkg/store"
+	"github.com/dc3-network/resource-pricing/pkg/validate"
+	"github.com/smoxy-io/goSDK/util/errors"
+)
+
+const usage = "usage: resource-pricing <collect|validate-data|site|record-fixtures|heartbeat> [flags]"
+
+var (
+	ErrUsage        = errors.New(usage)
+	ErrPrevious     = errors.New("previous status: %s")
+	ErrInvalidData  = errors.New("%d invalid data files")
+	ErrNoStatusFile = errors.New("--status-out is required")
+
+	log = slog.New(slog.NewTextHandler(os.Stderr, nil))
+)
+
+func main() {
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer stop()
+
+	if err := run(ctx, os.Args[1:]); err != nil {
+		log.Error(err.Error())
+		os.Exit(1)
+	}
+}
+
+func run(ctx context.Context, args []string) error {
+	if len(args) == 0 {
+		return ErrUsage
+	}
+
+	cmds := map[string]func(context.Context, []string) error{"collect": collect, "validate-data": validateData, "site": buildSite, "record-fixtures": recordFixtures, "heartbeat": checkHeartbeat}
+	cmd, ok := cmds[args[0]]
+
+	if !ok {
+		return ErrUsage
+	}
+
+	return cmd(ctx, args[1:])
+}
+
+func collect(ctx context.Context, args []string) error {
+	fs := flag.NewFlagSet("collect", flag.ContinueOnError)
+	dataDir := fs.String("data", "build/data", "data tree directory")
+	schemaDir := fs.String("schema", "schema", "generated JSON Schema directory")
+	sourcesFile := fs.String("sources", "sources/sources.yaml", "source registry")
+	manualDir := fs.String("manual", "manual", "hand-curated source files")
+	license := fs.String("license", "licenses/ODbL-1.0.txt", "data licence text")
+	statusOut := fs.String("status-out", "", "where to write the new status.json")
+	previous := fs.String("previous-status", "", "previous status.json: a URL or a file; missing means none")
+	only := fs.String("source", "", "collect only this source id")
+	cadence := fs.String("cadence", string(collector.Daily), "collect sources of this cadence")
+	replay := fs.String("replay", "", "serve upstream responses from the fixtures under this directory (testdata) instead of the network")
+	now := fs.String("now", "", "run time (RFC 3339); defaults to the current time")
+
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+
+	if *statusOut == "" {
+		return ErrNoStatusFile
+	}
+
+	runAt, tErr := parseNow(*now)
+
+	if tErr != nil {
+		return tErr
+	}
+
+	schemas, sErr := validate.LoadSchemas(*schemaDir)
+
+	if sErr != nil {
+		return sErr
+	}
+
+	sources, lErr := collector.LoadSources(*sourcesFile)
+
+	if lErr != nil {
+		return lErr
+	}
+
+	var opts []collector.Option
+
+	if *replay != "" {
+		dirs, gErr := filepath.Glob(filepath.Join(*replay, "*"))
+
+		if gErr != nil {
+			return gErr
+		}
+
+		opts = append(opts, collector.WithTransport(&collector.ReplayTransport{Dirs: dirs}), collector.WithBackoff(time.Millisecond), collector.WithRateLimit(1000))
+	}
+
+	client := collector.NewHTTPClient(opts...)
+	prev, pErr := previousStatus(ctx, client, *previous)
+
+	if pErr != nil {
+		return pErr
+	}
+
+	cfg := pipeline.Config{DataDir: *dataDir, ManualDir: *manualDir, LicenseFile: *license, Schemas: schemas, Sources: sources, Collectors: collector.Build(client), Previous: prev, Now: runAt, Only: *only, Cadence: collector.Cadence(*cadence), IgnoreCredentials: *replay != "", Log: log}
+	status, rErr := pipeline.Run(ctx, cfg)
+
+	if rErr != nil {
+		return rErr
+	}
+
+	_, wErr := store.Write(filepath.Dir(*statusOut), filepath.Base(*statusOut), status)
+
+	return wErr
+}
+
+// previousStatus loads the last published status; a missing file or a 404 means there is none.
+func previousStatus(ctx context.Context, client *collector.HTTPClient, src string) (*model.Status, error) {
+	status := &model.Status{}
+
+	if src == "" {
+		return status, nil
+	}
+
+	if !strings.HasPrefix(src, "https://") {
+		if _, err := store.Load(filepath.Dir(src), filepath.Base(src), status); err != nil {
+			return nil, ErrPrevious.WithVars(err.Error())
+		}
+
+		return status, nil
+	}
+
+	resp, gErr := client.Get(ctx, src, nil)
+
+	if gErr != nil {
+		if e, ok := gErr.(*collector.Error); ok && e.Status == http.StatusNotFound {
+			return status, nil
+		}
+
+		return nil, ErrPrevious.WithVars(gErr.Error())
+	}
+
+	defer resp.Body.Close()
+
+	b, rErr := io.ReadAll(resp.Body)
+
+	if rErr != nil {
+		return nil, ErrPrevious.WithVars(rErr.Error())
+	}
+
+	if err := store.Unmarshal(b, status); err != nil {
+		return nil, ErrPrevious.WithVars(err.Error())
+	}
+
+	return status, nil
+}
+
+func validateData(_ context.Context, args []string) error {
+	fs := flag.NewFlagSet("validate-data", flag.ContinueOnError)
+	dataDir := fs.String("data", "build/data", "data tree directory")
+	schemaDir := fs.String("schema", "schema", "generated JSON Schema directory")
+
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+
+	schemas, sErr := validate.LoadSchemas(*schemaDir)
+
+	if sErr != nil {
+		return sErr
+	}
+
+	invalid := validate.DataTree(*dataDir, schemas, func(rel string, problem error) {
+		log.Error("invalid data file", "path", rel, "error", problem.Error())
+	})
+
+	if invalid > 0 {
+		return ErrInvalidData.WithVars(invalid)
+	}
+
+	return nil
+}
+
+func buildSite(_ context.Context, args []string) error {
+	fs := flag.NewFlagSet("site", flag.ContinueOnError)
+	dataDir := fs.String("data", "build/data", "data tree directory")
+	schemaDir := fs.String("schema", "schema", "generated JSON Schema directory")
+	statusFile := fs.String("status", "build/status.json", "status.json of this run")
+	license := fs.String("license", "licenses/ODbL-1.0.txt", "data licence text")
+	out := fs.String("out", "build/site", "site output directory")
+	now := fs.String("now", "", "build time (RFC 3339); defaults to the current time")
+
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+
+	runAt, tErr := parseNow(*now)
+
+	if tErr != nil {
+		return tErr
+	}
+
+	schemas, sErr := validate.LoadSchemas(*schemaDir)
+
+	if sErr != nil {
+		return sErr
+	}
+
+	return site.Build(site.Config{DataDir: *dataDir, SchemaDir: *schemaDir, StatusFile: *statusFile, LicenseFile: *license, OutDir: *out, Schemas: schemas, Now: runAt})
+}
+
+func recordFixtures(ctx context.Context, args []string) error {
+	fs := flag.NewFlagSet("record-fixtures", flag.ContinueOnError)
+	source := fs.String("source", "", "source id to record")
+	dir := fs.String("testdata", "testdata", "fixture root; files go to <testdata>/<source>/")
+
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+
+	rec := &collector.RecordTransport{Dir: filepath.Join(*dir, *source), Base: http.DefaultTransport}
+	c, ok := collector.Build(collector.NewHTTPClient(collector.WithTransport(rec)))[*source]
+
+	if !ok {
+		return pipeline.ErrUnknownSource.WithVars(*source, strings.Join(collector.IDs(), ", "))
+	}
+
+	res, cErr := c.Collect(ctx)
+
+	if cErr != nil {
+		return cErr
+	}
+
+	log.Info("recorded fixtures", "source", *source, "offers", len(res.Offers), "prices", len(res.Prices))
+
+	return nil
+}
+
+func checkHeartbeat(ctx context.Context, args []string) error {
+	fs := flag.NewFlagSet("heartbeat", flag.ContinueOnError)
+	statusURL := fs.String("status-url", "https://dc3-network.github.io/resource-pricing/v1/status.json", "published status.json")
+	repo := fs.String("repo", os.Getenv("GITHUB_REPOSITORY"), "owner/name")
+	workflows := fs.String("workflows", ".github/workflows/collect-daily.yml,.github/workflows/collect-hourly.yml", "comma-separated collect workflow paths")
+
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+
+	return heartbeat.Check(ctx, heartbeat.Config{StatusURL: *statusURL, Repo: *repo, Token: os.Getenv("GITHUB_TOKEN"), Workflows: strings.Split(*workflows, ","), Log: log})
+}
+
+func parseNow(s string) (time.Time, error) {
+	if s == "" {
+		return time.Now().UTC(), nil
+	}
+
+	return time.Parse(time.RFC3339, s)
+}

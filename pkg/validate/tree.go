@@ -1,0 +1,72 @@
+// resource-pricing: a public dataset of cloud and hardware list prices.
+// Copyright (C) 2026 DC3 Network Inc.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+package validate
+
+import (
+	"github.com/dc3-network/resource-pricing/pkg/model"
+	"github.com/dc3-network/resource-pricing/pkg/store"
+)
+
+// DataTree validates every data file under root against its schema and, for cloud and hardware files, the structural guards.
+// It calls report for each invalid file and returns how many there were.
+func DataTree(root string, schemas *Schemas, report func(rel string, problem error)) int {
+	invalid := 0
+
+	wErr := store.WalkData(root, func(rel string, b []byte) error {
+		if problem := File(schemas, rel, b); problem != nil {
+			invalid++
+			report(rel, problem)
+		}
+
+		return nil
+	})
+
+	if wErr != nil {
+		invalid++
+		report(root, wErr)
+	}
+
+	return invalid
+}
+
+// File validates one data file at rel (relative to /v1/).
+func File(schemas *Schemas, rel string, b []byte) error {
+	m, _ := store.MessageFor(rel)
+
+	if m == nil {
+		return guard(ClassSchema, "unexpected data file "+rel)
+	}
+
+	if err := schemas.Validate(SchemaFile(m), b); err != nil {
+		return err
+	}
+
+	if err := store.Unmarshal(b, m); err != nil {
+		return guard(ClassSchema, err.Error())
+	}
+
+	switch f := m.(type) {
+	case *model.CloudOfferFile:
+		return CloudFile(f)
+	case *model.HardwarePriceFile:
+		return HardwareFile(f)
+	}
+
+	return nil
+}

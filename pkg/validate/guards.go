@@ -1,0 +1,198 @@
+// resource-pricing: a public dataset of cloud and hardware list prices.
+// Copyright (C) 2026 DC3 Network Inc.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+package validate
+
+import (
+	"regexp"
+	"strings"
+
+	"github.com/dc3-network/resource-pricing/pkg/decimal"
+	"github.com/dc3-network/resource-pricing/pkg/model"
+)
+
+// Guard error classes. They are published in status.json, so they carry no upstream data.
+const (
+	ClassSchema    = "schema_invalid"
+	ClassNoRecords = "no_records"
+	ClassRecord    = "invalid_record"
+	ClassCountDrop = "record_count_drop"
+)
+
+// maxDropPercent is the largest accepted record-count drop against the previous file.
+const maxDropPercent = 30
+
+var (
+	idPattern       = regexp.MustCompile(`^([a-z0-9-]+):([a-z0-9-]+):([^:\s]+):(on_demand|spot|reserved|market)(:[a-z0-9_.-]+)?$`)
+	currencyPattern = regexp.MustCompile(`^[A-Z]{3}$`)
+)
+
+// GuardError is a rejected data file. Class is safe to publish; Detail is for logs only.
+type GuardError struct {
+	Class  string
+	Detail string
+}
+
+func (e *GuardError) Error() string {
+	return e.Class + ": " + e.Detail
+}
+
+func guard(class string, detail string) *GuardError {
+	return &GuardError{Class: class, Detail: detail}
+}
+
+// CloudFile checks the structural rules of a cloud file that the JSON Schema cannot express.
+func CloudFile(f *model.CloudOfferFile) error {
+	if len(f.GetOffers()) == 0 {
+		return guard(ClassNoRecords, f.GetProvider())
+	}
+
+	seen := make(map[string]bool, len(f.GetOffers()))
+
+	for i, o := range f.GetOffers() {
+		if seen[o.GetId()] {
+			return guard(ClassRecord, "duplicate id "+o.GetId())
+		}
+
+		seen[o.GetId()] = true
+
+		if i > 0 && f.GetOffers()[i-1].GetId() > o.GetId() {
+			return guard(ClassRecord, "offers not sorted by id at "+o.GetId())
+		}
+
+		if o.GetProvider() != f.GetProvider() {
+			return guard(ClassRecord, o.GetId()+": provider differs from file provider")
+		}
+
+		if detail := cloudOffer(o); detail != "" {
+			return guard(ClassRecord, o.GetId()+": "+detail)
+		}
+	}
+
+	return nil
+}
+
+func cloudOffer(o *model.CloudOffer) string {
+	m := idPattern.FindStringSubmatch(o.GetId())
+
+	switch {
+	case m == nil:
+		return "id does not match <provider>:<region>:<sku>:<model>[:<qualifier>]"
+	case m[1] != o.GetProvider() || m[2] != o.GetRegion() || m[3] != o.GetSku():
+		return "id segments differ from provider, region or sku"
+	case o.GetSource() == "":
+		return "source is empty"
+	case o.GetKind() == model.OfferKind_OFFER_KIND_UNSPECIFIED:
+		return "kind is unspecified"
+	case o.GetClass() == model.ResourceClass_RESOURCE_CLASS_UNSPECIFIED:
+		return "class is unspecified"
+	case (o.GetKind() == model.OfferKind_OFFER_KIND_COMPONENT) != (o.GetComponent() != model.Component_COMPONENT_UNSPECIFIED):
+		return "component must be set exactly when kind is OFFER_KIND_COMPONENT"
+	}
+
+	if p := o.GetPrice(); p != nil {
+		return price(p, m[4])
+	}
+
+	if a := o.GetMarket(); a != nil {
+		return market(a, m[4])
+	}
+
+	return "neither price nor market is set"
+}
+
+func price(p *model.Price, idModel string) string {
+	switch {
+	case p.GetModel() == model.PricingModel_PRICING_MODEL_UNSPECIFIED:
+		return "price.model is unspecified"
+	case idModel != strings.ToLower(strings.TrimPrefix(p.GetModel().String(), "PRICING_MODEL_")):
+		return "id model segment differs from price.model"
+	case p.GetUnit() == model.PriceUnit_PRICE_UNIT_UNSPECIFIED:
+		return "price.unit is unspecified"
+	case !currencyPattern.MatchString(p.GetCurrency()):
+		return "price.currency is not an ISO 4217 code"
+	case !decimal.Positive(p.GetAmount()):
+		return "price.amount is not a positive decimal"
+	case p.GetMonthlyCap() != "" && !decimal.Positive(p.GetMonthlyCap()):
+		return "price.monthly_cap is not a positive decimal"
+	}
+
+	return ""
+}
+
+func market(a *model.MarketAggregate, idModel string) string {
+	switch {
+	case idModel != "market":
+		return "id model segment of a market aggregate must be market"
+	case a.GetUnit() == model.PriceUnit_PRICE_UNIT_UNSPECIFIED:
+		return "market.unit is unspecified"
+	case !currencyPattern.MatchString(a.GetCurrency()):
+		return "market.currency is not an ISO 4217 code"
+	case !decimal.Positive(a.GetMin()) || !decimal.Positive(a.GetP25()) || !decimal.Positive(a.GetMedian()):
+		return "market amounts are not positive decimals"
+	case a.GetOffers() <= 0:
+		return "market.offers is not positive"
+	}
+
+	return ""
+}
+
+// HardwareFile checks the structural rules of a hardware file that the JSON Schema cannot express.
+func HardwareFile(f *model.HardwarePriceFile) error {
+	if len(f.GetPrices()) == 0 {
+		return guard(ClassNoRecords, f.GetVendor())
+	}
+
+	seen := make(map[string]bool, len(f.GetPrices()))
+
+	for i, p := range f.GetPrices() {
+		lp := p.GetPrice()
+
+		switch {
+		case seen[p.GetId()]:
+			return guard(ClassRecord, "duplicate id "+p.GetId())
+		case i > 0 && f.GetPrices()[i-1].GetId() > p.GetId():
+			return guard(ClassRecord, "prices not sorted by id at "+p.GetId())
+		case p.GetVendor() != f.GetVendor() || !strings.HasPrefix(p.GetId(), f.GetVendor()+":"):
+			return guard(ClassRecord, p.GetId()+": vendor differs from file vendor")
+		case p.GetCategory() == model.HardwareCategory_HARDWARE_CATEGORY_UNSPECIFIED:
+			return guard(ClassRecord, p.GetId()+": category is unspecified")
+		case lp.GetType() == model.ListPriceType_LIST_PRICE_TYPE_UNSPECIFIED:
+			return guard(ClassRecord, p.GetId()+": price.type is unspecified")
+		case !currencyPattern.MatchString(lp.GetCurrency()):
+			return guard(ClassRecord, p.GetId()+": price.currency is not an ISO 4217 code")
+		case !decimal.Positive(lp.GetAmount()):
+			return guard(ClassRecord, p.GetId()+": price.amount is not a positive decimal")
+		case lp.GetAmountMax() != "" && !decimal.Positive(lp.GetAmountMax()):
+			return guard(ClassRecord, p.GetId()+": price.amount_max is not a positive decimal")
+		}
+
+		seen[p.GetId()] = true
+	}
+
+	return nil
+}
+
+// CountDrop rejects a new file whose record count fell by more than 30% against the previous file.
+func CountDrop(prev int, next int) error {
+	if prev > 0 && next*100 < prev*(100-maxDropPercent) {
+		return guard(ClassCountDrop, "records fell by more than 30%")
+	}
+
+	return nil
+}
