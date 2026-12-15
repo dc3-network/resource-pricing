@@ -2,7 +2,7 @@
   "$id": "dc3.pricing.v1.CloudOfferFile.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "One published cloud provider file: /v1/cloud/\u003cprovider\u003e.json.",
+  "description": "One published cloud file: the offers of one provider in one region, /v1/cloud/\u003cprovider\u003e/\u003cregion\u003e.json.",
   "properties": {
     "offers": {
       "description": "Offers sorted by id.",

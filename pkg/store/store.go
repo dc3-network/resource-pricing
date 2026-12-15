@@ -105,18 +105,13 @@ func Canonicalize(b []byte) ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
-// CloudPath is the data-tree path of a provider file.
-func CloudPath(provider string) string {
-	return path.Join(Version, "cloud", provider+".json")
-}
-
-// CloudRegionPath is the data-tree path of one region file of a provider published by region.
-func CloudRegionPath(provider string, region string) string {
+// CloudPath is the data-tree path of the file holding a provider's offers in one region.
+func CloudPath(provider string, region string) string {
 	return path.Join(Version, "cloud", provider, region+".json")
 }
 
-// CloudRegionPaths lists the region files of provider under root, sorted.
-func CloudRegionPaths(root string, provider string) ([]string, error) {
+// CloudPaths lists the region files of provider under root, sorted.
+func CloudPaths(root string, provider string) ([]string, error) {
 	dir := path.Join(Version, "cloud", provider)
 	entries, rErr := os.ReadDir(filepath.Join(root, filepath.FromSlash(dir)))
 

@@ -300,7 +300,7 @@ type IndexFile struct {
 	Sha256 string `protobuf:"bytes,6,opt,name=sha256,proto3" json:"sha256,omitempty"`
 	// Path, relative to /v1/, of the JSON Schema the file validates against.
 	Schema string `protobuf:"bytes,7,opt,name=schema,proto3" json:"schema,omitempty"`
-	// Region of a file in a provider published by region (cloud/<provider>/<region>.json); unset otherwise.
+	// Region of a cloud file (cloud/<provider>/<region>.json); unset for hardware files.
 	Region        string `protobuf:"bytes,8,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

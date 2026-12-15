@@ -21,8 +21,6 @@ package pipeline
 import (
 	"context"
 	"maps"
-	"os"
-	"path/filepath"
 	"slices"
 	"sync"
 	"testing"
@@ -31,7 +29,6 @@ import (
 	"github.com/dc3-network/resource-pricing/pkg/collector"
 	"github.com/dc3-network/resource-pricing/pkg/model"
 	"github.com/dc3-network/resource-pricing/pkg/store"
-	"github.com/dc3-network/resource-pricing/pkg/validate"
 )
 
 // fixed is a cloud collector that returns a copy of its offers, after waiting for start when start is set.
@@ -87,9 +84,9 @@ func tree(t *testing.T, dir string) map[string]string {
 	return out
 }
 
-// TestRegionSplit publishes a provider over the size budget as one file per region, switches layouts both ways without a
-// spurious change, removes the files a run no longer produces, and rejects an unsafe region before writing anything.
-func TestRegionSplit(t *testing.T) {
+// TestRegionFiles publishes one file per region, is byte-stable, removes the file of a region a run no longer produces, and
+// rejects a global or unsafe region before writing anything.
+func TestRegionFiles(t *testing.T) {
 	c := &fixed{id: "acme"}
 
 	for _, region := range []string{"eu-west", "us-east", "ap-south", "sa-east"} {
@@ -100,11 +97,8 @@ func TestRegionSplit(t *testing.T) {
 
 	cfg := baseConfig(t, []collector.Source{src("acme", "cloud", collector.MethodAPI, collector.Daily)})
 	cfg.Collectors = map[string]collector.Collector{"acme": c}
-	collect := func(limit int, wantState model.SourceState) map[string]string {
+	collect := func(wantState model.SourceState) map[string]string {
 		t.Helper()
-
-		splitAbove = limit
-		defer func() { splitAbove = validate.MaxFileBytes }()
 
 		status, rErr := Run(context.Background(), cfg)
 
@@ -119,26 +113,20 @@ func TestRegionSplit(t *testing.T) {
 		return tree(t, cfg.DataDir)
 	}
 
-	single := collect(validate.MaxFileBytes, model.SourceState_SOURCE_STATE_OK)
-
-	if _, ok := single["cloud/acme.json"]; !ok || len(single) != 1 {
-		t.Fatalf("single layout: %v", slices.Collect(maps.Keys(single)))
-	}
-
-	split := collect(100, model.SourceState_SOURCE_STATE_OK)
+	first := collect(model.SourceState_SOURCE_STATE_OK)
 	want := []string{"cloud/acme/ap-south.json", "cloud/acme/eu-west.json", "cloud/acme/sa-east.json", "cloud/acme/us-east.json"}
 
-	if got := slices.Sorted(maps.Keys(split)); !slices.Equal(got, want) {
-		t.Fatalf("split layout: %v", got)
+	if got := slices.Sorted(maps.Keys(first)); !slices.Equal(got, want) {
+		t.Fatalf("files: %v", got)
 	}
 
-	if !maps.Equal(collect(100, model.SourceState_SOURCE_STATE_OK), split) {
-		t.Fatal("a second split run changed the tree")
+	if !maps.Equal(collect(model.SourceState_SOURCE_STATE_OK), first) {
+		t.Fatal("a second run changed the tree")
 	}
 
 	// Dropping a region (25% of records) removes its file and records the removals.
 	c.offers = slices.DeleteFunc(c.offers, func(o *model.CloudOffer) bool { return o.GetRegion() == "ap-south" })
-	shrunk := collect(100, model.SourceState_SOURCE_STATE_OK)
+	shrunk := collect(model.SourceState_SOURCE_STATE_OK)
 
 	if _, ok := shrunk["cloud/acme/ap-south.json"]; ok || len(shrunk) != 4 {
 		t.Fatalf("after dropping a region: %v", slices.Collect(maps.Keys(shrunk)))
@@ -150,22 +138,15 @@ func TestRegionSplit(t *testing.T) {
 		t.Fatalf("changes: %v %v %v", ok, err, cs)
 	}
 
-	// Back under the budget: one file again, the region directory gone, and no change beyond the earlier removals.
-	merged := collect(validate.MaxFileBytes, model.SourceState_SOURCE_STATE_OK)
+	// A global or unsafe region fails the source and leaves the tree as it was.
+	kept := c.offers
 
-	if _, ok := merged["cloud/acme.json"]; !ok || len(merged) != 2 {
-		t.Fatalf("merged layout: %v", slices.Collect(maps.Keys(merged)))
-	}
+	for _, region := range []string{"global", "../../escape"} {
+		c.offers = append(slices.Clone(kept), cloudOffer("acme", region, "z", "0.1"))
 
-	if _, err := os.Stat(filepath.Join(cfg.DataDir, "v1", "cloud", "acme")); !os.IsNotExist(err) {
-		t.Fatal("empty region directory left behind")
-	}
-
-	// An unsafe region fails the source and leaves the tree as it was.
-	c.offers = append(c.offers, cloudOffer("acme", "../../escape", "a", "0.1"))
-
-	if after := collect(100, model.SourceState_SOURCE_STATE_FAILED); !maps.Equal(after, merged) {
-		t.Fatal("a rejected run changed the tree")
+		if after := collect(model.SourceState_SOURCE_STATE_FAILED); !maps.Equal(after, shrunk) {
+			t.Fatalf("%s: a rejected run changed the tree", region)
+		}
 	}
 }
 

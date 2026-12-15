@@ -41,6 +41,7 @@ func TestCloudFileGuards(t *testing.T) {
 		"negative cap":      func(o *model.CloudOffer) { o.GetPrice().MonthlyCap = "-1" },
 		"float amount":      func(o *model.CloudOffer) { o.GetPrice().Amount = "NaN" },
 		"bad id":            func(o *model.CloudOffer) { o.Id = "acme:R1:Big.Box:on_demand" },
+		"global region":     func(o *model.CloudOffer) { o.Id, o.Region = "acme:global:Big.Box:on_demand", "global" },
 		"id/model mismatch": func(o *model.CloudOffer) { o.Id = "acme:r1:Big.Box:spot" },
 		"no pricing":        func(o *model.CloudOffer) { o.Pricing = nil },
 		"unspecified class": func(o *model.CloudOffer) { o.Class = model.ResourceClass_RESOURCE_CLASS_UNSPECIFIED },
@@ -107,7 +108,7 @@ func TestMarketGuards(t *testing.T) {
 	mk := func() *model.CloudOffer {
 		agg := &model.MarketAggregate{Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: "USD", Min: "1", P25: "1.5", Median: "2", Offers: 40}
 
-		return &model.CloudOffer{Id: "vast:global:H100:market", Provider: "vast", Region: "global", Sku: "H100", Kind: model.OfferKind_OFFER_KIND_MARKET_AGGREGATE, Class: model.ResourceClass_RESOURCE_CLASS_GPU, Pricing: &model.CloudOffer_Market{Market: agg}, Source: "vast"}
+		return &model.CloudOffer{Id: "vast:us:H100:market", Provider: "vast", Region: "us", Sku: "H100", Kind: model.OfferKind_OFFER_KIND_MARKET_AGGREGATE, Class: model.ResourceClass_RESOURCE_CLASS_GPU, Pricing: &model.CloudOffer_Market{Market: agg}, Source: "vast"}
 	}
 
 	if err := CloudFile(&model.CloudOfferFile{Provider: "vast", Offers: []*model.CloudOffer{mk()}}); err != nil {
@@ -117,7 +118,7 @@ func TestMarketGuards(t *testing.T) {
 	for name, brk := range map[string]func(o *model.CloudOffer){
 		"zero offers":  func(o *model.CloudOffer) { o.GetMarket().Offers = 0 },
 		"zero median":  func(o *model.CloudOffer) { o.GetMarket().Median = "0" },
-		"wrong model":  func(o *model.CloudOffer) { o.Id = "vast:global:H100:on_demand" },
+		"wrong model":  func(o *model.CloudOffer) { o.Id = "vast:us:H100:on_demand" },
 		"no unit":      func(o *model.CloudOffer) { o.GetMarket().Unit = model.PriceUnit_PRICE_UNIT_UNSPECIFIED },
 		"bad currency": func(o *model.CloudOffer) { o.GetMarket().Currency = "" },
 	} {
@@ -197,7 +198,7 @@ func TestDataTreeAndFile(t *testing.T) {
 	root := t.TempDir()
 	good, _ := store.Marshal(&model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{valid()}})
 
-	files := map[string][]byte{"v1/cloud/acme.json": good, "v1/cloud/empty.json": []byte(`{"provider": "empty"}`), "v1/hardware/bad.json": []byte(`{"vendor": 5}`), "v1/odd/x.json": []byte(`{}`), "v1/changes/2026/2026-01-01.json": []byte(`{"date": "2026-01-01"}`)}
+	files := map[string][]byte{"v1/cloud/acme/r1.json": good, "v1/cloud/empty/r1.json": []byte(`{"provider": "empty"}`), "v1/hardware/bad.json": []byte(`{"vendor": 5}`), "v1/odd/x.json": []byte(`{}`), "v1/changes/2026/2026-01-01.json": []byte(`{"date": "2026-01-01"}`)}
 
 	for rel, b := range files {
 		if err := store.WriteBytes(root, rel, b); err != nil {
@@ -208,11 +209,18 @@ func TestDataTreeAndFile(t *testing.T) {
 	var bad []string
 
 	if n := DataTree(root, schemas, func(rel string, _ error) { bad = append(bad, rel) }); n != 3 {
-		t.Fatalf("invalid = %d (%v); want empty.json, bad.json and odd/x.json", n, bad)
+		t.Fatalf("invalid = %d (%v); want empty/r1.json, bad.json and odd/x.json", n, bad)
 	}
 
-	if err := File(schemas, "cloud/acme.json", good); err != nil {
+	if err := File(schemas, "cloud/acme/r1.json", good); err != nil {
 		t.Fatal(err)
+	}
+
+	// A cloud file must sit at cloud/<provider>/<region>.json and hold only that provider and region.
+	for _, rel := range []string{"cloud/acme.json", "cloud/other/r1.json", "cloud/acme/r2.json", "cloud/acme/r1/x.json"} {
+		if err := File(schemas, rel, good); err == nil || err.(*GuardError).Class != ClassRecord {
+			t.Errorf("%s: %v", rel, err)
+		}
 	}
 }
 
