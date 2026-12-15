@@ -102,3 +102,132 @@ func TestSchemaRejectsWrongShape(t *testing.T) {
 		t.Error("schema accepted a non-RFC 3339 timestamp")
 	}
 }
+
+func TestMarketGuards(t *testing.T) {
+	mk := func() *model.CloudOffer {
+		agg := &model.MarketAggregate{Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: "USD", Min: "1", P25: "1.5", Median: "2", Offers: 40}
+
+		return &model.CloudOffer{Id: "vast:global:H100:market", Provider: "vast", Region: "global", Sku: "H100", Kind: model.OfferKind_OFFER_KIND_MARKET_AGGREGATE, Class: model.ResourceClass_RESOURCE_CLASS_GPU, Pricing: &model.CloudOffer_Market{Market: agg}, Source: "vast"}
+	}
+
+	if err := CloudFile(&model.CloudOfferFile{Provider: "vast", Offers: []*model.CloudOffer{mk()}}); err != nil {
+		t.Fatal(err)
+	}
+
+	for name, brk := range map[string]func(o *model.CloudOffer){
+		"zero offers":  func(o *model.CloudOffer) { o.GetMarket().Offers = 0 },
+		"zero median":  func(o *model.CloudOffer) { o.GetMarket().Median = "0" },
+		"wrong model":  func(o *model.CloudOffer) { o.Id = "vast:global:H100:on_demand" },
+		"no unit":      func(o *model.CloudOffer) { o.GetMarket().Unit = model.PriceUnit_PRICE_UNIT_UNSPECIFIED },
+		"bad currency": func(o *model.CloudOffer) { o.GetMarket().Currency = "" },
+	} {
+		o := mk()
+		brk(o)
+
+		if err := CloudFile(&model.CloudOfferFile{Provider: "vast", Offers: []*model.CloudOffer{o}}); err == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+}
+
+func TestHardwareGuards(t *testing.T) {
+	mk := func() *model.HardwarePrice {
+		return &model.HardwarePrice{Id: "intel:cpu:xeon-6980p", Vendor: "intel", Category: model.HardwareCategory_HARDWARE_CATEGORY_CPU, Model: "Xeon 6980P", Price: &model.ListPrice{Type: model.ListPriceType_LIST_PRICE_TYPE_RCP, QuantityBasis: 1000, Currency: "USD", Amount: "12460", AmountMax: "12500"}, Source: "intel-ark"}
+	}
+
+	if err := HardwareFile(&model.HardwarePriceFile{Vendor: "intel", Prices: []*model.HardwarePrice{mk()}}); err != nil {
+		t.Fatal(err)
+	}
+
+	for name, brk := range map[string]func(p *model.HardwarePrice){
+		"zero amount":   func(p *model.HardwarePrice) { p.Price.Amount = "0" },
+		"bad max":       func(p *model.HardwarePrice) { p.Price.AmountMax = "x" },
+		"no type":       func(p *model.HardwarePrice) { p.Price.Type = model.ListPriceType_LIST_PRICE_TYPE_UNSPECIFIED },
+		"no category":   func(p *model.HardwarePrice) { p.Category = model.HardwareCategory_HARDWARE_CATEGORY_UNSPECIFIED },
+		"wrong vendor":  func(p *model.HardwarePrice) { p.Vendor = "amd" },
+		"id not vendor": func(p *model.HardwarePrice) { p.Id = "amd:cpu:x" },
+		"bad currency":  func(p *model.HardwarePrice) { p.Price.Currency = "dollars" },
+	} {
+		p := mk()
+		brk(p)
+
+		if err := HardwareFile(&model.HardwarePriceFile{Vendor: "intel", Prices: []*model.HardwarePrice{p}}); err == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+
+	a, b := mk(), mk()
+	a.Id = "intel:cpu:z"
+
+	if err := HardwareFile(&model.HardwarePriceFile{Vendor: "intel", Prices: []*model.HardwarePrice{a, b}}); err == nil {
+		t.Error("unsorted prices accepted")
+	}
+
+	if err := HardwareFile(&model.HardwarePriceFile{Vendor: "intel", Prices: []*model.HardwarePrice{mk(), mk()}}); err == nil {
+		t.Error("duplicate ids accepted")
+	}
+
+	if err := HardwareFile(&model.HardwarePriceFile{Vendor: "intel"}); err == nil {
+		t.Error("empty file accepted")
+	}
+}
+
+func TestUnsortedAndForeignOffers(t *testing.T) {
+	a, b := valid(), valid()
+	a.Id, a.Region = "acme:r2:Big.Box:on_demand", "r2"
+
+	if err := CloudFile(&model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{a, b}}); err == nil {
+		t.Error("unsorted offers accepted")
+	}
+
+	if err := CloudFile(&model.CloudOfferFile{Provider: "other", Offers: []*model.CloudOffer{b}}); err == nil {
+		t.Error("offer from another provider accepted")
+	}
+
+	c := valid()
+	c.Source = ""
+
+	if err := CloudFile(&model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{c}}); err == nil {
+		t.Error("offer without source accepted")
+	}
+}
+
+func TestDataTreeAndFile(t *testing.T) {
+	schemas, _ := LoadSchemas("../../schema")
+	root := t.TempDir()
+	good, _ := store.Marshal(&model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{valid()}})
+
+	files := map[string][]byte{"v1/cloud/acme.json": good, "v1/cloud/empty.json": []byte(`{"provider": "empty"}`), "v1/hardware/bad.json": []byte(`{"vendor": 5}`), "v1/odd/x.json": []byte(`{}`), "v1/changes/2026/2026-01-01.json": []byte(`{"date": "2026-01-01"}`)}
+
+	for rel, b := range files {
+		if err := store.WriteBytes(root, rel, b); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	var bad []string
+
+	if n := DataTree(root, schemas, func(rel string, _ error) { bad = append(bad, rel) }); n != 3 {
+		t.Fatalf("invalid = %d (%v); want empty.json, bad.json and odd/x.json", n, bad)
+	}
+
+	if err := File(schemas, "cloud/acme.json", good); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestLoadSchemasErrors(t *testing.T) {
+	if _, err := LoadSchemas(t.TempDir()); err == nil {
+		t.Fatal("empty schema dir accepted")
+	}
+
+	schemas, _ := LoadSchemas("../../schema")
+
+	if err := schemas.Validate("dc3.pricing.v1.Nope.schema.json", []byte(`{}`)); err == nil {
+		t.Fatal("unknown schema accepted")
+	}
+
+	if err := schemas.Validate(SchemaFile(&model.Status{}), []byte(`{`)); err == nil {
+		t.Fatal("malformed JSON accepted")
+	}
+}

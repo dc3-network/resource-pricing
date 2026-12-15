@@ -104,6 +104,10 @@ func Run(ctx context.Context, cfg Config) (*model.Status, error) {
 		out.Sources = append(out.Sources, st)
 	}
 
+	slices.SortFunc(out.Sources, func(a *model.SourceStatus, b *model.SourceStatus) int {
+		return strings.Compare(a.GetId(), b.GetId())
+	})
+
 	return out, nil
 }
 
