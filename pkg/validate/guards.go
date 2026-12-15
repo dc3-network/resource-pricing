@@ -111,6 +111,10 @@ func cloudOffer(o *model.CloudOffer) string {
 		return "class is unspecified"
 	case (o.GetKind() == model.OfferKind_OFFER_KIND_COMPONENT) != (o.GetComponent() != model.Component_COMPONENT_UNSPECIFIED):
 		return "component must be set exactly when kind is OFFER_KIND_COMPONENT"
+	case o.GetKind() == model.OfferKind_OFFER_KIND_INSTANCE && (o.GetResources().GetVcpu() <= 0 || o.GetResources().GetMemoryGib() <= 0):
+		return "an instance offer needs resources.vcpu and resources.memory_gib"
+	case o.GetKind() == model.OfferKind_OFFER_KIND_INSTANCE && o.GetClass() == model.ResourceClass_RESOURCE_CLASS_GPU && !gpuSet(o.GetResources().GetGpu()):
+		return "a GPU instance offer needs resources.gpu.count, or resources.gpu.fraction in (0, 1)"
 	}
 
 	if p := o.GetPrice(); p != nil {
@@ -122,6 +126,14 @@ func cloudOffer(o *model.CloudOffer) string {
 	}
 
 	return "neither price nor market is set"
+}
+
+func gpuSet(g *model.Gpu) bool {
+	if g.GetFraction() != 0 {
+		return g.GetCount() == 0 && g.GetFraction() > 0 && g.GetFraction() < 1
+	}
+
+	return g.GetCount() > 0
 }
 
 func price(p *model.Price, idModel string) string {

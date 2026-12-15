@@ -1,0 +1,52 @@
+[!INCLUDE [msv4-summary](./includes/msv4-series-summary.md)]
+
+[!INCLUDE [msv4-series-specs](./includes/msv4-series-specs.md)]
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard_M16ls_v4 | 16 | 256 |
+| Standard_M32ls_v4 | 32 | 512 |
+| Standard_M48ls_v4 | 48 | 768 |
+| Standard_M64ls_v4 | 64 | 1024 |
+| Standard_M96ls_v4 | 96 | 1536 |
+| Standard_M128ls_v4 | 128 | 1944 |
+| Standard_M192ls_v4 | 192 | 3072 |
+| Standard_M256ls_v4 | 256 | 3892 |
+
+| Size Name | Max Remote Storage Disks (Qty.) | Max Uncached Premium SSD IOPS | Max Uncached Ultra Disk and Premium SSD v2 IOPS  | Max Uncached Premium SSD Throughput (MB/s)| Max Uncached Ultra Disk and Premium SSD v2 Throughput (MB/s) |
+| --- | --- | --- | --- | --- | --- |
+| Standard_M16ls_v4  | 64 | 20,000 | 20,000 | 400 | 400 |
+| Standard_M32ls_v4 | 64 | 40,000 | 40,000 | 800 | 800 |
+| Standard_M48ls_v4 | 64 | 65,000 | 65,000 | 1,600 | 1,600 |
+| Standard_M64ls_v4 | 64 | 80,000 | 80,000 | 1,600 | 1,600 |
+| Standard_M96ls_v4 | 64 | 120,000 | 120,000 | 3,200 | 3,200 |
+| Standard_M128ls_v4 | 64 | 160,000 | 160,000 | 4,000 | 4,000 |
+| Standard_M192ls_v4 | 64 | 200,000 | 200,000 | 4,750 | 4,750 |
+| Standard_M256ls_v4 | 64 | 225,000 | 225,000 | 5,500 | 5,500 |
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard_M16ls_v4 | 8 | 4,500 |
+| Standard_M32ls_v4 | 8 | 8,000 |
+| Standard_M48ls_v4 | 8 | 16,000 |
+| Standard_M64ls_v4 | 8 | 16,000 |
+| Standard_M96ls_v4 | 8 | 30,000 |
+| Standard_M128ls_v4 | 8 | 30,000 |
+| Standard_M192ls_v4 | 8 | 50,000 |
+| Standard_M256ls_v4 | 8 | 50,000 |
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance.md) | Supported |
+| [Premium Storage caching](../../premium-storage-performance.md) | Supported |
+| [Live Migration](../../maintenance-and-updates.md) | Limited Support |
+| [Memory Preserving Updates](../../maintenance-and-updates.md) | Not Supported |
+| [Generation 2 VMs](../../generation-2.md) | Supported |
+| [Generation 1 VMs](../../generation-2.md) | Not Supported |
+| [Accelerated Networking](/azure/virtual-network/create-virtual-machine-accelerated-networking) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks.md) | Not Supported |
+| [Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |
+| [Hibernation](../../hibernate-resume.md) | Not Supported |
+| [Write Accelerator](/azure/virtual-machines/how-to-enable-write-accelerator) | Not Supported |
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

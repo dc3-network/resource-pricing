@@ -116,9 +116,12 @@ message Resources {
 // GPUs included in an offer.
 message Gpu {
   string model = 1;
+  // Whole GPUs; 0 when the offer gets a partition of one GPU (see fraction).
   int32 count = 2;
-  // Memory per GPU.
+  // Memory per GPU, or of the partition when fraction is set.
   double vram_gib = 3;
+  // Share of one GPU, in (0, 1), for an offer that gets a partition of a GPU; unset otherwise.
+  double fraction = 4;
 }
 
 // A single list price. Amounts are decimal strings and exclude tax.

@@ -1,0 +1,72 @@
+[!INCLUDE [fxmdsv2-summary](./includes/fxmdsv2-series-summary.md)]
+
+[!INCLUDE [fxmdsv2-series-specs](./includes/fxmdsv2-series-specs.md)]
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard_FX2mds_v2 | 2 | 42 |
+| Standard_FX4mds_v2 | 4 | 84 |
+| Standard_FX8mds_v2 | 8 | 168 |
+| Standard_FX12mds_v2 | 12 | 252 |
+| Standard_FX16mds_v2 | 16 | 336 |
+| Standard_FX24mds_v2 | 24 | 504 |
+| Standard_FX32mds_v2 | 32 | 672 |
+| Standard_FX48mds_v2 | 48 | 1,008 |
+| Standard_FX64mds_v2 | 64 | 1,344 |
+| Standard_FX96mds_v2 | 96 | 1,832 |
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Temp Disk Random Read IOPS | Temp Disk Sequential Read Throughput (MBps) | Temp Disk Random Write IOPS | Temp Disk Sequential Write Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Standard_FX2mds_v2 | 1 | 110 | 37,500 | 180 | 15,000 | 90 |
+| Standard_FX4mds_v2 | 1 | 220 | 75,000 | 360 | 30,000 | 180 |
+| Standard_FX8mds_v2 | 1 | 440 | 150,000 | 720 | 60,000 | 360 |
+| Standard_FX12mds_v2 | 2 | 440 | 300,000 | 1,440 | 120,000 | 720 |
+| Standard_FX16mds_v2 | 2 | 440 | 300,000 | 1,440 | 120,000 | 720 |
+| Standard_FX24mds_v2 | 3 | 440 | 450,000 | 2,160 | 180,000 | 1,080 |
+| Standard_FX32mds_v2 | 4 | 440 | 600,000 | 2,880 | 240,000 | 1,440 |
+| Standard_FX48mds_v2 | 6 | 440 | 900,000 | 4,320 | 360,000 | 2,160 |
+| Standard_FX64mds_v2 | 4 | 880 | 1,200,000 | 5,760 | 480,000 | 2,880 |
+| Standard_FX96mds_v2 | 6 | 880 | 1,800,000 | 8,640 | 720,000 | 4,320 |
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Premium SSD IOPS | Uncached Premium SSD Throughput (MBps) | Uncached Premium SSD Burst IOPS | Uncached Premium SSD Burst Throughput (MBps) | Uncached Ultra Disk and Premium SSD v2 IOPS | Uncached Ultra Disk and Premium SSD v2 Throughput (MBps) | Uncached Burst Ultra Disk and Premium SSD v2 IOPS | Uncached Burst Ultra Disk and Premium SSD v2 Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Standard_FX2mds_v2 | 8 | 8,000 | 273 | 40,000 | 1,250 | 12,000 | 300 | 60,000 | 1,375 |
+| Standard_FX4mds_v2 | 12 | 16,000 | 545 | 65,000 | 1,800 | 21,400 | 600 | 86,938 | 1,980 |
+| Standard_FX8mds_v2 | 24 | 33,000 | 1,091 | 65,000 | 1,800 | 44,200 | 1,200 | 87,061 | 1,980 |
+| Standard_FX12mds_v2 | 48 | 49,500 | 1,636 | 67,500 | 2,400 | 66,300 | 1,750 | 90,409 | 2,567 |
+| Standard_FX16mds_v2 | 48 | 66,000 | 2,182 | 70,000 | 3,000 | 88,400 | 2,300 | 93,758 | 3,163 |
+| Standard_FX24mds_v2 | 48 | 98,000 | 3,273 | 105,000 | 4,500 | 131,300 | 3,550 | 140,679 | 4,881 |
+| Standard_FX32mds_v2 | 64 | 130,000 | 4,364 | 140,000 | 6,000 | 174,200 | 4,800 | 187,600 | 6,600 |
+| Standard_FX48mds_v2 | 64 | 190,000 | 6,545 | 200,000 | 9,000 | 253,300 | 7,300 | 266,632 | 10,038 |
+| Standard_FX64mds_v2 | 64 | 220,000 | 8,727 | 230,000 | 9,750 | 294,800 | 9,600 | 308,200 | 10,725 |
+| Standard_FX96mds_v2 | 64 | 260,000 | 10,000 | 260,000 | 10,625 | 400,000 | 11,250 | 400,000 | 12,000 |
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard_FX2mds_v2 | 2 | 12,500 |
+| Standard_FX4mds_v2 | 2 | 25,000 |
+| Standard_FX8mds_v2 | 4 | 25,000 |
+| Standard_FX12mds_v2 | 4 | 25,000 |
+| Standard_FX16mds_v2 | 8 | 25,000 |
+| Standard_FX24mds_v2 | 8 | 50,000 |
+| Standard_FX32mds_v2 | 8 | 50,000 |
+| Standard_FX48mds_v2 | 8 | 50,000 |
+| Standard_FX64mds_v2 | 8 | 50,000 |
+| Standard_FX96mds_v2 | 8 | 70,000 |
+
+|Feature name | Support status |
+| --- | --- |
+|[Premium Storage](../../premium-storage-performance.md)| Supported |
+|[Premium Storage caching](../../premium-storage-performance.md)| Supported |
+|[Live Migration](../../maintenance-and-updates.md)| Supported |
+|[Memory Preserving Updates](../../maintenance-and-updates.md)| Supported |
+|[Generation 2 VMs](../../generation-2.md)| Supported |
+|[Generation 1 VMs](../../generation-2.md)| Not Supported |
+|[Accelerated Networking](/azure/virtual-network/create-vm-accelerated-networking-cli)| Supported |
+|[Ephemeral OS Disk](../../ephemeral-os-disks.md)| Supported |
+|[Temporary local NVMe disks](../../enable-nvme-temp-faqs.yml)| Supported |
+|[Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization)| Supported |
+|[NVMe storage](../../nvme-overview.md)| Supported |
+|[Constrained core](../../constrained-vcpu.md)| Supported |
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

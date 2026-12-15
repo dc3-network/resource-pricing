@@ -1,0 +1,53 @@
+[!INCLUDE [ngads_v620-summary](./includes/ngadsv620-series-summary.md)]
+
+[!INCLUDE [ngadsv620-series-specs](./includes/ngadsv620-series-specs.md)]
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard_NG8ads_V620_v1 | 8 | 16 |
+| Standard_NG16ads_V620_v1 | 16 | 32 |
+| Standard_NG32ads_V620_v1 | 32 | 64 |
+| Standard_NG32adms_V620_v1 | 32 | 176 |
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Max NVMe Disks (Qty.) | NVMe Disk Size (GiB) |
+| --- | --- | --- | --- | --- |
+| Standard_NG8ads_V620_v1  | 1 | 256  | 1  | 960 |
+| Standard_NG16ads_V620_v1 | 1 | 512 | 2  | 960 |
+| Standard_NG32ads_V620_v1 | 1 | 1,024 | 4  | 960 |
+| Standard_NG32adms_V620_v1 | 1 | 1,024 | 4  | 960 |
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Disk IOPS | Uncached Disk Speed (MBps) |
+| --- | --- | --- | --- |
+| Standard_NG8ads_V620_v1 | 8 | 12,800 | 200 |
+| Standard_NG16ads_V620_v1 | 16 | 25,600 | 384 |
+| Standard_NG32ads_V620_v1 | 32 | 51,200 | 768 |
+| Standard_NG32adms_V620_v1 | 32 | 51,200 | 768 |
+
+| Size Name | Max NICs (Qty.) | Max Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard_NG8ads_V620_v1 | 2 | 10,000 |
+| Standard_NG16ads_V620_v1 | 4 | 20,000 |
+| Standard_NG32ads_V620_v1 | 8 | 40,000 |
+| Standard_NG32adms_V620_v1 | 8 | 40,000 |
+
+| Size Name | Accelerators (Qty.) | Accelerator-Memory (GB) |
+| --- | --- | --- |
+| Standard_NG8ads_V620_v1 | 1/4 | 8 |
+| Standard_NG16ads_V620_v1 | 1/2 | 16 |
+| Standard_NG32ads_V620_v1 | 1 | 32 |
+| Standard_NG32adms_V620_v1 | 1 | 32 |
+
+|Feature name | Support status |
+| --- | --- |
+|[Premium Storage](../../premium-storage-performance.md)| Supported |
+|[Premium Storage caching](../../premium-storage-performance.md)| Supported |
+|[Live Migration](../../maintenance-and-updates.md#live-migration)| Not Supported |
+|[Memory Preserving Updates](../../maintenance-and-updates.md)| Not Supported |
+|[Generation 2 VMs](../../generation-2.md)| Supported |
+|[Generation 1 VMs](../../generation-2.md)| Supported |
+|[Accelerated Networking](/azure/virtual-network/create-vm-accelerated-networking-cli)| Supported |
+|[Ephemeral OS Disk](../../ephemeral-os-disks.md)| Supported |
+|[Temporary local NVMe disks](../../enable-nvme-temp-faqs.yml)| Supported |
+|[Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization)| Not Supported |
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

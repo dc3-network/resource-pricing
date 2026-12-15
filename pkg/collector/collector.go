@@ -47,6 +47,8 @@ const (
 	ClassParse    = "parse_error"
 	ClassTimeout  = "timeout"
 	ClassInternal = "internal_error"
+	// ClassFormat marks an upstream whose format no longer parses as expected, caught by a collector's sanity checks.
+	ClassFormat = "format_changed"
 )
 
 // Result holds the normalized records of one collection. Exactly one slice is used, matching the collector's Kind.

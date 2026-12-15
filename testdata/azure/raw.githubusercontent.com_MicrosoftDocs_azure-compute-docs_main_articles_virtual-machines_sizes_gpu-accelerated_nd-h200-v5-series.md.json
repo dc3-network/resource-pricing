@@ -1,0 +1,37 @@
+[!INCLUDE [nd-h200-v5-summary](./includes/nd-h200-v5-series-summary.md)]
+
+[!INCLUDE [nd-h200-v5-series-specs](./includes/nd-h200-v5-series-specs.md)]
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard_ND96isr_H200_v5 | 96 | 1,850 |
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Max NVMe Disks (Qty.) | NVMe Disk Size (TiB) |
+| --- | --- | --- | --- | --- |
+| Standard_ND96isr_H200_v5 | 1 | 1,024 | 8 | 28 |
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Disk IOPS | Uncached Disk Speed (MBps) |
+| --- | --- | --- | --- |
+| Standard_ND96isr_H200_v5 | 16 | 40,800 | 612 |
+
+| Size Name | Max NICs (Qty.) | Max Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard_ND96isr_H200_v5 | 8 | 80,000 |
+
+| Size Name | Accelerators (Qty.) | Accelerator-Memory (GB) |
+| --- | --- | --- |
+| Standard_ND96isr_H200_v5 | 8 | 1,128 |
+
+|Feature name | Support status |
+| --- | --- |
+|[Premium Storage](../../premium-storage-performance.md)| Supported |
+|[Premium Storage caching](../../premium-storage-performance.md)| Supported |
+|[Live Migration](../../maintenance-and-updates.md)| Not Supported |
+|[Memory Preserving Updates](../../maintenance-and-updates.md)| Not Supported |
+|[Generation 2 VMs](../../generation-2.md)| Supported |
+|[Generation 1 VMs](../../generation-2.md)| Not Supported |
+|[Accelerated Networking](/azure/virtual-network/create-vm-accelerated-networking-cli)| Supported |
+|[Ephemeral OS Disk](../../ephemeral-os-disks.md)| Supported |
+|[Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization)| Not Supported |
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

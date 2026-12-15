@@ -1,0 +1,9 @@
+[!INCLUDE [a-family-summary](./includes/a-family-summary.md)]
+
+[!INCLUDE [a-family-workloads](./includes/a-family-workloads.md)]
+
+[!INCLUDE [av2-series-summary](./includes/av2-series-summary.md)]
+
+[!INCLUDE [av2-series-specs](./includes/av2-series-specs.md)]
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

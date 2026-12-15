@@ -272,6 +272,10 @@ func recordFixtures(ctx context.Context, args []string) error {
 		return pipeline.ErrUnknownSource.WithVars(*source, strings.Join(collector.IDs(), ", "))
 	}
 
+	if t, isTrimmer := c.(collector.Trimmer); isTrimmer {
+		rec.Trim = t.TrimFixture
+	}
+
 	res, cErr := c.Collect(ctx)
 
 	if rec.Err != nil {

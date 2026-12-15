@@ -625,9 +625,12 @@ func (x *Resources) GetGpu() *Gpu {
 type Gpu struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Model string                 `protobuf:"bytes,1,opt,name=model,proto3" json:"model,omitempty"`
-	Count int32                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
-	// Memory per GPU.
-	VramGib       float64 `protobuf:"fixed64,3,opt,name=vram_gib,json=vramGib,proto3" json:"vram_gib,omitempty"`
+	// Whole GPUs; 0 when the offer gets a partition of one GPU (see fraction).
+	Count int32 `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	// Memory per GPU, or of the partition when fraction is set.
+	VramGib float64 `protobuf:"fixed64,3,opt,name=vram_gib,json=vramGib,proto3" json:"vram_gib,omitempty"`
+	// Share of one GPU, in (0, 1), for an offer that gets a partition of a GPU; unset otherwise.
+	Fraction      float64 `protobuf:"fixed64,4,opt,name=fraction,proto3" json:"fraction,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -679,6 +682,13 @@ func (x *Gpu) GetCount() int32 {
 func (x *Gpu) GetVramGib() float64 {
 	if x != nil {
 		return x.VramGib
+	}
+	return 0
+}
+
+func (x *Gpu) GetFraction() float64 {
+	if x != nil {
+		return x.Fraction
 	}
 	return 0
 }
@@ -882,11 +892,12 @@ const file_dc3_pricing_v1_cloud_proto_rawDesc = "" +
 	"memory_gib\x18\x02 \x01(\x01R\tmemoryGib\x12\x1f\n" +
 	"\vstorage_gib\x18\x03 \x01(\x01R\n" +
 	"storageGib\x12%\n" +
-	"\x03gpu\x18\x04 \x01(\v2\x13.dc3.pricing.v1.GpuR\x03gpu\"L\n" +
+	"\x03gpu\x18\x04 \x01(\v2\x13.dc3.pricing.v1.GpuR\x03gpu\"h\n" +
 	"\x03Gpu\x12\x14\n" +
 	"\x05model\x18\x01 \x01(\tR\x05model\x12\x14\n" +
 	"\x05count\x18\x02 \x01(\x05R\x05count\x12\x19\n" +
-	"\bvram_gib\x18\x03 \x01(\x01R\avramGib\"\xbf\x01\n" +
+	"\bvram_gib\x18\x03 \x01(\x01R\avramGib\x12\x1a\n" +
+	"\bfraction\x18\x04 \x01(\x01R\bfraction\"\xbf\x01\n" +
 	"\x05Price\x122\n" +
 	"\x05model\x18\x01 \x01(\x0e2\x1c.dc3.pricing.v1.PricingModelR\x05model\x12-\n" +
 	"\x04unit\x18\x02 \x01(\x0e2\x19.dc3.pricing.v1.PriceUnitR\x04unit\x12\x1a\n" +

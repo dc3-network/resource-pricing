@@ -1,0 +1,64 @@
+[!INCLUDE [dadsv6-summary](./includes/dadsv6-series-summary.md)]
+
+[!INCLUDE [dadsv6-series-specs](./includes/dadsv6-series-specs.md)]
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard_D2ads_v6 | 2 | 8 |
+| Standard_D4ads_v6 | 4 | 16 |
+| Standard_D8ads_v6 | 8 | 32 |
+| Standard_D16ads_v6 | 16 | 64 |
+| Standard_D32ads_v6 | 32 | 128 |
+| Standard_D48ads_v6 | 48 | 192 |
+| Standard_D64ads_v6 | 64 | 256 |
+| Standard_D96ads_v6 | 96 | 384 |
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Temp Disk Random Read IOPS | Temp Disk Sequential Read Throughput (MBps) |
+| --- | --- | --- | --- | --- |
+| Standard_D2ads_v6 | 1 | 110 | 37,500 | 180 |
+| Standard_D4ads_v6 | 1 | 220 | 75,000 | 360 |
+| Standard_D8ads_v6 | 1 | 440 | 150,000 | 720 |
+| Standard_D16ads_v6 | 2 | 440 | 300,000 | 1,440 |
+| Standard_D32ads_v6 | 4 | 440 | 600,000 | 2,880 |
+| Standard_D48ads_v6 | 6 | 440 | 900,000 | 4,320 |
+| Standard_D64ads_v6 | 4 | 880 | 1,200,000 | 5,760 |
+| Standard_D96ads_v6 | 6 | 880 | 1,800,000 | 8,640 |
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Premium SSD IOPS | Uncached Premium SSD Throughput (MBps) | Uncached Premium SSD Burst IOPS | Uncached Premium SSD Burst Throughput (MBps) | Uncached Ultra Disk and Premium SSD v2 IOPS | Uncached Ultra Disk and Premium SSD v2 Throughput (MBps) | Uncached Burst Ultra Disk and Premium SSD v2 IOPS | Uncached Burst Ultra Disk and Premium SSD v2 Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Standard_D2ads_v6 | 4 | 4,000 | 90 | 20,000 | 1,250 | 4,000 | 90 | 20,000 | 1,250 |
+| Standard_D4ads_v6 | 8 | 7,600 | 180 | 20,000 | 1,250 | 7,600 | 180 | 20,000 | 1,250 |
+| Standard_D8ads_v6 | 16 | 15,200 | 360 | 20,000 | 1,250 | 15,200 | 360 | 20,000 | 1,250 |
+| Standard_D16ads_v6 | 32 | 30,400 | 720 | 40,000 | 1,250 | 30,400 | 720 | 40,000 | 1,250 |
+| Standard_D32ads_v6 | 32 | 57,600 | 1,440 | 80,000 | 1,700 | 57,600 | 1,440 | 80,000 | 1,700 |
+| Standard_D48ads_v6 | 32 | 86,400 | 2,160 | 90,000 | 2,550 | 86,400 | 2,160 | 90,000 | 2,550 |
+| Standard_D64ads_v6 | 32 | 115,200 | 2,880 | 120,000 | 3,400 | 115,200 | 2,880 | 120,000 | 3,400 |
+| Standard_D96ads_v6 | 32 | 175,000 | 4,320 | 175,000 | 5,090 | 175,000 | 4,320 | 175,000 | 5,090 |
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard_D2ads_v6 | 2 | 12,500 |
+| Standard_D4ads_v6 | 2 | 12,500 |
+| Standard_D8ads_v6 | 4 | 12,500 |
+| Standard_D16ads_v6 | 8 | 16,000 |
+| Standard_D32ads_v6 | 8 | 20,000 |
+| Standard_D48ads_v6 | 8 | 28,000 |
+| Standard_D64ads_v6 | 8 | 36,000 |
+| Standard_D96ads_v6 | 8 | 40,000 |
+
+|Feature name | Support status |
+| --- | --- |
+|[Premium Storage](../../premium-storage-performance.md)| Supported |
+|[Premium Storage caching](../../premium-storage-performance.md)| Supported |
+|[Live Migration](../../maintenance-and-updates.md)| Supported |
+|[Memory Preserving Updates](../../maintenance-and-updates.md)| Supported |
+|[Generation 2 VMs](../../generation-2.md)| Supported |
+|[Generation 1 VMs](../../generation-2.md)| Not Supported |
+|[Accelerated Networking](/azure/virtual-network/create-vm-accelerated-networking-cli)| Required |
+|[Ephemeral OS Disk](../../ephemeral-os-disks.md)| Supported |
+|[Temporary local NVMe disks](../../enable-nvme-temp-faqs.yml)| Supported |
+|[Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization)| Supported |
+|[Azure Disk Encryption for Linux VMs](../../../virtual-machines/linux/disk-encryption-linux.md?tabs=azcliazure%2Cenableadecli%2Cefacli%2Cadedatacli#restrictions)| Not Supported |
+|[Azure Disk Encryption for Windows VMs](../../../virtual-machines/windows/disk-encryption-windows.md#restrictions)| Not Supported |
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

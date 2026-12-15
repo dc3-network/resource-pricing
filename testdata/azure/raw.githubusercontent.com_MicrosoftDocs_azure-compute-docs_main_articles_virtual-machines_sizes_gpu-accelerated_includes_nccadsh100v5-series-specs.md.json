@@ -1,0 +1,8 @@
+| Part | Quantity <br><sup>Count Units</sup> | Specs <br><sup>SKU ID, Performance Units, etc.</sup>  |
+|---|---|---|
+| Processor      |  40 vCPUs     | AMD EPYC (Genoa) [x86-64] |
+| Memory         |  320 GiB        |    |
+| Local Storage  |  1 Disk         | 800 GiB  |
+| Remote Storage |  8 Disks        | 100,000 IOPS <br>3,000 MBps |
+| Network        |  8 NICs        | 40,000 Mbps <br>Interfaces: NetVSC, ConnectX  |
+| Accelerators   |  1 GPU            | Nvidia H100 GPU (94GB)    |

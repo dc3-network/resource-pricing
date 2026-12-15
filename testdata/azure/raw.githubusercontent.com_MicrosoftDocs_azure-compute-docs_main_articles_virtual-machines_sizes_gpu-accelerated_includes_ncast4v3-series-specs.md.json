@@ -1,0 +1,8 @@
+| Part | Quantity <br><sup>Count Units</sup> | Specs <br><sup>SKU ID, Performance Units, etc.</sup>  |
+|---|---|---|
+| Processor      | 4 - 64 vCPUs       | AMD EPYC 7V12 (Rome) [x86-64]                               |
+| Memory         | 28 - 440 GiB          |                                  |
+| Local Storage  | 1 Disk           | 176 - 2,816 GiB <br> IOPS <br> MBps                               |
+| Remote Storage | 8 - 32 Disks    |  IOPS <br> MBps   |
+| Network        | 2 - 8 NICs          | 8,000 - 32,000 Mbps                          |
+| Accelerators   | 1 - 4 GPUs              | Nvidia Tesla T4 GPU (16GB)                                  |

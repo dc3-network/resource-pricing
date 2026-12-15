@@ -1,0 +1,22 @@
+| HBv4-series VM size             | NUMA domains | Cores per NUMA domain  | Similarity with AMD EPYC         |
+|---------------------------------|--------------|------------------------|----------------------------------|
+
+| Hardware specifications          | HBv4-series VMs              |
+|----------------------------------|----------------------------------|
+| Cores                            | 176, 144, 96, 48, or 24 (SMT disabled)           |
+| CPU                              | AMD EPYC 9V33X                   |
+| CPU Frequency (non-AVX)          | 2.55 GHz (base), 3.7 GHz (boost)    |
+| Memory                           | 768 GB (RAM per core depends on VM size)         |
+| Local Disk                       | 2 * 1.8 TB NVMe (block), 480 GB SSD (page file) |
+| InfiniBand                       | 400 Gb/s NVIDIA ConnectX-7 NDR InfiniBand |
+| Azure Network                    | 100 Gb/s (80 Gb/s Azure Accelerated Networking) |
+
+| Software specifications        | HBv4-series VMs                                            |
+|--------------------------------|-----------------------------------------------------------|
+| Max MPI Job Size               | 52,800 cores (300 VMs in a single virtual machine scale set with singlePlacementGroup=true)  |
+| MPI Support                    | HPC-X, OpenMPI, MVAPICH2, MPICH   |
+| Additional Frameworks          | UCX, libfabric, PGAS                  |
+| Azure Storage Support          | Standard and Premium Disks (maximum 32 disks), Azure NetApp Files, Azure Files, Azure Managed Lustre File System             |
+| Supported and Validated OS     | RHEL 8.6+, AlmaLinux 8.10+, Ubuntu 22.04+ LTS, SLES 15 SP7+, Windows Server 2022+  |
+| Recommended OS for Performance | AlmaLinux HPC 9.7, Ubuntu HPC 24.04, Windows Server 2025    |
+| Orchestrator Support           | Azure CycleCloud, Azure Batch, Azure Kubernetes Service                      |

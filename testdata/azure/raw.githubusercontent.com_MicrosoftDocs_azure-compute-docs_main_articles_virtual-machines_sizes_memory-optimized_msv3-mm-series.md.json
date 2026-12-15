@@ -1,0 +1,48 @@
+[!INCLUDE [msv3-summary](./includes/msv3-mm-series-summary.md)]
+
+[!INCLUDE [msv3-series-specs](./includes/msv3-mm-series-specs.md)]
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard_M12s_v3 | 12 | 240 |
+| Standard_M24s_v3 | 24 | 480 |
+| Standard_M48s_1_v3 | 48 | 974 |
+| Standard_M96s_1_v3 | 96 | 974 |
+| Standard_M96s_2_v3 | 96 | 1,946 |
+| Standard_M176s_3_v3 | 176 | 2,794 |
+| Standard_M176s_4_v3 | 176 | 3,892 |
+
+| Size Name | Max Remote Storage Disks (Qty.) | Max Uncached Premium SSD IOPS | Max Uncached Premium SSD Throughput (MB/s) | Max Uncached Ultra Disk and Premium SSD v2 IOPS | Max Uncached Ultra Disk and Premium SSD v2 Throughput (MB/s) |
+| --- | --- | --- | --- | --- | --- |
+| Standard_M12s_v3 | 64 | 16,250 | 390 | 16,250 | 390 |
+| Standard_M24s_v3 | 64 | 32,500 | 780 | 32,500 | 780 |
+| Standard_M48s_1_v3 | 64 | 65,000 | 1,560 | 65,000 | 1,560 |
+| Standard_M96s_1_v3 | 64 | 65,000 | 1,560 | 65,000 | 1,560 |
+| Standard_M96s_2_v3 | 64 | 130,000 | 3,120 | 130,000 | 3,120 |
+| Standard_M176s_3_v3 | 64 | 130,000 | 4,000 | 130,000 | 4,000 |
+| Standard_M176s_4_v3 | 64 | 130,000 | 4,000 | 130,000 | 4,000 |
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard_M12s_v3 | 4 | 4,000 |
+| Standard_M24s_v3 | 8 | 8,000 |
+| Standard_M48s_1_v3 | 8 | 16,000 |
+| Standard_M96s_1_v3 | 8 | 16,000 |
+| Standard_M96s_2_v3 | 8 | 30,000 |
+| Standard_M176s_3_v3 | 8 | 40,000 |
+| Standard_M176s_4_v3 | 8 | 40,000 |
+
+|Feature name | Support status |
+| --- | --- |
+|[Premium Storage](../../premium-storage-performance.md)| Supported |
+|[Premium Storage caching](../../premium-storage-performance.md)| Supported |
+|[Live Migration](../../maintenance-and-updates.md)| Supported |
+|[Memory Preserving Updates](../../maintenance-and-updates.md)| Not Supported |
+|[Generation 2 VMs](../../generation-2.md)| Supported |
+|[Generation 1 VMs](../../generation-2.md)| Not Supported |
+|[Accelerated Networking](/azure/virtual-network/create-virtual-machine-accelerated-networking)| Supported |
+|[Ephemeral OS Disk](../../ephemeral-os-disks.md)| Not Supported |
+|[Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization)| Not Supported |
+|[Hibernation](../../hibernate-resume.md)| Not Supported |
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]
