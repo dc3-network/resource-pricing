@@ -45,7 +45,7 @@ Every cloud record has a concrete region: a provider that prices an offer once f
 
 | Provider | Region files | Records | Size |
 |---|---|---|---|
-| `azure` | 83 | 84,049 | 40 MB |
+| `azure` | 82 | 80,970 | 45 MB |
 | `linode` | 33 | 1,429 | 0.8 MB |
 
 Measured 2026-12-15.
