@@ -20,6 +20,7 @@ package fly
 
 import (
 	"context"
+	"math/big"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -150,13 +151,13 @@ func TestFormatChecks(t *testing.T) {
 	failsWith(t, "region list column", collector.ClassFormat, cErr)
 }
 
-// collectWith runs the collector against the recorded pricing page and the given region list.
+// collectWith runs the collector against the recorded pricing page and pricing docs and the given region list.
 func collectWith(t *testing.T, regions string) (*collector.Result, error) {
 	t.Helper()
 
 	dir := t.TempDir()
 
-	for url, body := range map[string]string{pricingURL: fixture(t, pricingURL), regionsURL: regions} {
+	for url, body := range map[string]string{pricingURL: fixture(t, pricingURL), docsPricingURL: fixture(t, docsPricingURL), regionsURL: regions} {
 		req, _ := http.NewRequest(http.MethodGet, url, nil)
 
 		if err := os.WriteFile(filepath.Join(dir, collector.FixtureName(req)), []byte(body), 0o644); err != nil {
@@ -250,4 +251,55 @@ func TestParseLabel(t *testing.T) {
 
 	_, _, fErr := parseLabel("shared-cpu-1x · 0.5MB")
 	failsWith(t, "fractional MB", collector.ClassParse, fErr)
+}
+
+// TestParseRAMRate prices a GB of additional RAM per hour at the docs' rate per second, only while that rate over 30 days
+// rounds to the pricing page's monthly price.
+func TestParseRAMRate(t *testing.T) {
+	six := big.NewRat(6, 1)
+	cases := map[string]string{
+		"recorded":           fixture(t, docsPricingURL),
+		"minified":           "const RAM_PRICE_PER_GB_SECOND=2316e-9;",
+		"decimal":            "const RAM_PRICE_PER_GB_SECOND = 0.000002316;",
+		"stated twice alike": "RAM_PRICE_PER_GB_SECOND=2316e-9; RAM_PRICE_PER_GB_SECOND=0.000002316;",
+	}
+
+	for name, page := range cases {
+		if r, pErr := parseRAMRate(page, six); pErr != nil || r.FloatString(7) != "0.0083376" {
+			t.Errorf("%s: got %v %v", name, r, pErr)
+		}
+	}
+
+	// 0.000002316 * 2592000 = 6.003072, within half a cent of 6.00 but not of 6.01 or 5.99
+	for _, monthly := range []*big.Rat{big.NewRat(601, 100), big.NewRat(599, 100)} {
+		_, mErr := parseRAMRate(cases["minified"], monthly)
+		failsWith(t, "monthly "+monthly.FloatString(2), collector.ClassFormat, mErr)
+	}
+
+	for name, page := range map[string]string{
+		"no rate":       "const PRICE_PER_VCPU_SECOND={shared:8.465e-7};",
+		"zero rate":     "const RAM_PRICE_PER_GB_SECOND=0;",
+		"two rates":     "RAM_PRICE_PER_GB_SECOND=2316e-9; RAM_PRICE_PER_GB_SECOND=2317e-9;",
+		"computed rate": "const RAM_PRICE_PER_GB_SECOND=x*2;",
+	} {
+		_, pErr := parseRAMRate(page, six)
+		failsWith(t, name, collector.ClassFormat, pErr)
+	}
+}
+
+// TestTrimFixture keeps only the RAM rate of the pricing docs and leaves other pages whole.
+func TestTrimFixture(t *testing.T) {
+	c := &Collector{}
+	docs, _ := http.NewRequest(http.MethodGet, docsPricingURL, nil)
+	trimmed, tErr := c.TrimFixture(docs, []byte(`<p>x</p><script>const SECONDS_PER_HOUR=3600;const RAM_PRICE_PER_GB_SECOND=2316e-9;const presets=[]</script>`))
+
+	if tErr != nil || string(trimmed) != "<html><body><script>\nconst RAM_PRICE_PER_GB_SECOND=2316e-9;\n</script></body></html>\n" {
+		t.Errorf("docs: %q %v", trimmed, tErr)
+	}
+
+	regions, _ := http.NewRequest(http.MethodGet, regionsURL, nil)
+
+	if kept, kErr := c.TrimFixture(regions, []byte("| ams |")); kErr != nil || string(kept) != "| ams |" {
+		t.Errorf("regions: %q %v", kept, kErr)
+	}
 }
