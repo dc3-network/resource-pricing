@@ -45,3 +45,14 @@ sources:
     redistribute: unknown
     enabled: true
     notes: Plans per region from GET /v4/regions/availability (unauthenticated); region_prices overrides applied.
+  - id: vultr
+    kind: cloud
+    provider: vultr
+    method: api
+    cadence: daily
+    required_env: []
+    docs_url: https://www.vultr.com/api/
+    terms_url: https://www.vultr.com/legal/tos/
+    redistribute: unknown
+    enabled: true
+    notes: Cloud and bare metal plans per listed location from GET /v2/plans and /v2/plans-metal (unauthenticated); location_cost overrides applied. GPU plans that leave gpu_count or gpu_type null are left out.
