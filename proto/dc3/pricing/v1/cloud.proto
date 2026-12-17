@@ -61,7 +61,8 @@ enum PricingModel {
   PRICING_MODEL_RESERVED = 3;
 }
 
-// The unit a price amount is charged per.
+// The unit a price amount is charged per. Every published cloud price and market aggregate is PRICE_UNIT_HOUR; the other
+// values are kept because /v1 only changes additively, and are never published.
 enum PriceUnit {
   PRICE_UNIT_UNSPECIFIED = 0;
   PRICE_UNIT_SECOND = 1;
@@ -127,9 +128,11 @@ message Gpu {
 // A single list price. Amounts are decimal strings and exclude tax.
 message Price {
   PricingModel model = 1;
+  // Always PRICE_UNIT_HOUR: every cloud price is per hour.
   PriceUnit unit = 2;
   // ISO 4217 code, in the source currency.
   string currency = 3;
+  // Price per hour of the offer; for a component offer, per unit of the component per hour (e.g. per GiB of memory per hour).
   string amount = 4;
   // Monthly ceiling on usage-based billing, in the same currency; unset when there is none.
   string monthly_cap = 5;
@@ -137,6 +140,7 @@ message Price {
 
 // Aggregate statistics over a volatile market. Amounts are decimal strings.
 message MarketAggregate {
+  // Always PRICE_UNIT_HOUR: every cloud price is per hour.
   PriceUnit unit = 1;
   string currency = 2;
   string min = 3;

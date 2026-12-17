@@ -21,6 +21,7 @@ A public, versioned JSON dataset of **public list prices** for cloud compute (VM
 
 - Cloud prices are on-demand, Linux, shared-tenancy list prices: never account-specific or negotiated prices.
 - Amounts are decimal strings in the source currency, excluding tax. There is no currency conversion.
+- Every cloud price is per hour (`price.unit` is always `PRICE_UNIT_HOUR`): an instance's amount is its price per hour, a component's its price per unit per hour (e.g. per GiB of memory per hour). `price.monthly_cap`, when set, is the most charged in a month. A plan a provider prices only per month, without a documented hours-per-month, is left out rather than converted.
 - `provider` and `region` use the same identifiers as the DC3 Latency Atlas, so the two datasets join on `provider:region`.
 
 ## Data

@@ -65,7 +65,7 @@ func states(s *model.Status) map[string]model.SourceState {
 // TestManualSources publishes hand-curated cloud and hardware files through the same guards, and fails a missing one.
 func TestManualSources(t *testing.T) {
 	cfg := baseConfig(t, []collector.Source{src("acme", "cloud", collector.MethodManual, collector.Daily), src("intel", "hardware", collector.MethodManual, collector.Daily), src("ghost", "cloud", collector.MethodManual, collector.Daily)})
-	price := &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_MONTH, Currency: "EUR", Amount: "9.99"}
+	price := &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: "EUR", Amount: "0.0137"}
 	offer := &model.CloudOffer{Id: "acme:fra:S:on_demand", Provider: "acme", Region: "fra", Sku: "S", Kind: model.OfferKind_OFFER_KIND_INSTANCE, Class: model.ResourceClass_RESOURCE_CLASS_VM, Resources: &model.Resources{Vcpu: 1, MemoryGib: 2}, Pricing: &model.CloudOffer_Price{Price: price}, Source: "acme"}
 	hw := &model.HardwarePrice{Id: "intel:cpu:x", Vendor: "intel", Category: model.HardwareCategory_HARDWARE_CATEGORY_CPU, Model: "X", Price: &model.ListPrice{Type: model.ListPriceType_LIST_PRICE_TYPE_RCP, Currency: "USD", Amount: "100"}, Source: "intel", SourceUrl: "https://example.com/x", AsOf: "2026-12-01"}
 
