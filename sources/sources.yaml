@@ -23,6 +23,17 @@ sources:
     redistribute: unknown
     enabled: true
     notes: Linux on-demand VM meters (Windows, Cloud Services, dedicated hosts, spot and low priority excluded upstream and again per row). Specs from github.com/MicrosoftDocs/azure-compute-docs (CC BY 4.0), then the pricing calculator's public data; sizes with neither are left out.
+  - id: gcp
+    kind: cloud
+    provider: gcp
+    method: scrape
+    cadence: daily
+    required_env: []
+    docs_url: https://cloud.google.com/products/compute/pricing
+    terms_url: https://policies.google.com/terms
+    redistribute: unknown
+    enabled: true
+    notes: Compute Engine on-demand machine type prices per region from the public pricing pages (the category pages the overview links), which embed every region's tables; no API key (the Cloud Billing Catalog API needs one). Custom machine types as per-vCPU and per-GiB COMPONENT records; sole-tenant nodes, extended memory, GPUs priced separately, disks and licenses are left out.
   - id: linode
     kind: cloud
     provider: linode
