@@ -45,15 +45,15 @@ Every cloud record has a concrete region: a provider that prices an offer once f
 
 | Provider | Region files | Records | Size |
 |---|---|---|---|
-| `aws` | 75 | 25,593 | 15 MB |
+| `aws` | 75 | 25,593 | 16 MB |
 | `azure` | 82 | 81,653 | 45 MB |
 | `digitalocean` | 16 | 2,996 | 2.4 MB |
 | `fly` | 17 | 255 | 0.2 MB |
 | `gcp` | 46 | 19,727 | 11 MB |
-| `linode` | 33 | 1,420 | 0.9 MB |
-| `vultr` | 36 | 3,152 | 2.1 MB |
+| `linode` | 33 | 1,430 | 0.9 MB |
+| `vultr` | 36 | 3,146 | 2.1 MB |
 
-Measured 2026-12-17. A full daily collection takes about two minutes.
+Measured 2026-12-17. A full daily collection takes about a minute (63 s measured, 355 MB peak memory).
 
 Regions published here that the DC3 Latency Atlas catalog does not list (compared 2026-12-17), so their records have no Atlas match:
 
