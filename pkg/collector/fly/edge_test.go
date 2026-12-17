@@ -81,7 +81,7 @@ func TestParsePresetLabels(t *testing.T) {
 	}
 
 	// "Stopped Machine, per GB rootfs" is not a preset.
-	if len(got) != 14 || got["shared-cpu-6x"].memoryGiB != 1.5 || got["shared-cpu-1x"].memoryGiB != 0.25 || got["performance-16x"].vcpu != 16 || got["performance-16x"].cpuKind != "performance" || got["shared-cpu-8x"].cpuKind != "shared" {
+	if len(got) != 14 || got["shared-cpu-6x-1536mb"].memoryGiB != 1.5 || got["shared-cpu-1x-256mb"].memoryGiB != 0.25 || got["performance-16x-32768mb"].vcpu != 16 || got["performance-16x-32768mb"].cpuKind != "performance" || got["shared-cpu-8x-2048mb"].cpuKind != "shared" {
 		t.Fatalf("got %v", got)
 	}
 
@@ -150,10 +150,11 @@ func TestFormatChecks(t *testing.T) {
 	failsWith(t, "region list column", collector.ClassFormat, cErr)
 }
 
-// TestRegionWithoutMultiplier fails the run when the region list names a region the pricing page does not price.
-func TestRegionWithoutMultiplier(t *testing.T) {
+// collectWith runs the collector against the recorded pricing page and the given region list.
+func collectWith(t *testing.T, regions string) (*collector.Result, error) {
+	t.Helper()
+
 	dir := t.TempDir()
-	regions := strings.Replace(fixture(t, regionsURL), "| ams | Amsterdam", "| bom | Mumbai, India | | |\n| ams | Amsterdam", 1)
 
 	for url, body := range map[string]string{pricingURL: fixture(t, pricingURL), regionsURL: regions} {
 		req, _ := http.NewRequest(http.MethodGet, url, nil)
@@ -163,6 +164,90 @@ func TestRegionWithoutMultiplier(t *testing.T) {
 		}
 	}
 
-	_, cErr := New(collector.NewReplayClient(dir)).Collect(context.Background())
+	return New(collector.NewReplayClient(dir)).Collect(context.Background())
+}
+
+// TestRegionWithoutMultiplier fails the run when the region list names a region the pricing page does not price.
+func TestRegionWithoutMultiplier(t *testing.T) {
+	_, cErr := collectWith(t, strings.Replace(fixture(t, regionsURL), "| ams | Amsterdam", "| bom | Mumbai, India | | |\n| ams | Amsterdam", 1))
 	failsWith(t, "bom", collector.ClassFormat, cErr)
+}
+
+// TestDuplicateListedRegion prices a region the region list repeats once.
+func TestDuplicateListedRegion(t *testing.T) {
+	res, cErr := collectWith(t, duplicated(fixture(t, regionsURL), "| ams | Amsterdam"))
+
+	if cErr != nil {
+		t.Fatal(cErr)
+	}
+
+	ids, ams := map[string]bool{}, 0
+
+	for _, o := range res.Offers {
+		if ids[o.GetId()] {
+			t.Fatalf("duplicate id %s", o.GetId())
+		}
+
+		ids[o.GetId()] = true
+
+		if o.GetRegion() == "ams" {
+			ams++
+		}
+	}
+
+	// 14 presets and additional RAM.
+	if ams != 15 {
+		t.Fatalf("%d ams records", ams)
+	}
+}
+
+// TestReflowedProse reads the additional-RAM price and the base region from sentences the Markdown wraps differently.
+func TestReflowedProse(t *testing.T) {
+	md := strings.Replace(fixture(t, pricingURL), "more RAM at $6.00 per GB per month", "more\nRAM at $6.00  per GB per\nmonth", 1)
+	md = strings.Replace(md, "Prices in USD, excluding tax. Compute prices are for Ashburn (iad)", "Prices in\nUSD, excluding tax. Compute prices are\nfor Ashburn\n(iad)", 1)
+	p, pErr := parsePricing(md)
+
+	if pErr != nil || p.ram.FloatString(2) != "6.00" {
+		t.Fatalf("got %v %v", p, pErr)
+	}
+}
+
+// TestPresetMemorySizes keeps a preset listed with several RAM sizes, in one compute table or across tables, and fails a
+// preset and size listed twice even in separate tables.
+func TestPresetMemorySizes(t *testing.T) {
+	md := fixture(t, pricingURL)
+	sizes := strings.Replace(md, "| shared-cpu-1x · 256MB | $0.0030 | $2.19 |\n", "| shared-cpu-1x · 256MB | $0.0030 | $2.19 |\n| shared-cpu-1x · 512MB | $0.0050 | $3.65 |\n", 1)
+	extra := md + "\n| Preset | Per hour | Per month |\n| --- | --- | --- |\n| shared-cpu-1x · 1GB | $0.0090 | $6.57 |\n"
+
+	for name, page := range map[string]string{"one table": sizes, "two tables": extra} {
+		p, pErr := parsePricing(page)
+
+		if pErr != nil || len(p.presets) != 15 {
+			t.Errorf("%s: %v", name, pErr)
+		}
+	}
+
+	_, dErr := parsePricing(md + "\n| Preset | Per hour | Per month |\n| --- | --- | --- |\n| shared-cpu-1x · 256MB | $0.0030 | $2.19 |\n")
+	failsWith(t, "preset in two tables", collector.ClassFormat, dErr)
+}
+
+func TestParseLabel(t *testing.T) {
+	cases := map[string]preset{
+		"shared-cpu-1x · 256MB":  {sku: "shared-cpu-1x-256mb", cpuKind: "shared", vcpu: 1, memoryGiB: 0.25},
+		"shared-cpu-6x · 1.5GB":  {sku: "shared-cpu-6x-1536mb", cpuKind: "shared", vcpu: 6, memoryGiB: 1.5},
+		"performance-16x · 32gb": {sku: "performance-16x-32768mb", cpuKind: "performance", vcpu: 16, memoryGiB: 32},
+	}
+
+	for label, want := range cases {
+		if got, ok, lErr := parseLabel(label); !ok || lErr != nil || got.sku != want.sku || got.cpuKind != want.cpuKind || got.vcpu != want.vcpu || got.memoryGiB != want.memoryGiB {
+			t.Errorf("%q: got %v %v %v", label, got, ok, lErr)
+		}
+	}
+
+	if _, ok, lErr := parseLabel("Stopped Machine, per GB rootfs"); ok || lErr != nil {
+		t.Errorf("not a preset: %v %v", ok, lErr)
+	}
+
+	_, _, fErr := parseLabel("shared-cpu-1x · 0.5MB")
+	failsWith(t, "fractional MB", collector.ClassParse, fErr)
 }
