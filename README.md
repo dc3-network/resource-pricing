@@ -45,10 +45,15 @@ Every cloud record has a concrete region: a provider that prices an offer once f
 
 | Provider | Region files | Records | Size |
 |---|---|---|---|
-| `azure` | 82 | 80,970 | 45 MB |
-| `linode` | 33 | 1,429 | 0.8 MB |
+| `aws` | 75 | 25,513 | 15 MB |
+| `azure` | 82 | 81,653 | 45 MB |
+| `digitalocean` | 16 | 2,995 | 2.1 MB |
+| `fly` | 17 | 255 | 0.2 MB |
+| `gcp` | 46 | 19,713 | 11 MB |
+| `linode` | 33 | 1,434 | 0.9 MB |
+| `vultr` | 36 | 3,111 | 2.1 MB |
 
-Measured 2026-12-15.
+Measured 2026-12-17. A full daily collection takes about two minutes.
 
 Pages serves every file with `Access-Control-Allow-Origin: *`, so browsers can fetch the data directly.
 
@@ -75,8 +80,15 @@ The source registry is [`sources/sources.yaml`](sources/sources.yaml); current h
 
 | Source | Provider | Method | Endpoint |
 |---|---|---|---|
+| `aws` | Amazon EC2 | Scrape | The [on-demand pricing page](https://aws.amazon.com/ec2/pricing/on-demand/)'s per-location JSON (Linux, shared tenancy), regions and Local Zones; GPUs from the EC2 instance-type documentation |
 | `azure` | Microsoft Azure | API | `GET https://prices.azure.com/api/retail/prices`, Linux on-demand virtual machine meters |
+| `digitalocean` | DigitalOcean | Scrape | The [Droplet](https://www.digitalocean.com/pricing/droplets) and [GPU Droplet](https://www.digitalocean.com/pricing/gpu-droplets) pricing pages; regions from the [regional availability](https://docs.digitalocean.com/platform/regional-availability/) docs |
+| `fly` | fly.io | Scrape | [`fly.io/pricing.md`](https://fly.io/pricing.md) (Ashburn prices times region multipliers), [`docs.fly.io/reference/regions.md`](https://docs.fly.io/reference/regions.md) |
+| `gcp` | Google Compute Engine | Scrape | The [Compute Engine pricing pages](https://cloud.google.com/products/compute/pricing), which embed every region's on-demand prices |
 | `linode` | Linode (Akamai Cloud) | API | `GET /v4/linode/types`, `GET /v4/regions/availability` |
+| `vultr` | Vultr | API | `GET /v2/plans`, `GET /v2/plans-metal` (unauthenticated) |
+
+No source needs credentials. The scraped sources read data their providers' own pricing pages load, which is undocumented: each collector checks the page against floors measured from today's data (sizes, regions, coverage, and cross-checks where the page repeats a figure) and fails with `format_changed`, keeping the previous files, rather than publish a partial dataset.
 
 Every instance record carries `resources` (vCPUs, memory and, for GPU instances, the GPU): an offer whose specs cannot be found is left out. Azure's price API has no specs, so they come from Microsoft's public VM size documentation ([MicrosoftDocs/azure-compute-docs](https://github.com/MicrosoftDocs/azure-compute-docs), CC BY 4.0), with constrained-vCPU and promotional sizes derived from their base size and the Azure pricing calculator's public data for sizes the documentation lacks. About 4% of priced Azure sizes are in neither and are not published. The collector fails with `format_changed`, keeping the previous files, if either source yields implausibly few sizes or fewer than 90% of priced offers resolve. A size given a partition of a GPU has `gpu.fraction` instead of `gpu.count`. GPU families (NC, ND, NG, NV) are classed `RESOURCE_CLASS_GPU`. A full Azure collection is about 90 pages: 88 s measured, about 5 minutes when the API throttles (HTTP 429) and the client backs off.
 
