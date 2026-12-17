@@ -144,7 +144,7 @@ The Azure pricing calculator's `ram` carries no unit and its own display strings
 - Code: [AGPL-3.0-or-later](LICENSE).
 - Data: [Open Database License (ODbL) 1.0](licenses/ODbL-1.0.txt), also published at the site root and the root of the `data` branch.
 - Attribution: **"DC3 Network Inc."**
-- Azure instance specs are derived from [Microsoft's Azure virtual machine size documentation](https://learn.microsoft.com/azure/virtual-machines/sizes/overview) on Microsoft Learn, © Microsoft. Its source repository, MicrosoftDocs/azure-compute-docs, was published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (as archived on 2026-02-24) and is no longer public; the Learn pages state no licence of their own and fall under the [Microsoft Learn terms of use](https://learn.microsoft.com/legal/termsofuse).
+- Azure instance specs are derived from [Microsoft's Azure virtual machine size documentation](https://learn.microsoft.com/azure/virtual-machines/sizes/overview) on Microsoft Learn, © Microsoft.
 - AWS GPU details are derived from the [Amazon EC2 instance types guide](https://docs.aws.amazon.com/ec2/latest/instancetypes/), the [AWS Batch user guide](https://docs.aws.amazon.com/batch/latest/userguide/gpu-jobs.html) and the [AWS Deep Learning AMI developer guide](https://docs.aws.amazon.com/dlami/latest/devguide/gpu.html), © Amazon Web Services, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - GCP GPU memory is derived from [Google Cloud's GPU machine types documentation](https://cloud.google.com/compute/docs/gpus), © Google, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
