@@ -83,7 +83,7 @@ node scripts/validate-schema/validate.mjs --url https://dc3-network.github.io/re
 
 ## Freshness
 
-`index.json` carries `generated_at`. **Treat the data as stale when `generated_at` is more than 48 hours old.** Per-source health, including the last successful collection, is in `status.json`: a source that fails keeps its previous file and is marked `FAILED`, then `STALE` after three days.
+`index.json` carries `generated_at`. **Treat the data as stale when `generated_at` is more than 48 hours old.** Per-source health, including the last successful collection, is in `status.json`: a source that fails keeps its previous file and is marked `FAILED`, then `STALE` after three days. Each run carries this history forward from the published `status.json`; a run that cannot read it (anything but a 404, after retries) fails without publishing rather than reset it.
 
 ## Sources
 

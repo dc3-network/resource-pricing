@@ -57,9 +57,14 @@ func TestPreviousStatus(t *testing.T) {
 		t.Fatalf("good: %v %v", st, gErr)
 	}
 
-	for _, path := range []string{"/missing", "/broken", "/down"} {
-		if st, err := previousStatus(ctx, client, srv.URL+path); err != nil || len(st.GetSources()) != 0 {
-			t.Errorf("%s: want empty history, got %v %v", path, st, err)
+	// Only a 404 means there is no history; an unreachable or unreadable status stops the run rather than reset it.
+	if st, err := previousStatus(ctx, client, srv.URL+"/missing"); err != nil || len(st.GetSources()) != 0 {
+		t.Errorf("/missing: want empty history, got %v %v", st, err)
+	}
+
+	for _, path := range []string{"/broken", "/down"} {
+		if st, err := previousStatus(ctx, client, srv.URL+path); err == nil {
+			t.Errorf("%s: want an error, got %v", path, st)
 		}
 	}
 
