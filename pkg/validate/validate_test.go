@@ -223,7 +223,7 @@ func TestDataTreeAndFile(t *testing.T) {
 
 	var bad []string
 
-	if n := DataTree(root, schemas, func(rel string, _ error) { bad = append(bad, rel) }); n != 3 {
+	if n := DataTree(root, schemas, nil, func(rel string, _ error) { bad = append(bad, rel) }); n != 3 {
 		t.Fatalf("invalid = %d (%v); want empty/r1.json, bad.json and odd/x.json", n, bad)
 	}
 
@@ -252,5 +252,34 @@ func TestLoadSchemasErrors(t *testing.T) {
 
 	if err := schemas.Validate(SchemaFile(&model.Status{}), []byte(`{`)); err == nil {
 		t.Fatal("malformed JSON accepted")
+	}
+}
+
+func TestOwned(t *testing.T) {
+	owners := map[string]bool{"cloud/acme": true, "hardware/intel": true}
+
+	for _, rel := range []string{"cloud/acme/r1.json", "hardware/intel.json", "changes/2026/2026-01-01.json"} {
+		if err := Owned(rel, owners); err != nil {
+			t.Errorf("%s: %v", rel, err)
+		}
+	}
+
+	for _, rel := range []string{"cloud/gone/r1.json", "hardware/amd.json"} {
+		if err := Owned(rel, owners); err == nil || err.(*GuardError).Class != ClassUnowned {
+			t.Errorf("%s: %v", rel, err)
+		}
+	}
+
+	if err := Owned("cloud/gone/r1.json", nil); err != nil {
+		t.Errorf("nil owners: %v", err)
+	}
+
+	root := t.TempDir()
+	schemas, _ := LoadSchemas("../../schema")
+	good, _ := store.Marshal(&model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{valid()}})
+	_ = store.WriteBytes(root, "v1/cloud/acme/r1.json", good)
+
+	if n := DataTree(root, schemas, map[string]bool{"cloud/other": true}, func(string, error) {}); n != 1 {
+		t.Fatalf("an unowned file passed DataTree: %d", n)
 	}
 }

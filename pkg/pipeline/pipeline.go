@@ -88,6 +88,10 @@ func Run(ctx context.Context, cfg Config) (*model.Status, error) {
 		return nil, err
 	}
 
+	if err := removeUnpublished(cfg); err != nil {
+		return nil, err
+	}
+
 	prev := map[string]*model.SourceStatus{}
 
 	for _, s := range cfg.Previous.GetSources() {

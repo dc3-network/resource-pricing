@@ -63,7 +63,9 @@ type Config struct {
 	LicenseFile string
 	OutDir      string
 	Schemas     *validate.Schemas
-	Now         time.Time
+	// Owners are the owners of the files the registry's sources may publish (collector.Owners); nil skips the check.
+	Owners map[string]bool
+	Now    time.Time
 }
 
 // Build writes the site to cfg.OutDir, replacing anything there.
@@ -117,6 +119,10 @@ func copyData(cfg Config) ([]*model.IndexFile, error) {
 	var files []*model.IndexFile
 
 	wErr := store.WalkData(cfg.DataDir, func(rel string, b []byte) error {
+		if err := validate.Owned(rel, cfg.Owners); err != nil {
+			return ErrBuild.WithVars(err.Error())
+		}
+
 		if err := validate.File(cfg.Schemas, rel, b); err != nil {
 			return ErrBuild.WithVars(rel + ": " + err.Error())
 		}

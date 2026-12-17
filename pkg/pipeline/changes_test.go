@@ -153,7 +153,7 @@ func TestChangesBudget(t *testing.T) {
 		t.Fatal("a2's data was not written")
 	}
 
-	if invalid := validate.DataTree(cfg.DataDir, cfg.Schemas, func(string, error) {}); invalid != 0 {
+	if invalid := validate.DataTree(cfg.DataDir, cfg.Schemas, collector.Owners(cfg.Sources), func(string, error) {}); invalid != 0 {
 		t.Fatalf("%d invalid files", invalid)
 	}
 }

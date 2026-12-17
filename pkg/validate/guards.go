@@ -34,6 +34,7 @@ const (
 	ClassRecord    = "invalid_record"
 	ClassCountDrop = "record_count_drop"
 	ClassTooLarge  = "file_too_large"
+	ClassUnowned   = "unowned_file"
 )
 
 const (

@@ -219,3 +219,39 @@ func TestRecordHelpers(t *testing.T) {
 		t.Fatal("record helpers")
 	}
 }
+
+func TestOwners(t *testing.T) {
+	for rel, want := range map[string]string{"cloud/aws/us-east-1.json": "cloud/aws", "hardware/intel.json": "hardware/intel", "changes/2026/2026-01-01.json": "", "LICENSE": ""} {
+		if got := Owner(rel); got != want {
+			t.Errorf("Owner(%q) = %q; want %q", rel, got, want)
+		}
+	}
+
+	root := t.TempDir()
+
+	if owners, err := Owners(root); err != nil || len(owners) != 0 {
+		t.Fatalf("empty tree: %v %v", owners, err)
+	}
+
+	for _, rel := range []string{"v1/cloud/aws/r1.json", "v1/cloud/aws/r2.json", "v1/cloud/gcp/r1.json", "v1/hardware/intel.json", "v1/hardware/.tmp-x", "v1/changes/2026/2026-01-01.json"} {
+		if err := WriteBytes(root, rel, []byte("{}\n")); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	owners, oErr := Owners(root)
+
+	if oErr != nil || strings.Join(owners, ",") != "cloud/aws,cloud/gcp,hardware/intel" {
+		t.Fatalf("owners %v %v", owners, oErr)
+	}
+
+	for _, o := range []string{"cloud/aws", "hardware/intel"} {
+		if err := RemoveOwner(root, o); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	if owners, err := Owners(root); err != nil || strings.Join(owners, ",") != "cloud/gcp" {
+		t.Fatalf("after removal: %v %v", owners, err)
+	}
+}

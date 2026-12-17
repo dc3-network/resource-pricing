@@ -22,7 +22,9 @@ import (
 	"context"
 	"io"
 	"log/slog"
+	"maps"
 	"path/filepath"
+	"slices"
 	"testing"
 	"time"
 
@@ -93,7 +95,7 @@ func TestManualSources(t *testing.T) {
 		t.Fatalf("hardware file: %v %v", ok, err)
 	}
 
-	if invalid := validate.DataTree(cfg.DataDir, cfg.Schemas, func(string, error) {}); invalid != 0 {
+	if invalid := validate.DataTree(cfg.DataDir, cfg.Schemas, collector.Owners(cfg.Sources), func(string, error) {}); invalid != 0 {
 		t.Fatalf("%d invalid files written", invalid)
 	}
 }
@@ -194,3 +196,50 @@ type joined []error
 
 func (j joined) Error() string   { return "joined" }
 func (j joined) Unwrap() []error { return j }
+
+// TestUnpublishedFilesRemoved removes the files of a source marked redistribute: no and of providers and vendors no longer in
+// the registry, on any run; a disabled source keeps its files and reports their records.
+func TestUnpublishedFilesRemoved(t *testing.T) {
+	off := src("off", "cloud", collector.MethodManual, collector.Daily)
+	off.Enabled = false
+	no := src("no", "cloud", collector.MethodManual, collector.Daily)
+	no.Redistribute = collector.RedistributeNo
+	hourly := src("hourly", "cloud", collector.MethodManual, collector.Hourly)
+	cfg := baseConfig(t, []collector.Source{off, no, hourly})
+	hw := &model.HardwarePrice{Id: "gonevendor:cpu:x", Vendor: "gonevendor", Category: model.HardwareCategory_HARDWARE_CATEGORY_CPU, Model: "X", Price: &model.ListPrice{Type: model.ListPriceType_LIST_PRICE_TYPE_RCP, Currency: "USD", Amount: "100"}, Source: "gonevendor"}
+
+	for _, p := range []string{"off", "no", "gone", "hourly"} {
+		for _, region := range []string{"r1", "r2"} {
+			if _, err := store.Write(cfg.DataDir, store.CloudPath(p, region), &model.CloudOfferFile{Provider: p, Offers: []*model.CloudOffer{cloudOffer(p, region, "a", "1")}}); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+
+	if _, err := store.Write(cfg.DataDir, store.HardwarePath("gonevendor"), &model.HardwarePriceFile{Vendor: "gonevendor", Prices: []*model.HardwarePrice{hw}}); err != nil {
+		t.Fatal(err)
+	}
+
+	status, rErr := Run(context.Background(), cfg)
+
+	if rErr != nil {
+		t.Fatal(rErr)
+	}
+
+	got := tree(t, cfg.DataDir)
+	want := []string{"cloud/hourly/r1.json", "cloud/hourly/r2.json", "cloud/off/r1.json", "cloud/off/r2.json"}
+
+	if keys := slices.Sorted(maps.Keys(got)); !slices.Equal(keys, want) {
+		t.Fatalf("files: %v", keys)
+	}
+
+	for _, st := range status.GetSources() {
+		if wantRecords := map[string]int32{"off": 2, "no": 0}[st.GetId()]; st.GetId() != "hourly" && st.GetRecords() != wantRecords {
+			t.Errorf("%s: records %d; want %d", st.GetId(), st.GetRecords(), wantRecords)
+		}
+	}
+
+	if invalid := validate.DataTree(cfg.DataDir, cfg.Schemas, collector.Owners(cfg.Sources), func(string, error) {}); invalid != 0 {
+		t.Fatalf("%d invalid files left", invalid)
+	}
+}

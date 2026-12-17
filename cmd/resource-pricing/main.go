@@ -192,6 +192,7 @@ func validateData(_ context.Context, args []string) error {
 	fs := flag.NewFlagSet("validate-data", flag.ContinueOnError)
 	dataDir := fs.String("data", "build/data", "data tree directory")
 	schemaDir := fs.String("schema", "schema", "generated JSON Schema directory")
+	sourcesFile := fs.String("sources", "sources/sources.yaml", "source registry; a provider or vendor file no source publishes is invalid")
 
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -203,7 +204,13 @@ func validateData(_ context.Context, args []string) error {
 		return sErr
 	}
 
-	invalid := validate.DataTree(*dataDir, schemas, func(rel string, problem error) {
+	sources, lErr := collector.LoadSources(*sourcesFile)
+
+	if lErr != nil {
+		return lErr
+	}
+
+	invalid := validate.DataTree(*dataDir, schemas, collector.Owners(sources), func(rel string, problem error) {
 		log.Error("invalid data file", "path", rel, "error", problem.Error())
 	})
 
@@ -219,6 +226,7 @@ func buildSite(_ context.Context, args []string) error {
 	dataDir := fs.String("data", "build/data", "data tree directory")
 	schemaDir := fs.String("schema", "schema", "generated JSON Schema directory")
 	statusFile := fs.String("status", "build/status.json", "status.json of this run")
+	sourcesFile := fs.String("sources", "sources/sources.yaml", "source registry; a provider or vendor file no source publishes fails the build")
 	license := fs.String("license", "licenses/ODbL-1.0.txt", "data licence text")
 	out := fs.String("out", "build/site", "site output directory")
 	now := fs.String("now", "", "build time (RFC 3339); defaults to the current time")
@@ -239,7 +247,13 @@ func buildSite(_ context.Context, args []string) error {
 		return sErr
 	}
 
-	return site.Build(site.Config{DataDir: *dataDir, SchemaDir: *schemaDir, StatusFile: *statusFile, LicenseFile: *license, OutDir: *out, Schemas: schemas, Now: runAt})
+	sources, lErr := collector.LoadSources(*sourcesFile)
+
+	if lErr != nil {
+		return lErr
+	}
+
+	return site.Build(site.Config{DataDir: *dataDir, SchemaDir: *schemaDir, StatusFile: *statusFile, LicenseFile: *license, OutDir: *out, Schemas: schemas, Owners: collector.Owners(sources), Now: runAt})
 }
 
 func recordFixtures(ctx context.Context, args []string) error {
