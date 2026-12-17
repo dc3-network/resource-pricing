@@ -55,6 +55,17 @@ Every cloud record has a concrete region: a provider that prices an offer once f
 
 Measured 2026-12-17. A full daily collection takes about two minutes.
 
+Regions published here that the DC3 Latency Atlas catalog does not list (compared 2026-12-17), so their records have no Atlas match:
+
+| Provider | Regions |
+|---|---|
+| `aws` | GovCloud `us-gov-east-1`, `us-gov-west-1`; `sa-west-1` (Chile); 38 Local Zones, e.g. `us-east-1-atl-1`, `eu-central-1-ham-1` |
+| `azure` | Government `usgovarizona`, `usgoviowa`, `usgovtexas`, `usgovvirginia`; AT&T edge zones `attatlanta1`, `attdallas1`, `attdetroit1`, `attnewyork1`; `eastus3`, `israelnorthwest`, `losangeles`, `luxembourg`, `malaysiasouth`, `perth`, `portland`, `saudiarabiaeast`, `sgxsingapore1`, `southcentralus2`, `southeastasia3`, `southwestus`, `taiwannorth`, `taiwannorthwest` |
+| `gcp` | `europe-west5`, `us-east7`, `us-west8` |
+| `vultr` | `cmh`, `mci`, `mxp`, `stl` |
+
+Every DigitalOcean, fly.io and Linode region matches. The Atlas lists fly.io `bom`, which fly.io's region list no longer includes.
+
 Pages serves every file with `Access-Control-Allow-Origin: *`, so browsers can fetch the data directly.
 
 Data files are byte-identical between runs when prices have not changed, so the history of the [`data` branch](https://github.com/dc3-network/resource-pricing/tree/data) is the price history.
@@ -98,6 +109,8 @@ Every instance record carries `resources` (vCPUs, memory and, for GPU instances,
 - Data: [Open Database License (ODbL) 1.0](licenses/ODbL-1.0.txt), also published at the site root and the root of the `data` branch.
 - Attribution: **"DC3 Network Inc."**
 - Azure instance specs are derived from [Microsoft's Azure virtual machine size documentation](https://learn.microsoft.com/azure/virtual-machines/sizes/overview), © Microsoft, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- AWS GPU details are derived from the [Amazon EC2 instance types guide](https://docs.aws.amazon.com/ec2/latest/instancetypes/), the [AWS Batch user guide](https://docs.aws.amazon.com/batch/latest/userguide/gpu-jobs.html) and the [AWS Deep Learning AMI developer guide](https://docs.aws.amazon.com/dlami/latest/devguide/gpu.html), © Amazon Web Services, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- GCP GPU memory is derived from [Google Cloud's GPU machine types documentation](https://cloud.google.com/compute/docs/gpus), © Google, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Adding a collector
 
