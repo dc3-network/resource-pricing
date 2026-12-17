@@ -37,8 +37,11 @@ func TestOnDemandPrice(t *testing.T) {
 		{"0.0075", "5", hour("0.0075", "5")},
 		// 7.5 is 750 hours of 0.01, more than any month: an estimate, not a cap
 		{"0.01", "7.5", hour("0.01", "")},
-		// exactly 744 hours caps nothing either
+		// exactly 744 hours caps nothing either, nor a 31-day estimate rounded down to the cent (743.97 hours)
 		{"1", "744", hour("1", "")},
+		{"0.07628", "56.75", hour("0.07628", "")},
+		// a four-week cap
+		{"0.00893", "6", hour("0.00893", "6")},
 		{"1.50", "", hour("1.5", "")},
 		{"0", "20.0", &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_MONTH, Currency: "USD", Amount: "20"}},
 		// a zero monthly price is no cap

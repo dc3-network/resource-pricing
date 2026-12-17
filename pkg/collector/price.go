@@ -25,8 +25,11 @@ import (
 	"github.com/dc3-network/resource-pricing/pkg/model"
 )
 
-// monthHours is the most hours a month has (31 days). A monthly price below that many hourly charges caps the month's bill.
-const monthHours = 744
+// capHours separates a monthly cap from a monthly estimate. Providers that cap hourly billing do so at about 672 hours (four
+// weeks) or 714 (Vultr, whose hourly price is rounded); providers that estimate a month quote 744 hourly charges (31 days),
+// rounded down to the cent, which can land a fraction of an hour below 744. A monthly price below capHours hourly charges is
+// a cap; at or above it, the bill never reaches it.
+const capHours = 740
 
 // OnDemandPrice returns the on-demand price of an hourly and a monthly amount as an upstream states them ("" when absent):
 // hourly with the monthly amount as monthly_cap when it is a cap, else monthly, else nil when neither is a positive amount.
@@ -53,13 +56,13 @@ func OnDemandPrice(hourly string, monthly string, currency string) (*model.Price
 	return nil, nil
 }
 
-// IsMonthlyCap reports whether a positive monthly amount is below monthHours charges of a positive hourly amount, so that it
+// IsMonthlyCap reports whether a positive monthly amount is below capHours charges of a positive hourly amount, so that it
 // caps the month's bill rather than estimating it. Both are normalized decimals.
 func IsMonthlyCap(hourly string, monthly string) bool {
 	h, hErr := decimal.Parse(hourly)
 	m, mErr := decimal.Parse(monthly)
 
-	return hErr == nil && mErr == nil && h.Sign() > 0 && m.Sign() > 0 && m.Cmp(new(big.Rat).Mul(h, big.NewRat(monthHours, 1))) < 0
+	return hErr == nil && mErr == nil && h.Sign() > 0 && m.Sign() > 0 && m.Cmp(new(big.Rat).Mul(h, big.NewRat(capHours, 1))) < 0
 }
 
 // positive normalizes s and returns "" for an empty, zero or negative amount.
