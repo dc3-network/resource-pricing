@@ -49,14 +49,7 @@ type breakingChange struct {
 // acceptedBreaks are breaking changes the project accepted, each matched by its exact rule and message, so nothing else
 // (another field, or another rename of the same field) passes. Each is a one-time exception: once the change is on the base
 // branch, buf no longer reports it and the entry matches nothing, so it should then be removed.
-//   - storage_gib and vram_gib became storage_gb and vram_gb, keeping their field numbers, when disk sizes and GPU memory
-//     moved to decimal GB at every provider; the dataset had no known consumers yet.
-var acceptedBreaks = []breakingChange{
-	{Type: "FIELD_SAME_NAME", Message: `Field "3" on message "Resources" changed name from "storage_gib" to "storage_gb".`},
-	{Type: "FIELD_SAME_JSON_NAME", Message: `Field "3" with name "storage_gb" on message "Resources" changed option "json_name" from "storageGib" to "storageGb".`},
-	{Type: "FIELD_SAME_NAME", Message: `Field "3" on message "Gpu" changed name from "vram_gib" to "vram_gb".`},
-	{Type: "FIELD_SAME_JSON_NAME", Message: `Field "3" with name "vram_gb" on message "Gpu" changed option "json_name" from "vramGib" to "vramGb".`},
-}
+var acceptedBreaks = []breakingChange{}
 
 var (
 	ErrBreaking       = errors.New("breaking changes against %s:\n%s")
