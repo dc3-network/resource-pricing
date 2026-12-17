@@ -114,7 +114,8 @@ func TestOfferLocationCost(t *testing.T) {
 	base, _ := offer(p, "ewr")
 	over, _ := offer(p, "sao")
 
-	if base.GetPrice().GetAmount() != "0.007" || over.GetPrice().GetAmount() != "0.01" || over.GetPrice().GetMonthlyCap() != "7.5" || over.GetId() != "vultr:sao:vc2-1c-1gb:on_demand" {
+	// 7.5 is 750 hours of 0.01, more than a month has, so it caps nothing.
+	if base.GetPrice().GetAmount() != "0.007" || over.GetPrice().GetAmount() != "0.01" || over.GetPrice().GetMonthlyCap() != "" || base.GetPrice().GetMonthlyCap() != "5" || over.GetId() != "vultr:sao:vc2-1c-1gb:on_demand" {
 		t.Fatalf("override: %v / %v", base, over)
 	}
 

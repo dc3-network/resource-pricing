@@ -123,12 +123,12 @@ func TestCollectFixtures(t *testing.T) {
 		// base price
 		{"vultr:ewr:vc2-1c-1gb:on_demand", "0.007", "5", model.ResourceClass_RESOURCE_CLASS_VM, 1, 1, 25},
 		// location_cost override
-		{"vultr:sao:vc2-1c-1gb:on_demand", "0.01", "7.5", model.ResourceClass_RESOURCE_CLASS_VM, 1, 1, 25},
+		{"vultr:sao:vc2-1c-1gb:on_demand", "0.01", "", model.ResourceClass_RESOURCE_CLASS_VM, 1, 1, 25},
 		// block storage only: no local storage
 		{"vultr:ewr:vx1-c-2c-4g:on_demand", "0.04", "29.2", model.ResourceClass_RESOURCE_CLASS_VM, 2, 4, 0},
 		// bare metal: vCPUs are threads, storage is disk x disk_count
 		{"vultr:ewr:vbm-4c-32gb:on_demand", "0.164", "120", model.ResourceClass_RESOURCE_CLASS_BAREMETAL, 8, 32, 480},
-		{"vultr:ewr:vbm-72c-480gb-gh200-gpu:on_demand", "1.99", "2009.28", model.ResourceClass_RESOURCE_CLASS_GPU, 72, 480, 960},
+		{"vultr:ewr:vbm-72c-480gb-gh200-gpu:on_demand", "1.99", "", model.ResourceClass_RESOURCE_CLASS_GPU, 72, 480, 960},
 		{"vultr:ewr:vbm-112c-2048gb-8-h100-gpu:on_demand", "35.6", "25276", model.ResourceClass_RESOURCE_CLASS_GPU, 224, 2015.353515625, 1920},
 	}
 

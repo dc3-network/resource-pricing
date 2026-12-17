@@ -27,7 +27,6 @@ import (
 	"strconv"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
-	"github.com/dc3-network/resource-pricing/pkg/decimal"
 	"github.com/dc3-network/resource-pricing/pkg/model"
 )
 
@@ -206,27 +205,16 @@ func offer(t linodeType, region string) (*model.CloudOffer, error) {
 	return o, nil
 }
 
-// toPrice returns nil when the plan has no price in the region.
+// toPrice returns nil when the plan has no positive price. The monthly price is a monthly_cap only when it caps the bill.
 func toPrice(p price) (*model.Price, error) {
-	hourly, hErr := amount(p.Hourly)
-	monthly, mErr := amount(p.Monthly)
-
-	switch {
-	case hErr != nil || mErr != nil:
-		return nil, collector.Fail(collector.ClassParse)
-	case hourly != "":
-		return &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: currency, Amount: hourly, MonthlyCap: monthly}, nil
-	case monthly != "":
-		return &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_MONTH, Currency: currency, Amount: monthly}, nil
-	}
-
-	return nil, nil
+	return collector.OnDemandPrice(text(p.Hourly), text(p.Monthly), currency)
 }
 
-func amount(n *json.Number) (string, error) {
+// text is the literal of a JSON number, or "" when it is missing.
+func text(n *json.Number) string {
 	if n == nil {
-		return "", nil
+		return ""
 	}
 
-	return decimal.Normalize(n.String())
+	return n.String()
 }
