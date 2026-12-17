@@ -27,7 +27,8 @@
         {
           "enum": [
             "FILE_KIND_CLOUD",
-            "FILE_KIND_HARDWARE"
+            "FILE_KIND_HARDWARE",
+            "FILE_KIND_CHANGES"
           ],
           "type": "string"
         },
@@ -47,7 +48,7 @@
     },
     "provider": {
       "default": "",
-      "description": "Provider (cloud) or vendor (hardware).",
+      "description": "Provider (cloud) or vendor (hardware); unset for changes files.",
       "type": "string"
     },
     "records": {
@@ -62,11 +63,12 @@
           "type": "string"
         }
       ],
-      "default": 0
+      "default": 0,
+      "description": "Records (cloud and hardware files) or changes (changes files) in the file."
     },
     "region": {
       "default": "",
-      "description": "Region of a cloud file (cloud/\u003cprovider\u003e/\u003cregion\u003e.json); unset for hardware files.",
+      "description": "Region of a cloud file (cloud/\u003cprovider\u003e/\u003cregion\u003e.json); unset for other files.",
       "type": "string"
     },
     "schema": {

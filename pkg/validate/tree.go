@@ -23,6 +23,7 @@ import (
 
 	"github.com/dc3-network/resource-pricing/pkg/model"
 	"github.com/dc3-network/resource-pricing/pkg/store"
+	"google.golang.org/protobuf/proto"
 )
 
 // DataTree validates every data file under root against its schema and, for cloud and hardware files, the structural guards
@@ -83,34 +84,45 @@ func cloudLocation(rel string, f *model.CloudOfferFile) error {
 
 // File validates one data file at rel (relative to /v1/).
 func File(schemas *Schemas, rel string, b []byte) error {
+	_, dErr := Decode(schemas, rel, b)
+
+	return dErr
+}
+
+// Decode validates one data file at rel (relative to /v1/) like File and returns its decoded message.
+func Decode(schemas *Schemas, rel string, b []byte) (proto.Message, error) {
 	m, _ := store.MessageFor(rel)
 
 	if m == nil {
-		return guard(ClassSchema, "unexpected data file "+rel)
+		return nil, guard(ClassSchema, "unexpected data file "+rel)
 	}
 
 	if err := FileSize(rel, len(b)); err != nil {
-		return err
+		return nil, err
 	}
 
 	if err := schemas.Validate(SchemaFile(m), b); err != nil {
-		return err
+		return nil, err
 	}
 
 	if err := store.Unmarshal(b, m); err != nil {
-		return guard(ClassSchema, err.Error())
+		return nil, guard(ClassSchema, err.Error())
 	}
 
 	switch f := m.(type) {
 	case *model.CloudOfferFile:
 		if err := cloudLocation(rel, f); err != nil {
-			return err
+			return nil, err
 		}
 
-		return CloudFile(f)
+		if err := CloudFile(f); err != nil {
+			return nil, err
+		}
 	case *model.HardwarePriceFile:
-		return HardwareFile(f)
+		if err := HardwareFile(f); err != nil {
+			return nil, err
+		}
 	}
 
-	return nil
+	return m, nil
 }

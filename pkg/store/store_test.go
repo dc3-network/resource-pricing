@@ -174,7 +174,7 @@ func TestPathsAndMessages(t *testing.T) {
 		t.Fatal(HardwarePath("intel"))
 	}
 
-	kinds := map[string]model.FileKind{"cloud/a.json": model.FileKind_FILE_KIND_CLOUD, "cloud/aws/us-east-1.json": model.FileKind_FILE_KIND_CLOUD, "hardware/b.json": model.FileKind_FILE_KIND_HARDWARE, "changes/2026/2026-01-01.json": model.FileKind_FILE_KIND_UNSPECIFIED}
+	kinds := map[string]model.FileKind{"cloud/a.json": model.FileKind_FILE_KIND_CLOUD, "cloud/aws/us-east-1.json": model.FileKind_FILE_KIND_CLOUD, "hardware/b.json": model.FileKind_FILE_KIND_HARDWARE, "changes/2026/2026-01-01.json": model.FileKind_FILE_KIND_CHANGES}
 
 	for rel, want := range kinds {
 		if m, k := MessageFor(rel); m == nil || k != want {

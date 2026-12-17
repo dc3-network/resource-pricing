@@ -114,7 +114,7 @@ func Build(cfg Config) error {
 	return checkBudget(cfg.OutDir, MaxSiteBytes)
 }
 
-// copyData copies every data file under DataDir/v1, validating each one, and returns the index entries of the cloud and hardware files.
+// copyData copies every data file under DataDir/v1, validating each one, and returns their index entries.
 func copyData(cfg Config) ([]*model.IndexFile, error) {
 	var files []*model.IndexFile
 
@@ -123,15 +123,13 @@ func copyData(cfg Config) ([]*model.IndexFile, error) {
 			return ErrBuild.WithVars(err.Error())
 		}
 
-		if err := validate.File(cfg.Schemas, rel, b); err != nil {
-			return ErrBuild.WithVars(rel + ": " + err.Error())
+		m, dErr := validate.Decode(cfg.Schemas, rel, b)
+
+		if dErr != nil {
+			return ErrBuild.WithVars(rel + ": " + dErr.Error())
 		}
 
-		m, kind := store.MessageFor(rel)
-
-		if kind != model.FileKind_FILE_KIND_UNSPECIFIED {
-			files = append(files, describe(rel, b, m, kind))
-		}
+		files = append(files, describe(rel, b, m))
 
 		return store.WriteBytes(cfg.OutDir, path.Join(store.Version, rel), b)
 	})
@@ -143,28 +141,23 @@ func copyData(cfg Config) ([]*model.IndexFile, error) {
 	return files, nil
 }
 
-// describe returns the index entry of a validated cloud or hardware file.
-func describe(rel string, b []byte, m proto.Message, kind model.FileKind) *model.IndexFile {
-	_ = store.Unmarshal(b, m)
-	records := 0
+// describe returns the index entry of a validated data file, decoded as m.
+func describe(rel string, b []byte, m proto.Message) *model.IndexFile {
+	sum := sha256.Sum256(b)
+	entry := &model.IndexFile{Path: rel, Bytes: uint32(len(b)), Sha256: hex.EncodeToString(sum[:]), Schema: "schema/" + validate.SchemaFile(m)}
+	// rel is cloud/<provider>/<region>.json, hardware/<vendor>.json or changes/<yyyy>/<yyyy-mm-dd>.json; validation checked it.
+	parts := strings.Split(strings.TrimSuffix(rel, ".json"), "/")
 
 	switch f := m.(type) {
 	case *model.CloudOfferFile:
-		records = len(f.GetOffers())
+		entry.Kind, entry.Provider, entry.Region, entry.Records = model.FileKind_FILE_KIND_CLOUD, parts[1], parts[2], int32(len(f.GetOffers()))
 	case *model.HardwarePriceFile:
-		records = len(f.GetPrices())
+		entry.Kind, entry.Provider, entry.Records = model.FileKind_FILE_KIND_HARDWARE, parts[1], int32(len(f.GetPrices()))
+	case *model.ChangeSet:
+		entry.Kind, entry.Records = model.FileKind_FILE_KIND_CHANGES, int32(len(f.GetChanges()))
 	}
 
-	sum := sha256.Sum256(b)
-	// rel is <kind>/<provider>.json, or <kind>/<provider>/<region>.json for a provider published by region.
-	parts := strings.Split(strings.TrimSuffix(rel, ".json"), "/")
-	f := &model.IndexFile{Path: rel, Kind: kind, Provider: parts[1], Records: int32(records), Bytes: uint32(len(b)), Sha256: hex.EncodeToString(sum[:]), Schema: "schema/" + validate.SchemaFile(m)}
-
-	if len(parts) == 3 {
-		f.Region = parts[2]
-	}
-
-	return f
+	return entry
 }
 
 func copySchemas(cfg Config) error {

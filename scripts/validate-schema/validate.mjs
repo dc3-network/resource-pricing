@@ -18,20 +18,25 @@
 
 'use strict';
 
-// Validates published data files against the published JSON Schema, independently of the Go code that wrote them.
+// Validates published data files against the published JSON Schema, independently of the Go code that wrote them: every file
+// index.json lists (cloud, hardware and changes files) must match its schema and the size and SHA-256 the index gives, and in
+// --dir mode every data file on disk must be listed in the index.
 //
 //   node validate.mjs --dir <site directory>
 //   node validate.mjs --url <site base URL>
 
+import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 
-const SCHEMA_DIR = 'v1/schema/';
+const VERSION_DIR = 'v1/';
+const SCHEMA_DIR = VERSION_DIR + 'schema/';
 const INDEX_SCHEMA = 'dc3.pricing.v1.Index.schema.json';
 const STATUS_SCHEMA = 'dc3.pricing.v1.Status.schema.json';
-const CHANGES_SCHEMA = 'dc3.pricing.v1.ChangeSet.schema.json';
+// Files under v1/ that are not data files and so are not listed in index.json.
+const UNINDEXED = new Set(['index.json', 'status.json']);
 const READ_ATTEMPTS = 6;
 const READ_RETRY_MS = 10000;
 
@@ -45,25 +50,18 @@ class DirSite {
   }
 
   async read(path) {
-    return { text: await readFile(join(this.root, path), 'utf8'), headers: null };
+    return { body: await readFile(join(this.root, path)), headers: null };
   }
 
-  async changeFiles() {
-    try {
-      const entries = await readdir(join(this.root, 'v1/changes'), { recursive: true });
+  // Every JSON file under v1/ outside the schema directory, relative to v1/.
+  async dataFiles() {
+    const entries = await readdir(join(this.root, VERSION_DIR), { recursive: true });
 
-      return entries.filter((e) => {
-        return e.endsWith('.json');
-      }).map((e) => {
-        return 'v1/changes/' + e;
-      }).sort();
-    } catch (err) {
-      if (err.code === 'ENOENT') {
-        return [];
-      }
-
-      throw err;
-    }
+    return entries.map((e) => {
+      return e.split('\\').join('/');
+    }).filter((e) => {
+      return e.endsWith('.json') && !e.startsWith('schema/') && !UNINDEXED.has(e);
+    }).sort();
   }
 }
 
@@ -82,7 +80,7 @@ class UrlSite {
       const res = await fetch(this.base + path, { headers: { Origin: 'https://example.com' } });
 
       if (res.ok) {
-        return { text: await res.text(), headers: res.headers };
+        return { body: Buffer.from(await res.arrayBuffer()), headers: res.headers };
       }
 
       if (attempt >= READ_ATTEMPTS) {
@@ -95,9 +93,9 @@ class UrlSite {
     }
   }
 
-  // Change files are not listed in index.json, so URL mode validates only indexed files.
-  async changeFiles() {
-    return [];
+  // A site cannot be listed over HTTP, so URL mode checks only the files the index lists.
+  async dataFiles() {
+    return null;
   }
 }
 
@@ -115,9 +113,9 @@ class Validator {
 
   async loadSchema(uri) {
     const name = uri.split('/').pop();
-    const { text } = await this.site.read(SCHEMA_DIR + name);
+    const { body } = await this.site.read(SCHEMA_DIR + name);
 
-    return JSON.parse(text);
+    return JSON.parse(body.toString('utf8'));
   }
 
   async validator(schemaName) {
@@ -128,44 +126,63 @@ class Validator {
     return this.validators.get(schemaName);
   }
 
-  async check(path, schemaName) {
-    const { text, headers } = await this.site.read(path);
+  fail(path, problem) {
+    this.failures++;
+    console.log('INVALID ' + path + ': ' + problem);
+  }
+
+  // Validates path against schemaName and, when entry (its index.json entry) is given, against the entry's bytes and sha256.
+  async check(path, schemaName, entry) {
+    const { body, headers } = await this.site.read(path);
     const validate = await this.validator(schemaName);
+    const failuresBefore = this.failures;
 
     this.checked++;
 
-    if (validate(JSON.parse(text))) {
-      console.log('ok      ' + path + ' (' + schemaName + ')');
-    } else {
-      this.failures++;
-      console.log('INVALID ' + path + ' (' + schemaName + ')');
-      console.log(this.ajv.errorsText(validate.errors, { separator: '\n        ' }));
+    if (!validate(JSON.parse(body.toString('utf8')))) {
+      this.fail(path, schemaName + '\n        ' + this.ajv.errorsText(validate.errors, { separator: '\n        ' }));
     }
 
-    return { text, headers };
+    if (entry && body.length !== entry.bytes) {
+      this.fail(path, body.length + ' bytes; index.json says ' + entry.bytes);
+    }
+
+    if (entry && createHash('sha256').update(body).digest('hex') !== entry.sha256) {
+      this.fail(path, 'SHA-256 differs from index.json');
+    }
+
+    if (this.failures === failuresBefore) {
+      console.log('ok      ' + path + ' (' + schemaName + ')');
+    }
+
+    return { body, headers };
   }
 
   async run() {
     console.log('validating ' + this.site.describe());
 
-    const { text, headers } = await this.check('v1/index.json', INDEX_SCHEMA);
-    const index = JSON.parse(text);
+    const { body, headers } = await this.check(VERSION_DIR + 'index.json', INDEX_SCHEMA, null);
+    const index = JSON.parse(body.toString('utf8'));
+    const indexed = new Set();
 
     if (headers !== null) {
       console.log('CORS    Access-Control-Allow-Origin: ' + (headers.get('access-control-allow-origin') ?? '(absent)'));
     }
 
-    await this.check('v1/status.json', STATUS_SCHEMA);
+    await this.check(VERSION_DIR + 'status.json', STATUS_SCHEMA, null);
 
     for (const file of index.files ?? []) {
-      await this.check('v1/' + file.path, file.schema.replace(/^schema\//, ''));
+      indexed.add(file.path);
+      await this.check(VERSION_DIR + file.path, file.schema.replace(/^schema\//, ''), file);
     }
 
-    for (const path of await this.site.changeFiles()) {
-      await this.check(path, CHANGES_SCHEMA);
+    for (const path of (await this.site.dataFiles()) ?? []) {
+      if (!indexed.has(path)) {
+        this.fail(VERSION_DIR + path, 'not listed in index.json');
+      }
     }
 
-    console.log(this.checked + ' files checked, ' + this.failures + ' invalid');
+    console.log(this.checked + ' files checked, ' + this.failures + ' problems');
 
     return this.failures === 0;
   }

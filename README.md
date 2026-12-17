@@ -29,7 +29,7 @@ Base URL: `https://dc3-network.github.io/resource-pricing/`
 
 | Path | Content |
 |---|---|
-| `/v1/index.json` | Manifest: every data file with its record count, size, SHA-256 and schema |
+| `/v1/index.json` | Manifest: every data file, changes files included, with its record (or change) count, size, SHA-256 and schema |
 | `/v1/status.json` | Health of every source |
 | `/v1/cloud/<provider>/<region>.json` | One `CloudOfferFile` per provider and region |
 | `/v1/hardware/<vendor>.json` | One `HardwarePriceFile` per vendor |
@@ -74,7 +74,7 @@ Data files are byte-identical between runs when prices have not changed, so the 
 
 ## JSON Schema
 
-Every published file is one top-level protobuf message of package `dc3.pricing.v1`, defined in [`proto/dc3/pricing/v1`](proto/dc3/pricing/v1). The Go types and the JSON Schema (draft 2020-12) are generated from those definitions and published at `/v1/schema/dc3.pricing.v1.<Message>.schema.json`; each entry of `index.json` names its schema in `schema`. Schemas reference each other by relative `$ref`, so load the whole `schema/` directory into any draft 2020-12 validator. The validator this repo runs after every deploy is independent of the Go code that writes the data and reads the published schema directly:
+Every published file is one top-level protobuf message of package `dc3.pricing.v1`, defined in [`proto/dc3/pricing/v1`](proto/dc3/pricing/v1). The Go types and the JSON Schema (draft 2020-12) are generated from those definitions and published at `/v1/schema/dc3.pricing.v1.<Message>.schema.json`; each entry of `index.json` names its schema in `schema`. Schemas reference each other by relative `$ref`, so load the whole `schema/` directory into any draft 2020-12 validator. The validator this repo runs after every deploy is independent of the Go code that writes the data and reads the published schema directly; it also checks each file against the size and SHA-256 in `index.json` and, given a directory, that every data file is listed there:
 
 ```sh
 npm ci --prefix scripts/validate-schema

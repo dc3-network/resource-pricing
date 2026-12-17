@@ -294,7 +294,7 @@ func MessageFor(rel string) (proto.Message, model.FileKind) {
 	case strings.HasPrefix(rel, "hardware/"):
 		return &model.HardwarePriceFile{}, model.FileKind_FILE_KIND_HARDWARE
 	case strings.HasPrefix(rel, "changes/"):
-		return &model.ChangeSet{}, model.FileKind_FILE_KIND_UNSPECIFIED
+		return &model.ChangeSet{}, model.FileKind_FILE_KIND_CHANGES
 	}
 
 	return nil, model.FileKind_FILE_KIND_UNSPECIFIED
