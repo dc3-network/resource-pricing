@@ -1,0 +1,56 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 40 - 80 vCPUs | AMD EPYC (Genoa) [x86-64] |
+| Memory | 320 - 640 GiB |  |
+| Local Storage | 1 Disk | 3,576 - 7,152 GiB  IOPS  MBps |
+| Remote Storage | 8 - 16 Disks | 100,000 - 240,000 IOPS 3,000 - 7,000 MBps |
+| Network | 2 - 4 NICs | 40,000 - 80,000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | 1 - 2 GPUs | Nvidia PCIe H100 GPU (94GB) |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_NC40ads\_H100\_v5 | 40 | 320 |
+| Standard\_NC80adis\_H100\_v5 | 80 | 640 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) |
+| --- | --- | --- |
+| Standard\_NC40ads\_H100\_v5 | 1 | 3,576 |
+| Standard\_NC80adis\_H100\_v5 | 1 | 7,152 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Disk IOPS | Uncached Disk Speed (MBps) |
+| --- | --- | --- | --- |
+| Standard\_NC40ads\_H100\_v5 | 8 | 100,000 | 3,000 |
+| Standard\_NC80adis\_H100\_v5 | 16 | 240,000 | 7,000 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_NC40ads\_H100\_v5 | 2 | 40,000 |
+| Standard\_NC80adis\_H100\_v5 | 4 | 80,000 |
+
+[](#tab/sizeaccelerators)
+
+| Size Name | Accelerators (Qty.) | Accelerator-Memory (GB) |
+| --- | --- | --- |
+| Standard\_NC40ads\_H100\_v5 | 1 | 94 |
+| Standard\_NC80adis\_H100\_v5 | 2 | 188 |
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates#live-migration) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Not Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Local temporary storage](../../overview#local-temporary-storage) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |

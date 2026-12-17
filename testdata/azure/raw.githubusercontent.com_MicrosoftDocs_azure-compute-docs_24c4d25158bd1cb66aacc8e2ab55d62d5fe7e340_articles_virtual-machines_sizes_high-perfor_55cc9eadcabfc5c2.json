@@ -1,6 +1,0 @@
-| Workload                                        | HBv5                                                              |
-|-------------------------------------------------|-------------------------------------------------------------------|
-| STREAM Triad                                    | ≈ 6.6 TB/s                                                        |
-| High-Performance Linpack (HPL)                  | Up to 16 TF (Rpeak, FP64) for 368-core VM size                    |
-| RDMA latency & bandwidth                        | < 2 microseconds (1 byte), 800 Gb/s (one-way)                     |
-| FIO on local NVMe SSDs (RAID0)                  | 50 GB/s reads, 30 GB/s writes                                     |

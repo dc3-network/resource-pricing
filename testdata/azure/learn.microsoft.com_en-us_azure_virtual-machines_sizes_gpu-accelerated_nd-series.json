@@ -1,0 +1,65 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 6 - 24 vCPUs | Intel Xeon E5-2690 v4 (Broadwell) [x86-64] |
+| Memory | 112 - 448 GiB |  |
+| Local Storage | 1 Disk | 736 - 2,948 GiB |
+| Remote Storage | 12 - 32 Disks | 20,000 - 80,000 IOPS  200 - 800 MBps |
+| Network | 4 - 8 NICs |  |
+| Accelerators | 1 - 4 GPUs | Nvidia Tesla P40 GPU (24GB) |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_ND6s | 6 | 112 |
+| Standard\_ND12s | 12 | 224 |
+| Standard\_ND24s | 24 | 448 |
+| Standard\_ND24rs | 24 | 448 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) |
+| --- | --- | --- |
+| Standard\_ND6s | 1 | 736 |
+| Standard\_ND12s | 1 | 1,474 |
+| Standard\_ND24s | 1 | 2,948 |
+| Standard\_ND24rs | 1 | 2,948 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Disk IOPS | Uncached Disk Speed (MBps) |
+| --- | --- | --- | --- |
+| Standard\_ND6s | 12 | 20,000 | 200 |
+| Standard\_ND12s | 24 | 40,000 | 400 |
+| Standard\_ND24s | 32 | 80,000 | 800 |
+| Standard\_ND24rs | 32 | 80,000 | 800 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) |
+| --- | --- |
+| Standard\_ND6s | 4 |
+| Standard\_ND12s | 8 |
+| Standard\_ND24s | 8 |
+| Standard\_ND24rs | 8 |
+
+[](#tab/sizeaccelerators)
+
+| Size Name | Accelerators (Qty.) | Accelerator-Memory (GB) |
+| --- | --- | --- |
+| Standard\_ND6s | 1 | 24 |
+| Standard\_ND12s | 2 | 48 |
+| Standard\_ND24s | 4 | 96 |
+| Standard\_ND24rs | 4 | 96 |
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Not Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |

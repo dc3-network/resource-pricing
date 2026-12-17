@@ -1,0 +1,83 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 160 vCPUs | AMD EPYC 9005 (Turin) [x86-64] |
+| Memory | 8 - 640 GiB |  |
+| Local Storage | 1 - 6 Disks | 110 - 2,200 GiB 38,000 - 3,000,000 IOPS 280 - 22,400 MBps |
+| Remote Storage | 10 - 64 Disks | 4,000 - 310,000 IOPS 118 - 10,356 MBps Disk Types: [Standard SDD/HDD](../../disks-types#standard-ssds), [Premium SSD](../../disks-types#premium-ssds), [Premium SSD v2](../../disks-types#premium-ssd-v2) |
+| Network | 2 - 15 NICs | 16,000 - 80,000 Mbps Interfaces: NetVSC, [MANA](https://aka.ms/ManaFAQ1) |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_D2ads\_v7 | 2 | 8 |
+| Standard\_D4ads\_v7 | 4 | 16 |
+| Standard\_D8ads\_v7 | 8 | 32 |
+| Standard\_D16ads\_v7 | 16 | 64 |
+| Standard\_D32ads\_v7 | 32 | 128 |
+| Standard\_D48ads\_v7 | 48 | 192 |
+| Standard\_D64ads\_v7 | 64 | 256 |
+| Standard\_D96ads\_v7 | 96 | 384 |
+| Standard\_D128ads\_v7 | 128 | 512 |
+| Standard\_D160ads\_v7 | 160 | 640 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Temp Disk Random Read IOPS | Temp Disk Sequential Read Throughput (MBps) | Temp Disk Random Write IOPS | Temp Disk Sequential Write Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Standard\_D2ads\_v7 | 1 | 110 | 50,000 | 280 | 25,000 | 140 |
+| Standard\_D4ads\_v7 | 1 | 220 | 100,000 | 560 | 50,000 | 280 |
+| Standard\_D8ads\_v7 | 1 | 440 | 200,000 | 1,120 | 100,000 | 560 |
+| Standard\_D16ads\_v7 | 2 | 440 | 400,000 | 2,240 | 200,000 | 1,120 |
+| Standard\_D32ads\_v7 | 4 | 440 | 800,000 | 4,480 | 400,000 | 2,240 |
+| Standard\_D48ads\_v7 | 6 | 440 | 1,200,000 | 6,720 | 600,000 | 3,360 |
+| Standard\_D64ads\_v7 | 4 | 880 | 1,600,000 | 8,960 | 800,000 | 4,480 |
+| Standard\_D96ads\_v7 | 6 | 880 | 2,400,000 | 13,440 | 1,200,000 | 6,720 |
+| Standard\_D128ads\_v7 | 4 | 1,760 | 3,200,000 | 17,920 | 1,600,000 | 8,960 |
+| Standard\_D160ads\_v7 | 4 | 2,200 | 4,000,000 | 22,400 | 2,000,000 | 11,200 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Premium SSD IOPS | Uncached Premium SSD Throughput (MBps) | Uncached Premium SSD Burst IOPS | Uncached Premium SSD Burst Throughput (MBps) | Uncached Ultra Disk and Premium SSD v2 IOPS | Uncached Ultra Disk and Premium SSD v2 Throughput (MBps) | Uncached Burst Ultra Disk and Premium SSD v2 IOPS | Uncached Burst Ultra Disk and Premium SSD v2 Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Standard\_D2ads\_v7 | 10 | 4,000 | 118 | 44,000 | 1,412 | 4,400 | 136 | 48,400 | 1,653 |
+| Standard\_D4ads\_v7 | 12 | 8,000 | 234 | 47,200 | 1,412 | 8,800 | 273 | 52,083 | 1,653 |
+| Standard\_D8ads\_v7 | 26 | 16,000 | 468 | 47,200 | 1,412 | 17,600 | 547 | 52,083 | 1,653 |
+| Standard\_D16ads\_v7 | 48 | 32,000 | 936 | 72,700 | 1,412 | 35,200 | 1,095 | 80,000 | 1,653 |
+| Standard\_D32ads\_v7 | 64 | 64,000 | 1,872 | 94,400 | 1,916 | 70,400 | 2,191 | 104,167 | 2,241 |
+| Standard\_D48ads\_v7 | 64 | 96,000 | 2,808 | 99,000 | 2,874 | 105,600 | 3,291 | 108,900 | 3,362 |
+| Standard\_D64ads\_v7 | 64 | 128,000 | 3,744 | 132,000 | 3,832 | 140,800 | 4,382 | 145,200 | 4,484 |
+| Standard\_D96ads\_v7 | 64 | 192,000 | 5,663 | 192,500 | 5,749 | 211,200 | 6,573 | 211,750 | 6,669 |
+| Standard\_D128ads\_v7 | 64 | 204,800 | 7,488 | 225,280 | 7,663 | 281,600 | 8,764 | 310,886 | 8,966 |
+| Standard\_D160ads\_v7 | 64 | 212,000 | 10,344 | 242,640 | 11,410 | 310,000 | 10,356 | 355,443 | 11,450 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_D2ads\_v7 | 2 | 16,000 |
+| Standard\_D4ads\_v7 | 2 | 16,000 |
+| Standard\_D8ads\_v7 | 4 | 25,000 |
+| Standard\_D16ads\_v7 | 8 | 25,000 |
+| Standard\_D32ads\_v7 | 8 | 25,000 |
+| Standard\_D48ads\_v7 | 8 | 35,000 |
+| Standard\_D64ads\_v7 | 8 | 45,000 |
+| Standard\_D96ads\_v7 | 8 | 70,000 |
+| Standard\_D128ads\_v7 | 15 | 75,000 |
+| Standard\_D160ads\_v7 | 15 | 80,000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates) | Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Not Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Temporary local NVMe disks](../../enable-nvme-temp-faqs) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Supported |

@@ -1,0 +1,12 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 10 - 40 vCPUs | Intel Xeon 8171M (Skylake) [x86-64] |
+| Memory | 168 - 672 GiB |  |
+| Local Storage | 1 Disk | 736 - 2,948 GiB |
+| Remote Storage | 8 - 32 Disks |  |
+| Network | 1 - 4 NICs | 7,500 - 30,000 Mbps |
+| Accelerators | 1 - 4 FPGAs | AMD Alveo U250 FPGA (64GB) |
+
+- **[NDv2 VMs](../gpu-accelerated/ndv2-series)** – Designed for demanding GPU-accelerated AI, machine learning, simulation, and HPC workloads. Powered by NVIDIA V100 GPUs with NVLink interconnect.
+- **[NCads_H100_v5 VMs](../gpu-accelerated/ncadsh100v5-series)** – Ideal for real-world Azure Applied AI training and batch inference workloads. Powered by NVIDIA H100 GPUs.
+- **[NCasT4_v3 VMs](../gpu-accelerated/ncast4v3-series)** – Suitable for deploying AI inference services, interactive graphics, and visualization workloads. Powered by NVIDIA T4 GPUs.

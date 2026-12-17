@@ -1,0 +1,33 @@
+[](hbv3-series)
+
+[](hbv3-series)
+
+| HBv3-series VM size | NUMA domains | Cores per NUMA domain | Similarity with AMD EPYC |
+| --- | --- | --- | --- |
+| Standard\_HB120rs\_v3 | 4 | 30 | Dual-socket EPYC 7773X |
+| Standard\_HB120-96rs\_v3 | 4 | 24 | Dual-socket EPYC 7643 |
+| Standard\_HB120-64rs\_v3 | 4 | 16 | Dual-socket EPYC 7573X |
+| Standard\_HB120-32rs\_v3 | 4 | 8 | Dual-socket EPYC 7373X |
+| Standard\_HB120-16rs\_v3 | 4 | 4 | Dual-socket EPYC 72F3 |
+
+[](hbv3-series)
+
+| Hardware specifications | HBv3-series VMs |
+| --- | --- |
+| Cores | 120, 96, 64, 32, or 16 (SMT disabled) |
+| CPU | AMD EPYC 7V73X |
+| CPU Frequency (non-AVX) | 1.9 GHz (base), 3.5 GHz (boost) |
+| Memory | 448 GB (RAM per core depends on VM size) |
+| Local Disk | 2 \* 960 GB NVMe (block), 480 GB SSD (page file) |
+| Infiniband | 200 Gb/s NVIDIA Mellanox ConnectX-6 HDR InfiniBand |
+| Network | 50 Gb/s Ethernet (40 Gb/s usable) Azure second Gen SmartNIC |
+
+| Software specifications | HBv3-series VMs |
+| --- | --- |
+| Max MPI Job Size | 36,000 cores (300 VMs in a single Virtual Machine Scale Set with singlePlacementGroup=true) |
+| MPI Support | HPC-X, OpenMPI, MVAPICH2, MPICH |
+| Additional Frameworks | UCX, libfabric, PGAS |
+| Azure Storage Support | Standard and Premium Disks (maximum 32 disks), Azure NetApp Files, Azure Files, Azure Managed Lustre File System |
+| Supported and Validated OS | RHEL 8.3+, AlmaLinux 8.10+, Ubuntu 22.04+ LTS, SLES 15 SP7+, Windows Server 2022+ |
+| Recommended OS for Performance | AlmaLinux HPC 9.7, Ubuntu HPC 24.04 LTS, Windows Server 2025 |
+| Orchestrator Support | Azure CycleCloud, Azure Batch, Azure Kubernetes Service; [cluster configuration options](../overview#high-performance-compute) |

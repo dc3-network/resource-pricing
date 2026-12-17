@@ -1,0 +1,69 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 64 vCPUs | Intel Xeon Platinum 8370C (Ice Lake) [x86-64] Intel Xeon Platinum 8272CL (Cascade Lake) [x86-64] Intel Xeon 8171M (Skylake) [x86-64] Intel Xeon E5-2673 v4 (Broadwell) [x86-64] Intel Xeon E5-2673 v3 (Haswell) [x86-64] Intel Xeon Platinum 8573C (Emerald Rapids) [x86-64] |
+| Memory | 8 - 256 GiB |  |
+| Local Storage | 1 Disk | 50 - 1,600 GiB 3,000 - 96,000 IOPS 46 - 1,000 MBps |
+| Remote Storage | 4 - 32 Disks | Disk Types: [Standard SDD/HDD](../../disks-types#standard-ssds) |
+| Network | 2 - 8 NICs | 1,000 - 30,000 Mbps Interfaces: NetVSC, ConnectX, [MANA](https://aka.ms/ManaFAQ1) |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_D2\_v3 | 2 | 8 |
+| Standard\_D4\_v3 | 4 | 16 |
+| Standard\_D8\_v3 | 8 | 32 |
+| Standard\_D16\_v3 | 16 | 64 |
+| Standard\_D32\_v3 | 32 | 128 |
+| Standard\_D48\_v3 | 48 | 192 |
+| Standard\_D64\_v3 | 64 | 256 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Temp Disk Random Read IOPS | Temp Disk Sequential Read Throughput (MBps) | Temp Disk Sequential Write Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- |
+| Standard\_D2\_v3 | 1 | 50 | 3,000 | 46 | 23 |
+| Standard\_D4\_v3 | 1 | 100 | 6,000 | 93 | 46 |
+| Standard\_D8\_v3 | 1 | 200 | 12,000 | 187 | 93 |
+| Standard\_D16\_v3 | 1 | 400 | 24,000 | 375 | 187 |
+| Standard\_D32\_v3 | 1 | 800 | 48,000 | 750 | 375 |
+| Standard\_D48\_v3 | 1 | 1,200 | 96,000 | 1,000 | 500 |
+| Standard\_D64\_v3 | 1 | 1,600 | 96,000 | 1,000 | 500 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) |
+| --- | --- |
+| Standard\_D2\_v3 | 4 |
+| Standard\_D4\_v3 | 8 |
+| Standard\_D8\_v3 | 16 |
+| Standard\_D16\_v3 | 32 |
+| Standard\_D32\_v3 | 32 |
+| Standard\_D48\_v3 | 32 |
+| Standard\_D64\_v3 | 32 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_D2\_v3 | 2 | 1,000 |
+| Standard\_D4\_v3 | 2 | 2,000 |
+| Standard\_D8\_v3 | 4 | 2,000 |
+| Standard\_D16\_v3 | 8 | 2,000 |
+| Standard\_D32\_v3 | 8 | 16,000 |
+| Standard\_D48\_v3 | 8 | 24,000 |
+| Standard\_D64\_v3 | 8 | 30,000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Not Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Not Supported |
+| [Live Migration](../../maintenance-and-updates#live-migration) | Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Supported |
+| [VM Generation Support](../../generation-2) | Generation 1 |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Supported |
+| [Ephemeral OS Disks](../../ephemeral-os-disks) | Not Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Supported |

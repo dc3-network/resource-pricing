@@ -1,0 +1,35 @@
+[](#tab/ebsv6)
+
+[](ebsv6-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 192 vCPUs | Intel Xeon Platinum 8573C (Emerald Rapids) [x86-64] |
+| Memory | 16 - 1832 GiB |  |
+| Local Storage | None |  |
+| Remote Storage | 8 - 64 Disks | 8800 - 800000 IOPS  253 - 12500 MBps |
+| Network | 2 - 8 NICs | 12500 - 200000 Mbps Interfaces: NetVSC, [MANA](https://aka.ms/ManaFAQ1) |
+| Accelerators | None |  |
+
+[](#tab/ebdsv6)
+
+[](ebdsv6-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 192 vCPUs | Intel Xeon Platinum 8573C (Emerald Rapids) [x86-64] |
+| Memory | 16 - 1832 GiB |  |
+| Local Storage | 1 - 6 Disks | 110 - 1760 GiB  37500 - 3600000 IOPS 180 - 17280 MBps |
+| Remote Storage | 8 - 64 Disks | 8800 - 800000 IOPS  253 - 12500 MBps |
+| Network | 2 - 8 NICs | 12500 - 200000 Mbps Interfaces: NetVSC, [MANA](https://aka.ms/ManaFAQ1) |
+| Accelerators | None |  |
+
+[](ebdsv5-ebsv5-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 112^vCores^ | Intel® Xeon® Platinum 8370C (Ice Lake) [x86-64] Intel Xeon Platinum 8573C (Emerald Rapids) [x86-64] |
+| Memory | 16 - 672^GiB^ |  |
+| Data Disks | 4 - 64^Disks^ | 5500 - 450000^IOPS^ / 125 - 8000^MBps^ |
+| Network | 2 - 8^NICs^ | 12500 - 40000^Mbps Interfaces: NetVSC, ConnectX, [MANA](https://aka.ms/ManaFAQ1)^ |
+| Accelerators | None |  |

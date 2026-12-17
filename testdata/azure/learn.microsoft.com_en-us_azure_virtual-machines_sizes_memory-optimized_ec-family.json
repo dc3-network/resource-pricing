@@ -1,0 +1,45 @@
+[](#tab/ecasv6)
+
+[](ecasv6-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 96 vCPUs | AMD EPYC™ 9004 (Genoa) [x86-64] |
+| Memory | 16 - 672 GiB |  |
+| Local Storage | None |  |
+| Remote Storage | 8 - 64 Disks | 4000 - 175000 IOPS 90 - 4320 MBps |
+| Network | 2 - 8 NICs | 12500 - 34000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](#tab/ecadsv6)
+
+[](ecadsv6-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 96 vCPUs | AMD EPYC™ 9004 (Genoa) [x86-64] |
+| Memory | 16 - 672 GiB |  |
+| Local Storage | None |  |
+| Remote Storage | 8 - 64 Disks | 4000 - 175000 IOPS 90 - 4320 MBps |
+| Network | 2 - 8 NICs | 12500 - 34000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](ecasv5-ecadsv5-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 96^vCores^ | AMD EPYC (Milan) |
+| Memory | 16 - 672^GiB^ |  |
+| Data Disks | 4 - 32^Disks^ | 3750 - 450000^IOPS^ / 82 - 4000^MBps^ |
+| Network | 2 - 8^NICs^ | 3000 - 20000^Mbps^ |
+| Accelerators | None |  |
+
+[](ecasccv5-ecadsccv5-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 4 - 96^vCores^ | AMD EPYC (Milan) |
+| Memory | 32 - 672^GiB^ |  |
+| Data Disks | 4 - 32^Disks^ | 6400 - 80000^IOPS^ / 144 - 1600^MBps^ |
+| Network | 2 - 8^NICs^ |  |
+| Accelerators | None |  |

@@ -1,0 +1,23 @@
+[](easv5-series)
+
+| Size | vCPU | Memory: GiB | Temp storage (SSD) GiB | Max data disks | Max uncached disk throughput: IOPS/MBps | Max NICs |
+| --- | --- | --- | --- | --- | --- | --- |
+| Standard\_EC4as\_cc\_v5 | 4 | 32 | Remote Storage Only | 8 | 6400/144 | 2 |
+| Standard\_EC8as\_cc\_v5 | 8 | 64 | Remote Storage Only | 16 | 12800/200 | 4 |
+| Standard\_EC16as\_cc\_v5 | 16 | 128 | Remote Storage Only | 32 | 25600/384 | 4 |
+| Standard\_EC20as\_cc\_v5 | 20 | 160 | Remote Storage Only | 32 | 32000/480 | 8 |
+| Standard\_EC32as\_cc\_v5 | 32 | 256 | Remote Storage Only | 32 | 51200/768 | 8 |
+| Standard\_EC48as\_cc\_v5 | 48 | 384 | Remote Storage Only | 32 | 76800/1152 | 8 |
+| Standard\_EC64as\_cc\_v5 | 64 | 512 | Remote Storage Only | 32 | 80000/1200 | 8 |
+| Standard\_EC96as\_cc\_v5 | 96 | 672 | Remote Storage Only | 32 | 80000/1600 | 8 |
+
+| Size | vCPU | Memory: GiB | Temp storage (SSD) GiB | Max data disks | Max uncached disk throughput: IOPS/MBps | Max NICs |
+| --- | --- | --- | --- | --- | --- | --- |
+| Standard\_EC4ads\_cc\_v5 | 4 | 32 | 150 | 8 | 6400/144 | 2 |
+| Standard\_EC8ads\_cc\_v5 | 8 | 64 | 300 | 16 | 12800/200 | 4 |
+| Standard\_EC16ads\_cc\_v5 | 16 | 128 | 600 | 32 | 25600/384 | 4 |
+| Standard\_EC20ads\_cc\_v5 | 20 | 160 | 750 | 32 | 32000/480 | 8 |
+| Standard\_EC32ads\_cc\_v5 | 32 | 256 | 1200 | 32 | 51200/768 | 8 |
+| Standard\_EC48ads\_cc\_v5 | 48 | 384 | 1800 | 32 | 76800/1152 | 8 |
+| Standard\_EC64ads\_cc\_v5 | 64 | 512 | 2400 | 32 | 80000/1200 | 8 |
+| Standard\_EC96ads\_cc\_v5 | 96 | 672 | 3600 | 32 | 80000/1600 | 8 |

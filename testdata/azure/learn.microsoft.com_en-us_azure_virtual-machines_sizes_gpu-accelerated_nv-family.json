@@ -1,0 +1,54 @@
+[](nv-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 6 - 24 vCPUs | Intel Xeon E5-2690 v3 (Haswell) [x86-64] |
+| Memory | 56 - 224 GiB |  |
+| Local Storage | 1 Disk | 340 - 1,440 GiB |
+| Remote Storage | 24 - 64 |  |
+| Network | 1 - 4 NICs |  |
+| Accelerators | 1/2 - 2 GPUs | Nvidia Tesla M60 GPU (16GB) |
+
+[](/en-us/azure/virtual-machines/sizes/gpu-accelerated/nvadsa10v5-series) [](/en-us/azure/virtual-machines/sizes/gpu-accelerated/nvadsv710-v5-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 12 - 48 vCPUs | Intel Xeon E5-2690 v4 (Broadwell) [x86-64] |
+| Memory | 112 - 448 GiB |  |
+| Local Storage | 1 Disk | 320 - 1,280 GiB |
+| Remote Storage | 12 - 32 Disks |  |
+| Network | 4 - 8 NICs | 6,000 - 24,000 Mbps |
+| Accelerators | 1 - 4 GPUs | Nvidia Tesla M60 GPU (16GB) |
+
+[](/en-us/azure/virtual-machines/sizes/gpu-accelerated/nvadsa10v5-series) [](/en-us/azure/virtual-machines/sizes/gpu-accelerated/nvadsv710-v5-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 4 - 32 vCPUs | AMD EPYC 7V12 (Rome) [x86-64] |
+| Memory | 14 - 112 GiB |  |
+| Local Storage | 1 Disk | 88 - 704 GiB |
+| Remote Storage | 4 - 32 Disks | 6,400 - 51,200 IOPS 96 - 768 MBps |
+| Network | 2 - 8 NICs | 1,000 - 8,000 Mbps |
+| Accelerators | 1/8 - 1 GPUs | AMD Instinct MI25 GPU (16GB) |
+
+The NVadsA10v5-series virtual machines are powered by NVIDIA A10 GPUs and AMD EPYC 74F3V(Milan) CPUs with a base frequency of 3.2 GHz, all-cores peak frequency of 4.0 GHz. With NVadsA10v5-series Azure is introducing virtual machines with partial NVIDIA GPUs. Pick the right sized virtual machine for GPU accelerated graphics applications and virtual desktops starting at 1/6th of a GPU with 4-GiB frame buffer to a full A10 GPU with 24-GiB frame buffer. Each virtual machine instance in NVadsA10v5-series comes with a GRID license. This license gives you the flexibility to use an NV instance as a virtual workstation for a single user, or 25 concurrent users can connect to the VM for a virtual application scenario.
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 6 - 72 vCPUs | AMD EPYC 74F3v (Milan) [x86-64] |
+| Memory | 55 - 880 GiB |  |
+| Local Storage | 1 Disk | 180 - 2,880 GiB |
+| Remote Storage | 4 - 32 Disks | 6,400 - 80,000 IOPS 100 - 1,200 MBps |
+| Network | 1 - 8 NICs | 5,000 - 80,000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | 1/6 - 2 GPUs | Nvidia A10 GPU (24GB) |
+
+[](nvadsv710-v5-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 4 - 28 vCPUs | AMD EPYC 9V64 F (Genoa) [x86-64] |
+| Memory | 16 - 160 GiB |  |
+| Local Storage | 2 - 14 Disks | 256 - 1,536 GiB  IOPS  MBps |
+| Remote Storage | 2 - 14 Disks | 7,600 - 5,320 IOPS 180 - 1,260 MBps |
+| Network | 2 - 8 NICs | 3,300 - 20,000 Mbps |
+| Accelerators | 1/6 - 1 | AMD Radeon™ Pro V710 |

@@ -1,0 +1,90 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 160 vCPUs | AMD EPYC 9005 (Turin) [x86-64] |
+| Memory | 16 - 1,040 GiB |  |
+| Local Storage | 1 - 9 Disks | 1,440 - 15,360 GB 215,625 - 20,700,000 IOPS 1,220 - 117,000 MBps |
+| Remote Storage | 10 - 64 Disks | 4,400 - 400,000 IOPS 150 - 12,000 MBps Disk Types: [Standard SDD/HDD](../../disks-types#standard-ssds), [Premium SSD](../../disks-types#premium-ssds), [Premium SSD v2](../../disks-types#premium-ssd-v2) |
+| Network | 3 - 15 NICs | 25,000 - 200,000 Mbps Interfaces: NetVSC, [MANA](https://aka.ms/ManaFAQ1) |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_L2aos\_v5 | 2 | 16 |
+| Standard\_L4aos\_v5 | 4 | 32 |
+| Standard\_L8aos\_v5 | 8 | 64 |
+| Standard\_L12aos\_v5 | 12 | 96 |
+| Standard\_L16aos\_v5 | 16 | 128 |
+| Standard\_L24aos\_v5 | 24 | 192 |
+| Standard\_L32aos\_v5 | 32 | 256 |
+| Standard\_L48aos\_v5 | 48 | 384 |
+| Standard\_L64aos\_v5 | 64 | 512 |
+| Standard\_L96aos\_v5 | 96 | 768 |
+| Standard\_L128aos\_v5 | 128 | 1,024 |
+| Standard\_L160iaos\_v5 | 160 | 1,040 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks | Temp Disk Size (GB) | Temp Disk Random Read IOPS | Temp Disk Sequential Read Throughput (MBps) | Temp Disk Random Write IOPS | Temp Disk Sequential Write Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Standard\_L2aos\_v5 | 1 | 1,440 | 215,625 | 1,220 | 107,813 | 565 |
+| Standard\_L4aos\_v5 | 1 | 2,880 | 431,250 | 2,440 | 215,625 | 1,125 |
+| Standard\_L8aos\_v5 | 1 | 5,760 | 862,500 | 4,875 | 431,250 | 2,250 |
+| Standard\_L12aos\_v5 | 1 | 8,640 | 1,293,750 | 7,315 | 646,875 | 3,375 |
+| Standard\_L16aos\_v5 | 1 | 11,520 | 1,725,000 | 9,750 | 862,500 | 4,500 |
+| Standard\_L24aos\_v5 | 2 | 8,640 | 2,587,500 | 14,625 | 1,293,750 | 6,750 |
+| Standard\_L32aos\_v5 | 2 | 11,520 | 3,450,000 | 19,500 | 1,725,000 | 9,000 |
+| Standard\_L48aos\_v5 | 3 | 11,520 | 5,175,000 | 29,250 | 2,587,500 | 13,500 |
+| Standard\_L64aos\_v5 | 3 | 15,360 | 6,900,000 | 39,000 | 3,450,000 | 18,000 |
+| Standard\_L96aos\_v5 | 9 | 11,520 | 10,350,000 | 58,500 | 5,175,000 | 27,000 |
+| Standard\_L128aos\_v5 | 6 | 15,360 | 13,800,000 | 78,000 | 6,900,000 | 36,000 |
+| Standard\_L160iaos\_v5 | 9 | 15,360 | 20,700,000 | 117,000 | 10,350,000 | 54,000 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks | Uncached Premium SSD IOPS | Uncached Premium SSD Throughput (MBps) | Uncached Premium SSD Burst IOPS | Uncached Premium SSD Burst Throughput (MBps) | Uncached Ultra Disk and Premium SSD v2 IOPS | Uncached Ultra Disk and Premium SSD v2 Throughput (MBps) | Uncached Burst Ultra Disk and Premium SSD v2 IOPS | Uncached Burst Ultra Disk and Premium SSD v2 Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Standard\_L2aos\_v5 | 4 | 4,400 | 150 | 44,000 | 1,413 | 5,000 | 170 | 50,000 | 1,600 |
+| Standard\_L4aos\_v5 | 8 | 8,800 | 300 | 47,200 | 1,413 | 10,000 | 340 | 53,636 | 1,600 |
+| Standard\_L8aos\_v5 | 16 | 17,600 | 600 | 47,200 | 1,413 | 20,000 | 680 | 53,636 | 1,600 |
+| Standard\_L12aos\_v5 | 32 | 26,400 | 900 | 47,200 | 1,413 | 30,000 | 1,020 | 53,636 | 1,600 |
+| Standard\_L16aos\_v5 | 32 | 35,200 | 1,200 | 72,700 | 1,413 | 40,000 | 1,360 | 82,613 | 1,600 |
+| Standard\_L24aos\_v5 | 32 | 52,800 | 1,800 | 72,700 | 1,916 | 60,000 | 2,040 | 82,613 | 2,170 |
+| Standard\_L32aos\_v5 | 32 | 70,400 | 2,400 | 94,400 | 2,875 | 80,000 | 2,720 | 107,272 | 3,258 |
+| Standard\_L48aos\_v5 | 32 | 105,600 | 3,600 | 132,000 | 5,749 | 120,000 | 4,080 | 150,000 | 6,515 |
+| Standard\_L64aos\_v5 | 32 | 140,800 | 4,800 | 192,500 | 5,749 | 160,000 | 5,440 | 218,750 | 6,515 |
+| Standard\_L96aos\_v5 | 32 | 211,200 | 7,200 | 220,000 | 7,664 | 240,000 | 8,160 | 250,000 | 8,685 |
+| Standard\_L128aos\_v5 | 64 | 260,000 | 9,600 | 260,000 | 10,588 | 320,000 | 10,880 | 320,000 | 12,000 |
+| Standard\_L160iaos\_v5 | 64 | 260,000 | 12,000 | 260,000 | 12,000 | 400,000 | 12,000 | 400,000 | 12,000 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs | Max Network Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_L2aos\_v5 | 2 | 25,000 |
+| Standard\_L4aos\_v5 | 2 | 25,000 |
+| Standard\_L8aos\_v5 | 4 | 25,000 |
+| Standard\_L12aos\_v5 | 6 | 25,000 |
+| Standard\_L16aos\_v5 | 8 | 25,000 |
+| Standard\_L24aos\_v5 | 8 | 37,500 |
+| Standard\_L32aos\_v5 | 8 | 50,000 |
+| Standard\_L48aos\_v5 | 8 | 75,000 |
+| Standard\_L64aos\_v5 | 8 | 100,000 |
+| Standard\_L96aos\_v5 | 8 | 150,000 |
+| Standard\_L128aos\_v5 | 8 | 150,000 |
+| Standard\_L160iaos\_v5 | 8 | 200,000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Not Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Supported |

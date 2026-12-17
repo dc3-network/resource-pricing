@@ -1,0 +1,60 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 6 - 24 vCPUs | Intel Xeon E5-2690 v3 (Haswell) [x86-64] |
+| Memory | 56 - 224 GiB |  |
+| Local Storage | 1 Disk | 340 - 1,440 GiB |
+| Remote Storage | 24 - 64 |  |
+| Network | 1 - 4 NICs |  |
+| Accelerators | 1/2 - 2 GPUs | Nvidia Tesla M60 GPU (16GB) |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_NV6 | 6 | 56 |
+| Standard\_NV12 | 12 | 112 |
+| Standard\_NV24 | 24 | 224 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) |
+| --- | --- | --- |
+| Standard\_NV6 | 1 | 340 |
+| Standard\_NV12 | 1 | 680 |
+| Standard\_NV24 | 1 | 1,440 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) |
+| --- | --- |
+| Standard\_NV6 | 24 |
+| Standard\_NV12 | 48 |
+| Standard\_NV24 | 64 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) |
+| --- | --- |
+| Standard\_NV6 | 1 |
+| Standard\_NV12 | 2 |
+| Standard\_NV24 | 4 |
+
+[](#tab/sizeaccelerators)
+
+| Size Name | Accelerators (Qty.) | Accelerator-Memory (GB) |
+| --- | --- | --- |
+| Standard\_NV6 | 1/2 | 8 |
+| Standard\_NV12 | 1 | 16 |
+| Standard\_NV24 | 2 | 32 |
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Not Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Not Supported |
+| [Live Migration](../../maintenance-and-updates) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Not Supported |
+| [Generation 1 VMs](../../generation-2) | Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Not Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Not Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |

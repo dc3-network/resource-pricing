@@ -1,0 +1,96 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 416 - 832 vCPUs | Intel Xeon 4th Gen Scalable (Sapphire Rapids) [x86-64] |
+| Memory | 5,696 - 15,200 GiB |  |
+| Local Storage | 1 Disk | 400 GiB 250,000 IOPS (RR) 1,600 MBps (RR) |
+| Remote Storage | 64 Disks | 130,000 - 260,000 IOPS 4,000 - 8,000 MBps |
+| Network | 8 NICs | 40,000 - 100,000 Mbps |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_M416ds\_6\_v3 | 416 | 5,696 |
+| Standard\_M416ds\_8\_v3 | 416 | 7,600 |
+| Standard\_M624ds\_12\_v3 | 624 | 11,400 |
+| Standard\_M832ds\_12\_v3 | 832 | 11,400 |
+| Standard\_M832ids\_16\_v3 | 832 | 15,200 |
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_M416ds\_6\_v3 | 416 | 5,696 |
+| Standard\_M416ds\_8\_v3 | 416 | 7,600 |
+| Standard\_M624ds\_12\_v3 | 624 | 11,400 |
+| Standard\_M832ds\_12\_v3 | 832 | 11,400 |
+| Standard\_M832ids\_16\_v3 | 832 | 15,200 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Max Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Max Temp Disk Sequential Read (SR)^1^IOPS | Max Temp Disk Sequential Read (SR)^1^Throughput (MB/s) |
+| --- | --- | --- | --- | --- |
+| Standard\_M416ds\_6\_v3 | 1 | 400 | 250,000 | 1,600 |
+| Standard\_M416ds\_8\_v3 | 1 | 400 | 250,000 | 1,600 |
+| Standard\_M624ds\_12\_v3 | 1 | 400 | 250,000 | 1,600 |
+| Standard\_M832ds\_12\_v3 | 1 | 400 | 250,000 | 1,600 |
+| Standard\_M832ids\_16\_v3 | 1 | 400 | 250,000 | 1,600 |
+
+| Size Name | Max Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Max Temp Disk Sequential Read (SR)^1^IOPS | Max Temp Disk Sequential Read (SR)^1^Throughput (MB/s) |
+| --- | --- | --- | --- | --- |
+| Standard\_M416ds\_6\_v3 | 1 | 400 | 250,000 | 1,600 |
+| Standard\_M416ds\_8\_v3 | 1 | 400 | 250,000 | 1,600 |
+| Standard\_M624ds\_12\_v3 | 1 | 400 | 250,000 | 1,600 |
+| Standard\_M832ds\_12\_v3 | 1 | 400 | 250,000 | 1,600 |
+| Standard\_M832ids\_16\_v3 | 1 | 400 | 250,000 | 1,600 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Max Uncached Premium SSD IOPS | Max Uncached Premium SSD Throughput (MB/s) | Max Uncached Ultra Disk and Premium SSD v2 IOPS | Max Uncached Ultra Disk and Premium SSD v2 Throughput (MB/s) |
+| --- | --- | --- | --- | --- | --- |
+| Standard\_M416ds\_6\_v3 | 64 | 130,000 | 4,000 | 130,000 | 4,000 |
+| Standard\_M416ds\_8\_v3 | 64 | 130,000 | 4,000 | 130,000 | 4,000 |
+| Standard\_M624ds\_12\_v3 | 64 | 130,000 | 4,000 | 130,000 | 4,000 |
+| Standard\_M832ds\_12\_v3 | 64 | 130,000 | 4,000 | 260,000 | 8,000 |
+| Standard\_M832ids\_16\_v3 | 64 | 130,000 | 4,000 | 260,000 | 8,000 |
+
+| Size Name | Max Remote Storage Disks (Qty.) | Max Uncached Premium SSD IOPS | Max Uncached Premium SSD Throughput (MB/s) | Max Uncached Ultra Disk and Premium SSD v2 IOPS | Max Uncached Ultra Disk and Premium SSD v2 Throughput (MB/s) |
+| --- | --- | --- | --- | --- | --- |
+| Standard\_M416ds\_6\_v3 | 64 | 130,000 | 4,000 | 130,000 | 4,000 |
+| Standard\_M416ds\_8\_v3 | 64 | 130,000 | 4,000 | 130,000 | 4,000 |
+| Standard\_M624ds\_12\_v3 | 64 | 130,000 | 4,000 | 130,000 | 4,000 |
+| Standard\_M832ds\_12\_v3 | 64 | 130,000 | 4,000 | 215,000 | 6,000 |
+| Standard\_M832ids\_16\_v3 | 64 | 130,000 | 4,000 | 215,000 | 6,000 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard\_M416ds\_6\_v3 | 8 | 40,000 |
+| Standard\_M416ds\_8\_v3 | 8 | 40,000 |
+| Standard\_M624ds\_12\_v3 | 8 | 40,000 |
+| Standard\_M832ds\_12\_v3 | 8 | 100,000 |
+| Standard\_M832ids\_16\_v3 | 8 | 100,000 |
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard\_M416ds\_6\_v3 | 8 | 40,000 |
+| Standard\_M416ds\_8\_v3 | 8 | 40,000 |
+| Standard\_M624ds\_12\_v3 | 8 | 40,000 |
+| Standard\_M832ds\_12\_v3 | 8 | 100,000 |
+| Standard\_M832ids\_16\_v3 | 8 | 100,000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Not Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-virtual-machine-accelerated-networking) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |
+| [Hibernation](../../hibernate-resume) | Not Supported |
+| [Write Accelerator](/en-us/azure/virtual-machines/how-to-enable-write-accelerator) | Supported |

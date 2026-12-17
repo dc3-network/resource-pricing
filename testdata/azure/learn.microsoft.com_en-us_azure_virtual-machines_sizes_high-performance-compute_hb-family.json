@@ -1,0 +1,41 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 16 - 120 vCPUs | AMD EPYC 7V12 (Rome) [x86-64] |
+| L3 Cache | 1536 MB |  |
+| Memory | 456 GB | 350 GB/s |
+| Local Storage | 1 Temp Disk  1 NVMe Disk | 480 GiB 960 GiB |
+| Remote Storage | 8 Disks |  |
+| Network | 8 vNICs  1 InfiniBand HDR NIC | 40 Gb/s  200 Gb/s |
+| Accelerators | None |  |
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 16 - 120 vCPUs | AMD EPYC 7V73X (Milan-X) [x86-64] |
+| L3 Cache | 1536 MB |  |
+| Memory | 448 GB | 350 GB/s |
+| Local Storage | 1 Temp Disk  2 NVMe Disks | 480 GiB  960 GiB |
+| Remote Storage | 32 Disks |  |
+| Network | 8 vNICs  1 InfiniBand HDR NIC | 40 Gb/s  200 Gb/s |
+| Accelerators | None |  |
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 24 - 176 vCPUs | AMD EPYC 9V33X (Genoa-X) [x86-64] |
+| L3 Cache | 2304 MB |  |
+| Memory | 768 GB | 780 GB/s |
+| Local Storage | 1 Temp Disk 2 NVMe Disks | 480 GiB 1800 GiB |
+| Remote Storage | 32 Disks |  |
+| Network | 8 vNICs  1 InfiniBand NDR NIC | 80 Gb/s  400 Gb/s |
+| Accelerators | None |  |
+
+[](hbv5-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 48 - 368 vCPUs | 4th Generation AMD EPYC [x86-64] |
+| L3 Cache | 1.5 GB |  |
+| Memory | 432 GB | 6.7 TB/s |
+| Local Storage | 1 Temp Disk 8 NVMe Disks | 480 GiB 14.304 TiB (1.9 TB/Disk) |
+| Remote Storage | 32 Disks |  |
+| Network | 8 vNICs  4 InfiniBand NICs | 180 Gb/s  800 Gb/s (4 x 200 Gb/s) |
+| Accelerators | None |  |

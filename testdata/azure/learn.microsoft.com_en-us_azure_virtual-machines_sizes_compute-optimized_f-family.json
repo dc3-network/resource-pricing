@@ -1,0 +1,123 @@
+[](#tab/fasv7)
+
+[](fasv7-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 1 - 80 vCPUs | AMD EPYC 9005 (Turin) [x86-64] |
+| Memory | 4 - 320 GiB |  |
+| Local Storage | None |  |
+| Remote Storage [Premium SSD](../../disks-types#premium-ssds) | 10 - 64 Disks | 4,000 - 212,000 IOPS 118 - 10,344 MBps |
+| Remote Storage [Premium SSD v2](../../disks-types#premium-ssd-v2) / [Ultra Disks](../../disks-types#ultra-disks) | 10 - 64 Disks | 4,400 - 310,000 IOPS 136 - 10,356 MBps |
+| Network | 2 - 15 NICs | 16,000 - 80,000 Mbps Interfaces: NetVSC, [MANA](https://aka.ms/ManaFAQ1) |
+| Accelerators | None |  |
+
+[](#tab/fadsv7)
+
+[](fadsv7-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 1 - 80 vCPUs | AMD EPYC 9005 (Turin) [x86-64] |
+| Memory | 4 - 320 GiB |  |
+| Local Storage | 1 - 6 Disks | 110 - 2,200 GiB 37,500 - 3,000,000 IOPS 280 - 22,400 MBps |
+| Remote Storage [Premium SSD](../../disks-types#premium-ssds) | 10 - 64 Disks | 4,000 - 212,000 IOPS 118 - 10,344 MBps |
+| Remote Storage [Premium SSD v2](../../disks-types#premium-ssd-v2) / [Ultra Disks](../../disks-types#ultra-disks) | 10 - 64 Disks | 4,400 - 310,000 IOPS 136 - 10,356 MBps |
+| Network | 2 - 15 NICs | 16,000 - 80,000 Mbps Interfaces: NetVSC, [MANA](https://aka.ms/ManaFAQ1) |
+| Accelerators | None |  |
+
+[](#tab/famsv7)
+
+[](famsv7-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 1 - 80 vCPUs | AMD EPYC 9005 (Turin) [x86-64] |
+| Memory | 8 - 640 GiB |  |
+| Local Storage | None |  |
+| Remote Storage [Premium SSD](../../disks-types#premium-ssds) | 10 - 64 Disks | 4,000 - 212,000 IOPS 118 - 10,344 MBps |
+| Remote Storage [Premium SSD v2](../../disks-types#premium-ssd-v2) / [Ultra Disks](../../disks-types#ultra-disks) | 10 - 64 Disks | 4,400 - 310,000 IOPS 136 - 10,356 MBps |
+| Network | 2 - 15 NICs | 16,000 - 80,000 Mbps Interfaces: NetVSC, [MANA](https://aka.ms/ManaFAQ1) |
+| Accelerators | None |  |
+
+[](#tab/famdsv7)
+
+[](famdsv7-series)
+
+[](#tab/falsv7)
+
+[](falsv7-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 1 - 80 vCPUs | AMD EPYC 9005 (Turin) [x86-64] |
+| Memory | 2 - 160 GiB |  |
+| Local Storage | None |  |
+| Remote Storage [Premium SSD](../../disks-types#premium-ssds) | 10 - 64 Disks | 4,000 - 212,000 IOPS 118 - 10,344 MBps |
+| Remote Storage [Premium SSD v2](../../disks-types#premium-ssd-v2) / [Ultra Disks](../../disks-types#ultra-disks) | 10 - 64 Disks | 4,400 - 310,000 IOPS 136 - 10,356 MBps |
+| Network | 2 - 15 NICs | 16,000 - 80,000 Mbps Interfaces: NetVSC, [MANA](https://aka.ms/ManaFAQ1) |
+| Accelerators | None |  |
+
+[](#tab/faldsv7)
+
+[](faldsv7-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 1 - 80 vCPUs | AMD EPYC 9005 (Turin) [x86-64] |
+| Memory | 2 - 160 GiB |  |
+| Local Storage | 1 - 6 Disks | 110 - 2,200 GiB 37,500 - 3,000,000 IOPS 280 - 22,400 MBps |
+| Remote Storage [Premium SSD](../../disks-types#premium-ssds) | 10 - 64 Disks | 4,000 - 212,000 IOPS 118 - 10,344 MBps |
+| Remote Storage [Premium SSD v2](../../disks-types#premium-ssd-v2) / [Ultra Disks](../../disks-types#ultra-disks) | 10 - 64 Disks | 4,400 - 310,000 IOPS 136 - 10,356 MBps |
+| Network | 2 - 15 NICs | 16,000 - 80,000 Mbps Interfaces: NetVSC, [MANA](https://aka.ms/ManaFAQ1) |
+| Accelerators | None |  |
+
+[](#tab/fasv6)
+
+[](fasv6-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 64 vCPUs | AMD EPYC 9004 (Genoa) [x86-64] |
+| Memory | 8 - 256 GiB |  |
+| Local Storage | None |  |
+| Remote Storage | 4 - 32 Disks | 4,000 - 115,200 IOPS 90 - 2,880 MBps |
+| Network | 2 - 8 NICs | 12,500 - 36,000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](#tab/falsv6)
+
+[](falsv6-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 64 vCPUs | AMD EPYC 9004 (Genoa) [x86-64] |
+| Memory | 4 - 128 GiB |  |
+| Local Storage | None |  |
+| Remote Storage | 4 - 32 Disks | 4,000 - 115,200 IOPS 90 - 2,880 MBps |
+| Network | 2 - 8 NICs | 12,500 - 36,000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](#tab/famsv6)
+
+[](famsv6-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 64 vCPUs | AMD EPYC 9004 (Genoa) [x86-64] |
+| Memory | 16 - 512 GiB |  |
+| Local Storage | None |  |
+| Remote Storage | 4 - 32 Disks | 4,000 - 115,200 IOPS 90 - 2,880 MBps |
+| Network | 2 - 8 NICs | 12,500 - 36,000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](fsv2-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 72 vCPUs | Intel Xeon Platinum 8370C (Ice Lake) [x86-64] Intel Xeon Platinum 8272CL (Cascade Lake) [x86-64] Intel Xeon Platinum 8168 (Skylake) [x86-64] Intel Xeon Platinum 8573C (Emerald Rapids) [x86-64] |
+| Memory | 4 - 144 GiB |  |
+| Local Storage | 1 Disk | 16 - 576 GiB 4,000 - 144,000 IOPS 31 - 1,152 MBps |
+| Remote Storage | 4 - 32 Disks | 3,200 - 80,000 IOPS 47 - 1,100 MBps |
+| Network | 2 - 8 NICs | 5,000 - 30,000 Mbps Interfaces: NetVSC, ConnectX, [MANA](https://aka.ms/ManaFAQ1) |
+| Accelerators | None |  |

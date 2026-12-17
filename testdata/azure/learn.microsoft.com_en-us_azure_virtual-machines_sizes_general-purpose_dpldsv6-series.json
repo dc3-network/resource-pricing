@@ -1,0 +1,76 @@
+| Part | QuantityCount Units | SpecsSKU ID, Performance Units, etc. |
+| --- | --- | --- |
+| Processor | 2 - 96 vCPUs | Azure Cobalt 100 [Arm64] |
+| Memory | 4 - 192 GiB |  |
+| Local Storage | 1 - 6 Disks | 110 - 880 GiB 15,000 - 1,800,000 IOPS  90 - 8,640 MBps |
+| Remote Storage | 8 - 64 Disks | 4,000 - 200,000 IOPS 106 - 5,850 MBps Disk Types: [Standard SDD/HDD](../../disks-types#standard-ssds), [Premium SSD](../../disks-types#premium-ssds), [Premium SSD v2](../../disks-types#premium-ssd-v2), [Ultra Disk](../../disks-types#ultra-disks) |
+| Network | 2 - 8 NICs | 12,500 - 60,000 Mbps Interfaces: NetVSC, ConnectX, [MANA](https://aka.ms/ManaFAQ1) |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_D2plds\_v6 | 2 | 4 |
+| Standard\_D4plds\_v6 | 4 | 8 |
+| Standard\_D8plds\_v6 | 8 | 16 |
+| Standard\_D16plds\_v6 | 16 | 32 |
+| Standard\_D32plds\_v6 | 32 | 64 |
+| Standard\_D48plds\_v6 | 48 | 96 |
+| Standard\_D64plds\_v6 | 64 | 128 |
+| Standard\_D96plds\_v6 | 96 | 192 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Temp Disk Random Read IOPS | Temp Disk Sequential Read Throughput (MBps) | Temp Disk Random Write IOPS | Temp Disk Sequential Write Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Standard\_D2plds\_v6 | 1 | 110 | 37,500 | 90 | 15,000 | 180 |
+| Standard\_D4plds\_v6 | 1 | 220 | 75,000 | 180 | 30,000 | 360 |
+| Standard\_D8plds\_v6 | 1 | 440 | 150,000 | 360 | 60,000 | 720 |
+| Standard\_D16plds\_v6 | 2 | 440 | 300,000 | 720 | 120,000 | 1,440 |
+| Standard\_D32plds\_v6 | 4 | 440 | 600,000 | 1,440 | 240,000 | 2,880 |
+| Standard\_D48plds\_v6 | 6 | 440 | 900,000 | 2,160 | 360,000 | 4,320 |
+| Standard\_D64plds\_v6 | 4 | 880 | 1,200,000 | 2,880 | 480,000 | 5,760 |
+| Standard\_D96plds\_v6 | 6 | 880 | 1,800,000 | 4,320 | 720,000 | 8,640 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage (Qty.) | Uncached Premium SSD IOPS | Uncached Premium SSD Throughput (MBps) | Uncached Premium SSD Burst IOPS | Uncached Premium SSD Burst Throughput (MBps) | Uncached Ultra Disk and Premium SSD v2 IOPS | Uncached Ultra Disk and Premium SSD v2 Throughput (MBps) | Uncached Burst Ultra Disk and Premium SSD v2 IOPS | Uncached Burst Ultra Disk and Premium SSD v2 Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Standard\_D2plds\_v6 | 8 | 3,750 | 106 | 10,000 | 1,250 | 4,163 | 124 | 11,100 | 1,463 |
+| Standard\_D4plds\_v6 | 12 | 6,400 | 212 | 20,000 | 1,250 | 8,333 | 248 | 26,040 | 1,463 |
+| Standard\_D8plds\_v6 | 24 | 12,800 | 424 | 20,000 | 1,250 | 16,666 | 496 | 26,040 | 1,463 |
+| Standard\_D16plds\_v6 | 48 | 25,600 | 848 | 40,000 | 1,250 | 33,331 | 992 | 52,080 | 1,463 |
+| Standard\_D32plds\_v6 | 64 | 51,200 | 1,696 | 80,000 | 2,000 | 66,662 | 1,984 | 104,160 | 2,340 |
+| Standard\_D48plds\_v6 | 64 | 76,800 | 2,544 | 80,000 | 3,000 | 99,994 | 2,976 | 104,160 | 3,510 |
+| Standard\_D64plds\_v6 | 64 | 102,400 | 3,392 | 102,400 | 3,392 | 133,325 | 3,969 | 133,325 | 3,969 |
+| Standard\_D96plds\_v6 | 64 | 153,600 | 5,000 | 153,600 | 5,000 | 199,987 | 5,850 | 199,987 | 5,850 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_D2plds\_v6 | 2 | 12,500 |
+| Standard\_D4plds\_v6 | 2 | 12,500 |
+| Standard\_D8plds\_v6 | 4 | 15,000 |
+| Standard\_D16plds\_v6 | 8 | 15,000 |
+| Standard\_D32plds\_v6 | 8 | 20,000 |
+| Standard\_D48plds\_v6 | 8 | 30,000 |
+| Standard\_D64plds\_v6 | 8 | 40,000 |
+| Standard\_D96plds\_v6 | 8 | 60,000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates#live-migration) | Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Supported |
+| [VM Generation Support](../../generation-2) | Generation 2 |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Required |
+| [Ephemeral OS Disks](../../ephemeral-os-disks) | Not Supported |
+| [Temporary local NVMe disks](../../enable-nvme-temp-faqs) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not supported |
+| [Azure Disk Encryption for Linux VMs](../../linux/disk-encryption-linux?tabs=azcliazure,enableadecli,efacli,adedatacli#restrictions) | Not Supported |
+| [Azure Disk Encryption for Windows VMs](../../windows/disk-encryption-windows#restrictions) | Not Supported |

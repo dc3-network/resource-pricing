@@ -1,0 +1,70 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 32 vCPUs | AMD EPYC 9004 (Genoa) [x86-64] |
+| Memory | 16 - 256 GiB |  |
+| Local Storage | 3 - 12 Disk | 480 - 1,920 GiB 180,000 - 2,880,000 IOPS 1,100 - 17,600 MBps |
+| Remote Storage | 4 - 32 Disks | 4,400 - 70,400 IOPS 150 - 2,400 MBps |
+| Network | 2 - 8 NICs | 7,500 - 50,000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_L2aos\_v4 | 2 | 16 |
+| Standard\_L4aos\_v4 | 4 | 32 |
+| Standard\_L8aos\_v4 | 8 | 64 |
+| Standard\_L12aos\_v4 | 12 | 96 |
+| Standard\_L16aos\_v4 | 16 | 128 |
+| Standard\_L24aos\_v4 | 24 | 192 |
+| Standard\_L32aos\_v4 | 32 | 256 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GB) | Temp Disk Random Read IOPS | Temp Disk Sequential Read Throughput (MBps) | Temp Disk Random Write IOPS | Temp Disk Sequential Write Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Standard\_L2aos\_v4 | 3 | 480 | 180,000 | 1,100 | 72,000 | 550 |
+| Standard\_L4aos\_v4 | 3 | 960 | 360,000 | 2,200 | 144,000 | 1,100 |
+| Standard\_L8aos\_v4 | 6 | 960 | 720,000 | 4,400 | 288,000 | 2,200 |
+| Standard\_L12aos\_v4 | 9 | 960 | 1,080,000 | 6,600 | 432,000 | 3,300 |
+| Standard\_L16aos\_v4 | 6 | 1,920 | 1,440,000 | 8,800 | 576,000 | 4,400 |
+| Standard\_L24aos\_v4 | 9 | 1,920 | 2,160,000 | 13,200 | 864,000 | 6,600 |
+| Standard\_L32aos\_v4 | 12 | 1,920 | 2,880,000 | 17,600 | 1,152,000 | 8,800 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Premium SSD IOPS | Uncached Premium SSD Throughput (MBps) | Uncached Premium SSD Burst IOPS | Uncached Premium SSD Burst Throughput (MBps) | Uncached Ultra Disk and Premium SSD v2 IOPS | Uncached Ultra Disk and Premium SSD v2 Throughput (MBps) | Uncached Burst Ultra Disk and Premium SSD v2 IOPS | Uncached Burst Ultra Disk and Premium SSD v2 Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Standard\_L2aos\_v4 | 4 | 4,400 | 150 | 20,000 | 1,250 | 4,400 | 150 | 20,000 | 1,250 |
+| Standard\_L4aos\_v4 | 8 | 8,800 | 300 | 20,000 | 1,250 | 8,800 | 300 | 20,000 | 1,250 |
+| Standard\_L8aos\_v4 | 16 | 17,600 | 600 | 20,000 | 1,250 | 17,600 | 600 | 20,000 | 1,250 |
+| Standard\_L12aos\_v4 | 32 | 26,400 | 900 | 30,000 | 1,250 | 26,400 | 900 | 30,000 | 1,250 |
+| Standard\_L16aos\_v4 | 32 | 35,200 | 1,200 | 40,000 | 1,250 | 35,200 | 1,200 | 40,000 | 1,250 |
+| Standard\_L24aos\_v4 | 32 | 52,800 | 1,800 | 60,000 | 1,800 | 52,800 | 1,800 | 60,000 | 1,800 |
+| Standard\_L32aos\_v4 | 32 | 70,400 | 2,400 | 80,000 | 2,400 | 70,400 | 2,400 | 80,000 | 2,400 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_L2aos\_v4 | 2 | 7,500 |
+| Standard\_L4aos\_v4 | 2 | 10,000 |
+| Standard\_L8aos\_v4 | 4 | 12,500 |
+| Standard\_L12aos\_v4 | 6 | 18,750 |
+| Standard\_L16aos\_v4 | 8 | 25,000 |
+| Standard\_L24aos\_v4 | 8 | 37,500 |
+| Standard\_L32aos\_v4 | 8 | 50,000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported (except for L32aos\_v4) |
+| [Live Migration](../../maintenance-and-updates) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Not Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Supported |

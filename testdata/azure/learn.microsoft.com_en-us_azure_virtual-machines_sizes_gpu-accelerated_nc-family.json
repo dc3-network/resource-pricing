@@ -1,0 +1,58 @@
+[](ncadsh100v5-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 40 - 80 vCPUs | AMD EPYC (Genoa) [x86-64] |
+| Memory | 320 - 640 GiB |  |
+| Local Storage | 1 Disk | 3,576 - 7,152 GiB  IOPS  MBps |
+| Remote Storage | 8 - 16 Disks | 100,000 - 240,000 IOPS 3,000 - 7,000 MBps |
+| Network | 2 - 4 NICs | 40,000 - 80,000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | 1 - 2 GPUs | Nvidia PCIe H100 GPU (94GB) |
+
+The NCCads H100 v5 series of virtual machines are a new addition to the Azure GPU family. In this VM SKU, Trusted Execution Environment (TEE) spans confidential VM on the CPU and attached GPU, enabling secure offload of data, models, and computation to the GPU. The NCCads H100 v5 series is powered by 4th-generation AMD EPYC™ Genoa processors and NVIDIA H100 Tensor Core GPU. These VMs feature 1 NVIDIA H100 NVL GPUs with 94 GB memory, 40 non-multithreaded AMD EPYC Genoa processor cores, and 320 GiB of system memory. These VMs are ideal for real-world Applied AI workloads, such as:
+
+[](nccadsh100v5-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 40 vCPUs | AMD EPYC (Genoa) [x86-64] |
+| Memory | 320 GiB |  |
+| Local Storage | 1 Disk | 800 GiB |
+| Remote Storage | 8 Disks | 100,000 IOPS 3,000 MBps |
+| Network | 8 NICs | 40,000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | 1 GPU | Nvidia H100 GPU (94GB) |
+
+[](ncv3-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 6 - 24 vCPUs | Intel Xeon E5-2690 v4 (Broadwell) [x86-64] |
+| Memory | 112 - 448 GiB |  |
+| Local Storage | 1 Disk | 736 - 2,948 GiB  IOPS  MBps |
+| Remote Storage | 12 - 32 Disks | 20,000 - 80,000 IOPS 200 - 800 MBps |
+| Network | 4 - 8 NICs | Mbps |
+| Accelerators | 1 - 4 | Nvidia Tesla V100 GPU (16GB) |
+
+The NCasT4\_v3-series virtual machines(VM) are powered by [NVIDIA Tesla T4](https://www.nvidia.com/en-us/data-center/tesla-t4/) GPUs and AMD EPYC 7V12(Rome) CPUs. The VMs feature up to 4 NVIDIA T4 GPUs with 16 GB of memory each, up to 64 non-multithreaded AMD EPYC 7V12 (Rome) processor cores(base frequency of 2.45 GHz, all-cores peak frequency of 3.1 GHz and single-core peak frequency of 3.3 GHz) and 440 GiB of system memory. These VMs are ideal for deploying AI services- such as real-time inferencing of user-generated requests, or for interactive graphics and visualization workloads using NVIDIA's GRID driver and virtual GPU technology. Standard GPU compute workloads based around CUDA, TensorRT, Caffe, ONNX and other frameworks, or GPU-accelerated graphical applications based on OpenGL and DirectX can be deployed economically, with close proximity to users, on the NCasT4\_v3 series.
+
+[](ncast4v3-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 4 - 64 vCPUs | AMD EPYC 7V12 (Rome) [x86-64] |
+| Memory | 28 - 440 GiB |  |
+| Local Storage | 1 Disk | 176 - 2,816 GiB  IOPS  MBps |
+| Remote Storage | 8 - 32 Disks | IOPS  MBps |
+| Network | 2 - 8 NICs | 8,000 - 32,000 Mbps |
+| Accelerators | 1 - 4 GPUs | Nvidia Tesla T4 GPU (16GB) |
+
+[](nca100v4-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 24 - 96 vCPUs | AMD EPYC 7V13 (Milan) [x86-64] |
+| Memory | 220 - 880 GiB |  |
+| Local Storage | 1 Temp Disk  1 - 4 NVMe Disks | 64 - 256 GiB Temp Disk  960 GiB NVMe Disks |
+| Remote Storage | 8 - 32 Disks | 30,000 - 120,000 IOPS 1,000 - 4,000 MBps |
+| Network | 2 - 8 NICs | 20,000 - 80,000 Mbps |
+| Accelerators | 1 - 4 GPUs | Nvidia PCIe A100 GPU (80GB) |

@@ -1,0 +1,88 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 32 vCPUs | Intel Xeon Platinum 8473C (Sapphire Rapids) [x86-64] Intel Xeon Platinum 8370C (Ice Lake) [x86-64] Intel Xeon Platinum 8573C (Emerald Rapids) [x86-64] |
+| Memory | 1 - 128 GiB |  |
+| Local Storage | None |  |
+| Remote Storage | 4 - 32 Disks | 4,000 - 51,000 IOPS 85 - 600 MBps Disk Types: [Standard SDD/HDD](../../disks-types#standard-ssds), [Premium SSD](../../disks-types#premium-ssds) |
+| Network | 2 - 4 NICs | 6,250 Mbps Interfaces: NetVSC, ConnectX, [MANA](https://aka.ms/ManaFAQ1) |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_B2ts\_v2 | 2 | 1 |
+| Standard\_B2ls\_v2 | 2 | 4 |
+| Standard\_B2s\_v2 | 2 | 8 |
+| Standard\_B4ls\_v2 | 4 | 8 |
+| Standard\_B4s\_v2 | 4 | 16 |
+| Standard\_B8ls\_v2 | 8 | 16 |
+| Standard\_B8s\_v2 | 8 | 32 |
+| Standard\_B16ls\_v2 | 16 | 32 |
+| Standard\_B16s\_v2 | 16 | 64 |
+| Standard\_B32ls\_v2 | 32 | 64 |
+| Standard\_B32s\_v2 | 32 | 128 |
+
+[](#tab/sizeburstdata)
+
+| Size Name | Base CPU Performance of VM (%) | Initial Credits (Qty.) | Credits banked/hour (Qty.) | Max Banked Credits (Qty.) |
+| --- | --- | --- | --- | --- |
+| Standard\_B2ts\_v2 | 20% | 60 | 24 | 576 |
+| Standard\_B2ls\_v2 | 30% | 60 | 36 | 864 |
+| Standard\_B2s\_v2 | 40% | 60 | 48 | 1,152 |
+| Standard\_B4ls\_v2 | 30% | 120 | 72 | 1,728 |
+| Standard\_B4s\_v2 | 40% | 120 | 96 | 2,304 |
+| Standard\_B8ls\_v2 | 30% | 240 | 144 | 3,456 |
+| Standard\_B8s\_v2 | 40% | 240 | 192 | 4,608 |
+| Standard\_B16ls\_v2 | 30% | 480 | 288 | 6,912 |
+| Standard\_B16s\_v2 | 40% | 480 | 384 | 9,216 |
+| Standard\_B32ls\_v2 | 30% | 960 | 576 | 13,824 |
+| Standard\_B32s\_v2 | 40% | 960 | 768 | 18,432 |
+
+[](#tab/sizestoragelocal)
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Premium SSD IOPS | Uncached Premium SSD Throughput (MBps) | Uncached Premium SSD Burst IOPS | Uncached Premium SSD Burst Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- |
+| Standard\_B2ts\_v2 | 4 | 3,750 | 85 | 10,000 | 960 |
+| Standard\_B2ls\_v2 | 4 | 3,750 | 85 | 10,000 | 960 |
+| Standard\_B2s\_v2 | 4 | 3,750 | 85 | 10,000 | 960 |
+| Standard\_B4ls\_v2 | 8 | 6,400 | 145 | 20,000 | 960 |
+| Standard\_B4s\_v2 | 8 | 6,400 | 145 | 20,000 | 960 |
+| Standard\_B8ls\_v2 | 16 | 12,800 | 290 | 20,000 | 960 |
+| Standard\_B8s\_v2 | 16 | 12,800 | 290 | 20,000 | 960 |
+| Standard\_B16ls\_v2 | 32 | 25,600 | 600 | 40,000 | 960 |
+| Standard\_B16s\_v2 | 32 | 25,600 | 600 | 40,000 | 960 |
+| Standard\_B32ls\_v2 | 32 | 51,200 | 600 | 80,000 | 960 |
+| Standard\_B32s\_v2 | 32 | 51,200 | 600 | 80,000 | 960 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_B2ts\_v2 | 2 | 6,250 |
+| Standard\_B2ls\_v2 | 2 | 6,250 |
+| Standard\_B2s\_v2 | 2 | 6,250 |
+| Standard\_B4ls\_v2 | 2 | 6,250 |
+| Standard\_B4s\_v2 | 2 | 6,250 |
+| Standard\_B8ls\_v2 | 2 | 6,250 |
+| Standard\_B8s\_v2 | 2 | 6,250 |
+| Standard\_B16ls\_v2 | 4 | 6,250 |
+| Standard\_B16s\_v2 | 4 | 6,250 |
+| Standard\_B32ls\_v2 | 4 | 6,250 |
+| Standard\_B32s\_v2 | 4 | 6,250 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates) | Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Not Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |
