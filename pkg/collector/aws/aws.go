@@ -18,7 +18,8 @@
 
 // Package aws collects Linux on-demand EC2 instance prices from the public, unauthenticated JSON the EC2 On-Demand pricing
 // page loads: one file per location, with each instance type's hourly price, vCPUs and memory. The GPUs of GPU instances
-// come from the EC2 instance type documentation (see docs.go); GPU instances it does not document are left out.
+// come from the EC2 instance type documentation and, for types it lacks, the AWS Batch and Deep Learning AMI guides (see
+// docs.go); GPU instances none of them describe are left out.
 package aws
 
 import (
@@ -60,13 +61,16 @@ const (
 )
 
 // Location types published, with the attrs.location_type of their offers. A Local Zone's code is its network border group
-// (us-east-1-atl-1), as the Local Zones guide lists it. Wavelength Zones are left out: their codes in the locations index
-// (ap-northeast-1-wl1-kix1) are not the zone names the Wavelength guide lists (ap-northeast-1-wl1-kix-wlz-1).
+// (us-east-1-atl-1), as the Local Zones guide lists it. Wavelength Zones are left out: their codes in the locations index are
+// the Price List's region codes (ap-northeast-1-wl1-kix1), which are neither the zone names and network border groups the
+// Wavelength guide and ip-ranges.json list (ap-northeast-1-wl1-kix-wlz-1) nor the zone IDs (apne1-wl1-kix-wlz1), and no
+// rule maps one to the other: Boston is us-east-1-wl1 (us-east-1-wl1-bos-wlz-1), Lenexa us-east-1-wl1-foe1
+// (us-east-1-foe-wlz-1), Casablanca eu-west-3-wl1-cmn1 (eu-west-3-cmn-wlz-1a).
 var locationTypes = map[string]string{"AWS Region": "", "AWS Local Zone": "local_zone"}
 
 // Sanity floors that catch a change of upstream format: today the plan lists 75 regions and Local Zones (37 + 38), the
-// smallest region file holds 251 instance types, and a run reads 25,593 rows and yields 25,513 offers of 1,405 instance
-// types (the rest are GPU instances the documentation lacks). The region-file floor allows for a newly launched region.
+// smallest region file holds 251 instance types, and a run reads 25,593 rows and yields 25,549 offers of 1,408 instance
+// types (the rest are GPU instances no guide describes). The region-file floor allows for a newly launched region.
 const (
 	minLocations     = 60
 	minRegionOffers  = 50

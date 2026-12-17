@@ -45,8 +45,8 @@ func TestCollectFixtures(t *testing.T) {
 		regions[o.GetRegion()] = true
 	}
 
-	// Replay reads the first five locations by code: 2,355 rows, of which 7 are GPU instances the documentation lacks.
-	if len(byID) != 2348 || len(res.Offers) != len(byID) {
+	// Replay reads the first five locations by code: 2,355 rows, of which 4 are GPU instances no guide describes (p2, g3s).
+	if len(byID) != 2351 || len(res.Offers) != len(byID) {
 		t.Fatalf("%d offers, %d distinct", len(res.Offers), len(byID))
 	}
 
@@ -81,8 +81,10 @@ func TestCollectFixtures(t *testing.T) {
 		// an accelerator that is not a GPU
 		{"aws:ap-northeast-1:inf2.xlarge:on_demand:linux", "1.1373", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 4, MemoryGib: 16}, inferentia},
 		{"aws:ap-northeast-1:t3.micro:on_demand:linux", "0.0136", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 2, MemoryGib: 1}, linux("General purpose")},
-		// a GPU instance the documentation does not list is dropped
-		{"aws:ap-northeast-1:p3.2xlarge:on_demand:linux", "", model.ResourceClass_RESOURCE_CLASS_GPU, nil, nil},
+		// a GPU instance only the Batch and Deep Learning AMI guides describe
+		{"aws:ap-northeast-1:p3.2xlarge:on_demand:linux", "4.194", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 8, MemoryGib: 61, Gpu: &model.Gpu{Model: "V100", Count: 1, VramGib: 16}}, linux("GPU instance")},
+		// a GPU instance no guide describes is dropped
+		{"aws:ap-northeast-1:p2.xlarge:on_demand:linux", "", model.ResourceClass_RESOURCE_CLASS_GPU, nil, nil},
 	}
 
 	for _, c := range cases {

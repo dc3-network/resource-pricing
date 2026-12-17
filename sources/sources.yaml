@@ -22,7 +22,7 @@ sources:
     terms_url: https://aws.amazon.com/terms/
     redistribute: unknown
     enabled: true
-    notes: The public per-location JSON the EC2 On-Demand pricing page loads (b0.p.awsstatic.com, plan ec2-ondemand-without-sec-sel), mapped to region codes by the page's locations index. Linux, shared tenancy, no pre-installed software; regions and Local Zones (Wavelength Zones left out). GPUs from the EC2 instance type documentation (docs.aws.amazon.com/ec2/latest/instancetypes); GPU instances it does not document are left out.
+    notes: The public per-location JSON the EC2 On-Demand pricing page loads (b0.p.awsstatic.com, plan ec2-ondemand-without-sec-sel), mapped to region codes by the page's locations index. Linux, shared tenancy, no pre-installed software; regions and Local Zones (Wavelength Zones left out). GPUs from the EC2 instance type documentation (docs.aws.amazon.com/ec2/latest/instancetypes), and for types it lacks (p3) from the AWS Batch GPU jobs table and the Deep Learning AMI GPU list; GPU instances none of them describe (p2, g3s, g7.metal) are left out.
   - id: azure
     kind: cloud
     provider: azure
