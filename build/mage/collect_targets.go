@@ -28,12 +28,13 @@ type Collect mg.Namespace
 
 var ErrNoSource = errors.New("set " + EnvCollectSource + " to a source id from sources/sources.yaml")
 
-// All collects every daily source into DATA_DIR and writes STATUS_FILE.
+// All collects every daily source into DATA_DIR and writes STATUS_FILE. ACCEPT_DROP (comma-separated source ids) skips those
+// sources' record-count drop guards on this run.
 func (Collect) All() error {
 	return collect("")
 }
 
-// Source collects only the source named by COLLECT_SOURCE; other sources keep their previous status.
+// Source collects only the source named by COLLECT_SOURCE; other sources keep their previous status. ACCEPT_DROP applies as for All.
 func (Collect) Source() error {
 	source := env.Get(EnvCollectSource)
 
@@ -49,6 +50,10 @@ func collect(source string) error {
 
 	if source != "" {
 		args = append(args, "--source", source)
+	}
+
+	if accept := env.Get(EnvAcceptDrop); accept != "" {
+		args = append(args, "--accept-drop", accept)
 	}
 
 	return cli(args...)

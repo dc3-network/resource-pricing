@@ -22,6 +22,7 @@ import (
 	"context"
 	"maps"
 	"slices"
+	"strconv"
 	"sync"
 	"testing"
 	"time"
@@ -29,6 +30,7 @@ import (
 	"github.com/dc3-network/resource-pricing/pkg/collector"
 	"github.com/dc3-network/resource-pricing/pkg/model"
 	"github.com/dc3-network/resource-pricing/pkg/store"
+	"github.com/dc3-network/resource-pricing/pkg/validate"
 )
 
 // fixed is a cloud collector that returns a copy of its offers, after waiting for start when start is set.
@@ -124,7 +126,8 @@ func TestRegionFiles(t *testing.T) {
 		t.Fatal("a second run changed the tree")
 	}
 
-	// Dropping a region (25% of records) removes its file and records the removals.
+	// Dropping a region (25% of records) removes its file and records the removals. Its file holds 4 records, fewer than
+	// validate.MinFileRecords, so the per-file drop guard (TestFileDropGuard) lets it go.
 	c.offers = slices.DeleteFunc(c.offers, func(o *model.CloudOffer) bool { return o.GetRegion() == "ap-south" })
 	shrunk := collect(model.SourceState_SOURCE_STATE_OK)
 
@@ -148,6 +151,78 @@ func TestRegionFiles(t *testing.T) {
 			t.Fatalf("%s: a rejected run changed the tree", region)
 		}
 	}
+}
+
+// TestFileDropGuard rejects a run that removes a region file or shrinks one by more than 30% while the source as a whole stays
+// within the limit, lets a file under validate.MinFileRecords records shrink, and accepts any drop for a source in AcceptDrop.
+func TestFileDropGuard(t *testing.T) {
+	offers := func(sizes map[string]int) []*model.CloudOffer {
+		var out []*model.CloudOffer
+
+		for region, n := range sizes {
+			for i := range n {
+				out = append(out, cloudOffer("acme", region, "s"+strconv.Itoa(i), "0.1"))
+			}
+		}
+
+		return out
+	}
+
+	c := &fixed{id: "acme", offers: offers(map[string]int{"r1": 12, "r2": 12, "r3": 12, "r4": 12, "r5": 12, "tiny": 5})}
+	cfg := baseConfig(t, []collector.Source{src("acme", "cloud", collector.MethodAPI, collector.Daily)})
+	cfg.Collectors = map[string]collector.Collector{"acme": c}
+	collect := func(sizes map[string]int, wantState model.SourceState, wantMessage string) map[string]string {
+		t.Helper()
+
+		c.offers = offers(sizes)
+		status, rErr := Run(context.Background(), cfg)
+
+		if rErr != nil {
+			t.Fatal(rErr)
+		}
+
+		if got := status.GetSources()[0]; got.GetState() != wantState || got.GetMessage() != wantMessage {
+			t.Fatalf("%v: state %v (%q); want %v (%q)", sizes, got.GetState(), got.GetMessage(), wantState, wantMessage)
+		}
+
+		return tree(t, cfg.DataDir)
+	}
+
+	collect(map[string]int{"r1": 12, "r2": 12, "r3": 12, "r4": 12, "r5": 12, "tiny": 5}, model.SourceState_SOURCE_STATE_OK, "")
+	// A file under MinFileRecords records may shrink by more than 30%.
+	kept := collect(map[string]int{"r1": 12, "r2": 12, "r3": 12, "r4": 12, "r5": 12, "tiny": 2}, model.SourceState_SOURCE_STATE_OK, "")
+
+	// A removed region file (19% of the source's records) and a region file down by a third (6%) are each rejected, as are
+	// both at once (26%); the previous files stay.
+	rejected := []map[string]int{{"r1": 12, "r2": 12, "r3": 12, "r4": 12, "tiny": 2}, {"r1": 8, "r2": 12, "r3": 12, "r4": 12, "r5": 12, "tiny": 2}, {"r1": 8, "r2": 12, "r3": 12, "r4": 12, "tiny": 2}}
+	notes := []string{"1 file", "1 file", "2 files"}
+
+	for i, sizes := range rejected {
+		if after := collect(sizes, model.SourceState_SOURCE_STATE_FAILED, "guard "+validate.ClassCountDrop+" "+notes[i]); !maps.Equal(after, kept) {
+			t.Fatalf("%v: a rejected run changed the tree", sizes)
+		}
+	}
+
+	// The source-level guard still rejects a drop of more than 30% overall, before the per-file guard.
+	collect(map[string]int{"r1": 12, "r2": 12, "tiny": 2}, model.SourceState_SOURCE_STATE_FAILED, "guard "+validate.ClassCountDrop)
+
+	// The override accepts the drop, notes it, removes the region file and records the removals.
+	cfg.AcceptDrop = []string{"acme"}
+	accepted := collect(map[string]int{"r1": 8, "r2": 12, "r3": 12, "r4": 12, "tiny": 2}, model.SourceState_SOURCE_STATE_OK, "drop accepted")
+
+	if _, ok := accepted["cloud/acme/r5.json"]; ok {
+		t.Fatal("the accepted run kept the removed region's file")
+	}
+
+	cs := &model.ChangeSet{}
+
+	if ok, err := store.Load(cfg.DataDir, store.ChangesPath(day1), cs); !ok || err != nil || len(cs.GetChanges()) != 16+3 {
+		t.Fatalf("changes: %v %v %d", ok, err, len(cs.GetChanges()))
+	}
+
+	// It also skips the source-level guard, and notes nothing when there is no drop to accept.
+	collect(map[string]int{"r2": 12, "tiny": 2}, model.SourceState_SOURCE_STATE_OK, "drop accepted")
+	collect(map[string]int{"r2": 12, "tiny": 2}, model.SourceState_SOURCE_STATE_OK, "")
 }
 
 // TestCollectorsRunConcurrently fails unless every collector is running at the same time: each waits for all to start.

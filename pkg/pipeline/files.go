@@ -31,8 +31,9 @@ import (
 
 // dataFile is one encoded data file.
 type dataFile struct {
-	rel string
-	b   []byte
+	rel     string
+	b       []byte
+	records int
 }
 
 // published is what a source currently has in the data tree.
@@ -40,12 +41,14 @@ type published struct {
 	records []*model.Record
 	// paths are the files the source publishes, including unreadable ones, so a new run replaces or removes them.
 	paths []string
+	// counts are the record counts of the readable files, by path.
+	counts map[string]int
 }
 
 // load reads the files src publishes: its vendor file, or one file per region of its cloud provider.
 // An unreadable file contributes no records.
 func load(dataDir string, src collector.Source) published {
-	var p published
+	p := published{counts: map[string]int{}}
 
 	if src.FileKind() == model.FileKind_FILE_KIND_HARDWARE {
 		f := &model.HardwarePriceFile{}
@@ -56,6 +59,7 @@ func load(dataDir string, src collector.Source) published {
 
 			if lErr == nil {
 				p.records = store.HardwareRecords(f)
+				p.counts[rel] = len(p.records)
 			}
 		}
 
@@ -77,6 +81,7 @@ func load(dataDir string, src collector.Source) published {
 
 		if lErr == nil {
 			p.records = append(p.records, store.CloudRecords(f)...)
+			p.counts[rel] = len(f.GetOffers())
 		}
 	}
 
@@ -117,7 +122,7 @@ func encode(src collector.Source, res *collector.Result) ([]dataFile, []*model.R
 			return strings.Compare(a.GetId(), b.GetId())
 		})
 		f := &model.HardwarePriceFile{Vendor: src.Provider, Prices: res.Prices}
-		df, mErr := marshal(store.HardwarePath(src.Provider), f)
+		df, mErr := marshal(store.HardwarePath(src.Provider), f, len(f.GetPrices()))
 
 		return []dataFile{df}, store.HardwareRecords(f), mErr
 	}
@@ -136,7 +141,7 @@ func encode(src collector.Source, res *collector.Result) ([]dataFile, []*model.R
 
 	for _, region := range slices.Sorted(maps.Keys(regions)) {
 		// validate.File rejects an unsafe region before anything is written: every id must carry it as a plain segment.
-		df, mErr := marshal(store.CloudPath(src.Provider, region), &model.CloudOfferFile{Provider: src.Provider, Offers: regions[region]})
+		df, mErr := marshal(store.CloudPath(src.Provider, region), &model.CloudOfferFile{Provider: src.Provider, Offers: regions[region]}, len(regions[region]))
 
 		if mErr != nil {
 			return nil, nil, mErr
@@ -148,8 +153,8 @@ func encode(src collector.Source, res *collector.Result) ([]dataFile, []*model.R
 	return files, store.CloudRecords(&model.CloudOfferFile{Offers: res.Offers}), nil
 }
 
-func marshal(rel string, m proto.Message) (dataFile, error) {
+func marshal(rel string, m proto.Message, records int) (dataFile, error) {
 	b, mErr := store.Marshal(m)
 
-	return dataFile{rel: rel, b: b}, mErr
+	return dataFile{rel: rel, b: b, records: records}, mErr
 }

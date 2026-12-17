@@ -10,6 +10,11 @@ on:
         required: false
         default: ''
         type: string
+      accept_drop:
+        description: Comma-separated source ids whose record-count drop guards this run skips (a retired region or a shrunk file)
+        required: false
+        default: ''
+        type: string
 
 permissions: {}
 
@@ -40,12 +45,14 @@ jobs:
       - name: Collect all daily sources
         if: inputs.source == ''
         env:
+          ACCEPT_DROP: ${{ inputs.accept_drop }}
           GITHUB_TOKEN: ${{ github.token }}
         run: go tool mage collect:all
       - name: Collect one source
         if: inputs.source != ''
         env:
           COLLECT_SOURCE: ${{ inputs.source }}
+          ACCEPT_DROP: ${{ inputs.accept_drop }}
           GITHUB_TOKEN: ${{ github.token }}
         run: go tool mage collect:source
       - run: go tool mage validate:data

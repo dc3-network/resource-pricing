@@ -36,6 +36,7 @@ const (
 	EnvPublishDir    = "PUBLISH_DIR"
 	EnvPagesURL      = "PAGES_URL"
 	EnvCollectSource = "COLLECT_SOURCE"
+	EnvAcceptDrop    = "ACCEPT_DROP"
 	EnvBaseRef       = "GITHUB_BASE_REF"
 
 	defaultPagesURL = "https://dc3-network.github.io/resource-pricing/"

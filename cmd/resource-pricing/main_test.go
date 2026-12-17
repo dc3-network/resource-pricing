@@ -117,6 +117,14 @@ func TestCollectReplayEndToEnd(t *testing.T) {
 		t.Fatal("unknown --source accepted")
 	}
 
+	if err := run(context.Background(), append(collect, "--accept-drop", "linode, nope")); err == nil {
+		t.Fatal("unknown --accept-drop id accepted")
+	}
+
+	if err := run(context.Background(), append(collect, "--accept-drop", " linode,,vultr ")); err != nil {
+		t.Fatal(err)
+	}
+
 	if err := run(context.Background(), validateData); err != nil {
 		t.Fatal(err)
 	}

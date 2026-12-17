@@ -19,7 +19,9 @@
 package validate
 
 import (
+	"maps"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -40,6 +42,9 @@ const (
 const (
 	// maxDropPercent is the largest accepted record-count drop against the previous file.
 	maxDropPercent = 30
+	// MinFileRecords is the smallest previous file FileDrops checks: a smaller file swings by more than maxDropPercent when a
+	// few offers come and go.
+	MinFileRecords = 10
 	// MaxFileBytes is the size budget of one data file.
 	MaxFileBytes = 20 << 20
 )
@@ -49,9 +54,10 @@ var (
 	currencyPattern = regexp.MustCompile(`^[A-Z]{3}$`)
 )
 
-// GuardError is a rejected data file. Class is safe to publish; Detail is for logs only.
+// GuardError is a rejected data file. Class and Note are safe to publish; Detail is for logs only.
 type GuardError struct {
 	Class  string
+	Note   string
 	Detail string
 }
 
@@ -236,4 +242,29 @@ func CountDrop(prev int, next int) error {
 	}
 
 	return nil
+}
+
+// FileDrops rejects new files that lose coverage: a previous file of at least MinFileRecords records that is gone or whose
+// record count fell by more than 30%. prev and next map each file's path to its record count; the note counts the files.
+func FileDrops(prev map[string]int, next map[string]int) error {
+	var dropped []string
+
+	for _, rel := range slices.Sorted(maps.Keys(prev)) {
+		if prev[rel] >= MinFileRecords && CountDrop(prev[rel], next[rel]) != nil {
+			dropped = append(dropped, rel+" "+strconv.Itoa(prev[rel])+" -> "+strconv.Itoa(next[rel]))
+		}
+	}
+
+	if len(dropped) == 0 {
+		return nil
+	}
+
+	g := guard(ClassCountDrop, "files lost more than 30% of their records: "+strings.Join(dropped, ", "))
+	g.Note = strconv.Itoa(len(dropped)) + " files"
+
+	if len(dropped) == 1 {
+		g.Note = "1 file"
+	}
+
+	return g
 }

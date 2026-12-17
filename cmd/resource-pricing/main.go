@@ -29,6 +29,7 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/all"
@@ -93,6 +94,7 @@ func collect(ctx context.Context, args []string) error {
 	cadence := fs.String("cadence", string(collector.Daily), "collect sources of this cadence")
 	replay := fs.String("replay", "", "serve upstream responses from the fixtures under this directory (testdata) instead of the network")
 	now := fs.String("now", "", "run time (RFC 3339); defaults to the current time")
+	acceptDrop := fs.String("accept-drop", "", "comma-separated source ids whose record-count drop guards this run skips (a retired region or a shrunk file)")
 
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -138,7 +140,7 @@ func collect(ctx context.Context, args []string) error {
 		return pErr
 	}
 
-	cfg := pipeline.Config{DataDir: *dataDir, ManualDir: *manualDir, LicenseFile: *license, Schemas: schemas, Sources: sources, Collectors: collector.Build(client), Previous: prev, Now: runAt, Only: *only, Cadence: collector.Cadence(*cadence), IgnoreCredentials: *replay != "", Log: log}
+	cfg := pipeline.Config{DataDir: *dataDir, ManualDir: *manualDir, LicenseFile: *license, Schemas: schemas, Sources: sources, Collectors: collector.Build(client), Previous: prev, Now: runAt, Only: *only, Cadence: collector.Cadence(*cadence), AcceptDrop: idList(*acceptDrop), IgnoreCredentials: *replay != "", Log: log}
 	status, rErr := pipeline.Run(ctx, cfg)
 
 	if rErr != nil {
@@ -302,6 +304,11 @@ func checkHeartbeat(ctx context.Context, args []string) error {
 	}
 
 	return heartbeat.Check(ctx, heartbeat.Config{StatusURL: *statusURL, Repo: *repo, Token: os.Getenv("GITHUB_TOKEN"), Workflows: strings.Split(*workflows, ","), Log: log})
+}
+
+// idList splits a comma-separated list of ids, ignoring blanks and surrounding spaces.
+func idList(s string) []string {
+	return strings.FieldsFunc(s, func(r rune) bool { return r == ',' || unicode.IsSpace(r) })
 }
 
 func parseNow(s string) (time.Time, error) {

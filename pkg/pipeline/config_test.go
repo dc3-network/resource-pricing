@@ -150,6 +150,7 @@ func TestConfigErrors(t *testing.T) {
 		"collector without source": {Collectors: map[string]collector.Collector{linode.ID: linode.New(client)}},
 		"declaration mismatch":     {Sources: []collector.Source{src(linode.ID, "cloud", collector.MethodAPI, collector.Hourly)}, Collectors: map[string]collector.Collector{linode.ID: linode.New(client)}},
 		"unknown --source":         {Sources: []collector.Source{lin}, Collectors: map[string]collector.Collector{linode.ID: linode.New(client)}, Only: "nope"},
+		"unknown --accept-drop":    {Sources: []collector.Source{lin}, Collectors: map[string]collector.Collector{linode.ID: linode.New(client)}, AcceptDrop: []string{linode.ID, "nope"}},
 	}
 
 	for name, cfg := range cases {
@@ -184,6 +185,11 @@ func TestClassify(t *testing.T) {
 
 	if got := Classify(joined{io.EOF, &validate.GuardError{Class: validate.ClassTooLarge}}); got != "guard "+validate.ClassTooLarge {
 		t.Errorf("joined: %q", got)
+	}
+
+	// A guard's note is published; its detail never is.
+	if got := Classify(&validate.GuardError{Class: validate.ClassCountDrop, Note: "2 files", Detail: "cloud/acme/r1.json 12 -> 0"}); got != "guard record_count_drop 2 files" {
+		t.Errorf("note: %q", got)
 	}
 }
 

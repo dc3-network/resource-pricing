@@ -51,6 +51,9 @@ const collectTimeout = 10 * time.Minute
 // hosts do not contend; sources on one host share the client's per-host rate limit.
 const maxParallel = 8
 
+// noteDropAccepted marks, in status.message, a record-count drop accepted by Config.AcceptDrop.
+const noteDropAccepted = "drop accepted"
+
 var (
 	ErrUnknownSource = errors.New("unknown source %q; known sources: %s")
 	ErrNoCollector   = errors.New("source %q (method %s) has no registered collector")
@@ -71,6 +74,9 @@ type Config struct {
 	// Only restricts the run to one source id; empty runs every source of Cadence.
 	Only    string
 	Cadence collector.Cadence
+	// AcceptDrop lists source ids whose record-count drop guards are skipped on this run: a maintainer's override for a
+	// provider that retired a region or shrank a file.
+	AcceptDrop []string
 	// IgnoreCredentials runs collectors whose RequiredEnv is unset (fixture replay only).
 	IgnoreCredentials bool
 	Log               *slog.Logger
@@ -161,8 +167,10 @@ func checkConfig(cfg Config) error {
 		}
 	}
 
-	if cfg.Only != "" && !slices.Contains(ids, cfg.Only) {
-		return ErrUnknownSource.WithVars(cfg.Only, strings.Join(ids, ", "))
+	for _, id := range append([]string{cfg.Only}, cfg.AcceptDrop...) {
+		if id != "" && !slices.Contains(ids, id) {
+			return ErrUnknownSource.WithVars(id, strings.Join(ids, ", "))
+		}
 	}
 
 	return nil
@@ -279,7 +287,7 @@ func (r *run) finish(j *job) *model.SourceStatus {
 		return r.fail(st, eErr)
 	}
 
-	moves, note, wErr := r.write(files, records, prior)
+	moves, written, wErr := r.write(j.src.ID, files, records, prior)
 
 	if wErr != nil {
 		return r.fail(st, wErr)
@@ -294,11 +302,7 @@ func (r *run) finish(j *job) *model.SourceStatus {
 		notes = append(notes, "large_price_move "+strconv.Itoa(moves))
 	}
 
-	if note != "" {
-		notes = append(notes, note)
-	}
-
-	st.Message = strings.Join(notes, "; ")
+	st.Message = strings.Join(append(notes, written...), "; ")
 
 	return st
 }
@@ -312,40 +316,50 @@ func (r *run) collectorFor(src collector.Source) collector.Collector {
 }
 
 // write validates the new files and their changes, writes the files, removes the files they replace and stages the changes for
-// the day's change set. It returns the number of large price moves and a note when the changes could not be published in full.
-// Nothing is written unless every file and the day's change set with these changes pass.
-func (r *run) write(files []dataFile, records []*model.Record, prior published) (int, string, error) {
+// the day's change set. It returns the number of large price moves and notes for status.message: an accepted record-count drop
+// and changes that could not be published in full. Nothing is written unless every file and the day's change set with these
+// changes pass.
+func (r *run) write(id string, files []dataFile, records []*model.Record, prior published) (int, []string, error) {
 	// The same checks validate:data runs over the whole tree.
 	for _, f := range files {
 		if err := validate.File(r.cfg.Schemas, strings.TrimPrefix(f.rel, store.Version+"/"), f.b); err != nil {
-			return 0, "", err
+			return 0, nil, err
 		}
 	}
 
-	count := len(prior.records)
+	var notes []string
+	accepted, dErr := r.dropGuards(id, files, len(records), prior)
 
-	if err := validate.CountDrop(count, len(records)); err != nil {
-		return 0, "", err
+	if dErr != nil {
+		return 0, nil, dErr
+	}
+
+	if accepted {
+		notes = append(notes, noteDropAccepted)
 	}
 
 	var changes []*model.Change
 
 	// A source's first import is not a change.
-	if count > 0 {
+	if len(prior.records) > 0 {
 		changes = store.Diff(prior.records, records)
 	}
 
 	staged, note, sErr := r.changes.stage(changes)
 
 	if sErr != nil {
-		return 0, "", sErr
+		return 0, nil, sErr
+	}
+
+	if note != "" {
+		notes = append(notes, note)
 	}
 
 	written := make(map[string]bool, len(files))
 
 	for _, f := range files {
 		if err := store.WriteBytes(r.cfg.DataDir, f.rel, f.b); err != nil {
-			return 0, "", err
+			return 0, nil, err
 		}
 
 		written[f.rel] = true
@@ -357,13 +371,41 @@ func (r *run) write(files []dataFile, records []*model.Record, prior published) 
 		}
 
 		if err := store.Remove(r.cfg.DataDir, rel); err != nil {
-			return 0, "", err
+			return 0, nil, err
 		}
 	}
 
 	r.changes.commit(staged)
 
-	return store.LargeMoves(changes), note, nil
+	return store.LargeMoves(changes), notes, nil
+}
+
+// dropGuards rejects new files that lose more than 30% of the source's records (validate.CountDrop) or of any one previous file
+// (validate.FileDrops). For a source in AcceptDrop a drop is logged and accepted instead, and reported as true.
+func (r *run) dropGuards(id string, files []dataFile, records int, prior published) (bool, error) {
+	next := make(map[string]int, len(files))
+
+	for _, f := range files {
+		next[f.rel] = f.records
+	}
+
+	dErr := validate.CountDrop(len(prior.records), records)
+
+	if dErr == nil {
+		dErr = validate.FileDrops(prior.counts, next)
+	}
+
+	if dErr == nil {
+		return false, nil
+	}
+
+	if !slices.Contains(r.cfg.AcceptDrop, id) {
+		return false, dErr
+	}
+
+	r.cfg.Log.Warn("record-count drop accepted", "source", id, "detail", detail(dErr))
+
+	return true, nil
 }
 
 // fail marks st FAILED, or STALE once the last success is older than staleAfter. The previous file is kept.
@@ -385,6 +427,10 @@ func (r *run) fail(st *model.SourceStatus, cause error) *model.SourceStatus {
 func Classify(err error) string {
 	if e, ok := as[*collector.Error](err); ok {
 		return e.Error()
+	}
+
+	if g, ok := as[*validate.GuardError](err); ok && g.Note != "" {
+		return "guard " + g.Class + " " + g.Note
 	}
 
 	if g, ok := as[*validate.GuardError](err); ok {

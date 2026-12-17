@@ -88,6 +88,36 @@ func TestCountDrop(t *testing.T) {
 	}
 }
 
+func TestFileDrops(t *testing.T) {
+	prev := map[string]int{"a": 10, "b": 100, "c": 9, "d": 20}
+	cases := []struct {
+		next map[string]int
+		note string
+	}{
+		{map[string]int{"a": 7, "b": 70, "c": 9, "d": 14, "new": 1}, ""},
+		// A file under MinFileRecords may shrink or go.
+		{map[string]int{"a": 10, "b": 100, "d": 20}, ""},
+		{map[string]int{"a": 6, "b": 100, "c": 9, "d": 20}, "1 file"},
+		{map[string]int{"b": 69, "c": 1}, "3 files"},
+	}
+
+	for i, c := range cases {
+		fErr := FileDrops(prev, c.next)
+
+		if c.note == "" && fErr != nil {
+			t.Errorf("case %d: rejected: %v", i, fErr)
+		}
+
+		if g, ok := fErr.(*GuardError); c.note != "" && (!ok || g.Class != ClassCountDrop || g.Note != c.note) {
+			t.Errorf("case %d: %v; want note %q", i, fErr, c.note)
+		}
+	}
+
+	if FileDrops(nil, map[string]int{"a": 1}) != nil {
+		t.Error("a first import rejected")
+	}
+}
+
 func TestSchemaRejectsWrongShape(t *testing.T) {
 	schemas, lErr := LoadSchemas("../../schema")
 
