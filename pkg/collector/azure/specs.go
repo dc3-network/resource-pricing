@@ -46,8 +46,10 @@ var (
 	// constrainedSize is a constrained-vCPU size such as Standard_D32-16s_v3 (the memory of Standard_D32s_v3 with 16 vCPUs)
 	// or Standard_M176ds-44_3_v3 (Standard_M176ds_3_v3 with 44 vCPUs).
 	constrainedSize = regexp.MustCompile(`^(Standard_[A-Za-z]+[0-9]+)([a-z]*)-([0-9]+)(.*)$`)
-	calculatorGpu   = regexp.MustCompile(`^\s*([0-9]+/[0-9]+|[0-9]+(?:\.[0-9]+)?)\s*[xX]?\s*(.*)$`)
+	// calculatorGpu splits GPU text such as "8x H100", "1/2X A10" or "1/8th MI25 (2GB VRAM)" into quantity and model.
+	calculatorGpu   = regexp.MustCompile(`^\s*([0-9]+/[0-9]+|[0-9]+(?:\.[0-9]+)?)(?:(?:st|nd|rd|th)\b)?\s*[xX]?\s*(.*)$`)
 	calculatorNoise = regexp.MustCompile(`(?i)\([^)]*\)|\b[0-9]+\s*GB\b`)
+	calculatorVram  = regexp.MustCompile(`(?i)\b([0-9]+(?:\.[0-9]+)?)\s*GB\b`)
 )
 
 // spec is what a size provides.
@@ -78,6 +80,10 @@ func (c *Collector) fetchSpecs(ctx context.Context) (*specs, error) {
 		return nil, dErr
 	}
 
+	if len(docs.base) < minDocSizes {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
 	resp, gErr := c.client.Get(ctx, calculatorURL, nil)
 
 	if gErr != nil {
@@ -92,7 +98,7 @@ func (c *Collector) fetchSpecs(ctx context.Context) (*specs, error) {
 		return nil, pErr
 	}
 
-	if len(docs.base) < minDocSizes || len(calc) < minCalculatorSizes {
+	if len(calc) < minCalculatorSizes {
 		return nil, collector.Fail(collector.ClassFormat)
 	}
 
@@ -136,6 +142,11 @@ func (s *specs) direct(sku string) (spec, bool) {
 
 	if sp.gpu == nil && inCalc {
 		sp.gpu = c.gpu()
+
+		// A documented accelerator memory without a count (Standard_ND40rs_v2) is a total; the calculator gives the count.
+		if total := s.docs.accelMemory[key]; sp.gpu != nil && sp.gpu.GetCount() > 0 && sp.gpu.GetVramGib() == 0 && total > 0 {
+			sp.gpu.VramGib = total / float64(sp.gpu.GetCount())
+		}
 	}
 
 	return sp, true
@@ -160,7 +171,8 @@ func calculatorKey(sku string) string {
 	return "linux-" + b.String() + "-" + strings.ToLower(tier)
 }
 
-// gpu parses the calculator's free-form GPU text, such as "8x H100", "1/2X A10" or "0.25".
+// gpu parses the calculator's free-form GPU text, such as "8x H100", "1/2X A10", "8x 80GB A100 (NVlink)" or "0.25". A
+// memory in the text is per GPU, or the partition's for a partition.
 func (o calcOffer) gpu() *model.Gpu {
 	m := calculatorGpu.FindStringSubmatch(o.GPU)
 
@@ -168,10 +180,13 @@ func (o calcOffer) gpu() *model.Gpu {
 		return nil
 	}
 
-	return gpu(m[1], 0, strings.Join(strings.Fields(calculatorNoise.ReplaceAllString(m[2], " ")), " "), 0)
+	vram := number(firstSubmatch(calculatorVram, m[2]))
+
+	return gpu(m[1], vram, strings.Join(strings.Fields(calculatorNoise.ReplaceAllString(m[2], " ")), " "), vram)
 }
 
-// parseCalculator stream-decodes the calculator response (about 65 MB) and keeps the Linux offers.
+// parseCalculator stream-decodes the calculator response (about 65 MB) up to the end of its offers and keeps the Linux
+// offers. A response without offers yields none.
 func parseCalculator(r io.Reader) (map[string]calcOffer, error) {
 	dec := json.NewDecoder(r)
 	out := map[string]calcOffer{}
@@ -219,9 +234,16 @@ func parseCalculator(r io.Reader) (map[string]calcOffer, error) {
 			}
 		}
 
+		// The rest of the response, a 46 MB "skus" object, is left unread; the caller closes the body.
 		if err := expectDelim(dec, '}'); err != nil {
 			return nil, err
 		}
+
+		return out, nil
+	}
+
+	if err := expectDelim(dec, '}'); err != nil {
+		return nil, err
 	}
 
 	return out, nil
@@ -236,8 +258,8 @@ func expectDelim(dec *json.Decoder, want json.Delim) error {
 }
 
 // TrimFixture keeps only what the collector reads, so the calculator (65 MB) and the documentation fit in fixtures:
-// the calculator's Linux offers' cores, RAM and GPU; the tables and includes of a documentation page; and the name, path
-// and type of a contents listing. Price pages are recorded as they are.
+// the calculator's Linux offers' cores, RAM and GPU; the tables, includes and GPU-naming lines of a documentation page;
+// the commit of a git reference; and the path, mode and type of each tree entry. Price pages are recorded as they are.
 func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) {
 	switch req.URL.Host {
 	case "azure.microsoft.com":
@@ -252,7 +274,7 @@ func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) 
 		var kept []string
 
 		for _, line := range strings.Split(string(body), "\n") {
-			if t := strings.TrimSpace(line); strings.HasPrefix(t, "|") || strings.Contains(t, "[!INCLUDE") {
+			if t := strings.TrimSpace(line); strings.HasPrefix(t, "|") || strings.Contains(t, "[!INCLUDE") || statedGpu.MatchString(t) {
 				kept = append(kept, t)
 			} else if len(kept) > 0 && kept[len(kept)-1] != "" {
 				kept = append(kept, "")
@@ -261,13 +283,17 @@ func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) 
 
 		return []byte(strings.Join(kept, "\n")), nil
 	case "api.github.com":
-		var entries []entry
+		var kept any = &ref{}
 
-		if err := json.Unmarshal(body, &entries); err != nil {
+		if strings.Contains(req.URL.Path, "/git/trees/") {
+			kept = &tree{}
+		}
+
+		if err := json.Unmarshal(body, kept); err != nil {
 			return nil, err
 		}
 
-		return json.Marshal(entries)
+		return json.Marshal(kept)
 	}
 
 	return body, nil

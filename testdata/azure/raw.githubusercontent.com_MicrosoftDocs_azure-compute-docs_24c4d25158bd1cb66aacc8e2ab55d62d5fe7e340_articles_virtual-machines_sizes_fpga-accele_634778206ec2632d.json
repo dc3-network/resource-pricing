@@ -1,0 +1,13 @@
+[!INCLUDE [np-family-summary](./includes/np-family-summary.md)]
+
+[!INCLUDE [np-family-workloads](./includes/np-family-workloads.md)]
+
+[!INCLUDE [np-series-summary](./includes/np-series-summary.md)]
+
+[!INCLUDE [np-series-specs](./includes/np-series-specs.md)]
+
+- **[NDv2 VMs](../gpu-accelerated/ndv2-series.md)** – Designed for demanding GPU-accelerated AI, machine learning, simulation, and HPC workloads. Powered by NVIDIA V100 GPUs with NVLink interconnect.
+- **[NCads_H100_v5 VMs](../gpu-accelerated/ncadsh100v5-series.md)** – Ideal for real-world Azure Applied AI training and batch inference workloads. Powered by NVIDIA H100 GPUs.
+- **[NCasT4_v3 VMs](../gpu-accelerated/ncast4v3-series.md)** – Suitable for deploying AI inference services, interactive graphics, and visualization workloads. Powered by NVIDIA T4 GPUs.
+
+[!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

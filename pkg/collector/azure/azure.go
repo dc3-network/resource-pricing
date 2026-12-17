@@ -28,6 +28,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
@@ -111,20 +112,56 @@ type candidate struct {
 	offer *model.CloudOffer
 }
 
+// Collect pages through the price list while it reads the specs, since they come from other hosts. The first failure
+// cancels the other request chain and is the one returned.
 func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
-	offers, pErr := c.prices(ctx)
+	runCtx, cancel := context.WithCancel(ctx)
+	defer cancel()
 
-	if pErr != nil {
-		return nil, pErr
+	var offers []*model.CloudOffer
+	var sizes *specs
+	var first error
+	var once sync.Once
+	var wg sync.WaitGroup
+
+	fail := func(e error) {
+		once.Do(func() {
+			first = e
+			cancel()
+		})
 	}
 
-	specs, sErr := c.fetchSpecs(ctx)
+	wg.Go(func() {
+		o, pErr := c.prices(runCtx)
 
-	if sErr != nil {
-		return nil, sErr
+		if pErr != nil {
+			fail(pErr)
+
+			return
+		}
+
+		offers = o
+	})
+
+	wg.Go(func() {
+		s, sErr := c.fetchSpecs(runCtx)
+
+		if sErr != nil {
+			fail(sErr)
+
+			return
+		}
+
+		sizes = s
+	})
+
+	wg.Wait()
+
+	if first != nil {
+		return nil, first
 	}
 
-	withSpecs, rErr := withResources(offers, specs)
+	withSpecs, rErr := withResources(offers, sizes)
 
 	if rErr != nil {
 		return nil, rErr
@@ -137,7 +174,7 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 func (c *Collector) prices(ctx context.Context) ([]*model.CloudOffer, error) {
 	now := time.Now().UTC().Format(time.RFC3339)
 	byID := map[string]candidate{}
-	next := endpoint + "?" + url.Values{"$filter": {filter()}}.Encode()
+	next := firstPage()
 
 	for n := 1; next != ""; n++ {
 		if n > maxPages {
@@ -198,6 +235,11 @@ func (c *Collector) prices(ctx context.Context) ([]*model.CloudOffer, error) {
 	return collector.ExpandGlobal(offers, slices.Sorted(maps.Keys(regions))), nil
 }
 
+// firstPage is the URL of the first page of the filtered price list.
+func firstPage() string {
+	return endpoint + "?" + url.Values{"$filter": {filter()}}.Encode()
+}
+
 // filter is the OData filter for Linux on-demand virtual machine meters. Values are case sensitive.
 func filter() string {
 	clauses := []string{"serviceName eq 'Virtual Machines'", "priceType eq 'Consumption'"}
@@ -210,18 +252,18 @@ func filter() string {
 }
 
 // nextPage accepts only a next link that stays on the API host, since it is followed as given.
-func nextPage(link string) (string, error) {
-	if link == "" {
+func nextPage(next string) (string, error) {
+	if next == "" {
 		return "", nil
 	}
 
-	u, pErr := url.Parse(link)
+	u, pErr := url.Parse(next)
 
 	if pErr != nil || u.Scheme != "https" || u.Hostname() != host {
 		return "", collector.Fail(collector.ClassParse)
 	}
 
-	return link, nil
+	return next, nil
 }
 
 // offer converts a row, or returns nil for a row outside the dataset: excluded, not hourly, unpriced or without a sku or region.
