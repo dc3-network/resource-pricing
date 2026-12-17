@@ -82,9 +82,11 @@ type Config struct {
 	Log               *slog.Logger
 }
 
-// Run collects the selected sources and returns the new status. A failing source never fails the run; only configuration
-// errors and a failure to write the day's change set do. Sources are collected concurrently, then validated and written one at
-// a time in id order, so the data tree and the day's change set never depend on which collector finished first.
+// Run collects the selected sources and returns the new status. Neither a failing source nor a file of an earlier run that no
+// longer validates, which is removed or abridged (keep, abridgeInvalidChanges), fails the run; only configuration errors and a
+// failure to write or remove a file outside a collected source's own writes do. Sources are collected concurrently, then
+// validated and written one at a time in id order, so the data tree and the day's change set never depend on which collector
+// finished first.
 func Run(ctx context.Context, cfg Config) (*model.Status, error) {
 	if err := checkConfig(cfg); err != nil {
 		return nil, err
@@ -95,6 +97,10 @@ func Run(ctx context.Context, cfg Config) (*model.Status, error) {
 	}
 
 	if err := removeUnpublished(cfg); err != nil {
+		return nil, err
+	}
+
+	if err := abridgeInvalidChanges(cfg); err != nil {
 		return nil, err
 	}
 
@@ -110,8 +116,14 @@ func Run(ctx context.Context, cfg Config) (*model.Status, error) {
 
 	for _, src := range cfg.Sources {
 		if (cfg.Only != "" && src.ID != cfg.Only) || (cfg.Only == "" && src.Cadence != cfg.Cadence) {
-			if p, ok := prev[src.ID]; ok {
-				out.Sources = append(out.Sources, p)
+			st, kErr := r.unselected(src, prev[src.ID])
+
+			if kErr != nil {
+				return nil, kErr
+			}
+
+			if st != nil {
+				out.Sources = append(out.Sources, st)
 			}
 
 			continue
@@ -123,7 +135,12 @@ func Run(ctx context.Context, cfg Config) (*model.Status, error) {
 	r.collect(ctx, jobs)
 
 	for _, j := range jobs {
-		st := r.finish(j)
+		st, fErr := r.finish(j)
+
+		if fErr != nil {
+			return nil, fErr
+		}
+
 		// The records are written; dropping them lets the next source's be collected while this one's are freed.
 		j.res = nil
 		cfg.Log.Info("source done", "source", j.src.ID, "state", st.GetState().String(), "records", st.GetRecords(), "message", st.GetMessage())
@@ -201,14 +218,14 @@ type job struct {
 	err error
 }
 
-// start settles disabled and credential-less sources and prepares the rest for collection. The published files of a collected
-// source are read only once its collection is done, so they are not held in memory while every collector runs.
+// start settles the state of disabled and credential-less sources (finish checks their files) and prepares the rest for
+// collection. The published files of a source are read only once collection is done, so they are not held in memory while
+// every collector runs.
 func (r *run) start(src collector.Source, prev *model.SourceStatus) *job {
 	j := &job{src: src, st: &model.SourceStatus{Id: src.ID, LastAttempt: r.now, LastSuccess: prev.GetLastSuccess()}}
 
 	if !src.Built() {
 		j.st.State = model.SourceState_SOURCE_STATE_DISABLED
-		j.st.Records = int32(len(load(r.cfg.DataDir, src).records))
 
 		return j
 	}
@@ -218,7 +235,6 @@ func (r *run) start(src collector.Source, prev *model.SourceStatus) *job {
 	if missing := collector.MissingEnv(c); len(missing) > 0 && !r.cfg.IgnoreCredentials {
 		j.st.State = model.SourceState_SOURCE_STATE_SKIPPED_NO_CREDENTIALS
 		j.st.Message = "missing " + strings.Join(missing, ", ")
-		j.st.Records = int32(len(load(r.cfg.DataDir, src).records))
 
 		return j
 	}
@@ -266,31 +282,32 @@ func (r *run) collectOne(ctx context.Context, c collector.Collector) (res *colle
 	return c.Collect(ctx)
 }
 
-// finish validates and writes the records of a collected job and returns its status.
-func (r *run) finish(j *job) *model.SourceStatus {
+// finish validates and writes the records of a collected job and returns its status. A source that is not collected, or whose
+// collection fails, keeps its previous files when they still validate (see keep). It returns an error only when a file cannot be
+// removed.
+func (r *run) finish(j *job) (*model.SourceStatus, error) {
 	st := j.st
-
-	if j.c == nil {
-		return st
-	}
-
 	prior := load(r.cfg.DataDir, j.src)
 	st.Records = int32(len(prior.records))
 
+	if j.c == nil {
+		return st, r.keep(j.src, st)
+	}
+
 	if j.err != nil {
-		return r.fail(st, j.err)
+		return st, r.keep(j.src, r.fail(st, j.err))
 	}
 
 	files, records, eErr := encode(j.src, j.res)
 
 	if eErr != nil {
-		return r.fail(st, eErr)
+		return st, r.keep(j.src, r.fail(st, eErr))
 	}
 
 	moves, written, wErr := r.write(j.src.ID, files, records, prior)
 
 	if wErr != nil {
-		return r.fail(st, wErr)
+		return st, r.keep(j.src, r.fail(st, wErr))
 	}
 
 	st.State = model.SourceState_SOURCE_STATE_OK
@@ -304,7 +321,7 @@ func (r *run) finish(j *job) *model.SourceStatus {
 
 	st.Message = strings.Join(append(notes, written...), "; ")
 
-	return st
+	return st, nil
 }
 
 func (r *run) collectorFor(src collector.Source) collector.Collector {
@@ -408,7 +425,7 @@ func (r *run) dropGuards(id string, files []dataFile, records int, prior publish
 	return true, nil
 }
 
-// fail marks st FAILED, or STALE once the last success is older than staleAfter. The previous file is kept.
+// fail marks st FAILED, or STALE once the last success is older than staleAfter. The caller settles the previous files (keep).
 func (r *run) fail(st *model.SourceStatus, cause error) *model.SourceStatus {
 	st.State = model.SourceState_SOURCE_STATE_FAILED
 	st.Message = Classify(cause)

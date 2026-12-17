@@ -23,6 +23,8 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -80,8 +82,9 @@ func TestPanicFailsOnlyThatSource(t *testing.T) {
 	}
 }
 
-// TestChangesFailureLeavesData fails the day's change set (an unreadable changes file) before anything is written: the source
-// fails and its data file keeps the previous prices.
+// TestChangesFailureLeavesData fails the day's change set (a changes file that cannot be read: a directory in its place) before
+// anything is written: the source fails and its data file keeps the previous prices. A file that reads but does not validate is
+// abridged instead (TestInvalidChangesAbridged).
 func TestChangesFailureLeavesData(t *testing.T) {
 	c := &fixed{id: "acme", offers: []*model.CloudOffer{cloudOffer("acme", "r1", "a", "1")}}
 	cfg := baseConfig(t, []collector.Source{src("acme", "cloud", collector.MethodAPI, collector.Daily)})
@@ -89,7 +92,7 @@ func TestChangesFailureLeavesData(t *testing.T) {
 	run1(t, cfg)
 	before := tree(t, cfg.DataDir)
 
-	if err := store.WriteBytes(cfg.DataDir, store.ChangesPath(day1), []byte("{")); err != nil {
+	if err := os.MkdirAll(filepath.Join(cfg.DataDir, store.ChangesPath(day1)), 0o755); err != nil {
 		t.Fatal(err)
 	}
 
