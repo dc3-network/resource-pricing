@@ -32,12 +32,19 @@ import (
 
 const fixtures = "../../../testdata/digitalocean"
 
-// regions are the regions of the recorded availability page that offer a size with a slug: MEM1 offers only v5.
-var regions = []string{"ams3", "atl1", "blr1", "fra1", "lon1", "mkc1", "nyc1", "nyc2", "nyc3", "ric1", "sfo2", "sfo3", "sgp1", "syd1", "tor1"}
+// regions are the regions of the recorded availability page.
+var regions = []string{"ams3", "atl1", "blr1", "fra1", "lon1", "mem1", "mkc1", "nyc1", "nyc2", "nyc3", "ric1", "sfo2", "sfo3", "sgp1", "syd1", "tor1"}
 
-// want builds an expected record. attrs are added to the attributes every record has.
+// want builds an expected record. attrs are added to the attributes every record has. A record with a catalog_sku comes
+// from the catalog, priced per second; any other from a pricing page, priced per hour.
 func want(region string, sku string, class model.ResourceClass, amount string, monthlyCap string, resources *model.Resources, attrs map[string]string) *model.CloudOffer {
-	a := map[string]string{collector.AttrPriceScope: collector.Global}
+	a := map[string]string{collector.AttrPriceScope: collector.Global, attrPriceSource: fromPage}
+	unit := model.PriceUnit_PRICE_UNIT_HOUR
+
+	if attrs["catalog_sku"] != "" {
+		a[attrPriceSource], unit = fromCatalog, model.PriceUnit_PRICE_UNIT_SECOND
+	}
+
 	maps.Copy(a, attrs)
 
 	return &model.CloudOffer{
@@ -48,14 +55,14 @@ func want(region string, sku string, class model.ResourceClass, amount string, m
 		Kind:      model.OfferKind_OFFER_KIND_INSTANCE,
 		Class:     class,
 		Resources: resources,
-		Pricing:   &model.CloudOffer_Price{Price: &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_SECOND, Currency: "USD", Amount: amount, MonthlyCap: monthlyCap}},
+		Pricing:   &model.CloudOffer_Price{Price: &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: unit, Currency: "USD", Amount: amount, MonthlyCap: monthlyCap}},
 		Attrs:     a,
 		Source:    ID,
 	}
 }
 
-// TestCollectFixtures parses the recorded catalog pages and availability page in testdata/digitalocean without touching
-// the network.
+// TestCollectFixtures parses the recorded catalog, pricing and availability pages in testdata/digitalocean without
+// touching the network.
 func TestCollectFixtures(t *testing.T) {
 	res, cErr := New(collector.NewReplayClient(fixtures)).Collect(context.Background())
 
@@ -65,6 +72,7 @@ func TestCollectFixtures(t *testing.T) {
 
 	byID := map[string]*model.CloudOffer{}
 	inRegion := map[string]bool{}
+	origins := map[string]map[string]bool{}
 
 	for _, o := range res.Offers {
 		if byID[o.GetId()] != nil {
@@ -79,18 +87,43 @@ func TestCollectFixtures(t *testing.T) {
 			t.Fatalf("offer without resources: %v", o)
 		}
 
-		if p := o.GetPrice(); p.GetUnit() != model.PriceUnit_PRICE_UNIT_SECOND || p.GetMonthlyCap() == "" {
+		fromCatalogPrice := o.GetPrice().GetUnit() == model.PriceUnit_PRICE_UNIT_SECOND && o.GetPrice().GetMonthlyCap() != ""
+
+		if (o.GetAttrs()[attrPriceSource] == fromCatalog) != fromCatalogPrice || (o.GetAttrs()["catalog_sku"] != "") != fromCatalogPrice {
 			t.Fatalf("price: %v", o)
 		}
+
+		if origins[o.GetSku()] == nil {
+			origins[o.GetSku()] = map[string]bool{}
+		}
+
+		origins[o.GetSku()][o.GetAttrs()[attrPriceSource]] = true
 	}
 
-	// 138 droplet sizes with a slug and 11 GPU sizes, each in the regions its plan type and CPU option are offered in.
-	if len(res.Offers) != 1850 {
+	// A size comes from one source: the catalog's 138 droplet and 11 GPU sizes (1,850 records), then the pages' 129 v5 and 25
+	// other sizes the catalog lacks (1,146 records), each in the regions its plan type and CPU option are offered in.
+	if len(res.Offers) != 2996 {
 		t.Fatalf("%d offers", len(res.Offers))
 	}
 
 	if got := slices.Sorted(maps.Keys(inRegion)); !slices.Equal(got, regions) {
 		t.Fatalf("regions %v", got)
+	}
+
+	bySource := map[string]int{}
+
+	for slug, from := range origins {
+		if len(from) != 1 {
+			t.Errorf("%s from %v", slug, from)
+		}
+
+		for source := range from {
+			bySource[source]++
+		}
+	}
+
+	if bySource[fromCatalog] != 149 || bySource[fromPage] != 154 {
+		t.Errorf("sizes by source %v", bySource)
 	}
 
 	vm, accel := model.ResourceClass_RESOURCE_CLASS_VM, model.ResourceClass_RESOURCE_CLASS_GPU
@@ -108,6 +141,9 @@ func TestCollectFixtures(t *testing.T) {
 		want("nyc2", "gpu-h100x8-640gb", accel, "0.0098", "26248.32", &model.Resources{Vcpu: 160, MemoryGib: 1920, StorageGib: 2046, Gpu: &model.Gpu{Model: "H100", Count: 8, VramGib: 80}}, map[string]string{"plan_category": "gpu", "transfer_gib": "60000", "catalog_sku": "1-DR-DROPL-00289"}),
 		want("nyc2", "gpu-h200x8-1128gb", accel, "0.009933333333", "26605.44", &model.Resources{Vcpu: 192, MemoryGib: 1920, StorageGib: 2046, Gpu: &model.Gpu{Model: "H200", Count: 8, VramGib: 141}}, map[string]string{"plan_category": "gpu", "transfer_gib": "60000", "catalog_sku": "1-DR-DROPL-00338"}),
 		want("tor1", "gpu-4000adax1-20gb", accel, "0.000211111111", "565.44", &model.Resources{Vcpu: 8, MemoryGib: 32, StorageGib: 500, Gpu: &model.Gpu{Model: "RTX 4000 Ada", Count: 1, VramGib: 20}}, map[string]string{"plan_category": "gpu", "transfer_gib": "10000", "catalog_sku": "1-DR-DROPL-00308"}),
+		// from the pricing pages, sizes the catalog lacks: a v5 configuration (MEM1 offers only v5), premium Intel memory-optimized
+		want("mem1", "g5-2vcpu-4gb-30gb", vm, "0.07628", "", &model.Resources{Vcpu: 2, MemoryGib: 4, StorageGib: 30}, map[string]string{"plan_category": "v5", "transfer_gib": "4000"}),
+		want("lon1", "m-2vcpu-16gb-intel", vm, "0.14732", "99", &model.Resources{Vcpu: 2, MemoryGib: 16, StorageGib: 50}, map[string]string{"plan_category": "memoryOptimized", "cpu_option": "premiumIntel", "transfer_gib": "4000"}),
 		want("atl1", "gpu-mi300x8-1536gb", accel, "0.005755555556", "15415.68", &model.Resources{Vcpu: 160, MemoryGib: 1920, StorageGib: 2046, Gpu: &model.Gpu{Model: "MI300X", Count: 8, VramGib: 192}}, map[string]string{"plan_category": "gpu", "transfer_gib": "60000", "catalog_sku": "1-DR-DROPL-00324"}),
 	}
 
@@ -123,6 +159,12 @@ func TestCollectFixtures(t *testing.T) {
 		"digitalocean:sfo2:s-1vcpu-1gb-amd:on_demand",
 		// GPUs are offered only where the on-demand table lists their model
 		"digitalocean:nyc1:gpu-h100x8-640gb:on_demand",
+		// v5 is not offered in NYC1
+		"digitalocean:nyc1:g5-2vcpu-4gb-30gb:on_demand",
+		// the pages' slugs of GPU sizes the catalog lists under another slug
+		"digitalocean:tor1:gpu-rtx4000x1-20gb:on_demand",
+		"digitalocean:tor1:gpu-rtx6000x1-48gb:on_demand",
+		"digitalocean:nyc2:gpu-h200x8-1920gb:on_demand",
 	}
 
 	for _, id := range absent {
@@ -131,9 +173,9 @@ func TestCollectFixtures(t *testing.T) {
 		}
 	}
 
-	// v5 configurations have no size slug in the catalog; spot sizes are in another group.
+	// Spot sizes are in another catalog group, and the pages' spot lists are not read.
 	for id := range byID {
-		if strings.Contains(id, ":g5-") || strings.Contains(id, ":s5-") || strings.Contains(id, "spot") {
+		if strings.Contains(id, "spot") {
 			t.Errorf("emitted: %s", id)
 		}
 	}

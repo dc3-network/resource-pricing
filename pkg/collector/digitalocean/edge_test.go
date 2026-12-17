@@ -32,7 +32,8 @@ import (
 	"github.com/dc3-network/resource-pricing/pkg/collector"
 )
 
-const gpuPageURL = apiBase + gpuGroup + "/skus?page_size=100"
+// gpuCatalogURL is the recorded first (and only) page of the catalog's GPU group.
+const gpuCatalogURL = apiBase + gpuGroup + "/skus?page_size=100"
 
 func readFixture(t *testing.T, rawURL string) []byte {
 	t.Helper()
@@ -47,8 +48,8 @@ func readFixture(t *testing.T, rawURL string) []byte {
 	return b
 }
 
-// recordedSKUs returns the recorded SKUs of the droplets and GPU groups.
-func recordedSKUs(t *testing.T) ([]sku, []sku) {
+// recordedSources returns the recorded SKUs of the catalog's droplets and GPU groups and plans of the pricing pages.
+func recordedSources(t *testing.T) sources {
 	t.Helper()
 
 	c := &Collector{client: collector.NewReplayClient(fixtures)}
@@ -64,7 +65,19 @@ func recordedSKUs(t *testing.T) ([]sku, []sku) {
 		t.Fatal(gErr)
 	}
 
-	return droplets, gpus
+	pageDroplets, pdErr := dropletPlans(readFixture(t, dropletsURL))
+
+	if pdErr != nil {
+		t.Fatal(pdErr)
+	}
+
+	pageGPUs, pgErr := gpuDropletPlans(readFixture(t, gpuDropletsURL))
+
+	if pgErr != nil {
+		t.Fatal(pgErr)
+	}
+
+	return sources{droplets: droplets, gpus: gpus, pageDroplets: pageDroplets, pageGPUs: pageGPUs}
 }
 
 // recordedAvailability returns the parsed recorded availability tables.
@@ -186,6 +199,8 @@ func renameRegion(t *table, i int, name string) {
 func TestGPUModelAndKey(t *testing.T) {
 	for in, out := range map[string]string{
 		"NVIDIA H100":                    "H100",
+		"NVIDIA HGX H200×8":              "H200",
+		"AMD Instinct™ MI300X× 8":        "MI300X",
 		"AMD Instinct MI300X":            "MI300X",
 		"NVIDIA RTX 4000 Ada Generation": "RTX 4000 Ada",
 		"NVIDIA RTX 4000 Ada":            "RTX 4000 Ada",
@@ -299,10 +314,9 @@ func TestRegionsFor(t *testing.T) {
 
 // TestClassifyRecorded maps every recorded droplet size to a category and, but for v5, a CPU option; only v5 lacks a slug.
 func TestClassifyRecorded(t *testing.T) {
-	droplets, _ := recordedSKUs(t)
 	seen := map[string]int{}
 
-	for _, s := range droplets {
+	for _, s := range recordedSources(t).droplets {
 		a := s.attrs()
 
 		if !isSize(a) {
@@ -329,14 +343,23 @@ func TestClassifyRecorded(t *testing.T) {
 	}
 }
 
-// TestFormatChecks fails the source with format_changed whenever the catalog or the availability page no longer has the
-// shape or the size it has today. Each case breaks one check, starting from the recorded responses.
+// TestFormatChecks fails the source with format_changed whenever the catalog, a pricing page or the availability page no
+// longer has the shape or the size it has today. Each case breaks one check, starting from the recorded responses.
 func TestFormatChecks(t *testing.T) {
-	droplets, gpus := recordedSKUs(t)
+	in := recordedSources(t)
+	droplets, gpus := in.droplets, in.gpus
 	dropletAvail, gpuAvail := recordedAvailability(t)
 	basicSize, gpuSize := "s-1vcpu-1gb", "gpu-h100x8-640gb"
-	onDroplet := func(f func(*sku)) [2][]sku { return [2][]sku{edit(t, droplets, basicSize, f), gpus} }
-	onGPU := func(f func(*sku)) [2][]sku { return [2][]sku{droplets, edit(t, gpus, gpuSize, f)} }
+	with := func(f func(*sources)) sources {
+		c := in
+		f(&c)
+
+		return c
+	}
+	onDroplet := func(f func(*sku)) sources {
+		return with(func(c *sources) { c.droplets = edit(t, droplets, basicSize, f) })
+	}
+	onGPU := func(f func(*sku)) sources { return with(func(c *sources) { c.gpus = edit(t, gpus, gpuSize, f) }) }
 
 	var noV5, sameSlug []sku
 
@@ -363,18 +386,29 @@ func TestFormatChecks(t *testing.T) {
 	for _, s := range gpus {
 		c := s
 		c.Attributes = slices.Clone(s.Attributes)
-		setAttr(&c, attrGPUModel, "nvidia_x1", "")
+		setAttr(&c, attrGPUModel, "nvidia_x_"+slugOf(s), "")
 		unlisted = append(unlisted, c)
 	}
 
-	builds := map[string][2][]sku{
-		"size without vcpu":             onDroplet(func(s *sku) { setAttr(s, attrVCPU, "", "") }),
-		"vcpu not a number":             onDroplet(func(s *sku) { setAttr(s, attrVCPU, "one", "") }),
-		"memory in another unit":        onDroplet(func(s *sku) { setAttr(s, attrMemory, "1", "GB") }),
-		"size without disk":             onDroplet(func(s *sku) { setAttr(s, attrDisk, "", "") }),
-		"size without cpu type":         onDroplet(func(s *sku) { setAttr(s, attrCPUType, "", "") }),
-		"size without plan family":      onDroplet(func(s *sku) { setAttr(s, attrFamily, "", "") }),
-		"unknown plan family":           {edit(t, droplets, "m-2vcpu-16gb", func(s *sku) { setAttr(s, attrFamily, "Burstable", "") }), gpus},
+	// A second catalog GPU size of the H100x8's model and count, under another slug.
+	twin := edit(t, gpus, gpuSize, func(s *sku) { setAttr(s, attrSlug, "gpu-h100x8-640gb-b", "") })
+	twin = append(slices.Clone(gpus), twin[slices.IndexFunc(twin, func(s sku) bool { return slugOf(s) == "gpu-h100x8-640gb-b" })])
+	renamed := slices.Clone(in.pageGPUs)
+
+	for i := range renamed {
+		renamed[i].Description = "Accelerator X" + renamed[i].Description
+	}
+
+	builds := map[string]sources{
+		"size without vcpu":        onDroplet(func(s *sku) { setAttr(s, attrVCPU, "", "") }),
+		"vcpu not a number":        onDroplet(func(s *sku) { setAttr(s, attrVCPU, "one", "") }),
+		"memory in another unit":   onDroplet(func(s *sku) { setAttr(s, attrMemory, "1", "GB") }),
+		"size without disk":        onDroplet(func(s *sku) { setAttr(s, attrDisk, "", "") }),
+		"size without cpu type":    onDroplet(func(s *sku) { setAttr(s, attrCPUType, "", "") }),
+		"size without plan family": onDroplet(func(s *sku) { setAttr(s, attrFamily, "", "") }),
+		"unknown plan family": with(func(c *sources) {
+			c.droplets = edit(t, droplets, "m-2vcpu-16gb", func(s *sku) { setAttr(s, attrFamily, "Burstable", "") })
+		}),
 		"unknown cpu option":            onDroplet(func(s *sku) { s.DisplayName = "Shared Premium ARM Droplets - 1VCPU 1GB RAM 25GB" }),
 		"name disagrees with cpu type":  onDroplet(func(s *sku) { setAttr(s, attrCPUType, "Dedicated", "") }),
 		"size in an unknown group":      onDroplet(func(s *sku) { s.Group.ID = "droplet-arm" }),
@@ -392,22 +426,28 @@ func TestFormatChecks(t *testing.T) {
 		"gpu memory in another unit":    onGPU(func(s *sku) { setAttr(s, attrGPUVRAM, "640", "GB") }),
 		"gpu without a slug":            onGPU(func(s *sku) { setAttr(s, attrSlug, "", "") }),
 		"gpu price per hour":            onGPU(func(s *sku) { s.Prices[0].Unit = "ITEM_PER_HOUR" }),
-		"few droplet size skus":         {noV5, gpus},
-		"few droplet sizes with a slug": {sameSlug, gpus},
-		"few gpu sizes":                 {droplets, gpus[:minGPUSizes-1]},
-		"gpu models not in the table":   {droplets, unlisted},
-		"no droplet catalog":            {nil, gpus},
-		"no gpu catalog":                {droplets, nil},
+		"few droplet size skus":         with(func(c *sources) { c.droplets = noV5 }),
+		"few droplet sizes with a slug": with(func(c *sources) { c.droplets = sameSlug }),
+		"few gpu sizes":                 with(func(c *sources) { c.gpus = gpus[:minGPUSizes-1] }),
+		"gpu models not in the table":   with(func(c *sources) { c.gpus = unlisted }),
+		"two gpu sizes of one model":    with(func(c *sources) { c.gpus = twin }),
+		"no droplet catalog":            with(func(c *sources) { c.droplets = nil }),
+		"no gpu catalog":                with(func(c *sources) { c.gpus = nil }),
+		"few page droplet sizes":        with(func(c *sources) { c.pageDroplets = in.pageDroplets[:minPageDropletSizes-1] }),
+		"few page gpu sizes":            with(func(c *sources) { c.pageGPUs = in.pageGPUs[:minPageGPUSizes-1] }),
+		"page gpu models not listed":    with(func(c *sources) { c.pageGPUs = renamed }),
+		"no droplets page":              with(func(c *sources) { c.pageDroplets = nil }),
+		"no gpu page":                   with(func(c *sources) { c.pageGPUs = nil }),
 	}
 
 	for name, c := range builds {
-		if _, err := build(c[0], c[1], dropletAvail, gpuAvail); err == nil || err.Error() != collector.ClassFormat {
+		if _, err := build(c, dropletAvail, gpuAvail); err == nil || err.Error() != collector.ClassFormat {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
 
-	if res, err := build(droplets, gpus, dropletAvail, gpuAvail); err != nil || len(res.Offers) != 1850 {
-		t.Fatalf("recorded catalog: %v", err)
+	if res, err := build(in, dropletAvail, gpuAvail); err != nil || len(res.Offers) != 2996 {
+		t.Fatalf("recorded sources: %v", err)
 	}
 
 	edit2 := func(base table, f func(*table)) table {
@@ -458,15 +498,15 @@ func TestSizesLeftOut(t *testing.T) {
 
 // TestFetchGroupChecksTotal fails with format_changed when a complete listing does not hold total_count SKUs.
 func TestFetchGroupChecksTotal(t *testing.T) {
-	var p page
+	var p skuPage
 
-	if err := json.Unmarshal(readFixture(t, gpuPageURL), &p); err != nil {
+	if err := json.Unmarshal(readFixture(t, gpuCatalogURL), &p); err != nil {
 		t.Fatal(err)
 	}
 
 	p.TotalCount++
 	dir := t.TempDir()
-	req, _ := http.NewRequest(http.MethodGet, gpuPageURL, nil)
+	req, _ := http.NewRequest(http.MethodGet, gpuCatalogURL, nil)
 	b, _ := json.Marshal(p)
 
 	if err := os.WriteFile(filepath.Join(dir, collector.FixtureName(req)), b, 0o644); err != nil {
@@ -480,17 +520,93 @@ func TestFetchGroupChecksTotal(t *testing.T) {
 	}
 }
 
-// TestCollectFailsOnFormatChange runs the whole collector on a recorded set with the GPU page replaced by an empty one.
+// TestCollectFailsOnFormatChange runs the whole collector on a recorded set with one response replaced: either source
+// failing fails the whole source.
 func TestCollectFailsOnFormatChange(t *testing.T) {
-	dir := t.TempDir()
-	req, _ := http.NewRequest(http.MethodGet, gpuPageURL, nil)
-
-	if err := os.WriteFile(filepath.Join(dir, collector.FixtureName(req)), []byte(`{"skus":[],"total_count":0}`), 0o644); err != nil {
-		t.Fatal(err)
+	replaced := map[string][]byte{
+		gpuCatalogURL:  []byte(`{"skus":[],"total_count":0}`),
+		gpuDropletsURL: rscPage(map[string]any{"plans": []any{}}),
 	}
 
-	if _, err := New(collector.NewReplayClient(dir, fixtures)).Collect(context.Background()); err == nil || err.Error() != collector.ClassFormat {
-		t.Fatalf("got %v", err)
+	for u, body := range replaced {
+		dir := t.TempDir()
+		req, _ := http.NewRequest(http.MethodGet, u, nil)
+
+		if err := os.WriteFile(filepath.Join(dir, collector.FixtureName(req)), body, 0o644); err != nil {
+			t.Fatal(err)
+		}
+
+		if _, err := New(collector.NewReplayClient(dir, fixtures)).Collect(context.Background()); err == nil || err.Error() != collector.ClassFormat {
+			t.Errorf("%s: got %v", u, err)
+		}
+	}
+}
+
+// TestFallback emits a pricing page size only when the catalog lacks it: by slug, and for a GPU size also by GPU model and
+// count. Sizes the catalog drops fall back to the page.
+func TestFallback(t *testing.T) {
+	in := recordedSources(t)
+	dropletAvail, gpuAvail := recordedAvailability(t)
+	sourceOf := func(c sources) map[string]map[string]bool {
+		res, bErr := build(c, dropletAvail, gpuAvail)
+
+		if bErr != nil {
+			t.Fatal(bErr)
+		}
+
+		out := map[string]map[string]bool{}
+
+		for _, o := range res.Offers {
+			if out[o.GetSku()] == nil {
+				out[o.GetSku()] = map[string]bool{}
+			}
+
+			out[o.GetSku()][o.GetAttrs()[attrPriceSource]] = true
+		}
+
+		return out
+	}
+
+	got := sourceOf(in)
+	cases := map[string]string{
+		// in both: the catalog only
+		"s-1vcpu-1gb":       fromCatalog,
+		"gpu-mi325x1-256gb": fromCatalog,
+		// renamed GPU sizes: the catalog's slug only
+		"gpu-4000adax1-20gb": fromCatalog,
+		"gpu-h200x8-1128gb":  fromCatalog,
+		"gpu-rtx4000x1-20gb": "",
+		"gpu-h200x8-1920gb":  "",
+		// lacking from the catalog: the page
+		"g5-2vcpu-4gb-30gb":  fromPage,
+		"m-2vcpu-16gb-intel": fromPage,
+		"c-2":                fromPage,
+	}
+
+	for slug, expected := range cases {
+		if from := got[slug]; len(from) > 1 || !from[expected] && expected != "" || expected == "" && from != nil {
+			t.Errorf("%s: %v", slug, from)
+		}
+	}
+
+	// A size the catalog drops falls back to the page; a page GPU size of a model and count the catalog lacks is emitted.
+	dropped := slices.DeleteFunc(slices.Clone(in.droplets), func(s sku) bool { return slugOf(s) == "c-4-intel" })
+	fourWay := slices.Clone(in.pageGPUs)
+	i := slices.IndexFunc(fourWay, func(p plan) bool { return p.Slug == "gpu-h100x8-640gb" })
+	fourWay[i].Slug, fourWay[i].GPU = "gpu-h100x4-320gb", &gpuSpec{Variant: "4", Memory: "320"}
+	got = sourceOf(sources{droplets: dropped, gpus: in.gpus, pageDroplets: in.pageDroplets, pageGPUs: fourWay})
+
+	if !got["c-4-intel"][fromPage] || !got["gpu-h100x4-320gb"][fromPage] || len(got["gpu-h100x8-640gb"]) != 1 {
+		t.Errorf("fallbacks: %v %v %v", got["c-4-intel"], got["gpu-h100x4-320gb"], got["gpu-h100x8-640gb"])
+	}
+
+	// A page GPU size under a catalog slug is the catalog's, whatever the page says its GPUs are.
+	relabeled := slices.Clone(in.pageGPUs)
+	relabeled[i].GPU = &gpuSpec{Variant: "2", Memory: "160"}
+	got = sourceOf(sources{droplets: in.droplets, gpus: in.gpus, pageDroplets: in.pageDroplets, pageGPUs: relabeled})
+
+	if from := got["gpu-h100x8-640gb"]; len(from) != 1 || !from[fromCatalog] {
+		t.Errorf("relabeled: %v", from)
 	}
 }
 
@@ -513,11 +629,12 @@ func TestAvailabilitiesMergeRowsOfAModel(t *testing.T) {
 }
 
 func TestBuildKeepsTheFirstListingOfASlug(t *testing.T) {
-	droplets, gpus := recordedSKUs(t)
+	in := recordedSources(t)
 	dropletAvail, gpuAvail := recordedAvailability(t)
-	dup := edit(t, droplets, "s-1vcpu-1gb", func(s *sku) { s.Prices[0].ListRate = "99" })
+	dup := edit(t, in.droplets, "s-1vcpu-1gb", func(s *sku) { s.Prices[0].ListRate = "99" })
 	i := slices.IndexFunc(dup, func(s sku) bool { return slugOf(s) == "s-1vcpu-1gb" })
-	res, bErr := build(append(slices.Clone(droplets), dup[i]), gpus, dropletAvail, gpuAvail)
+	in.droplets = append(slices.Clone(in.droplets), dup[i])
+	res, bErr := build(in, dropletAvail, gpuAvail)
 
 	if bErr != nil {
 		t.Fatal(bErr)
@@ -539,7 +656,7 @@ func TestTrimFixture(t *testing.T) {
 	}
 
 	// Trimming a recorded response again changes nothing; catalog pages are kept whole.
-	for _, u := range []string{gpuPageURL, availabilityURL} {
+	for _, u := range []string{gpuCatalogURL, availabilityURL} {
 		recorded := readFixture(t, u)
 
 		if again, err := c.TrimFixture(req(u), recorded); err != nil || string(again) != string(recorded) {

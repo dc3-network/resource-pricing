@@ -51,6 +51,7 @@ var limits = map[string]func(option string) bool{
 var (
 	regionCode = regexp.MustCompile(`^[a-z]+[0-9]+$`)
 	gpuNoise   = regexp.MustCompile(`(?i)\b(nvidia|amd|hgx|instinct|generation)\b|™|,.*$`)
+	gpuCount   = regexp.MustCompile(`\s*×\s*[0-9]+\s*$`)
 )
 
 // table is one HTML table: its header cells and its body rows, as text.
@@ -68,10 +69,10 @@ type availability struct {
 	names   map[string]string
 }
 
-// gpuModel reduces a GPU row label such as "NVIDIA RTX 4000 Ada" or "AMD Instinct MI300X" to the model, "RTX 4000 Ada" or
-// "MI300X". A qualifier after a comma is dropped: "NVIDIA B300, air-cooled" is "B300".
+// gpuModel reduces a GPU description such as "NVIDIA HGX H100×8" or "AMD Instinct™ MI300X" to the model, "H100" or
+// "MI300X". The availability page names models the same way, with a qualifier after a comma ("NVIDIA B300, air-cooled").
 func gpuModel(s string) string {
-	return strings.Join(strings.Fields(gpuNoise.ReplaceAllString(s, " ")), " ")
+	return strings.Join(strings.Fields(gpuNoise.ReplaceAllString(gpuCount.ReplaceAllString(s, ""), " ")), " ")
 }
 
 // tables returns the page's tables keyed by their lowercase title, the first header cell. A repeated title keeps the first.

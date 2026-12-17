@@ -89,7 +89,7 @@ var (
 	nonAlnum  = regexp.MustCompile(`[^a-z0-9]+`)
 )
 
-type page struct {
+type skuPage struct {
 	SKUs          []sku  `json:"skus"`
 	TotalCount    int    `json:"total_count"`
 	NextPageToken string `json:"next_page_token"`
@@ -137,7 +137,7 @@ func (c *Collector) fetchGroup(ctx context.Context, id string) ([]sku, error) {
 	token := ""
 
 	for n := 1; n <= maxPages; n++ {
-		var p page
+		var p skuPage
 
 		q := url.Values{"page_size": {strconv.Itoa(pageSize)}}
 
