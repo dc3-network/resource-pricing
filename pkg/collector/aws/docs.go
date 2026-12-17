@@ -34,40 +34,48 @@ import (
 // specifications" table of the accelerated computing and previous generation pages gives each type's accelerators
 // ("8 x NVIDIA H100 GPU", "0.125 x NVIDIA L4 GPU") and accelerator memory ("640 GiB (8 x 80 GiB)", "2.79 GiB").
 //
-// GPU instance types those pages leave out (p3, still sold) fall back to two other AWS guides that serve Markdown: the AWS
-// Batch "Run GPU jobs" table gives each type's GPU count and total GPU memory ("| p3.8xlarge | 4 | 64 GiB |"), and the Deep
-// Learning AMI "Recommended GPU Instances" list names each family's GPU ("Amazon EC2 P3 Instances have up to 8 NVIDIA Tesla
-// V100 GPUs"). A type is filled from them only when the list names its exact family (p3, not p3dn or g3s).
+// GPU instance types those pages leave out (p3, p2 and g3s, still sold) fall back to two other AWS guides that serve
+// Markdown: the AWS Batch "Run GPU jobs" table gives each type's GPU count and total GPU memory ("| p3.8xlarge | 4 | 64 GiB
+// |"), and the Deep Learning AMI "Recommended GPU Instances" list names each family's GPU ("Amazon EC2 P3 Instances have up
+// to 8 NVIDIA Tesla V100 GPUs"). A type is filled from them only when the list, or productFamilies, names its exact family
+// (p3, not p3dn).
+//
+// Only the accelerated computing page is required: it documents nearly every accelerated type. The previous generation
+// page and the two fallback guides add a few types each, so a page that cannot be read or parsed is skipped; the run's
+// coverage floor (minCoverage) still catches GPU instances left undocumented in numbers.
 const (
-	docsBase      = "https://docs.aws.amazon.com/ec2/latest/instancetypes/"
-	batchGPUsURL  = "https://docs.aws.amazon.com/batch/latest/userguide/gpu-jobs.md"
-	familyGPUsURL = "https://docs.aws.amazon.com/dlami/latest/devguide/gpu.md"
-	maxDocBytes   = 1 << 20
-	// Sanity floors: today the two instance type pages document accelerators for 99 instance types, the Batch table lists
-	// 85 types and the Deep Learning AMI list names the GPUs of 13 families.
+	docsBase        = "https://docs.aws.amazon.com/ec2/latest/instancetypes/"
+	acceleratedPage = "ac.md"
+	previousPage    = "pg.md"
+	batchGPUsURL    = "https://docs.aws.amazon.com/batch/latest/userguide/gpu-jobs.md"
+	familyGPUsURL   = "https://docs.aws.amazon.com/dlami/latest/devguide/gpu.md"
+	maxDocBytes     = 1 << 20
+	// Sanity floors: today the accelerated computing page documents accelerators for 95 instance types (99 with the previous
+	// generation page), the Batch table lists 81 types and the Deep Learning AMI list names the GPUs of 13 families. A
+	// fallback guide below its floor is skipped.
 	minDocAccelerators = 60
 	minBatchGPUs       = 40
 	minFamilyGPUs      = 8
 )
 
-// docPages are the accelerated computing and previous generation pages; a type documented by both keeps the first.
-var docPages = []string{"ac.md", "pg.md"}
-
-// productGPUs are GPU instance types that none of the guides above describe, as AWS's own instance type pages state them. P2
-// and G3 are retired pages (they now redirect), read from the Internet Archive; G7 states g7.metal only on its product page.
-// An entry applies only while the type's vCPU count still matches it, so a changed type is dropped rather than mislabelled.
+// productFamilies name the GPU of families the Deep Learning AMI list does not, as AWS's own instance type pages state it;
+// the Batch table gives their types' GPU counts and memory. P2 and G3 are retired pages (they now redirect), read from the
+// Internet Archive.
 //   - P2, https://web.archive.org/web/20221206121306/https://aws.amazon.com/ec2/instance-types/p2/: "up to 16 NVIDIA K80
-//     GPUs … with a combined 192 GB of GPU memory"; p2.xlarge 1 GPU and 4 vCPUs, p2.8xlarge 8 and 32, p2.16xlarge 16 and 64.
-//   - G3, https://web.archive.org/web/20230204190756/https://aws.amazon.com/ec2/instance-types/g3/: "NVIDIA Tesla M60 GPUs,
-//     each with … 8 GiB of GPU memory"; g3s.xlarge 1 GPU and 4 vCPUs.
+//     GPUs".
+//   - G3, https://web.archive.org/web/20230204190756/https://aws.amazon.com/ec2/instance-types/g3/: "NVIDIA Tesla M60 GPUs";
+//     g3s.xlarge, the family's one type, has 1.
+var productFamilies = map[string]familyGPU{
+	"p2":  {name: "NVIDIA K80", maxCount: 16},
+	"g3s": {name: "NVIDIA Tesla M60", maxCount: 1},
+}
+
+// productGPUs are GPU instance types that none of the guides above describe, as AWS's own instance type pages state them. An
+// entry applies only while the type's vCPU count still matches it, so a changed type is dropped rather than mislabelled.
 //   - G7, https://aws.amazon.com/ec2/instance-types/g7/ (read 2026-12-17): "NVIDIA RTX PRO 4500 Blackwell Server Edition
 //     GPUs … with 32 GB memory per GPU"; g7.metal 8 GPUs and 192 vCPUs.
 var productGPUs = map[string]productGPU{
-	"p2.xlarge":   {accelerator{name: "K80", count: 1, memoryGiB: 12}, 4},
-	"p2.8xlarge":  {accelerator{name: "K80", count: 8, memoryGiB: 12}, 32},
-	"p2.16xlarge": {accelerator{name: "K80", count: 16, memoryGiB: 12}, 64},
-	"g3s.xlarge":  {accelerator{name: "M60", count: 1, memoryGiB: 8}, 4},
-	"g7.metal":    {accelerator{name: "RTX PRO 4500", count: 8, memoryGiB: 32}, 192},
+	"g7.metal": {accelerator{name: "RTX PRO 4500", count: 8, memoryGiB: 32}, 192},
 }
 
 // size matches a size and its unit as the guides label GPU memory: "80 GiB", "2,016 GB", "1.5 TiB".
@@ -85,7 +93,10 @@ var (
 	sizeRe    = regexp.MustCompile(`^` + size + `$`)
 	countRe   = regexp.MustCompile(`^[1-9][0-9]*$`)
 	familyRe  = regexp.MustCompile(`(?m)^\+ \[Amazon EC2 ([A-Za-z0-9-]+) Instances\]\([^)]*\) have up to ([1-9][0-9]*) (\S.*?) GPUs\.[ \t]*$`)
-	gpuNoise  = regexp.MustCompile(`(?i)\b(nvidia|amd|tesla|gpus?)\b|™`)
+	// gpuNoise is what the guides add to a GPU's model: vendor, product line, architecture and form factor ("NVIDIA RTX PRO
+	// Server 6000 GPU", "NVIDIA RTX PRO 6000 Blackwell Server Edition", "NVIDIA L40S Tensor Core"), so models match the other
+	// collectors' ("RTX PRO 6000", "L40S").
+	gpuNoise = regexp.MustCompile(`(?i)\b(nvidia|amd|tesla|blackwell|server edition|server|tensor core|gpus?)\b|™`)
 )
 
 // accelerator is what the documentation says about an instance type's accelerators. memoryGiB is per accelerator, or of
@@ -117,55 +128,76 @@ type familyGPU struct {
 	maxCount float64
 }
 
-// fetchDocs returns the accelerators of every documented instance type, then of the GPU instance types the Batch and Deep
-// Learning AMI guides describe and the instance type pages do not. It fails with format_changed when a page has no
-// accelerator table, or a page documents implausibly few types or families.
+// fetchDocs returns the accelerators of every type the instance type pages document, then of the GPU instance types the
+// Batch table describes and they do not. It fails when the accelerated computing page cannot be read, has no accelerator
+// table or documents implausibly few types; the other pages are optional (see above). A type on both instance type pages
+// keeps the accelerated computing page's entry.
 func (c *Collector) fetchDocs(ctx context.Context) (map[string]accelerator, error) {
-	out := map[string]accelerator{}
+	b, gErr := c.client.GetBytes(ctx, docsBase+acceleratedPage, nil, maxDocBytes)
 
-	for _, page := range docPages {
-		b, gErr := c.client.GetBytes(ctx, docsBase+page, nil, maxDocBytes)
-
-		if gErr != nil {
-			return nil, gErr
-		}
-
-		if !parseAccelerators(string(b), out) {
-			return nil, collector.Fail(collector.ClassFormat)
-		}
+	if gErr != nil {
+		return nil, gErr
 	}
 
-	if len(out) < minDocAccelerators {
+	out := map[string]accelerator{}
+
+	if !parseAccelerators(string(b), out) || len(out) < minDocAccelerators {
 		return nil, collector.Fail(collector.ClassFormat)
 	}
 
-	batch, bErr := c.client.GetBytes(ctx, batchGPUsURL, nil, maxDocBytes)
+	previous, pErr := c.optionalDoc(ctx, docsBase+previousPage)
+
+	if pErr != nil {
+		return nil, pErr
+	}
+
+	parseAccelerators(previous, out)
+	batch, bErr := c.optionalDoc(ctx, batchGPUsURL)
 
 	if bErr != nil {
 		return nil, bErr
 	}
 
-	sizes := parseBatchGPUs(string(batch))
-
-	if len(sizes) < minBatchGPUs {
-		return nil, collector.Fail(collector.ClassFormat)
-	}
-
-	list, fErr := c.client.GetBytes(ctx, familyGPUsURL, nil, maxDocBytes)
+	list, fErr := c.optionalDoc(ctx, familyGPUsURL)
 
 	if fErr != nil {
 		return nil, fErr
 	}
 
-	families := parseFamilyGPUs(string(list))
+	addBatchGPUs(out, parseBatchGPUs(batch), parseFamilyGPUs(list))
+
+	return out, nil
+}
+
+// optionalDoc returns an optional page, or "" when it cannot be read. A cancelled run still fails.
+func (c *Collector) optionalDoc(ctx context.Context, rawURL string) (string, error) {
+	b, gErr := c.client.GetBytes(ctx, rawURL, nil, maxDocBytes)
+
+	if gErr != nil && ctx.Err() != nil {
+		return "", gErr
+	}
+
+	return string(b), nil
+}
+
+// addBatchGPUs adds the Batch table's GPU instance types that out lacks, named by the Deep Learning AMI list or else by
+// productFamilies, when the type's GPU count is within its family's maximum. A table or list below its floor is not used.
+func addBatchGPUs(out map[string]accelerator, sizes map[string]accelerator, families map[string]familyGPU) {
+	if len(sizes) < minBatchGPUs {
+		return
+	}
 
 	if len(families) < minFamilyGPUs {
-		return nil, collector.Fail(collector.ClassFormat)
+		families = nil
 	}
 
 	for instance, a := range sizes {
 		family, _, _ := strings.Cut(instance, ".")
 		f, named := families[family]
+
+		if !named {
+			f, named = productFamilies[family]
+		}
 
 		if _, documented := out[instance]; documented || !named || a.count > f.maxCount {
 			continue
@@ -174,8 +206,6 @@ func (c *Collector) fetchDocs(ctx context.Context) (map[string]accelerator, erro
 		a.name = f.name
 		out[instance] = a
 	}
-
-	return out, nil
 }
 
 // parseAccelerators adds the accelerators of each table with an instance type, accelerators and accelerator memory column to
