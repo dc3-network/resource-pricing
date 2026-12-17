@@ -1,0 +1,1237 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D11_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.149",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 14,
+        "vcpu": 2
+      },
+      "sku": "Standard_D11_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D12_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.299",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 28,
+        "vcpu": 4
+      },
+      "sku": "Standard_D12_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D13_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.598",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 56,
+        "vcpu": 8
+      },
+      "sku": "Standard_D13_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D14_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.196",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 112,
+        "vcpu": 16
+      },
+      "sku": "Standard_D14_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D15_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.495",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 140,
+        "vcpu": 20
+      },
+      "sku": "Standard_D15_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D15i_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.495",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 140,
+        "vcpu": 20
+      },
+      "sku": "Standard_D15i_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D16_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.768",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D16s_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.768",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16s_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D1_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0572",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 3.5,
+        "vcpu": 1
+      },
+      "sku": "Standard_D1_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D2_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.114",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 7,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D2_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.096",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D2s_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.096",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2s_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D32-16s_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.536",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_D32-16s_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D32-8s_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.536",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 8
+      },
+      "sku": "Standard_D32-8s_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D32_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.536",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D32s_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.536",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32s_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D3_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.229",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 14,
+        "vcpu": 4
+      },
+      "sku": "Standard_D3_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D48_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.304",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D48s_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.304",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48s_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D4_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.458",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 28,
+        "vcpu": 8
+      },
+      "sku": "Standard_D4_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D4_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.192",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D4s_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.192",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4s_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D5_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.916",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 56,
+        "vcpu": 16
+      },
+      "sku": "Standard_D5_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D64-16s_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.072",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 16
+      },
+      "sku": "Standard_D64-16s_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D64-32s_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.072",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_D64-32s_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D64_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.072",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D64s_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.072",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64s_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D8_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.384",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_D8s_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.384",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8s_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS11-1_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.149",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 14,
+        "vcpu": 1
+      },
+      "sku": "Standard_DS11-1_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS11_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.149",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 14,
+        "vcpu": 2
+      },
+      "sku": "Standard_DS11_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS12-1_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.299",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 28,
+        "vcpu": 1
+      },
+      "sku": "Standard_DS12-1_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS12-2_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.299",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 28,
+        "vcpu": 2
+      },
+      "sku": "Standard_DS12-2_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS12_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.299",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 28,
+        "vcpu": 4
+      },
+      "sku": "Standard_DS12_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS13-2_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.598",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 56,
+        "vcpu": 2
+      },
+      "sku": "Standard_DS13-2_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS13-4_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.598",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 56,
+        "vcpu": 4
+      },
+      "sku": "Standard_DS13-4_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS13_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.598",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 56,
+        "vcpu": 8
+      },
+      "sku": "Standard_DS13_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS14-4_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.196",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 112,
+        "vcpu": 4
+      },
+      "sku": "Standard_DS14-4_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS14-8_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.196",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 112,
+        "vcpu": 8
+      },
+      "sku": "Standard_DS14-8_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS14_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.196",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 112,
+        "vcpu": 16
+      },
+      "sku": "Standard_DS14_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS15_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.495",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 140,
+        "vcpu": 20
+      },
+      "sku": "Standard_DS15_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS15i_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.495",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 140,
+        "vcpu": 20
+      },
+      "sku": "Standard_DS15i_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS1_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0572",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 3.5,
+        "vcpu": 1
+      },
+      "sku": "Standard_DS1_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS2_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.114",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 7,
+        "vcpu": 2
+      },
+      "sku": "Standard_DS2_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS3_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.229",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 14,
+        "vcpu": 4
+      },
+      "sku": "Standard_DS3_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS4_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.458",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 28,
+        "vcpu": 8
+      },
+      "sku": "Standard_DS4_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_DS5_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.916",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 56,
+        "vcpu": 16
+      },
+      "sku": "Standard_DS5_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_E16_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.008",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_E20_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.26",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_E2_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.126",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_E32_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.016",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_E48_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.024",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_E4_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.252",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_E64_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.032",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 432,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_E64i_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.629",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 432,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64i_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:attnewyork1:Standard_E8_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.504",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "attnewyork1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8_v3",
+      "source": "azure"
+    }
+  ],
+  "provider": "azure"
+}

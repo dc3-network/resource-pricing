@@ -1,0 +1,169 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:sgxsingapore1:Standard_D2s_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1688",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "sgxsingapore1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2s_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:sgxsingapore1:Standard_D4s_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3375",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "sgxsingapore1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4s_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines DSv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:sgxsingapore1:Standard_D8s_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.675",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "sgxsingapore1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8s_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines ESv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:sgxsingapore1:Standard_E4s_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.432",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "sgxsingapore1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4s_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines ESv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:sgxsingapore1:Standard_E8s_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.864",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "sgxsingapore1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8s_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines NCasT4 v3 Series"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "azure:sgxsingapore1:Standard_NC4as_T4_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.288",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "sgxsingapore1",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "T4",
+          "vram_gib": 16
+        },
+        "memory_gib": 28,
+        "vcpu": 4
+      },
+      "sku": "Standard_NC4as_T4_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines NCasT4 v3 Series"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "azure:sgxsingapore1:Standard_NC8as_T4_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.841",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "sgxsingapore1",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "T4",
+          "vram_gib": 16
+        },
+        "memory_gib": 56,
+        "vcpu": 8
+      },
+      "sku": "Standard_NC8as_T4_v3",
+      "source": "azure"
+    }
+  ],
+  "provider": "azure"
+}

@@ -1,0 +1,4963 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_B16ls_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.703",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "Standard_B16ls_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_B16s_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.794",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_B16s_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_B2ls_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0496",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "Standard_B2ls_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_B2s_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0992",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_B2s_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_B2ts_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0124",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 1,
+        "vcpu": 2
+      },
+      "sku": "Standard_B2ts_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_B32ls_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.405",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "Standard_B32ls_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_B32s_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.587",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_B32s_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_B4ls_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.176",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "Standard_B4ls_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_B4s_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.198",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_B4s_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_B8ls_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.351",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "Standard_B8ls_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_B8s_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.397",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_B8s_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D16_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.92",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D16a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.828",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D16as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.828",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D16d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.086",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D16d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.064",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D16ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.086",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D16ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.064",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D16lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.96",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dlsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D16ls_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.848",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16ls_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D16s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.92",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D2_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.115",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D2a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.104",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D2as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.104",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D2d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.136",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D2d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.133",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D2ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.136",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D2ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.133",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D2lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.12",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dlsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D2ls_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.106",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2ls_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D2s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.115",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D32_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.84",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D32a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.656",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D32as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.656",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D32d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.171",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D32d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.128",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D32ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.171",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D32ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.128",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D32lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.92",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dlsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D32ls_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.696",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32ls_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D32s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.84",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv3 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D48_v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.76",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D48_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.76",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D48a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.484",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D48as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.484",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D48d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.257",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D48d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.192",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D48ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.257",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D48ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.192",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D48lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.88",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dlsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D48ls_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.544",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48ls_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D48s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.76",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D4_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.23",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D4a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.207",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D4as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.207",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D4d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.271",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D4d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.266",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D4ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.271",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D4ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.266",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D4lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.24",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dlsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D4ls_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.212",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4ls_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D4s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.23",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D64_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.68",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D64a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.312",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D64as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.312",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D64d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.342",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D64d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.256",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D64ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.342",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D64ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.256",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D64lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.84",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dlsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D64ls_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.392",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64ls_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D64s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.68",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D8_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.46",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D8a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.414",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D8as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.414",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D8d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.543",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D8d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.532",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D8ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.543",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D8ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.532",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D8lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.48",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dlsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D8ls_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.424",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8ls_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D8s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.46",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D96a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.968",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D96as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.968",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D96d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.384",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D96ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.384",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D96lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.76",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dlsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_D96ls_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.088",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96ls_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E104id_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.266",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 104
+      },
+      "sku": "Standard_E104id_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E104ids_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.266",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 104
+      },
+      "sku": "Standard_E104ids_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E112ibds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.642",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 112
+      },
+      "sku": "Standard_E112ibds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E112ibs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "10.287",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 112
+      },
+      "sku": "Standard_E112ibs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16-4as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.087",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 4
+      },
+      "sku": "Standard_E16-4as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16-4ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.384",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 4
+      },
+      "sku": "Standard_E16-4ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16-4ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.296",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 4
+      },
+      "sku": "Standard_E16-4ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16-4s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.208",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 4
+      },
+      "sku": "Standard_E16-4s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16-8as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.087",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 8
+      },
+      "sku": "Standard_E16-8as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16-8ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.384",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 8
+      },
+      "sku": "Standard_E16-8ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16-8ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.296",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 8
+      },
+      "sku": "Standard_E16-8ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16-8s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.208",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 8
+      },
+      "sku": "Standard_E16-8s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.208",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.087",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.087",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16bds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.512",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16bds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16bs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.336",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16bs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.384",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.296",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.384",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.296",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E16s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.208",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E20_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.51",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E20a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.359",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E20as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.359",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E20d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.73",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E20d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.62",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E20ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.73",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E20ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.62",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E20s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.51",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E2_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.151",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E2a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.136",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E2as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.136",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E2bds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.189",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2bds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E2bs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.167",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2bs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E2d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.173",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E2d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.162",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E2ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.173",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E2ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.162",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E2s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.151",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32-16as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.174",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 16
+      },
+      "sku": "Standard_E32-16as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32-16ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.768",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 16
+      },
+      "sku": "Standard_E32-16ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32-16ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.592",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 16
+      },
+      "sku": "Standard_E32-16ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32-16s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.416",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 16
+      },
+      "sku": "Standard_E32-16s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32-8as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.174",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 8
+      },
+      "sku": "Standard_E32-8as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32-8ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.768",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 8
+      },
+      "sku": "Standard_E32-8ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32-8ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.592",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 8
+      },
+      "sku": "Standard_E32-8ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32-8s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.416",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 8
+      },
+      "sku": "Standard_E32-8s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.416",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.174",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.174",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32bds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.024",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32bds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32bs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.672",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32bs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.768",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.592",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.768",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.592",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E32s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.416",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E4-2as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.272",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 2
+      },
+      "sku": "Standard_E4-2as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E4-2ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.346",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 2
+      },
+      "sku": "Standard_E4-2ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E4-2ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.324",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 2
+      },
+      "sku": "Standard_E4-2ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E4-2s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.302",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 2
+      },
+      "sku": "Standard_E4-2s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E48_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.624",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E48a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.262",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E48as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.262",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E48bds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.536",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48bds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E48bs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.008",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48bs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E48d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.152",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E48d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.888",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E48ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.152",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E48ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.888",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E48s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.624",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E4_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.302",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E4a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.272",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E4as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.272",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E4bds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.378",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4bds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E4bs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.334",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4bs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E4d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.346",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E4d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.324",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E4ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.346",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E4ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.324",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E4s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.302",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64-16as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.349",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 16
+      },
+      "sku": "Standard_E64-16as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64-16ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.536",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 16
+      },
+      "sku": "Standard_E64-16ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64-16ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.184",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 16
+      },
+      "sku": "Standard_E64-16ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64-16s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.832",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 16
+      },
+      "sku": "Standard_E64-16s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64-32as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.349",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 32
+      },
+      "sku": "Standard_E64-32as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64-32ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.536",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 32
+      },
+      "sku": "Standard_E64-32ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64-32ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.184",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 32
+      },
+      "sku": "Standard_E64-32ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64-32s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.832",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 32
+      },
+      "sku": "Standard_E64-32s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.832",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.349",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.349",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64bds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.048",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64bds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64bs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.344",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64bs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.536",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.184",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.536",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.184",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E64s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.832",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8-2as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.544",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 2
+      },
+      "sku": "Standard_E8-2as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8-2ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.692",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 2
+      },
+      "sku": "Standard_E8-2ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8-2ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.648",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 2
+      },
+      "sku": "Standard_E8-2ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8-2s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.604",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 2
+      },
+      "sku": "Standard_E8-2s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8-4as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.544",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 4
+      },
+      "sku": "Standard_E8-4as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8-4ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.692",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 4
+      },
+      "sku": "Standard_E8-4ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8-4ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.648",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 4
+      },
+      "sku": "Standard_E8-4ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8-4s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.604",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 4
+      },
+      "sku": "Standard_E8-4s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E80ids_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.92",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 80
+      },
+      "sku": "Standard_E80ids_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E80is_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.04",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 80
+      },
+      "sku": "Standard_E80is_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.604",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.544",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.544",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8bds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.756",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8bds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8bs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.668",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8bs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.692",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.648",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.692",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.648",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E8s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.604",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E96-24as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.523",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 24
+      },
+      "sku": "Standard_E96-24as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E96-24ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.776",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 24
+      },
+      "sku": "Standard_E96-24ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E96-48as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.523",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 48
+      },
+      "sku": "Standard_E96-48as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E96-48ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.776",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 48
+      },
+      "sku": "Standard_E96-48ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E96a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.523",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 96
+      },
+      "sku": "Standard_E96a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E96as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.523",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 96
+      },
+      "sku": "Standard_E96as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E96bds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.072",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 96
+      },
+      "sku": "Standard_E96bds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E96bs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.016",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 96
+      },
+      "sku": "Standard_E96bs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E96d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.776",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 96
+      },
+      "sku": "Standard_E96d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:losangeles:Standard_E96ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.776",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 96
+      },
+      "sku": "Standard_E96ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines NVadsA10v5 Series"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "azure:losangeles:Standard_NV12ads_A10_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.18",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "gpu": {
+          "fraction": 0.3333333333333333,
+          "model": "A10",
+          "vram_gib": 8
+        },
+        "memory_gib": 110,
+        "vcpu": 12
+      },
+      "sku": "Standard_NV12ads_A10_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines NVadsA10v5 Series"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "azure:losangeles:Standard_NV18ads_A10_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.08",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "gpu": {
+          "fraction": 0.5,
+          "model": "A10",
+          "vram_gib": 12
+        },
+        "memory_gib": 220,
+        "vcpu": 18
+      },
+      "sku": "Standard_NV18ads_A10_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines NVadsA10v5 Series"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "azure:losangeles:Standard_NV36adms_A10_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.876",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "A10",
+          "vram_gib": 24
+        },
+        "memory_gib": 880,
+        "vcpu": 36
+      },
+      "sku": "Standard_NV36adms_A10_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines NVadsA10v5 Series"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "azure:losangeles:Standard_NV36ads_A10_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.16",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "A10",
+          "vram_gib": 24
+        },
+        "memory_gib": 440,
+        "vcpu": 36
+      },
+      "sku": "Standard_NV36ads_A10_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines NVadsA10v5 Series"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "azure:losangeles:Standard_NV6ads_A10_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.59",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "gpu": {
+          "fraction": 0.16666666666666666,
+          "model": "A10",
+          "vram_gib": 4
+        },
+        "memory_gib": 55,
+        "vcpu": 6
+      },
+      "sku": "Standard_NV6ads_A10_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines NVadsA10v5 Series"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "azure:losangeles:Standard_NV72ads_A10_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.476",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "losangeles",
+      "resources": {
+        "gpu": {
+          "count": 2,
+          "model": "A10",
+          "vram_gib": 24
+        },
+        "memory_gib": 880,
+        "vcpu": 72
+      },
+      "sku": "Standard_NV72ads_A10_v5",
+      "source": "azure"
+    }
+  ],
+  "provider": "azure"
+}

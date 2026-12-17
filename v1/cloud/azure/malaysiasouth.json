@@ -1,0 +1,1149 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX12-6mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.134",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 252,
+        "vcpu": 6
+      },
+      "sku": "Standard_FX12-6mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX12-6ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.726",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 252,
+        "vcpu": 6
+      },
+      "sku": "Standard_FX12-6ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX12mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.134",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 252,
+        "vcpu": 12
+      },
+      "sku": "Standard_FX12mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX12ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.726",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 252,
+        "vcpu": 12
+      },
+      "sku": "Standard_FX12ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX16-4mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.845",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 336,
+        "vcpu": 4
+      },
+      "sku": "Standard_FX16-4mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX16-4ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.302",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 336,
+        "vcpu": 4
+      },
+      "sku": "Standard_FX16-4ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX16-8mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.845",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 336,
+        "vcpu": 8
+      },
+      "sku": "Standard_FX16-8mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX16-8ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.302",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 336,
+        "vcpu": 8
+      },
+      "sku": "Standard_FX16-8ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX16mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.845",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 336,
+        "vcpu": 16
+      },
+      "sku": "Standard_FX16mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX16ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.302",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 336,
+        "vcpu": 16
+      },
+      "sku": "Standard_FX16ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX24-12mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.267",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 12
+      },
+      "sku": "Standard_FX24-12mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX24-12ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.453",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 12
+      },
+      "sku": "Standard_FX24-12ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX24-6mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.267",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 6
+      },
+      "sku": "Standard_FX24-6mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX24-6ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.453",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 6
+      },
+      "sku": "Standard_FX24-6ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX24mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.267",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 24
+      },
+      "sku": "Standard_FX24mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX24ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.453",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 24
+      },
+      "sku": "Standard_FX24ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX2mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.356",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 42,
+        "vcpu": 2
+      },
+      "sku": "Standard_FX2mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX2ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.288",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 42,
+        "vcpu": 2
+      },
+      "sku": "Standard_FX2ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX32-16mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.69",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 16
+      },
+      "sku": "Standard_FX32-16mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX32-16ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.603",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 16
+      },
+      "sku": "Standard_FX32-16ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX32-8mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.69",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 8
+      },
+      "sku": "Standard_FX32-8mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX32-8ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.603",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 8
+      },
+      "sku": "Standard_FX32-8ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX32mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.69",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 32
+      },
+      "sku": "Standard_FX32mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX32ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.603",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 32
+      },
+      "sku": "Standard_FX32ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX4-2mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.711",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 84,
+        "vcpu": 2
+      },
+      "sku": "Standard_FX4-2mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX4-2ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.575",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 84,
+        "vcpu": 2
+      },
+      "sku": "Standard_FX4-2ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX48-12mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.534",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1008,
+        "vcpu": 12
+      },
+      "sku": "Standard_FX48-12mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX48-12ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.905",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1008,
+        "vcpu": 12
+      },
+      "sku": "Standard_FX48-12ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX48-24mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.534",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1008,
+        "vcpu": 24
+      },
+      "sku": "Standard_FX48-24mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX48-24ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.905",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1008,
+        "vcpu": 24
+      },
+      "sku": "Standard_FX48-24ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX48mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.534",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1008,
+        "vcpu": 48
+      },
+      "sku": "Standard_FX48mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX48ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.905",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1008,
+        "vcpu": 48
+      },
+      "sku": "Standard_FX48ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX4mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.711",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 84,
+        "vcpu": 4
+      },
+      "sku": "Standard_FX4mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX4ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.575",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 84,
+        "vcpu": 4
+      },
+      "sku": "Standard_FX4ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX64-16mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.379",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1344,
+        "vcpu": 16
+      },
+      "sku": "Standard_FX64-16mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX64-16ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.207",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1344,
+        "vcpu": 16
+      },
+      "sku": "Standard_FX64-16ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX64-32mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.379",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1344,
+        "vcpu": 32
+      },
+      "sku": "Standard_FX64-32mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX64-32ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.207",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1344,
+        "vcpu": 32
+      },
+      "sku": "Standard_FX64-32ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX64mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.379",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1344,
+        "vcpu": 64
+      },
+      "sku": "Standard_FX64mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX64ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.207",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1344,
+        "vcpu": 64
+      },
+      "sku": "Standard_FX64ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX8-2mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.422",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 168,
+        "vcpu": 2
+      },
+      "sku": "Standard_FX8-2mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX8-2ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.151",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 168,
+        "vcpu": 2
+      },
+      "sku": "Standard_FX8-2ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX8-4mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.422",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 168,
+        "vcpu": 4
+      },
+      "sku": "Standard_FX8-4mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX8-4ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.151",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 168,
+        "vcpu": 4
+      },
+      "sku": "Standard_FX8-4ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX8mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.422",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 168,
+        "vcpu": 8
+      },
+      "sku": "Standard_FX8mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX8ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.151",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 168,
+        "vcpu": 8
+      },
+      "sku": "Standard_FX8ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX96-24mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "17.069",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1832,
+        "vcpu": 24
+      },
+      "sku": "Standard_FX96-24mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX96-24ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "13.81",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1832,
+        "vcpu": 24
+      },
+      "sku": "Standard_FX96-24ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX96-48mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "17.069",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1832,
+        "vcpu": 48
+      },
+      "sku": "Standard_FX96-48mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX96-48ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "13.81",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1832,
+        "vcpu": 48
+      },
+      "sku": "Standard_FX96-48ms_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmdsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX96mds_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "17.069",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1832,
+        "vcpu": 96
+      },
+      "sku": "Standard_FX96mds_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines FXmsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:malaysiasouth:Standard_FX96ms_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "13.81",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "malaysiasouth",
+      "resources": {
+        "memory_gib": 1832,
+        "vcpu": 96
+      },
+      "sku": "Standard_FX96ms_v2",
+      "source": "azure"
+    }
+  ],
+  "provider": "azure"
+}

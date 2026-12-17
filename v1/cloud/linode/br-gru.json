@@ -1,0 +1,1332 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-dedicated-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.605",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "403.2",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gib": 640,
+        "vcpu": 16
+      },
+      "sku": "g6-dedicated-16",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-dedicated-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.076",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "50.4",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gib": 80,
+        "vcpu": 2
+      },
+      "sku": "g6-dedicated-2",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-dedicated-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.21",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "806.4",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gib": 1280,
+        "vcpu": 32
+      },
+      "sku": "g6-dedicated-32",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-dedicated-48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.814",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1209.6",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gib": 1920,
+        "vcpu": 48
+      },
+      "sku": "g6-dedicated-48",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-dedicated-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.151",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "100.8",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gib": 160,
+        "vcpu": 4
+      },
+      "sku": "g6-dedicated-4",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-dedicated-50:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.419",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1612.8",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gib": 2500,
+        "vcpu": 50
+      },
+      "sku": "g6-dedicated-50",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-dedicated-56:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.838",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "3225.6",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gib": 5000,
+        "vcpu": 56
+      },
+      "sku": "g6-dedicated-56",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-dedicated-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.302",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "201.6",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gib": 320,
+        "vcpu": 8
+      },
+      "sku": "g6-dedicated-8",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "nanode"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-nanode-1:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0105",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "7",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 1,
+        "storage_gib": 25,
+        "vcpu": 1
+      },
+      "sku": "g6-nanode-1",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "standard"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-standard-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.806",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "537.6",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gib": 1280,
+        "vcpu": 16
+      },
+      "sku": "g6-standard-16",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "standard"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-standard-1:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.025",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "16.8",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 2,
+        "storage_gib": 50,
+        "vcpu": 1
+      },
+      "sku": "g6-standard-1",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "standard"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-standard-20:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.21",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "806.4",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gib": 1920,
+        "vcpu": 20
+      },
+      "sku": "g6-standard-20",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "standard"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-standard-24:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.613",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1075.2",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gib": 2560,
+        "vcpu": 24
+      },
+      "sku": "g6-standard-24",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "standard"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-standard-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.05",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "33.6",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gib": 80,
+        "vcpu": 2
+      },
+      "sku": "g6-standard-2",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "standard"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-standard-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.419",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1612.8",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gib": 3840,
+        "vcpu": 32
+      },
+      "sku": "g6-standard-32",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "standard"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-standard-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.101",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "67.2",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gib": 160,
+        "vcpu": 4
+      },
+      "sku": "g6-standard-4",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "standard"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-standard-6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.202",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "134.4",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gib": 320,
+        "vcpu": 6
+      },
+      "sku": "g6-standard-6",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "standard"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g6-standard-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.403",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "268.8",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gib": 640,
+        "vcpu": 8
+      },
+      "sku": "g6-standard-8",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-dedicated-128-50:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.9022",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1934.8",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gib": 2500,
+        "vcpu": 50
+      },
+      "sku": "g7-dedicated-128-50",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-dedicated-16-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3633",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "242.2",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gib": 320,
+        "vcpu": 8
+      },
+      "sku": "g7-dedicated-16-8",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-dedicated-256-56:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.8065",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "3871",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gib": 5000,
+        "vcpu": 56
+      },
+      "sku": "g7-dedicated-256-56",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-dedicated-32-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.7266",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "484.4",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gib": 640,
+        "vcpu": 16
+      },
+      "sku": "g7-dedicated-32-16",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-dedicated-4-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0903",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "60.2",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gib": 80,
+        "vcpu": 2
+      },
+      "sku": "g7-dedicated-4-2",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-dedicated-64-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.4511",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "967.4",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gib": 1280,
+        "vcpu": 32
+      },
+      "sku": "g7-dedicated-64-32",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-dedicated-8-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1806",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "120.4",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gib": 160,
+        "vcpu": 4
+      },
+      "sku": "g7-dedicated-8-4",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-dedicated-96-48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.1777",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1451.8",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gib": 1920,
+        "vcpu": 48
+      },
+      "sku": "g7-dedicated-96-48",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "highmem"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-highmem-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.016",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1344",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 300,
+        "storage_gib": 340,
+        "vcpu": 16
+      },
+      "sku": "g7-highmem-16",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "highmem"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-highmem-1:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.126",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "84",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 24,
+        "storage_gib": 20,
+        "vcpu": 2
+      },
+      "sku": "g7-highmem-1",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "highmem"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-highmem-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.252",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "168",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 48,
+        "storage_gib": 40,
+        "vcpu": 2
+      },
+      "sku": "g7-highmem-2",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "highmem"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-highmem-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.504",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "336",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 90,
+        "storage_gib": 90,
+        "vcpu": 4
+      },
+      "sku": "g7-highmem-4",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "highmem"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-highmem-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.008",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "672",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 150,
+        "storage_gib": 200,
+        "vcpu": 8
+      },
+      "sku": "g7-highmem-8",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "premium"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-premium-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.726",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "483.84",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gib": 640,
+        "vcpu": 16
+      },
+      "sku": "g7-premium-16",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "premium"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-premium-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.091",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "60.48",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gib": 80,
+        "vcpu": 2
+      },
+      "sku": "g7-premium-2",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "premium"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-premium-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.452",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "967.68",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gib": 1280,
+        "vcpu": 32
+      },
+      "sku": "g7-premium-32",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "premium"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-premium-48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.177",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1451.52",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gib": 1920,
+        "vcpu": 48
+      },
+      "sku": "g7-premium-48",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "premium"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-premium-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.181",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "120.96",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gib": 160,
+        "vcpu": 4
+      },
+      "sku": "g7-premium-4",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "premium"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-premium-50:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.903",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1935.36",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gib": 2500,
+        "vcpu": 50
+      },
+      "sku": "g7-premium-50",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "premium"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-premium-56:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.806",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "3870.72",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gib": 5000,
+        "vcpu": 56
+      },
+      "sku": "g7-premium-56",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "premium"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g7-premium-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.363",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "241.92",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gib": 320,
+        "vcpu": 8
+      },
+      "sku": "g7-premium-8",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-128-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.35",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gib": 1311,
+        "vcpu": 32
+      },
+      "sku": "g8-dedicated-128-32",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-128-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.024",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gib": 1311,
+        "vcpu": 64
+      },
+      "sku": "g8-dedicated-128-64",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-16-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.29",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gib": 164,
+        "vcpu": 4
+      },
+      "sku": "g8-dedicated-16-4",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-16-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.378",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gib": 164,
+        "vcpu": 8
+      },
+      "sku": "g8-dedicated-16-8",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-256-128:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.048",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gib": 2621,
+        "vcpu": 128
+      },
+      "sku": "g8-dedicated-256-128",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-256-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.7",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gib": 2621,
+        "vcpu": 64
+      },
+      "sku": "g8-dedicated-256-64",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-32-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.756",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gib": 328,
+        "vcpu": 16
+      },
+      "sku": "g8-dedicated-32-16",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-32-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.59",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gib": 328,
+        "vcpu": 8
+      },
+      "sku": "g8-dedicated-32-8",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-4-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.098",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gib": 41,
+        "vcpu": 2
+      },
+      "sku": "g8-dedicated-4-2",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-512-128:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.58",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 512,
+        "storage_gib": 5243,
+        "vcpu": 128
+      },
+      "sku": "g8-dedicated-512-128",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-512-256:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "12.096",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 512,
+        "storage_gib": 5243,
+        "vcpu": 256
+      },
+      "sku": "g8-dedicated-512-256",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-64-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.18",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gib": 655,
+        "vcpu": 16
+      },
+      "sku": "g8-dedicated-64-16",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-64-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.512",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gib": 655,
+        "vcpu": 32
+      },
+      "sku": "g8-dedicated-64-32",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-8-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.15",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gib": 82,
+        "vcpu": 2
+      },
+      "sku": "g8-dedicated-8-2",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-8-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.196",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gib": 82,
+        "vcpu": 4
+      },
+      "sku": "g8-dedicated-8-4",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-96-24:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.76",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gib": 983,
+        "vcpu": 24
+      },
+      "sku": "g8-dedicated-96-24",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:br-gru:g8-dedicated-96-48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.268",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "br-gru",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gib": 983,
+        "vcpu": 48
+      },
+      "sku": "g8-dedicated-96-48",
+      "source": "linode"
+    }
+  ],
+  "provider": "linode"
+}

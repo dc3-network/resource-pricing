@@ -1,0 +1,2051 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "product": "Virtual Machines Dadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D16ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.094",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Daldsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D16alds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.914",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16alds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dalsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D16als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.772",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16als_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D16as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.872",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D2ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.137",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Daldsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D2alds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.114",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2alds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dalsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D2als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0965",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2als_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D2as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.109",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D32ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.189",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Daldsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D32alds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.828",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32alds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dalsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D32als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.544",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32als_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D32as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.743",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D48ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.283",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Daldsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D48alds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.742",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48alds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dalsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D48als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.316",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48als_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D48as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.615",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D4ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.274",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Daldsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D4alds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.228",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4alds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dalsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D4als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.193",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4als_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D4as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.218",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D64ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.378",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Daldsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D64alds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.656",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64alds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dalsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D64als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.087",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64als_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D64as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.487",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D8ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.547",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Daldsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D8alds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.457",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8alds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dalsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D8als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.386",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8als_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D8as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.436",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D96ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.566",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Daldsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D96alds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.484",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96alds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dalsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D96als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.631",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96als_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_D96as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.23",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E16-4ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.394",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 4
+      },
+      "sku": "Standard_E16-4ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E16-4as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.144",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 4
+      },
+      "sku": "Standard_E16-4as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E16-8ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.394",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 8
+      },
+      "sku": "Standard_E16-8ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E16-8as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.144",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 8
+      },
+      "sku": "Standard_E16-8as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E16ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.394",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E16as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.144",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E20ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.742",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E20as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.43",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E2ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.174",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E2as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.143",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E32-16ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.788",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 16
+      },
+      "sku": "Standard_E32-16ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E32-16as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.289",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 16
+      },
+      "sku": "Standard_E32-16as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E32-8ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.788",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 8
+      },
+      "sku": "Standard_E32-8ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E32-8as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.289",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 8
+      },
+      "sku": "Standard_E32-8as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E32ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.788",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E32as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.289",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E4-2ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.348",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 2
+      },
+      "sku": "Standard_E4-2ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E4-2as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.286",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 2
+      },
+      "sku": "Standard_E4-2as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E48ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.182",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E48as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.433",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E4ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.348",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E4as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.286",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E64-16ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.576",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 16
+      },
+      "sku": "Standard_E64-16ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E64-16as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.577",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 16
+      },
+      "sku": "Standard_E64-16as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E64-32ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.576",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 32
+      },
+      "sku": "Standard_E64-32ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E64-32as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.577",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 32
+      },
+      "sku": "Standard_E64-32as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E64ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.576",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E64as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.577",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E8-2ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.697",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 2
+      },
+      "sku": "Standard_E8-2ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E8-2as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.572",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 2
+      },
+      "sku": "Standard_E8-2as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E8-4ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.697",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 4
+      },
+      "sku": "Standard_E8-4ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E8-4as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.572",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 4
+      },
+      "sku": "Standard_E8-4as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E8ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.697",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E8as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.572",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E96-24ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.364",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 24
+      },
+      "sku": "Standard_E96-24ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E96-24as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.866",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 24
+      },
+      "sku": "Standard_E96-24as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E96-48ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.364",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 48
+      },
+      "sku": "Standard_E96-48ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E96-48as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.866",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 48
+      },
+      "sku": "Standard_E96-48as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eadsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E96ads_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.364",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 96
+      },
+      "sku": "Standard_E96ads_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_E96as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.866",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 96
+      },
+      "sku": "Standard_E96as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Falsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F16als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.162",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "Standard_F16als_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Famsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F16ams_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.718",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_F16ams_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Fasv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F16as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.311",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_F16as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Falsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F2als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.145",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "Standard_F2als_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Famsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F2ams_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.215",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_F2ams_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Fasv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F2as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.164",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_F2as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Falsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F32als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.323",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "Standard_F32als_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Famsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F32ams_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.437",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_F32ams_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Fasv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F32as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.623",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_F32as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Falsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F48als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.485",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "Standard_F48als_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Famsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F48ams_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.155",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_F48ams_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Fasv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F48as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.934",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_F48as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Falsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F4als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.29",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "Standard_F4als_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Famsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F4ams_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.43",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_F4ams_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Fasv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F4as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.328",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_F4as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Falsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F64als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.646",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "Standard_F64als_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Famsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F64ams_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.874",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_F64ams_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Fasv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F64as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.245",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_F64as_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Falsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F8als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.581",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "Standard_F8als_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Famsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F8ams_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.859",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_F8ams_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Fasv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:southwestus:Standard_F8as_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.656",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southwestus",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_F8as_v6",
+      "source": "azure"
+    }
+  ],
+  "provider": "azure"
+}

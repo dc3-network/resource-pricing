@@ -1,0 +1,32 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "product": "Virtual Machines NDsrH200v5 Series"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "azure:southcentralus2:Standard_ND96isr_H200_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "93.28",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "southcentralus2",
+      "resources": {
+        "gpu": {
+          "count": 8,
+          "model": "H200",
+          "vram_gib": 141
+        },
+        "memory_gib": 1850,
+        "vcpu": 96
+      },
+      "sku": "Standard_ND96isr_H200_v5",
+      "source": "azure"
+    }
+  ],
+  "provider": "azure"
+}

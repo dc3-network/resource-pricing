@@ -1,0 +1,49 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:portland:Standard_D192ds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.964",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "portland",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 192
+      },
+      "sku": "Standard_D192ds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:portland:Standard_D192s_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.678",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "portland",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 192
+      },
+      "sku": "Standard_D192s_v6",
+      "source": "azure"
+    }
+  ],
+  "provider": "azure"
+}

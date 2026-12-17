@@ -1,0 +1,181 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:usgoviowa:Standard_D16lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.928",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "usgoviowa",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:usgoviowa:Standard_D2lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.116",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "usgoviowa",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:usgoviowa:Standard_D32lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.856",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "usgoviowa",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:usgoviowa:Standard_D48lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.784",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "usgoviowa",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:usgoviowa:Standard_D4lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.232",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "usgoviowa",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:usgoviowa:Standard_D64lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.712",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "usgoviowa",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:usgoviowa:Standard_D8lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.464",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "usgoviowa",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:usgoviowa:Standard_D96lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.568",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "usgoviowa",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96lds_v5",
+      "source": "azure"
+    }
+  ],
+  "provider": "azure"
+}

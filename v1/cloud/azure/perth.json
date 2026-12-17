@@ -1,0 +1,5975 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_B16ls_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.01",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "Standard_B16ls_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_B16s_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.14",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_B16s_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_B2ls_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0713",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "Standard_B2ls_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_B2s_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.143",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_B2s_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_B2ts_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0178",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 1,
+        "vcpu": 2
+      },
+      "sku": "Standard_B2ts_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_B32ls_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.02",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "Standard_B32ls_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_B32s_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.281",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_B32s_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_B4ls_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.253",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "Standard_B4ls_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_B4s_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.285",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_B4s_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_B8ls_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.505",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "Standard_B8ls_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Bsv2 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_B8s_v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.57",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_B8s_v2",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D16_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.296",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D16_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.296",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D16a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.166",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D16as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.166",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D16d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.529",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D16d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.534",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D16ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.529",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D16ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.534",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D16lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.361",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dlsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D16ls_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.199",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16ls_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D16s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.296",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D16s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.296",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D2_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.162",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D2_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.162",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D2a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.146",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D2as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.146",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D2d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.191",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D2d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.192",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D2ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.191",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D2ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.192",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D2lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.17",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dlsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D2ls_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.15",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2ls_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D2s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.162",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D2s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.162",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D32_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.592",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D32_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.592",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D32a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.333",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D32as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.333",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D32d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.059",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D32d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.067",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D32ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.059",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D32ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.067",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D32lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.722",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dlsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D32ls_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.398",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32ls_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D32s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.592",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D32s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.592",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D48_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.888",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D48_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.888",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D48a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.499",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D48as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.499",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D48d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.588",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D48d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.601",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D48ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.588",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D48ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.601",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D48lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.082",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dlsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D48ls_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.596",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48ls_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D48s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.888",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D48s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.888",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D4_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.324",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D4_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.324",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D4a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.292",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D4as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.292",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D4d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.382",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D4d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.383",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D4ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.382",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D4ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.383",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D4lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.34",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dlsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D4ls_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4ls_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D4s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.324",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D4s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.324",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D64_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.184",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D64_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.184",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D64a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.666",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D64as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.666",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D64d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.117",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D64d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.134",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D64ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.117",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D64ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.134",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D64lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.443",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dlsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D64ls_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.795",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64ls_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D64s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.184",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D64s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.184",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D8_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.648",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D8_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.648",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D8a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.583",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D8as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.583",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D8d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.765",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D8d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.767",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D8ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.765",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D8ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.767",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D8lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.68",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dlsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D8ls_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.599",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8ls_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D8s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.648",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D8s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.648",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D96_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.776",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D96a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.998",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dasv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D96as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.998",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D96d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.202",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D96ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.202",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dldsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D96lds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.165",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96lds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dlsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D96ls_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.193",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96ls_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_D96s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.776",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E104i_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.669",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 104
+      },
+      "sku": "Standard_E104i_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E104id_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "13.436",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 104
+      },
+      "sku": "Standard_E104id_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E104ids_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "13.436",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 104
+      },
+      "sku": "Standard_E104ids_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E104is_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.669",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 104
+      },
+      "sku": "Standard_E104is_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E112ibds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "16.715",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 112
+      },
+      "sku": "Standard_E112ibds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E112ibs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "14.802",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 112
+      },
+      "sku": "Standard_E112ibs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16-4as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.469",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 4
+      },
+      "sku": "Standard_E16-4as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16-4ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.877",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 4
+      },
+      "sku": "Standard_E16-4ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16-4ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.879",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 4
+      },
+      "sku": "Standard_E16-4ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16-4s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 4
+      },
+      "sku": "Standard_E16-4s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16-4s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 4
+      },
+      "sku": "Standard_E16-4s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16-8as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.469",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 8
+      },
+      "sku": "Standard_E16-8as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16-8ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.877",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 8
+      },
+      "sku": "Standard_E16-8ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16-8ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.879",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 8
+      },
+      "sku": "Standard_E16-8ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16-8s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 8
+      },
+      "sku": "Standard_E16-8s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16-8s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 8
+      },
+      "sku": "Standard_E16-8s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.469",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.469",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16bds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.171",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16bds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16bs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.922",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16bs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.877",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.879",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.877",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.879",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E16s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "Standard_E16s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E20_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.04",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E20_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.04",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E20a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.836",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E20as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.836",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E20d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.346",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E20d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.349",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E20ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.346",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E20ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.349",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E20s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.04",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E20s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.04",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 20
+      },
+      "sku": "Standard_E20s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E2_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.204",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E2_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.204",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E2a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.184",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E2as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.184",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E2bds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.271",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2bds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E2bs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.24",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2bs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E2d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.235",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E2d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.235",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E2ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.235",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E2ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.235",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E2s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.204",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E2s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.204",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32-16as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.938",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 16
+      },
+      "sku": "Standard_E32-16as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32-16ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.754",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 16
+      },
+      "sku": "Standard_E32-16ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32-16ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.758",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 16
+      },
+      "sku": "Standard_E32-16ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32-16s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.264",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 16
+      },
+      "sku": "Standard_E32-16s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32-16s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.264",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 16
+      },
+      "sku": "Standard_E32-16s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32-8as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.938",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 8
+      },
+      "sku": "Standard_E32-8as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32-8ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.754",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 8
+      },
+      "sku": "Standard_E32-8ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32-8ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.758",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 8
+      },
+      "sku": "Standard_E32-8ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32-8s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.264",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 8
+      },
+      "sku": "Standard_E32-8s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32-8s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.264",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 8
+      },
+      "sku": "Standard_E32-8s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.264",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.264",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.938",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.938",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32bds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.342",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32bds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32bs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.845",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32bs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.754",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.758",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.754",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.758",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.264",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E32s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.264",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "Standard_E32s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4-2as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.367",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 2
+      },
+      "sku": "Standard_E4-2as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4-2ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.469",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 2
+      },
+      "sku": "Standard_E4-2ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4-2ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.47",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 2
+      },
+      "sku": "Standard_E4-2ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4-2s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.408",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 2
+      },
+      "sku": "Standard_E4-2s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4-2s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.408",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 2
+      },
+      "sku": "Standard_E4-2s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E48_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.896",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E48_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.896",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E48a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.406",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E48as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.406",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E48bds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.512",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48bds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E48bs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.767",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48bs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E48d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.63",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E48d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.638",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E48ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.63",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E48ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.638",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E48s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.896",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E48s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.896",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "Standard_E48s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.408",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.408",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.367",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.367",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4bds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.543",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4bds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4bs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.481",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4bs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.469",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.47",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.469",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.47",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.408",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E4s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.408",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "Standard_E4s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64-16as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.875",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 16
+      },
+      "sku": "Standard_E64-16as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64-16ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.507",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 16
+      },
+      "sku": "Standard_E64-16ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64-16ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.517",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 16
+      },
+      "sku": "Standard_E64-16ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64-16s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.528",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 16
+      },
+      "sku": "Standard_E64-16s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64-16s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.528",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 16
+      },
+      "sku": "Standard_E64-16s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64-32as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.875",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 32
+      },
+      "sku": "Standard_E64-32as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64-32ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.507",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 32
+      },
+      "sku": "Standard_E64-32ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64-32ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.517",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 32
+      },
+      "sku": "Standard_E64-32ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64-32s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.528",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 32
+      },
+      "sku": "Standard_E64-32s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64-32s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.528",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 32
+      },
+      "sku": "Standard_E64-32s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.528",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.528",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.875",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.875",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64bds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.683",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64bds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64bs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.69",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64bs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.507",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.517",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.507",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.517",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.528",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E64s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.528",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "Standard_E64s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8-2as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.734",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 2
+      },
+      "sku": "Standard_E8-2as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8-2ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.938",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 2
+      },
+      "sku": "Standard_E8-2ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8-2ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.94",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 2
+      },
+      "sku": "Standard_E8-2ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8-2s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.816",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 2
+      },
+      "sku": "Standard_E8-2s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8-2s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.816",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 2
+      },
+      "sku": "Standard_E8-2s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8-4as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.734",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 4
+      },
+      "sku": "Standard_E8-4as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8-4ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.938",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 4
+      },
+      "sku": "Standard_E8-4ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8-4ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.94",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 4
+      },
+      "sku": "Standard_E8-4ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8-4s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.816",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 4
+      },
+      "sku": "Standard_E8-4s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8-4s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.816",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 4
+      },
+      "sku": "Standard_E8-4s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E80ids_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.384",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 80
+      },
+      "sku": "Standard_E80ids_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E80is_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.16",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 80
+      },
+      "sku": "Standard_E80is_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.816",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.816",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.734",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.734",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8bds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.085",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8bds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8bs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.961",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8bs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8d_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.938",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8d_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.94",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8ds_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.938",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8ds_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.94",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8s_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.816",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8s_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E8s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.816",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "Standard_E8s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E96-24as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.813",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 24
+      },
+      "sku": "Standard_E96-24as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E96-24ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.275",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 24
+      },
+      "sku": "Standard_E96-24ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E96-24s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.792",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 24
+      },
+      "sku": "Standard_E96-24s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E96-48as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.813",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 48
+      },
+      "sku": "Standard_E96-48as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E96-48ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.275",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 48
+      },
+      "sku": "Standard_E96-48ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E96-48s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.792",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 48
+      },
+      "sku": "Standard_E96-48s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ev5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E96_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.792",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 96
+      },
+      "sku": "Standard_E96_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Eav4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E96a_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.813",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 96
+      },
+      "sku": "Standard_E96a_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Easv4 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E96as_v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.813",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 96
+      },
+      "sku": "Standard_E96as_v4",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebdsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E96bds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "13.025",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 96
+      },
+      "sku": "Standard_E96bds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ebsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E96bs_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.534",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 96
+      },
+      "sku": "Standard_E96bs_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E96d_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.275",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 96
+      },
+      "sku": "Standard_E96d_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Edsv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E96ds_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.275",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 96
+      },
+      "sku": "Standard_E96ds_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv5 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:perth:Standard_E96s_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.792",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "memory_gib": 672,
+        "vcpu": 96
+      },
+      "sku": "Standard_E96s_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines NVadsA10v5 Series"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "azure:perth:Standard_NV12ads_A10_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.778",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "gpu": {
+          "fraction": 0.3333333333333333,
+          "model": "A10",
+          "vram_gib": 8
+        },
+        "memory_gib": 110,
+        "vcpu": 12
+      },
+      "sku": "Standard_NV12ads_A10_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines NVadsA10v5 Series"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "azure:perth:Standard_NV18ads_A10_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.133",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "gpu": {
+          "fraction": 0.5,
+          "model": "A10",
+          "vram_gib": 12
+        },
+        "memory_gib": 220,
+        "vcpu": 18
+      },
+      "sku": "Standard_NV18ads_A10_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines NVadsA10v5 Series"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "azure:perth:Standard_NV36adms_A10_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.851",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "A10",
+          "vram_gib": 24
+        },
+        "memory_gib": 880,
+        "vcpu": 36
+      },
+      "sku": "Standard_NV36adms_A10_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines NVadsA10v5 Series"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "azure:perth:Standard_NV36ads_A10_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.266",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "A10",
+          "vram_gib": 24
+        },
+        "memory_gib": 440,
+        "vcpu": 36
+      },
+      "sku": "Standard_NV36ads_A10_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines NVadsA10v5 Series"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "azure:perth:Standard_NV6ads_A10_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.889",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "gpu": {
+          "fraction": 0.16666666666666666,
+          "model": "A10",
+          "vram_gib": 4
+        },
+        "memory_gib": 55,
+        "vcpu": 6
+      },
+      "sku": "Standard_NV6ads_A10_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines NVadsA10v5 Series"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "azure:perth:Standard_NV72ads_A10_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "12.767",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "perth",
+      "resources": {
+        "gpu": {
+          "count": 2,
+          "model": "A10",
+          "vram_gib": 24
+        },
+        "memory_gib": 880,
+        "vcpu": 72
+      },
+      "sku": "Standard_NV72ads_A10_v5",
+      "source": "azure"
+    }
+  ],
+  "provider": "azure"
+}
