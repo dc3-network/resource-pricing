@@ -58,7 +58,8 @@ func TestResources(t *testing.T) {
 	count, gpuType, vram := int32(2), "NVIDIA_L40S", float64(96)
 	gpu, gpuClass := resources(plan{VCPUCount: 32, RAM: 384000, Disk: 2200, StorageType: "local_storage", GPUBrand: "NVIDIA", GPUCount: &count, GPUType: &gpuType, GPUVRAMGB: &vram})
 
-	if g := gpu.GetGpu(); gpuClass != model.ResourceClass_RESOURCE_CLASS_GPU || g.GetModel() != "L40S" || g.GetCount() != 2 || g.GetVramGb() != 48 || gpu.GetMemoryGib() != 375 || gpu.GetStorageGb() != 2200 {
+	// ram is in MB and disk and gpu_vram_gb in GB, as the API reference states: 384,000 MB is 357.62786865234375 GiB.
+	if g := gpu.GetGpu(); gpuClass != model.ResourceClass_RESOURCE_CLASS_GPU || g.GetModel() != "L40S" || g.GetCount() != 2 || g.GetVramGb() != 48 || gpu.GetMemoryGib() != 357.62786865234375 || gpu.GetStorageGb() != 2200 {
 		t.Fatalf("gpu: %v %v", gpu, gpuClass)
 	}
 

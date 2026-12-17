@@ -59,7 +59,10 @@ type spec struct {
 	gpu       *model.Gpu
 }
 
-// calcOffer is the part of a calculator offer the collector reads.
+// calcOffer is the part of a calculator offer the collector reads. RAM carries no unit, and the response's own display
+// strings disagree on it: the sizes table renders it "{0} Gib" under "RAM" (table_gib_summary_1, table_header_ram) and the
+// Spot filter asks for "Min. RAM (GiBs)", while the size drop-down and summary say "{3} GB RAM" (dropdowndisplayname_4,
+// ram_size). It is kept in GiB, as the table states it; only sizes the documentation lacks use it.
 type calcOffer struct {
 	Cores float64 `json:"cores"`
 	RAM   float64 `json:"ram"`

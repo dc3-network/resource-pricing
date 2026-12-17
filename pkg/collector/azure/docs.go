@@ -58,6 +58,7 @@ var (
 	specInclude    = regexp.MustCompile(`\[!INCLUDE \[[^\]]*\]\((\./includes/[A-Za-z0-9._-]+-specs\.md)\)\]`)
 	summaryInclude = regexp.MustCompile(`\[!INCLUDE \[[^\]]*\]\((\./includes/[A-Za-z0-9._-]+-summary\.md)\)\]`)
 	gpuMemory      = regexp.MustCompile(`(?i)\(\s*([0-9]+(?:\.[0-9]+)?)\s*(GI?B)\s*\)`)
+	memoryHeader   = regexp.MustCompile(`^memory\s*[(:]\s*([a-z]+)\s*\)?$`)
 	// statedGpu finds a GPU named in prose, such as "NVIDIA GB200 Tensor Core GPUs" or "NVIDIA Blackwell B300 GPUs".
 	statedGpu = regexp.MustCompile(`(?i)\bNVIDIA\s+(?:Blackwell\s+)?([A-Z]+[0-9]+[A-Z0-9]*)(?:\s+Tensor\s+Core)?\s+GPUs?\b`)
 	commitSha = regexp.MustCompile(`^[0-9a-f]{40}$`)
@@ -201,7 +202,9 @@ func inDocs(p string) bool {
 }
 
 // readPage adds the sizes of the page at pagePath, read from base, to docs. A size already documented by an earlier page
-// keeps its first values.
+// keeps its first values. Memory is converted from the unit its column header states, taken literally: most series head
+// it "Memory (GiB)" or "Memory: GiB", but the Ev4, Ev5, Ev6, Ev7, Dnv6 and HB/HC/HX pages "Memory (GB)", so
+// Standard_E2s_v5's 16 is 14.901161193847656 GiB. A memory column without a unit fails with format_changed.
 func (c *Collector) readPage(ctx context.Context, base string, pagePath string, docs *docSizes) error {
 	b, gErr := c.client.GetBytes(ctx, base+pagePath, nil, maxDocBytes)
 
@@ -219,6 +222,11 @@ func (c *Collector) readPage(ctx context.Context, base string, pagePath string, 
 
 		vcpu, memory := t.Column("vcpu", "cores"), t.Column("memory")
 		count, accelMemory := t.Column("accelerators"), t.Column("accelerator-memory", "accelerator memory")
+		unit, stated := memoryUnit(collector.Cell(t.Header, memory))
+
+		if memory >= 0 && !stated {
+			return collector.Fail(collector.ClassFormat)
+		}
 
 		for _, cells := range t.Rows {
 			size, ok := normalizeSize(collector.Cell(cells, 0))
@@ -227,7 +235,7 @@ func (c *Collector) readPage(ctx context.Context, base string, pagePath string, 
 				continue
 			}
 
-			v, m := collector.Number(collector.Cell(cells, vcpu)), collector.Number(collector.Cell(cells, memory))
+			v, m := collector.Number(collector.Cell(cells, vcpu)), unit.GiB(collector.Number(collector.Cell(cells, memory)))
 
 			if _, seen := docs.base[size]; !seen && v > 0 && m > 0 {
 				docs.base[size] = spec{vcpu: v, memoryGiB: m}
@@ -403,6 +411,12 @@ func gpu(qty string, sizeMemoryGB float64, name string, perGPU memorySize) *mode
 	}
 
 	return &model.Gpu{Model: name, Count: int32(q), VramGb: vram}
+}
+
+// memoryUnit returns the unit a size table's memory header states ("memory (gib)", "memory: gib", "memory (gb)"), and
+// whether it states one.
+func memoryUnit(header string) (collector.Unit, bool) {
+	return collector.ParseUnit(collector.FirstSubmatch(memoryHeader, header))
 }
 
 // normalizeSize returns the lowercase size name of a table cell; older tables omit the "Standard_" prefix.

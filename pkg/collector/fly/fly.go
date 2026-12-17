@@ -60,7 +60,9 @@ const (
 	secondsPerMonth = 30 * 24 * secondsPerHour
 	// memorySku is the sku of the additional-RAM component, which fly.io prices per GB beyond the RAM of a preset.
 	memorySku = "additional-ram"
-	mib       = 1024
+	// mbPerGB is how many of the MB a Machine is sized in (--vm-memory) a preset's GB is: the 2GB preset is --vm-memory 2048.
+	// It names skus only; memory_gib takes the label's unit literally.
+	mbPerGB   = 1024
 	usdPrices = "Prices in USD"
 )
 
@@ -274,8 +276,9 @@ func parsePresets(t markdown.Table, seen map[string]bool) ([]preset, error) {
 }
 
 // parseLabel reads a preset label such as "shared-cpu-1x · 256MB" into an unpriced preset whose sku names the fly.io size
-// and its memory in MB, as fly.io sizes a Machine (--vm-size shared-cpu-1x --vm-memory 256): "shared-cpu-1x-256mb". It
-// reports false for a label that is not a preset.
+// and its memory in MB, as fly.io sizes a Machine (--vm-size shared-cpu-1x --vm-memory 256): "shared-cpu-1x-256mb". Its
+// memory is converted from the unit the label states, taken literally: "256MB" is 0.2384185791015625 GiB and "2GB"
+// 1.862645149230957. It reports false for a label that is not a preset.
 func parseLabel(label string) (preset, bool, error) {
 	m := presetLabel.FindStringSubmatch(label)
 
@@ -290,15 +293,17 @@ func parseLabel(label string) (preset, bool, error) {
 		return preset{}, false, collector.Fail(collector.ClassParse)
 	}
 
-	if strings.EqualFold(m[5], "GB") {
-		memory.Mul(memory, big.NewRat(mib, 1))
+	unit, _ := collector.ParseUnit(m[5])
+	stated, _ := memory.Float64()
+	gib := unit.GiB(stated)
+
+	if unit == collector.GB {
+		memory.Mul(memory, big.NewRat(mbPerGB, 1))
 	}
 
 	if !memory.IsInt() {
 		return preset{}, false, collector.Fail(collector.ClassParse)
 	}
-
-	gib, _ := new(big.Rat).Quo(memory, big.NewRat(mib, 1)).Float64()
 
 	return preset{sku: m[1] + "-" + memory.Num().String() + "mb", cpuKind: m[2], vcpu: vcpu, memoryGiB: gib}, true, nil
 }

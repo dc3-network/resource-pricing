@@ -82,7 +82,7 @@ func TestParsePresetLabels(t *testing.T) {
 	}
 
 	// "Stopped Machine, per GB rootfs" is not a preset.
-	if len(got) != 14 || got["shared-cpu-6x-1536mb"].memoryGiB != 1.5 || got["shared-cpu-1x-256mb"].memoryGiB != 0.25 || got["performance-16x-32768mb"].vcpu != 16 || got["performance-16x-32768mb"].cpuKind != "performance" || got["shared-cpu-8x-2048mb"].cpuKind != "shared" {
+	if len(got) != 14 || got["shared-cpu-6x-1536mb"].memoryGiB != 1.3969838619232178 || got["shared-cpu-1x-256mb"].memoryGiB != 0.2384185791015625 || got["performance-16x-32768mb"].vcpu != 16 || got["performance-16x-32768mb"].cpuKind != "performance" || got["shared-cpu-8x-2048mb"].cpuKind != "shared" {
 		t.Fatalf("got %v", got)
 	}
 
@@ -234,9 +234,9 @@ func TestPresetMemorySizes(t *testing.T) {
 
 func TestParseLabel(t *testing.T) {
 	cases := map[string]preset{
-		"shared-cpu-1x · 256MB":  {sku: "shared-cpu-1x-256mb", cpuKind: "shared", vcpu: 1, memoryGiB: 0.25},
-		"shared-cpu-6x · 1.5GB":  {sku: "shared-cpu-6x-1536mb", cpuKind: "shared", vcpu: 6, memoryGiB: 1.5},
-		"performance-16x · 32gb": {sku: "performance-16x-32768mb", cpuKind: "performance", vcpu: 16, memoryGiB: 32},
+		"shared-cpu-1x · 256MB":  {sku: "shared-cpu-1x-256mb", cpuKind: "shared", vcpu: 1, memoryGiB: 0.2384185791015625},
+		"shared-cpu-6x · 1.5GB":  {sku: "shared-cpu-6x-1536mb", cpuKind: "shared", vcpu: 6, memoryGiB: 1.3969838619232178},
+		"performance-16x · 32gb": {sku: "performance-16x-32768mb", cpuKind: "performance", vcpu: 16, memoryGiB: 29.802322387695312},
 	}
 
 	for label, want := range cases {

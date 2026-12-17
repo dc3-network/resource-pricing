@@ -22,7 +22,7 @@ A public, versioned JSON dataset of **public list prices** for cloud compute (VM
 - Cloud prices are on-demand, Linux, shared-tenancy list prices: never account-specific or negotiated prices.
 - Amounts are decimal strings in the source currency, excluding tax. There is no currency conversion.
 - Every cloud price is per hour (`price.unit` is always `PRICE_UNIT_HOUR`): an instance's amount is its price per hour, a component's its price per unit per hour (e.g. per GiB of memory per hour). `price.monthly_cap`, when set, is the most charged in a month. A plan a provider prices only per month, without a documented hours-per-month, is left out rather than converted.
-- Sizes use one unit at every provider: `resources.memory_gib` (instance memory) is in GiB (2^30 bytes); `resources.storage_gb` (local instance storage) and `resources.gpu.vram_gb` (memory per GPU, or of a partition) are in decimal GB (10^9 bytes), each converted exactly from the unit its source states it in, so an "80 GiB" GPU has `vram_gb` 85.89934592 and an "80 GB" one 80 (see [Units](#units)).
+- Sizes use one unit at every provider: `resources.memory_gib` (instance memory) is in GiB (2^30 bytes); `resources.storage_gb` (local instance storage) and `resources.gpu.vram_gb` (memory per GPU, or of a partition) are in decimal GB (10^9 bytes), each converted exactly from the unit its source states it in, taken literally (MB is 10^6 bytes, MiB 2^20), so an "80 GiB" GPU has `vram_gb` 85.89934592 and an "80 GB" one 80, and 4096 MB of memory is `memory_gib` 3.814697265625 (see [Units](#units)).
 - `provider` and `region` use the same identifiers as the DC3 Latency Atlas, so the two datasets join on `provider:region`.
 
 ## Data
@@ -115,17 +115,19 @@ Every instance record carries `resources` (vCPUs, memory and, for GPU instances,
 
 ### Units
 
-`storage_gb` and `vram_gb` are converted from each figure's stated unit with exact decimal arithmetic (GiB × 1.073741824, MiB × 0.001048576, TiB × 1,099.511627776, TB × 1,000, GB as is); a per-GPU share of a total that is not a terminating decimal is rounded to the byte. GPU memory follows each source's own label, so one GPU can differ between providers that label it differently (AWS's "80 GiB" H100 is 85.89934592 GB, Azure's "80GB" H100 is 80).
+Every size is taken in the unit its source states, literally: MB is 10^6 bytes, MiB 2^20, GB 10^9, GiB 2^30, TB 10^12 and TiB 2^40, whatever a plan's name rounds the figure to (Linode's "Linode 4 GB" has memory 4096 MB, 3.814697265625 GiB). Where a figure carries no unit, the unit its source's documentation defines for that field is used. `memory_gib` is converted to GiB and `storage_gb` and `vram_gb` to GB with exact arithmetic (GiB × 1.073741824 GB, MiB × 0.001048576 GB, TiB × 1,099.511627776 GB, TB × 1,000 GB; GB × 0.931322574615478515625 GiB, MB × 0.000931322574615478515625 GiB), rounded once to a float64; a per-GPU share of a total that is not a terminating decimal is rounded to the byte. Each figure follows its own source's label, so one size can differ between providers that label it differently (AWS's "80 GiB" H100 is 85.89934592 GB, Azure's "80GB" H100 is 80; a GCP "8 GiB" machine type has 8 GiB, an Azure "Memory (GB)" 16 is 14.901161193847656 GiB).
 
-| Source | `storage_gb` from | `vram_gb` from |
-|---|---|---|
-| `aws` | Price List storage, GB ("2 x 900 GB NVMe SSD"; the unit is often omitted, and the instance type documentation states the same volumes in GB) | Instance type documentation, GiB ("640 GiB (8 x 80 GiB)"), except the Rubin's GB ("2,016 GB (8 x 252 GB)"); AWS Batch guide, GiB and TiB; the G7 product page, GB |
-| `azure` | none | Accelerator tables, GB ("Accelerator-Memory (GB)"); specs includes, GB ("(80GB)") except the GB200's GiB ("(192 GiB)"); pricing calculator, GB ("80GB") |
-| `digitalocean` | Catalog `disk_gb`, whose unit is `GIB`; pricing pages, GiB ("50 GiB") | Catalog `gpu_vram_gb`, unit `GIB`; GPU pricing page, GB ("GPU Memory 80 GB") |
-| `fly` | none | none |
-| `gcp` | Pricing pages' Local SSD, GiB ("375 GiB", "SSD: 3000 GiB") | GPU documentation, GB ("GPU memory (GB HBM3)"); pricing pages' GPU tables, GB ("24 GB GDDR6") |
-| `linode` | Types API `disk`, MB, which is binary (MiB): its "Linode 4 GB" plan has memory 4096 and disk 81920, the "80 GB" of storage Akamai lists | [Akamai's GPU documentation](https://techdocs.akamai.com/cloud-computing/docs/gpu-compute-instances), GB ("20 GB GDDR6") |
-| `vultr` | Plans API `disk` (times `disk_count`), GB | Plans API `gpu_vram_gb`, GB; the archived pricing page's "GPU RAM", GB |
+| Source | `memory_gib` from | `storage_gb` from | `vram_gb` from |
+|---|---|---|---|
+| `aws` | Price List `Memory`, GiB ("8 GiB") | Price List storage, GB ("2 x 900 GB NVMe SSD"; the unit is often omitted, and the instance type documentation states the same volumes in GB) | Instance type documentation, GiB ("640 GiB (8 x 80 GiB)"), except the Rubin's GB ("2,016 GB (8 x 252 GB)"); AWS Batch guide, GiB and TiB; the G7 product page, GB |
+| `azure` | Size documentation tables, the unit their header states: GiB ("Memory (GiB)", "Memory: GiB") on most series, GB ("Memory (GB)") on the Ev4–Ev7, Dnv6 and HB/HC/HX pages; pricing calculator `ram`, unitless, kept as GiB (see below) | none | Accelerator tables, GB ("Accelerator-Memory (GB)"); specs includes, GB ("(80GB)") except the GB200's GiB ("(192 GiB)"); pricing calculator, GB ("80GB") |
+| `digitalocean` | Catalog `memory_gb`, whose unit is `GIB`; pricing pages, GiB ("512 MiB", "2 GiB" rendered from GiB figures) | Catalog `disk_gb`, whose unit is `GIB`; pricing pages, GiB ("50 GiB") | Catalog `gpu_vram_gb`, unit `GIB`; GPU pricing page, GB ("GPU Memory 80 GB") |
+| `fly` | Preset labels, MB or GB ("256MB" is 0.2384185791015625 GiB, "2GB" 1.862645149230957) | none | none |
+| `gcp` | Pricing pages, the unit the cell states (nearly all "8 GiB"; the A2 Ultra and A3 components "Memory: 1,871GB"), else the column's: "Memory (GiB)" (M4N) GiB, a plain "Memory" with bare figures (C4N) GB, as Google's [machine type documentation](https://cloud.google.com/compute/docs/network-optimized-machines) heads the same figures "Memory (GB)" | Pricing pages' Local SSD, GiB ("375 GiB", "SSD: 3000 GiB") | GPU documentation, GB ("GPU memory (GB HBM3)"); pricing pages' GPU tables, GB ("24 GB GDDR6") |
+| `linode` | Types API `memory`, MB: the types reference gives no unit, and the [Linode a type deploys](https://techdocs.akamai.com/linode-api/reference/get-linode-instance) states the same figure as "The amount of RAM, in MB" | Types API `disk`, MB ("The Linode type's disk size in MB") | [Akamai's GPU documentation](https://techdocs.akamai.com/cloud-computing/docs/gpu-compute-instances), GB ("20 GB GDDR6") |
+| `vultr` | Plans API `ram`, MB ("The amount of RAM in MB") | Plans API `disk` (times `disk_count`), GB ("The disk size in GB") | Plans API `gpu_vram_gb`, GB; the archived pricing page's "GPU RAM", GB |
+
+The Azure pricing calculator's `ram` carries no unit and its own display strings disagree: its sizes table renders it in GiB ("{0} Gib" under "RAM", and its Spot filter asks for "Min. RAM (GiBs)") while its size drop-down says "GB RAM". It is kept in GiB, as the table states it; it applies only to sizes the documentation lacks.
 
 ## Licences
 

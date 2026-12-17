@@ -352,6 +352,29 @@ func TestReadPage(t *testing.T) {
 	}
 }
 
+// TestReadPageMemoryUnit converts memory from the unit its header states and fails on a header that states none.
+func TestReadPageMemoryUnit(t *testing.T) {
+	base := rawRepo + strings.Repeat("1", 40) + "/"
+	dir := docsRoot + "/memory-optimized/"
+	cases := map[string]float64{"Memory (GiB)": 16, "Memory: GiB": 16, "Memory (GB)": 14.901161193847656}
+
+	for header, want := range cases {
+		page := "| Size Name | vCPUs (Qty.) | " + header + " | Memory Bandwidth (GB/s) |\n| --- | --- | --- | --- |\n| Standard_E2s_v5 | 2 | 16 | 50 |\n"
+		docs := &docSizes{base: map[string]spec{}, gpus: map[string]*model.Gpu{}, accelMemory: map[string]float64{}}
+
+		if err := New(override(t, map[string]string{base + dir + "e.md": page})).(*Collector).readPage(context.Background(), base, dir+"e.md", docs); err != nil || docs.base["standard_e2s_v5"].memoryGiB != want {
+			t.Errorf("%s: %v %v", header, err, docs.base)
+		}
+	}
+
+	docs := &docSizes{base: map[string]spec{}, gpus: map[string]*model.Gpu{}, accelMemory: map[string]float64{}}
+	unitless := map[string]string{base + dir + "e.md": "| Size Name | vCPUs (Qty.) | Memory |\n| --- | --- | --- |\n| Standard_E2s_v5 | 2 | 16 |\n"}
+
+	if err := New(override(t, unitless)).(*Collector).readPage(context.Background(), base, dir+"e.md", docs); err == nil || err.Error() != collector.ClassFormat {
+		t.Errorf("unitless memory header: %v", err)
+	}
+}
+
 func TestTrimFixture(t *testing.T) {
 	c := &Collector{}
 	req := func(u string) *http.Request {

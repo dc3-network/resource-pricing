@@ -109,7 +109,8 @@ message CloudOffer {
 // Resources included in an offer.
 message Resources {
   double vcpu = 1;
-  // Memory in GiB (2^30 bytes).
+  // Memory in GiB (2^30 bytes), converted from the unit the provider states it in, taken literally (4096 MB is
+  // 3.814697265625 GiB).
   double memory_gib = 2;
   // Local instance storage in decimal GB (10^9 bytes), converted from the unit the provider states it in; unset when none.
   double storage_gb = 3;

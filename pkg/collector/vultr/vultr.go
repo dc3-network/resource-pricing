@@ -37,7 +37,6 @@ const (
 	baseURL  = "https://api.vultr.com/v2"
 	pageSize = 500
 	currency = "USD"
-	mib      = 1024
 	maxPages = 100
 	// blockStorage is the storage_type of a plan without local disk; its disk field is not local storage.
 	blockStorage = "block_storage"
@@ -283,11 +282,12 @@ func offer(p plan, region string) (*model.CloudOffer, error) {
 
 // resources returns nil when the plan lacks vCPUs or memory, or is a GPU plan whose GPU count or model is unset (or names
 // the brand alone) and that pricingPageGPUs does not describe. A bare metal plan's vCPUs are its hardware threads;
-// gpu_vram_gb is the plan's total GPU memory. Vultr states disk and gpu_vram_gb in GB (its plan documentation gives the
-// disk size in GB; the pricing page lists disks as "2 x 960 GB NVMe"), so both are recorded as is.
+// gpu_vram_gb is the plan's total GPU memory. Each size is taken in the unit the API reference (https://www.vultr.com/api/)
+// states for it: ram "The amount of RAM in MB" (2048 is 1.9073486328125 GiB), disk "The disk size in GB" and gpu_vram_gb
+// "Total GPU VRAM in GB", so disk and GPU memory are recorded as is.
 func resources(p plan) (*model.Resources, model.ResourceClass) {
 	class := model.ResourceClass_RESOURCE_CLASS_VM
-	res := &model.Resources{Vcpu: p.VCPUCount, MemoryGib: p.RAM / mib}
+	res := &model.Resources{Vcpu: p.VCPUCount, MemoryGib: collector.MB.GiB(p.RAM)}
 
 	if p.metal {
 		class = model.ResourceClass_RESOURCE_CLASS_BAREMETAL

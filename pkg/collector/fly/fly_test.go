@@ -63,10 +63,10 @@ func TestCollectFixtures(t *testing.T) {
 		unit                   model.PriceUnit
 		vcpu, memory           float64
 	}{
-		// the base region prices at the page's preset price
-		{"fly:iad:shared-cpu-1x-256mb:on_demand", "0.003", "1", model.OfferKind_OFFER_KIND_INSTANCE, model.PriceUnit_PRICE_UNIT_HOUR, 1, 0.25},
-		{"fly:ord:shared-cpu-6x-1536mb:on_demand", "0.022875", "1.25", model.OfferKind_OFFER_KIND_INSTANCE, model.PriceUnit_PRICE_UNIT_HOUR, 6, 1.5},
-		{"fly:ams:performance-1x-2048mb:on_demand", "0.0475404", "1.038", model.OfferKind_OFFER_KIND_INSTANCE, model.PriceUnit_PRICE_UNIT_HOUR, 1, 2},
+		// the base region prices at the page's preset price; memory is the label's MB or GB taken literally
+		{"fly:iad:shared-cpu-1x-256mb:on_demand", "0.003", "1", model.OfferKind_OFFER_KIND_INSTANCE, model.PriceUnit_PRICE_UNIT_HOUR, 1, 0.2384185791015625},
+		{"fly:ord:shared-cpu-6x-1536mb:on_demand", "0.022875", "1.25", model.OfferKind_OFFER_KIND_INSTANCE, model.PriceUnit_PRICE_UNIT_HOUR, 6, 1.3969838619232178},
+		{"fly:ams:performance-1x-2048mb:on_demand", "0.0475404", "1.038", model.OfferKind_OFFER_KIND_INSTANCE, model.PriceUnit_PRICE_UNIT_HOUR, 1, 1.862645149230957},
 		// additional RAM per GB-hour: the docs' rate per second times 3600, times the multiplier
 		{"fly:iad:additional-ram:on_demand", "0.0083376", "1", model.OfferKind_OFFER_KIND_COMPONENT, model.PriceUnit_PRICE_UNIT_HOUR, 0, 0},
 		{"fly:gru:additional-ram:on_demand", "0.013465224", "1.615", model.OfferKind_OFFER_KIND_COMPONENT, model.PriceUnit_PRICE_UNIT_HOUR, 0, 0},

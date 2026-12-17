@@ -59,7 +59,8 @@ var (
 	customTable  = regexp.MustCompile(`^([a-z0-9]+)-custom-vcpus-and-memory$`)
 	hourly       = regexp.MustCompile(`^\$\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*/\s*1 hour$`)
 	perGiBHourly = regexp.MustCompile(`^\$\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*/\s*1 (?:gibibyte )?hour$`)
-	quantityGiB  = regexp.MustCompile(`^([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:GiB|GB)?$`)
+	// quantityMemory is a memory cell, "8 GiB", or a bare "8" whose unit is the column's (see memoryUnits).
+	quantityMemory = regexp.MustCompile(`^([0-9][0-9,]*(?:\.[0-9]+)?)\s*(GiB|GB)?$`)
 	// quantitySize is a size with its unit, such as a Local SSD cell's "375 GiB"; a cell without a unit has no size.
 	quantitySize = regexp.MustCompile(`^([0-9][0-9,]*(?:\.[0-9]+)?)\s*(GiB|GB|TiB|TB)$`)
 	gpuMemory    = regexp.MustCompile(`^([0-9]+(?:\.[0-9]+)?)\s*GB\b`)
@@ -69,7 +70,7 @@ var (
 	// The accelerator-optimized tables list a machine type's resources in one cell: "GPUs: 1/8 vCPUs: 6 Memory: 22GiB".
 	componentGPUs   = regexp.MustCompile(`GPUs:\s*([0-9]+(?:/[0-9]+)?)\b`)
 	componentVCPUs  = regexp.MustCompile(`vCPUs:\s*([0-9][0-9,]*(?:\.[0-9]+)?)`)
-	componentMemory = regexp.MustCompile(`Memory:\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:GiB|GB)\b`)
+	componentMemory = regexp.MustCompile(`Memory:\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*(GiB|GB)\b`)
 	componentSSD    = regexp.MustCompile(`SSD:\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*(GiB)\b`)
 )
 
@@ -111,6 +112,12 @@ var columnNames = map[string]string{
 	"gpus":                 colGPUs,
 	"gpumemory":            colGPUMemory,
 }
+
+// memoryUnits is the unit of a memory column's bare figures, by header as columnNames keys it; a cell that states its unit
+// ("8 GiB", nearly every table) keeps it. "Memory (GiB)" (m4n) states GiB. A plain "Memory" header with bare figures (c4n)
+// states no unit, so its figures take the one Google's machine type documentation gives the same figures:
+// "Memory (GB)" in every machine series table (c4n in docs.cloud.google.com/compute/docs/network-optimized-machines).
+var memoryUnits = map[string]collector.Unit{"memory": collector.GB, "memory(gib)": collector.GiB}
 
 // instance is one machine type's on-demand price in one region.
 type instance struct {
@@ -713,12 +720,13 @@ func (p *page) add(title string, e entry) int {
 	_, hasItem := cols[colItem]
 	_, hasGPUMemory := cols[colGPUMemory]
 	family := collector.FirstSubmatch(customTable, title)
+	memoryUnit := memoryUnits[headerKey(at(e.header, cols, colMemory))]
 	n := 0
 
 	for _, row := range e.rows {
 		switch {
 		case hasSKU && hasPrice && ((hasVCPU && hasMemory) || hasComponents):
-			if in, ok := readInstance(region, cols, row); ok {
+			if in, ok := readInstance(region, cols, row, memoryUnit); ok {
 				p.instances = append(p.instances, in)
 				n++
 			}
@@ -739,8 +747,9 @@ func (p *page) add(title string, e entry) int {
 }
 
 // readInstance reads a machine type row, or reports false for a row without an hourly on-demand price (a group heading,
-// "N/A", a monthly view) or without resources.
-func readInstance(region string, cols map[string]int, row []string) (instance, bool) {
+// "N/A", a monthly view) or without resources. Memory is converted from the unit the cell states, else memoryUnit, the
+// column's: "8 GiB" is 8 GiB, a components cell's "Memory: 170GB" (a2-ultragpu-1g) is 158.32483768463135 GiB.
+func readInstance(region string, cols map[string]int, row []string, memoryUnit collector.Unit) (instance, bool) {
 	in := instance{region: region, sku: plain(at(row, cols, colSKU)), cell: at(row, cols, colPrice)}
 	amount, ok := price(hourly, in.cell)
 
@@ -753,7 +762,7 @@ func readInstance(region string, cols map[string]int, row []string) (instance, b
 	if _, hasComponents := cols[colComponents]; hasComponents {
 		comp := plain(at(row, cols, colComponents))
 		in.vcpu = collector.Number(collector.FirstSubmatch(componentVCPUs, comp))
-		in.memoryGiB = collector.Number(collector.FirstSubmatch(componentMemory, comp))
+		in.memoryGiB = memoryGiB(componentMemory.FindStringSubmatch(comp), 0)
 		in.storageGB = sizeGB(componentSSD.FindStringSubmatch(comp))
 		in.gpuModel = collector.GPUModel(plain(at(row, cols, colGPU)))
 		in.gpuCount = collector.Quantity(collector.FirstSubmatch(componentGPUs, comp))
@@ -765,7 +774,7 @@ func readInstance(region string, cols map[string]int, row []string) (instance, b
 	}
 
 	in.vcpu = collector.Number(plain(at(row, cols, colVCPU)))
-	in.memoryGiB = collector.Number(collector.FirstSubmatch(quantityGiB, plain(at(row, cols, colMemory))))
+	in.memoryGiB = memoryGiB(quantityMemory.FindStringSubmatch(plain(at(row, cols, colMemory))), memoryUnit)
 	in.storageGB = sizeGB(quantitySize.FindStringSubmatch(plain(at(row, cols, colSSD))))
 
 	return in, in.vcpu > 0 && in.memoryGiB > 0
@@ -782,6 +791,22 @@ func sizeGB(m []string) float64 {
 	unit, _ := collector.ParseUnit(m[2])
 
 	return unit.GB(collector.Number(m[1]))
+}
+
+// memoryGiB returns a memory match (number, unit or "") in GiB, in bare when the match states no unit, or 0 for no match or
+// no unit.
+func memoryGiB(m []string, bare collector.Unit) float64 {
+	if m == nil {
+		return 0
+	}
+
+	unit, stated := collector.ParseUnit(m[2])
+
+	if !stated {
+		unit = bare
+	}
+
+	return unit.GiB(collector.Number(m[1]))
 }
 
 // readComponent reads the "Custom vCPUs" or "Custom Memory" row of a custom machine type table; extended memory is left out.
@@ -830,7 +855,7 @@ func columns(header []string) map[string]int {
 	cols := map[string]int{}
 
 	for i, h := range header {
-		name, ok := columnNames[headerNoise.ReplaceAllString(strings.ToLower(plain(h)), "")]
+		name, ok := columnNames[headerKey(h)]
 
 		if _, seen := cols[name]; ok && !seen {
 			cols[name] = i
@@ -838,6 +863,12 @@ func columns(header []string) map[string]int {
 	}
 
 	return cols
+}
+
+// headerKey returns a header as columnNames and memoryUnits key it: lowercase, with everything but letters, digits and
+// parentheses removed.
+func headerKey(h string) string {
+	return headerNoise.ReplaceAllString(strings.ToLower(plain(h)), "")
 }
 
 func at(row []string, cols map[string]int, col string) string {

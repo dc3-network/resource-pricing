@@ -89,6 +89,42 @@ func TestUnitGB(t *testing.T) {
 	}
 }
 
+func TestUnitGiB(t *testing.T) {
+	cases := []struct {
+		unit Unit
+		n    float64
+		want string
+	}{
+		{GiB, 8, "8"},
+		{GiB, 0.75, "0.75"},
+		{MiB, 512, "0.5"},
+		{MB, 4096, "3.814697265625"},
+		{MB, 256, "0.2384185791015625"},
+		{MB, 2048, "1.9073486328125"},
+		{GB, 8, "7.450580596923828"},
+		{GB, 16, "14.901161193847656"},
+		{GB, 2, "1.862645149230957"},
+		{TB, 1, "931.3225746154785"},
+		{TiB, 1.5, "1536"},
+		{GB, 0, "0"},
+		{MB, -1, "0"},
+	}
+
+	for _, c := range cases {
+		b, _ := json.Marshal(c.unit.GiB(c.n))
+
+		if string(b) != c.want {
+			t.Errorf("%d.GiB(%v) = %s; want %s", c.unit, c.n, b, c.want)
+		}
+	}
+
+	r, _ := protojson.Marshal(&model.Resources{Vcpu: 2, MemoryGib: MB.GiB(4096)})
+
+	if want := `{"vcpu":2,"memoryGib":3.814697265625}`; string(compact(r)) != want {
+		t.Errorf("protojson = %s; want %s", r, want)
+	}
+}
+
 func TestUnitIn(t *testing.T) {
 	for _, n := range []float64{80, 11.18, 2.79, 141, 0.5} {
 		for _, u := range []Unit{GB, GiB, TiB, MiB, TB} {

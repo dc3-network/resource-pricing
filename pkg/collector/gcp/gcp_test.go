@@ -75,11 +75,15 @@ func TestCollectFixtures(t *testing.T) {
 		{"gcp:asia-northeast2:c4-standard-2:on_demand", "0.12439532", vm, &model.Resources{Vcpu: 2, MemoryGib: 7}},
 		{"gcp:us-central1:m3-ultramem-32:on_demand", "6.0912", vm, &model.Resources{Vcpu: 32, MemoryGib: 976}},
 		{"gcp:us-central1:z3-highmem-14-standardlssd:on_demand", "1.769304123", vm, &model.Resources{Vcpu: 14, MemoryGib: 112, StorageGb: 3221.225472}},
+		// memory in the unit stated: c4n's bare "90" under "Memory" in GB as Google's machine type documentation gives it, m4n's
+		// bare "62" under "Memory (GiB)" in GiB; components state "Memory: 170GB" (a2-ultragpu-1g) and "Memory: 1,871GB" (a3-highgpu-8g)
+		{"gcp:us-central1:c4n-standard-24:on_demand", "1.89765", vm, &model.Resources{Vcpu: 24, MemoryGib: 83.81903171539307}},
+		{"gcp:us-central1:m4n-hypermem-4:on_demand", "0.6416164", vm, &model.Resources{Vcpu: 4, MemoryGib: 62}},
 		// GPU memory per machine type from the GPU documentation, in GB as Google states it: A100 40 GB (a2-highgpu) and 80 GB (a2-ultragpu)
 		{"gcp:us-central1:a2-highgpu-1g:on_demand", "3.673385", gpu, &model.Resources{Vcpu: 12, MemoryGib: 85, Gpu: &model.Gpu{Model: "A100", Count: 1, VramGb: 40}}},
-		{"gcp:us-central1:a2-ultragpu-1g:on_demand", "5.06879789", gpu, &model.Resources{Vcpu: 12, MemoryGib: 170, StorageGb: 295.2790016, Gpu: &model.Gpu{Model: "A100", Count: 1, VramGb: 80}}},
-		{"gcp:us-central1:a3-highgpu-8g:on_demand", "88.490000119", gpu, &model.Resources{Vcpu: 208, MemoryGib: 1871, StorageGb: 6442.450944, Gpu: &model.Gpu{Model: "H100", Count: 8, VramGb: 80}}},
-		{"gcp:us-central1:a3-ultragpu-8g:on_demand", "84.806908493", gpu, &model.Resources{Vcpu: 224, MemoryGib: 2952, StorageGb: 12884.901888, Gpu: &model.Gpu{Model: "H200", Count: 8, VramGb: 141}}},
+		{"gcp:us-central1:a2-ultragpu-1g:on_demand", "5.06879789", gpu, &model.Resources{Vcpu: 12, MemoryGib: 158.32483768463135, StorageGb: 295.2790016, Gpu: &model.Gpu{Model: "A100", Count: 1, VramGb: 80}}},
+		{"gcp:us-central1:a3-highgpu-8g:on_demand", "88.490000119", gpu, &model.Resources{Vcpu: 208, MemoryGib: 1742.5045371055603, StorageGb: 6442.450944, Gpu: &model.Gpu{Model: "H100", Count: 8, VramGb: 80}}},
+		{"gcp:us-central1:a3-ultragpu-8g:on_demand", "84.806908493", gpu, &model.Resources{Vcpu: 224, MemoryGib: 2749.2642402648926, StorageGb: 12884.901888, Gpu: &model.Gpu{Model: "H200", Count: 8, VramGb: 141}}},
 		// the A series table prices us-central1 alone (see page.go)
 		{"gcp:europe-west4:a2-highgpu-1g:on_demand", "", gpu, nil},
 		{"gcp:us-central1:g4-standard-6:on_demand", "0.64688", gpu, &model.Resources{Vcpu: 6, MemoryGib: 22, Gpu: &model.Gpu{Model: "RTX PRO 6000", Fraction: 0.125, VramGb: 12}}},

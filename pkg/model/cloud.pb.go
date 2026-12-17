@@ -557,7 +557,8 @@ func (*CloudOffer_Market) isCloudOffer_Pricing() {}
 type Resources struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Vcpu  float64                `protobuf:"fixed64,1,opt,name=vcpu,proto3" json:"vcpu,omitempty"`
-	// Memory in GiB (2^30 bytes).
+	// Memory in GiB (2^30 bytes), converted from the unit the provider states it in, taken literally (4096 MB is
+	// 3.814697265625 GiB).
 	MemoryGib float64 `protobuf:"fixed64,2,opt,name=memory_gib,json=memoryGib,proto3" json:"memory_gib,omitempty"`
 	// Local instance storage in decimal GB (10^9 bytes), converted from the unit the provider states it in; unset when none.
 	StorageGb     float64 `protobuf:"fixed64,3,opt,name=storage_gb,json=storageGb,proto3" json:"storage_gb,omitempty"`

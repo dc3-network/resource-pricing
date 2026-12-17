@@ -98,7 +98,7 @@ func TestParsePageReadsTables(t *testing.T) {
 			jspbView("Worldwide (global)", standard, []string{"e2-standard-2", "2", "8 GiB", "$1 / 1 hour"}),
 		),
 		jspbTable("n1-shared-core-machine-types", jspbView("Iowa (us-central1)", []string{"Machine type", "vCPUs", "Memory (GiB)", "Price (USD) *"}, []string{"f1-micro", "0.2", "0.60 GiB", "$0.0076 / 1 hour"}, []string{"c4n-standard-2", "2", "7", "$1,234.5 / 1 hour"}, []string{"m9-megamem-2", "2", "1 TB", "$1 / 1 hour"}, []string{"m9-megamem-4", "-", "8 GiB", "$1 / 1 hour"})),
-		jspbTable("", jspbView("Iowa (us-central1)", []string{"VM Shape", "Cores", "Memory", "Local SSD", "Default* (USD)"}, []string{"z3-highmem-14-standardlssd", "14", "112 GiB", "3,000 GiB", "$1.769304123 / 1 hour"}, []string{"h4d-standard-192", "192", "720 GiB", "-", "$7.85376 / 1 hour"})),
+		jspbTable("", jspbView("Iowa (us-central1)", []string{"VM Shape", "Cores", "Memory", "Local SSD", "Default* (USD)"}, []string{"z3-highmem-14-standardlssd", "14", "112 GiB", "3,000 GiB", "$1.769304123 / 1 hour"}, []string{"h4d-standard-192", "192", "720 GiB", "-", "$7.85376 / 1 hour"}, []string{"c4n-highcpu-4", "4", "8", "-", "$0.5 / 1 hour"})),
 		// the on-demand column is only in the view with commitment columns; group headings and N/A are skipped
 		jspbTable("", jspbView("Iowa (us-central1)", []string{"Machine type", "GPU", "Components", "Price (USD)", "DWS Flex-start price (USD)"},
 			[]string{"<p><b>G4 Standard</b></p>", "", "", "", ""},
@@ -138,7 +138,9 @@ func TestParsePageReadsTables(t *testing.T) {
 		"us-central1:z3-highmem-14-standardlssd": {region: "us-central1", sku: "z3-highmem-14-standardlssd", amount: "1.769304123", cell: "$1.769304123 / 1 hour", vcpu: 14, memoryGiB: 112, storageGB: 3221.225472},
 		"us-central1:h4d-standard-192":           {region: "us-central1", sku: "h4d-standard-192", amount: "7.85376", cell: "$7.85376 / 1 hour", vcpu: 192, memoryGiB: 720},
 		"us-central1:g4-standard-6":              {region: "us-central1", sku: "g4-standard-6", amount: "0.64688", cell: "$0.64688 / 1 hour", vcpu: 6, memoryGiB: 22, gpuModel: "RTX PRO 6000", gpuCount: 0.125, gpu: true},
-		"us-central1:a3-highgpu-8g":              {region: "us-central1", sku: "a3-highgpu-8g", amount: "88.490000119", cell: "<p>$88.490000119 / 1 hour</p>", vcpu: 208, memoryGiB: 1871, storageGB: 6442.450944, gpuModel: "H100", gpuCount: 8, gpu: true},
+		"us-central1:a3-highgpu-8g":              {region: "us-central1", sku: "a3-highgpu-8g", amount: "88.490000119", cell: "<p>$88.490000119 / 1 hour</p>", vcpu: 208, memoryGiB: 1742.5045371055603, storageGB: 6442.450944, gpuModel: "H100", gpuCount: 8, gpu: true},
+		// a bare figure under a plain "Memory" header is in GB, as the machine type documentation states it
+		"us-central1:c4n-highcpu-4": {region: "us-central1", sku: "c4n-highcpu-4", amount: "0.5", cell: "$0.5 / 1 hour", vcpu: 4, memoryGiB: 7.450580596923828},
 	}
 
 	if len(got) != len(want) || len(p.instances) != len(want) {

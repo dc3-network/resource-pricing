@@ -22,7 +22,7 @@
         }
       ],
       "default": 0,
-      "description": "Memory in GiB (2^30 bytes)."
+      "description": "Memory in GiB (2^30 bytes), converted from the unit the provider states it in, taken literally (4096 MB is\n 3.814697265625 GiB)."
     },
     "^(storageGb)$": {
       "anyOf": [
@@ -67,7 +67,7 @@
         }
       ],
       "default": 0,
-      "description": "Memory in GiB (2^30 bytes)."
+      "description": "Memory in GiB (2^30 bytes), converted from the unit the provider states it in, taken literally (4096 MB is\n 3.814697265625 GiB)."
     },
     "storage_gb": {
       "anyOf": [

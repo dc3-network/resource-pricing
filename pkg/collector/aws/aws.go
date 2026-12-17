@@ -429,7 +429,8 @@ func parseVCPU(s string) float64 {
 	return float64(n)
 }
 
-// parseMemory parses a memory size such as "1536 GiB", "0.5 GiB" or "1,024 GiB"; anything else is 0.
+// parseMemory parses a memory size such as "1536 GiB", "0.5 GiB" or "1,024 GiB"; anything else is 0. The Price List states
+// memory in GiB, the published unit, so it is kept as stated.
 func parseMemory(s string) float64 {
 	m := memory.FindStringSubmatch(strings.TrimSpace(s))
 

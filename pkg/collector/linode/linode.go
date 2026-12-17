@@ -37,8 +37,6 @@ const (
 	baseURL  = "https://api.linode.com/v4"
 	pageSize = 500
 	currency = "USD"
-	// gib is the MB of the types API in a GiB (see linodeType).
-	gib      = 1024
 	maxPages = 100
 )
 
@@ -105,10 +103,13 @@ type regionPrice struct {
 	price
 }
 
-// linodeType is a plan of the types API, which states disk "in MB" and memory in the same unit without defining MB
-// (https://techdocs.akamai.com/linode-api/reference/get-linode-type). Its MB is binary, a MiB: the "Linode 4 GB" plan has
-// memory 4096 (4 GiB of RAM) and disk 81920, the "80 GB" of storage Akamai's plan tables list, 1,024 MB to the GB. So
-// disk is converted from MiB: 81920 MiB is 85.89934592 GB.
+// linodeType is a plan of the types API. Both sizes are taken in MB, as stated (10^6 bytes; the stated unit is used
+// literally, whatever the plan's label rounds it to): the types reference gives "The Linode type's disk size in MB" and
+// memory without a unit ("Amount of RAM included in this Linode type",
+// https://techdocs.akamai.com/linode-api/reference/get-linode-types), and the Linode a type deploys states the same
+// figures as "The amount of RAM, in MB, this Linode has access to" and "The amount of storage space, in MB"
+// (https://techdocs.akamai.com/linode-api/reference/get-linode-instance, specs). So g6-standard-2's memory 4096 is
+// 3.814697265625 GiB and its disk 81920 is 81.92 GB.
 type linodeType struct {
 	ID                 string        `json:"id"`
 	Label              string        `json:"label"`
@@ -257,7 +258,7 @@ func offer(t linodeType, region string) (*model.CloudOffer, error) {
 		Sku:       t.ID,
 		Kind:      model.OfferKind_OFFER_KIND_INSTANCE,
 		Class:     model.ResourceClass_RESOURCE_CLASS_VM,
-		Resources: &model.Resources{Vcpu: float64(t.VCPUs), MemoryGib: float64(t.Memory) / gib, StorageGb: collector.MiB.GB(float64(t.Disk))},
+		Resources: &model.Resources{Vcpu: float64(t.VCPUs), MemoryGib: collector.MB.GiB(float64(t.Memory)), StorageGb: collector.MB.GB(float64(t.Disk))},
 		Pricing:   &model.CloudOffer_Price{Price: pr},
 		Attrs:     map[string]string{"plan_class": t.Class},
 		Source:    ID,
