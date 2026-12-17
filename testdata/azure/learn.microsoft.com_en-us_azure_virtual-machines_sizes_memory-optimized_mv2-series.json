@@ -1,0 +1,63 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 208 - 416 vCPUs | Intel Xeon Platinum 8180M (Skylake) [x86-64] and Intel Xeon 4th Gen Scalable (Sapphire Rapids) [x86-64] |
+| Memory | 2,850 - 11,400 GiB |  |
+| Local Storage | 1 Disk | 4096 - 8192 GiB 80000 - 250000 IOPS (RR) 800 - 1600 MBps (RR) |
+| Remote Storage | 64 Disks | 40000 - 80000 IOPS 1000 - 2000 MBps |
+| Network | 8 NICs | 16000 - 32000 Mbps |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_M208s\_v2 | 208 | 2,850 |
+| Standard\_M208ms\_v2 | 208 | 5,700 |
+| Standard\_M416s\_v2 | 416 | 5,700 |
+| Standard\_M416s\_8\_v2 | 416 | 7,600 |
+| Standard\_M416ms\_v2 | 416 | 11,400 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Max Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Max Temp Disk Random Read (RR)^1^IOPS | Max Temp Disk Random Read (RR)^1^Throughput (MB/s) | Max Temp Disk Cache Size (GiB) |
+| --- | --- | --- | --- | --- | --- |
+| Standard\_M208s\_v2 | 1 | 4,096 | 80,000 | 800 | 7,040 |
+| Standard\_M208ms\_v2 | 1 | 4,096 | 80,000 | 800 | 7,040 |
+| Standard\_M416s\_v2 | 1 | 8,192 | 250,000 | 1,600 | 14,080 |
+| Standard\_M416s\_8\_v2 | 1 | 4,096 | 250,000 | 1,600 | 14,080 |
+| Standard\_M416ms\_v2 | 1 | 8,192 | 250,000 | 1,600 | 14,080 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Max Uncached Premium SSD IOPS | Max Uncached Premium SSD Throughput (MB/s) |
+| --- | --- | --- | --- |
+| Standard\_M208s\_v2 | 64 | 40,000 | 1,000 |
+| Standard\_M208ms\_v2 | 64 | 40,000 | 1,000 |
+| Standard\_M416s\_v2 | 64 | 80,000 | 2,000 |
+| Standard\_M416s\_8\_v2 | 64 | 80,000 | 2,000 |
+| Standard\_M416ms\_v2 | 64 | 80,000 | 2,000 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard\_M208s\_v2 | 8 | 16,000 |
+| Standard\_M208ms\_v2 | 8 | 16,000 |
+| Standard\_M416s\_v2 | 8 | 32,000 |
+| Standard\_M416s\_8\_v2 | 8 | 32,000 |
+| Standard\_M416ms\_v2 | 8 | 32,000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates) | Restricted Support |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Not Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-virtual-machine-accelerated-networking) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |
+| [Hibernation](../../hibernate-resume) | Not Supported |

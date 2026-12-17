@@ -1,0 +1,62 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 96 vCPUs | AMD EPYC™ 9004 (Genoa) [x86-64] |
+| Memory | 16 - 672 GiB |  |
+| Local Storage | None |  |
+| Remote Storage | 8 - 64 Disks | 4000 - 175000 IOPS 90 - 4320 MBps |
+| Network | 2 - 8 NICs | 12500 - 34000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GB) |
+| --- | --- | --- |
+| Standard\_EC2ads\_v6 | 2 | 16 |
+| Standard\_EC4ads\_v6 | 4 | 32 |
+| Standard\_EC8ads\_v6 | 8 | 64 |
+| Standard\_EC16ads\_v6 | 16 | 128 |
+| Standard\_EC32ads\_v6 | 32 | 256 |
+| Standard\_EC48ads\_v6 | 48 | 384 |
+| Standard\_EC64ads\_v6 | 64 | 512 |
+| Standard\_EC96ads\_v6 | 96 | 672 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Max Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Temp Disk Random Read (RR)^1^IOPS | Temp Disk Random Read (RR)^1^Throughput (MB/s) |
+| --- | --- | --- | --- | --- |
+| Standard\_EC2ads\_v6 | 1 | 75 | 9000 | 125 |
+| Standard\_EC4ads\_v6 | 1 | 150 | 19000 | 250 |
+| Standard\_EC8ads\_v6 | 1 | 300 | 38000 | 500 |
+| Standard\_EC16ads\_v6 | 1 | 600 | 75000 | 1000 |
+| Standard\_EC32ads\_v6 | 1 | 1200 | 150000 | 2000 |
+| Standard\_EC48ads\_v6 | 1 | 1800 | 225000 | 3000 |
+| Standard\_EC64ads\_v6 | 1 | 2400 | 300000 | 4000 |
+| Standard\_EC96ads\_v6 | 1 | 3600 | 450000 | 4000 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard\_EC2ads\_v6 | 2 | 12500 |
+| Standard\_EC4ads\_v6 | 2 | 12500 |
+| Standard\_EC8ads\_v6 | 4 | 12500 |
+| Standard\_EC16ads\_v6 | 8 | 12500 |
+| Standard\_EC32ads\_v6 | 8 | 16000 |
+| Standard\_EC48ads\_v6 | 8 | 24000 |
+| Standard\_EC64ads\_v6 | 8 | 30000 |
+| Standard\_EC96ads\_v6 | 8 | 34000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates#live-migration) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Not Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Not Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Temporary local NVMe disks](../../enable-nvme-temp-faqs) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |

@@ -1,0 +1,65 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 16 - 416 vCPUs | Intel Xeon 4th gen Scalable (Sapphire Rapids) [x86-64] |
+| Memory | 128 - 3800 GiB |  |
+| Local Storage | None |  |
+| Remote Storage | 64 Disks | 44,000 - 650,000 IOPS 1,000 - 10,000 MBps |
+| Network | 8 NICs | 8,000 - 50,000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_M16bs\_v3 | 16 | 128 |
+| Standard\_M32bs\_v3 | 32 | 256 |
+| Standard\_M48bs\_v3 | 48 | 384 |
+| Standard\_M64bs\_v3 | 64 | 512 |
+| Standard\_M96bs\_v3 | 96 | 768 |
+| Standard\_M128bs\_v3 | 128 | 1024 |
+| Standard\_M176bs\_v3 | 176 | 1536 |
+| Standard\_M416bs\_v3 | 416 | 3800 |
+
+[](#tab/sizestoragelocal)
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Max Uncached Premium SSD IOPS | Max Uncached Premium SSD Throughput (MB/s) | Max Uncached Ultra Disk and Premium SSD v2 IOPS | Max Uncached Ultra Disk and Premium SSD v2 Throughput (MB/s) |
+| --- | --- | --- | --- | --- | --- |
+| Standard\_M16bs\_v3 | 64 | 44,000 | 1,000 | 64,000 | 1,000 |
+| Standard\_M32bs\_v3 | 64 | 88,000 | 2,000 | 88,000 | 2,000 |
+| Standard\_M48bs\_v3 | 64 | 88,000 | 2,000 | 120,000 | 2,000 |
+| Standard\_M64bs\_v3 | 64 | 88,000 | 2, 000 | 160,000 | 2, 000 |
+| Standard\_M96bs\_v3 | 64 | 260,000 | 4,000 | 260,000 | 4,000 |
+| Standard\_M128bs\_v3 | 64 | 260,000 | 4,000 | 400,000 | 4,000 |
+| Standard\_M176bs\_v3 | 64 | 260,000 | 6,000 | 650,000 | 6,000 |
+| Standard\_M416bs\_v3 | 64 | 240,000 | 8,000 | 550,000 | 10,000 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard\_M16bs\_v3 | 8 | 8,000 |
+| Standard\_M32bs\_v3 | 8 | 16,000 |
+| Standard\_M48bs\_v3 | 8 | 16,000 |
+| Standard\_M64bs\_v3 | 8 | 16,000 |
+| Standard\_M96bs\_v3 | 8 | 25,000 |
+| Standard\_M128bs\_v3 | 8 | 40,000 |
+| Standard\_M176bs\_v3 | 8 | 50,000 |
+| Standard\_M416bs\_v3 | 8 | 50,000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates) | Restricted Support |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Not Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-virtual-machine-accelerated-networking) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Not Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |
+| [Hibernation](../../hibernate-resume) | Not Supported |
+| [Write Accelerator](/en-us/azure/virtual-machines/how-to-enable-write-accelerator) | Supported |

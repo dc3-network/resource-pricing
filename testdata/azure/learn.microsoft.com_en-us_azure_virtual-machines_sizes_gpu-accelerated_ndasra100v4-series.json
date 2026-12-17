@@ -1,0 +1,51 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 96 vCPUs | AMD EPYC 7V12 (Rome) [x86-64] |
+| Memory | 900 GiB |  |
+| Local Storage | 1 Disk | 6,000 GiB |
+| Remote Storage | 32 Disks | 80,000 IOPS  800 MBps |
+| Network | 8 NICs | 24,000 Mbps |
+| Accelerators | 8 GPUs | Nvidia A100 GPU (40GB) |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_ND96asr\_v4 | 96 | 900 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) |
+| --- | --- | --- |
+| Standard\_ND96asr\_v4 | 1 | 6,000 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Disk IOPS | Uncached Disk Speed (MBps) |
+| --- | --- | --- | --- |
+| Standard\_ND96asr\_v4 | 32 | 80,000 | 800 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_ND96asr\_v4 | 8 | 24,000 |
+
+[](#tab/sizeaccelerators)
+
+| Size Name | Accelerators (Qty.) | Accelerator-Memory (GB) |
+| --- | --- | --- |
+| Standard\_ND96asr\_v4 | 8 | 320 |
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates#live-migration) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Not Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Local temporary storage](../../overview#local-temporary-storage) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |

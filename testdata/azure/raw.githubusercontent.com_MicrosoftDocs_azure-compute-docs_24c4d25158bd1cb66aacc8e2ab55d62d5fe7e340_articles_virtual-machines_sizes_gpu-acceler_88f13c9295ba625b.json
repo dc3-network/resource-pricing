@@ -1,8 +1,0 @@
-| Part | Quantity <br><sup>Count Units</sup> | Specs <br><sup>SKU ID, Performance Units, etc.</sup>  |
-|---|---|---|
-| Processor      | 96 vCPUs     | Intel Xeon (Sapphire Rapids) [x86-64] |
-| Memory         | 1,850  GiB        |    |
-| Local Storage  | 1 Temp Disk <br> 8 NVMe Disks        | 1,000 GiB Temp Disk <br> 28,000 GiB NVMe Disks |
-| Remote Storage | 16 Disks        | 80,000 IOPS <br>1,200 MBps |
-| Network        | 8 NICs        |  |
-| Accelerators   | 8 GPUs            | AMD Instinct MI300X GPU (192GB)    |

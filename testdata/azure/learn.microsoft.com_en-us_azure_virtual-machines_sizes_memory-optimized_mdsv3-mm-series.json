@@ -1,0 +1,73 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 12 - 176 vCPUs | Intel Xeon 4th Gen Scalable (Sapphire Rapids) [x86-64] |
+| Memory | 240 - 3892 GiB |  |
+| Local Storage | 1 Disk | 400 GiB 10,000 - 160,000 IOPS (RR) 100 - 1600 MBps (RR) |
+| Remote Storage [Premium SSD](../../disks-types#premium-ssds) | 64 Disks | 16,250 - 130,000 IOPS 390 - 4,000 MBps |
+| Remote Storage [Premium SSD v2](../../disks-types#premium-ssd-v2) / [Ultra Disks](../../disks-types#ultra-disks) | 64 Disks | 16,250 - 130,000 IOPS 390 - 4,000 MBps |
+| Network | 4 - 8 NICs | 4,000 - 40,000 Mbps |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_M12ds\_v3 | 12 | 240 |
+| Standard\_M24ds\_v3 | 24 | 480 |
+| Standard\_M48ds\_1\_v3 | 48 | 974 |
+| Standard\_M96ds\_1\_v3 | 96 | 974 |
+| Standard\_M96ds\_2\_v3 | 96 | 1,946 |
+| Standard\_M176ds\_3\_v3 | 176 | 2,794 |
+| Standard\_M176ds\_4\_v3 | 176 | 3,892 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Max Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Max Temp Disk Sequential Read (SR)^1^IOPS | Max Temp Disk Sequential Read (SR)^1^Throughput (MB/s) |
+| --- | --- | --- | --- | --- |
+| Standard\_M12ds\_v3 | 1 | 400 | 10,000 | 100 |
+| Standard\_M24ds\_v3 | 1 | 400 | 20,000 | 200 |
+| Standard\_M48ds\_1\_v3 | 1 | 400 | 40,000 | 400 |
+| Standard\_M96ds\_1\_v3 | 1 | 400 | 40,000 | 400 |
+| Standard\_M96ds\_2\_v3 | 1 | 400 | 160,000 | 1,600 |
+| Standard\_M176ds\_3\_v3 | 1 | 400 | 160,000 | 1,600 |
+| Standard\_M176ds\_4\_v3 | 1 | 400 | 160,000 | 1,600 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Max Uncached Premium SSD IOPS | Max Uncached Premium SSD Throughput (MB/s) | Max Uncached Ultra Disk and Premium SSD v2 IOPS | Max Uncached Ultra Disk and Premium SSD v2 Throughput (MB/s) |
+| --- | --- | --- | --- | --- | --- |
+| Standard\_M12ds\_v3 | 64 | 16,250 | 390 | 16,250 | 390 |
+| Standard\_M24ds\_v3 | 64 | 32,500 | 780 | 32,500 | 780 |
+| Standard\_M48ds\_1\_v3 | 64 | 65,000 | 1,560 | 65,000 | 1,560 |
+| Standard\_M96ds\_1\_v3 | 64 | 65,000 | 1,560 | 65,000 | 1,560 |
+| Standard\_M96ds\_2\_v3 | 64 | 130,000 | 3,120 | 130,000 | 3,120 |
+| Standard\_M176ds\_3\_v3 | 64 | 130,000 | 4,000 | 130,000 | 4,000 |
+| Standard\_M176ds\_4\_v3 | 64 | 130,000 | 4,000 | 130,000 | 4,000 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard\_M12ds\_v3 | 4 | 4,000 |
+| Standard\_M24ds\_v3 | 8 | 8,000 |
+| Standard\_M48ds\_1\_v3 | 8 | 16,000 |
+| Standard\_M96ds\_1\_v3 | 8 | 16,000 |
+| Standard\_M96ds\_2\_v3 | 8 | 30,000 |
+| Standard\_M176ds\_3\_v3 | 8 | 40,000 |
+| Standard\_M176ds\_4\_v3 | 8 | 40,000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates#live-migration) | Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Not Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-virtual-machine-accelerated-networking) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Temporary local NVMe disks](../../enable-nvme-temp-faqs) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |
+| [Hibernation](../../hibernate-resume) | Not Supported |

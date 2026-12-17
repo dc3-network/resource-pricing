@@ -1,0 +1,57 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 896 - 1,792 vCPUs | Intel Xeon Platinum 8490H (Sapphire Rapids) [x86-64] |
+| Memory | 30,400 GiB |  |
+| Local Storage | 1 Disk | 4,096 GiB |
+| Remote Storage | 64 Disks | 110,000 IOPS 8,000 MBps |
+| Network | 8 NICs | 185,000 Mbps |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_M896ixds\_32\_v3 | 896 | 30,400 |
+| Standard\_M896ixds\_24\_v3 | 896 | 23088 |
+| Standard\_M1792ixds\_32\_v3 | 1,792 | 30,400 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Max Temp Storage Disks (Qty.) | Temp Disk Size (GiB) |
+| --- | --- | --- |
+| Standard\_M896ixds\_32\_v3 | 1 | 4,096 |
+| Standard\_M896ixds\_24\_v3 | 1 | 4,096 |
+| Standard\_M1792ixds\_32\_v3 | 1 | 4,096 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Max Uncached Premium SSD IOPS | Max Uncached Premium SSD Throughput (MB/s) | Max Uncached Ultra Disk and Premium SSD v2 IOPS | Max Uncached Ultra Disk and Premium SSD v2 Throughput (MB/s) |
+| --- | --- | --- | --- | --- | --- |
+| Standard\_M896ixds\_32\_v3 | 64 | 110,000 | 8,000 | 200,000 | 8,000 |
+| Standard\_M896ixds\_24\_v3 | 64 | 110,000 | 8,000 | 200,000 | 8,000 |
+| Standard\_M1792ixds\_32\_v3 | 64 | 110,000 | 8,000 | 200,000 | 8,000 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard\_M896ixds\_32\_v3 | 8 | 185,000 |
+| Standard\_M896ixds\_24\_v3 | 8 | 185,000 |
+| Standard\_M1792ixds\_32\_v3 | 8 | 185,000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates#live-migration) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Not Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-virtual-machine-accelerated-networking) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Temporary local NVMe disks](../../enable-nvme-temp-faqs) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |
+| [Hibernation](../../hibernate-resume) | Not Supported |
+| [Write Accelerator](/en-us/azure/virtual-machines/how-to-enable-write-accelerator) | Supported |

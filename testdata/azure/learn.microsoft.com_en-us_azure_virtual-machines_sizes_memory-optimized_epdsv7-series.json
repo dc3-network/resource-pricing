@@ -1,0 +1,85 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 1 - 128 vCPUs | Azure Cobalt 200 [Arm64] |
+| Memory | 8 - 1,024 GiB |  |
+| Local Storage | 1 - 6 Disks | 55 - 1,760 GiB 25,000 - 3,200,000 IOPS 180 - 23,040 MBps |
+| Remote Storage | 4 - 64 Disks | 2,000 - 320,000 IOPS 60 - 8,770 MBps Disk Types: [Standard SSD/HDD](../../disks-types#standard-ssds), [Premium SSD](../../disks-types#premium-ssds), [Premium SSD v2](../../disks-types#premium-ssd-v2), [Ultra Disk](../../disks-types#ultra-disks) |
+| Network | 2 - 15 NICs | 12,500 - 85,000 Mbps Interfaces: NetVSC, [MANA](https://aka.ms/ManaFAQ1) |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_E1pds\_v7 | 1 | 8 |
+| Standard\_E2pds\_v7 | 2 | 16 |
+| Standard\_E4pds\_v7 | 4 | 32 |
+| Standard\_E8pds\_v7 | 8 | 64 |
+| Standard\_E16pds\_v7 | 16 | 128 |
+| Standard\_E32pds\_v7 | 32 | 256 |
+| Standard\_E48pds\_v7 | 48 | 384 |
+| Standard\_E64pds\_v7 | 64 | 512 |
+| Standard\_E96pds\_v7 | 96 | 768 |
+| Standard\_E128pds\_v7 | 128 | 1,024 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Temp Disk Random Read IOPS | Temp Disk Sequential Read Throughput (MBps) | Temp Disk Random Write IOPS | Temp Disk Sequential Write Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Standard\_E1pds\_v7 | 1 | 55 | 25,000 | 180 | 12,500 | 90 |
+| Standard\_E2pds\_v7 | 1 | 110 | 50,000 | 360 | 25,000 | 180 |
+| Standard\_E4pds\_v7 | 1 | 220 | 100,000 | 720 | 50,000 | 360 |
+| Standard\_E8pds\_v7 | 1 | 440 | 200,000 | 1,440 | 100,000 | 720 |
+| Standard\_E16pds\_v7 | 2 | 440 | 400,000 | 2,880 | 200,000 | 1,440 |
+| Standard\_E32pds\_v7 | 4 | 440 | 800,000 | 5,760 | 400,000 | 2,880 |
+| Standard\_E48pds\_v7 | 6 | 440 | 1,200,000 | 8,640 | 600,000 | 4,320 |
+| Standard\_E64pds\_v7 | 4 | 880 | 1,600,000 | 11,520 | 800,000 | 5,760 |
+| Standard\_E96pds\_v7 | 6 | 880 | 2,400,000 | 17,280 | 1,200,000 | 8,640 |
+| Standard\_E128pds\_v7 | 4 | 1,760 | 3,200,000 | 23,040 | 1,600,000 | 11,520 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Premium SSD IOPS | Uncached Premium SSD Throughput (MBps) | Uncached Premium SSD Burst IOPS | Uncached Premium SSD Burst Throughput (MBps) | Uncached Ultra Disk and Premium SSD v2 IOPS | Uncached Ultra Disk and Premium SSD v2 Throughput (MBps) | Uncached Burst Ultra Disk and Premium SSD v2 IOPS | Uncached Burst Ultra Disk and Premium SSD v2 Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Standard\_E1pds\_v7 | 4 | 2,000 | 60 | 22,500 | 710 | 2,500 | 70 | 28,130 | 820 |
+| Standard\_E2pds\_v7 | 8 | 4,000 | 120 | 45,000 | 1,410 | 5,000 | 140 | 56,250 | 1,640 |
+| Standard\_E4pds\_v7 | 12 | 8,000 | 240 | 45,000 | 1,410 | 10,000 | 270 | 56,250 | 1,640 |
+| Standard\_E8pds\_v7 | 24 | 16,000 | 470 | 45,000 | 1,410 | 20,000 | 550 | 56,250 | 1,640 |
+| Standard\_E16pds\_v7 | 48 | 32,000 | 940 | 75,000 | 1,410 | 40,000 | 1,100 | 93,750 | 1,640 |
+| Standard\_E32pds\_v7 | 64 | 64,000 | 1,890 | 100,000 | 1,920 | 80,000 | 2,190 | 125,000 | 2,230 |
+| Standard\_E48pds\_v7 | 64 | 96,000 | 2,830 | 160,000 | 2,870 | 120,000 | 3,290 | 200,000 | 3,340 |
+| Standard\_E64pds\_v7 | 64 | 128,000 | 3,780 | 160,000 | 3,830 | 160,000 | 4,380 | 200,000 | 4,450 |
+| Standard\_E96pds\_v7 | 64 | 192,000 | 5,660 | 192,000 | 5,660 | 240,000 | 6,580 | 240,000 | 6,580 |
+| Standard\_E128pds\_v7 | 64 | 204,800 | 7,550 | 204,800 | 7,550 | 320,000 | 8,770 | 320,000 | 8,770 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_E1pds\_v7 | 2 | 12,500 |
+| Standard\_E2pds\_v7 | 3 | 16,000 |
+| Standard\_E4pds\_v7 | 4 | 25,000 |
+| Standard\_E8pds\_v7 | 4 | 25,000 |
+| Standard\_E16pds\_v7 | 8 | 25,000 |
+| Standard\_E32pds\_v7 | 8 | 25,000 |
+| Standard\_E48pds\_v7 | 8 | 35,000 |
+| Standard\_E64pds\_v7 | 15 | 45,000 |
+| Standard\_E96pds\_v7 | 15 | 70,000 |
+| Standard\_E128pds\_v7 | 15 | 85,000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates#live-migration) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Not Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Required |
+| [Ephemeral OS Disks](../../ephemeral-os-disks) | Supported |
+| [Temporary local NVMe disks](../../enable-nvme-temp-faqs) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |
+| [Azure Disk Encryption for Linux VMs](../../linux/disk-encryption-linux#restrictions) | Not Supported |
+| [Azure Disk Encryption for Windows VMs](../../windows/disk-encryption-windows#restrictions) | Not Supported |

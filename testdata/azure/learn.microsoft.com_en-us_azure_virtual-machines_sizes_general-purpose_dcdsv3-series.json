@@ -1,0 +1,75 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 1 - 48 vCPUs | Intel Xeon (Ice Lake) [x86-64] |
+| Memory | 8 - 384 GiB |  |
+| Local Storage | 1 Disk | 75 - 2,400 GiB |
+| Remote Storage | 4 - 32 Disks |  |
+| Network | 2 - 8 NICs | Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | Cores (Qty.) | Memory (GiB) | EPC Memory (GiB) |
+| --- | --- | --- | --- |
+| Standard\_DC1ds\_v3 | 1 | 8 | 4 |
+| Standard\_DC2ds\_v3 | 2 | 16 | 8 |
+| Standard\_DC4ds\_v3 | 4 | 32 | 16 |
+| Standard\_DC8ds\_v3 | 8 | 64 | 32 |
+| Standard\_DC16ds\_v3 | 16 | 128 | 64 |
+| Standard\_DC24ds\_v3 | 24 | 192 | 128 |
+| Standard\_DC32ds\_v3 | 32 | 256 | 192 |
+| Standard\_DC48ds\_v3 | 48 | 384 | 256 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) |
+| --- | --- | --- |
+| Standard\_DC1ds\_v3 | 1 | 75 |
+| Standard\_DC2ds\_v3 | 1 | 150 |
+| Standard\_DC4ds\_v3 | 1 | 300 |
+| Standard\_DC8ds\_v3 | 1 | 600 |
+| Standard\_DC16ds\_v3 | 1 | 1,200 |
+| Standard\_DC24ds\_v3 | 1 | 1,800 |
+| Standard\_DC32ds\_v3 | 1 | 2,400 |
+| Standard\_DC48ds\_v3 | 1 | 2,400 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) |
+| --- | --- |
+| Standard\_DC1ds\_v3 | 4 |
+| Standard\_DC2ds\_v3 | 8 |
+| Standard\_DC4ds\_v3 | 16 |
+| Standard\_DC8ds\_v3 | 32 |
+| Standard\_DC16ds\_v3 | 32 |
+| Standard\_DC24ds\_v3 | 32 |
+| Standard\_DC32ds\_v3 | 32 |
+| Standard\_DC48ds\_v3 | 32 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) |
+| --- | --- |
+| Standard\_DC1ds\_v3 | 2 |
+| Standard\_DC2ds\_v3 | 2 |
+| Standard\_DC4ds\_v3 | 4 |
+| Standard\_DC8ds\_v3 | 8 |
+| Standard\_DC16ds\_v3 | 8 |
+| Standard\_DC24ds\_v3 | 8 |
+| Standard\_DC32ds\_v3 | 8 |
+| Standard\_DC48ds\_v3 | 8 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Not Supported |
+| [Live Migration](../../maintenance-and-updates) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Not Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Not Supported |
+| [Local temporary storage](../../overview#local-temporary-storage) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |

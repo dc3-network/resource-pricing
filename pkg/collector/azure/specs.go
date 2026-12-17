@@ -24,6 +24,7 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"net/url"
 	"regexp"
 	"strings"
 
@@ -260,12 +261,12 @@ func expectDelim(dec *json.Decoder, want json.Delim) error {
 	return nil
 }
 
-// TrimFixture keeps only what the collector reads, so the calculator (65 MB) and the documentation fit in fixtures:
-// the calculator's Linux offers' cores, RAM and GPU; the tables, includes and GPU-naming lines of a documentation page;
-// the commit of a git reference; and the path, mode and type of each tree entry. Price pages are recorded as they are.
+// TrimFixture keeps only what the collector reads, so the calculator (65 MB) and the documentation fit in fixtures: the
+// calculator's Linux offers' cores, RAM and GPU; the links of the table of contents; and the tables, GPU-naming lines and
+// size article links of a documentation page. Price pages are recorded as they are.
 func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) {
-	switch req.URL.Host {
-	case "azure.microsoft.com":
+	switch {
+	case req.URL.Host == "azure.microsoft.com":
 		calc, pErr := parseCalculator(bytes.NewReader(body))
 
 		if pErr != nil {
@@ -273,33 +274,54 @@ func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) 
 		}
 
 		return json.Marshal(map[string]any{"offers": calc})
-	case "raw.githubusercontent.com":
+	case req.URL.String() == tocURL:
+		var t toc
+
+		if err := json.Unmarshal(body, &t); err != nil {
+			return nil, err
+		}
+
+		return json.Marshal(t)
+	case req.URL.Host == learnHost:
 		var kept []string
 
 		for _, line := range strings.Split(string(body), "\n") {
-			if t := strings.TrimSpace(line); strings.HasPrefix(t, "|") || strings.Contains(t, "[!INCLUDE") || statedGpu.MatchString(t) {
+			t := strings.TrimSpace(line)
+			links := sizeLinks(req.URL.String(), t)
+
+			switch {
+			case strings.HasPrefix(t, "|") || statedGpu.MatchString(t):
 				kept = append(kept, t)
-			} else if len(kept) > 0 && kept[len(kept)-1] != "" {
+			case len(links) > 0:
+				kept = append(kept, strings.Join(links, " "))
+			case len(kept) > 0 && kept[len(kept)-1] != "":
 				kept = append(kept, "")
 			}
 		}
 
 		return []byte(strings.Join(kept, "\n")), nil
-	case "api.github.com":
-		var kept any = &ref{}
-
-		if strings.Contains(req.URL.Path, "/git/trees/") {
-			kept = &tree{}
-		}
-
-		if err := json.Unmarshal(body, kept); err != nil {
-			return nil, err
-		}
-
-		return json.Marshal(kept)
 	}
 
 	return body, nil
+}
+
+// sizeLinks returns the Markdown links of a line of the page at pageURL that name a size article, without their text.
+func sizeLinks(pageURL string, line string) []string {
+	base, pErr := url.Parse(pageURL)
+
+	if pErr != nil {
+		return nil
+	}
+
+	var out []string
+
+	for _, m := range markdownLink.FindAllStringSubmatch(line, -1) {
+		if articleURL(base, m[1]) != "" {
+			out = append(out, "[]("+m[1]+")")
+		}
+	}
+
+	return out
 }
 
 // withResources attaches specs to offers and drops every offer whose size has none, and every GPU offer without a GPU.

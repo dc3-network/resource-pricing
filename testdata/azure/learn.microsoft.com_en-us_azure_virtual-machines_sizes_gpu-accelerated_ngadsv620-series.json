@@ -1,0 +1,66 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 8 - 32 vCPUs | AMD EPYC 7763 (Milan) [x86-64] |
+| Memory | 16 - 176 GiB |  |
+| Local Storage | 1 Disk | 256 - 1,024 GiB |
+| Remote Storage | 8 - 32 Disks | 12,800 - 51,200 IOPS 200 - 768 MBps |
+| Network | 2 - 8 NICs | 10,000 - 40,000 Mbps |
+| Accelerators | 1/4 - 1 GPUs | AMD Radeon PRO V620 GPU (32GB) |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_NG8ads\_V620\_v1 | 8 | 16 |
+| Standard\_NG16ads\_V620\_v1 | 16 | 32 |
+| Standard\_NG32ads\_V620\_v1 | 32 | 64 |
+| Standard\_NG32adms\_V620\_v1 | 32 | 176 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Max NVMe Disks (Qty.) | NVMe Disk Size (GiB) |
+| --- | --- | --- | --- | --- |
+| Standard\_NG8ads\_V620\_v1 | 1 | 256 | 1 | 960 |
+| Standard\_NG16ads\_V620\_v1 | 1 | 512 | 2 | 960 |
+| Standard\_NG32ads\_V620\_v1 | 1 | 1,024 | 4 | 960 |
+| Standard\_NG32adms\_V620\_v1 | 1 | 1,024 | 4 | 960 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Disk IOPS | Uncached Disk Speed (MBps) |
+| --- | --- | --- | --- |
+| Standard\_NG8ads\_V620\_v1 | 8 | 12,800 | 200 |
+| Standard\_NG16ads\_V620\_v1 | 16 | 25,600 | 384 |
+| Standard\_NG32ads\_V620\_v1 | 32 | 51,200 | 768 |
+| Standard\_NG32adms\_V620\_v1 | 32 | 51,200 | 768 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_NG8ads\_V620\_v1 | 2 | 10,000 |
+| Standard\_NG16ads\_V620\_v1 | 4 | 20,000 |
+| Standard\_NG32ads\_V620\_v1 | 8 | 40,000 |
+| Standard\_NG32adms\_V620\_v1 | 8 | 40,000 |
+
+[](#tab/sizeaccelerators)
+
+| Size Name | Accelerators (Qty.) | Accelerator-Memory (GB) |
+| --- | --- | --- |
+| Standard\_NG8ads\_V620\_v1 | 1/4 | 8 |
+| Standard\_NG16ads\_V620\_v1 | 1/2 | 16 |
+| Standard\_NG32ads\_V620\_v1 | 1 | 32 |
+| Standard\_NG32adms\_V620\_v1 | 1 | 32 |
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates#live-migration) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Temporary local NVMe disks](../../enable-nvme-temp-faqs) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |

@@ -1,0 +1,23 @@
+| Size | vCPU | Memory: GiB | Temp storage (SSD) GiB | Max data disks | Max uncached disk throughput: IOPS/MBps | Max NICs | Max network bandwidth (Mbps) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Standard\_EC2as\_v5 | 2 | 16 | Remote Storage Only | 4 | 3750/48 | 2 | 3000 |
+| Standard\_EC4as\_v5 | 4 | 32 | Remote Storage Only | 8 | 6400/96 | 2 | 5000 |
+| Standard\_EC8as\_v5 | 8 | 64 | Remote Storage Only | 16 | 12800/192 | 4 | 5000 |
+| Standard\_EC16as\_v5 | 16 | 128 | Remote Storage Only | 32 | 25600/384 | 4 | 10000 |
+| Standard\_EC20as\_v5 | 20 | 160 | Remote Storage Only | 32 | 32000/480 | 8 | 10000 |
+| Standard\_EC32as\_v5 | 32 | 256 | Remote Storage Only | 32 | 51200/768 | 8 | 12500 |
+| Standard\_EC48as\_v5 | 48 | 384 | Remote Storage Only | 32 | 76800/1152 | 8 | 15000 |
+| Standard\_EC64as\_v5 | 64 | 512 | Remote Storage Only | 32 | 80000/1200 | 8 | 20000 |
+| Standard\_EC96as\_v5 | 96 | 672 | Remote Storage Only | 32 | 80000/1200 | 8 | 20000 |
+
+| Size | vCPU | Memory: GiB | Temp storage (SSD) GiB | Max data disks | Max temp storage throughput: IOPS/MBps | Max uncached disk throughput: IOPS/MBps | Max NICs | Max network bandwidth (Mbps) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Standard\_EC2ads\_v5 | 2 | 16 | 75 | 4 | 9000 / 125 | 3750/48 | 2 | 3000 |
+| Standard\_EC4ads\_v5 | 4 | 32 | 150 | 8 | 19000 / 250 | 6400/96 | 2 | 5000 |
+| Standard\_EC8ads\_v5 | 8 | 64 | 300 | 16 | 38000 / 500 | 12800/192 | 4 | 5000 |
+| Standard\_EC16ads\_v5 | 16 | 128 | 600 | 32 | 75000 / 1000 | 25600/384 | 4 | 10000 |
+| Standard\_EC20ads\_v5 | 20 | 160 | 750 | 32 | 94000 / 1250 | 32000/480 | 8 | 10000 |
+| Standard\_EC32ads\_v5 | 32 | 256 | 1200 | 32 | 150000 / 2000 | 51200/768 | 8 | 12500 |
+| Standard\_EC48ads\_v5 | 48 | 384 | 1800 | 32 | 225000 / 3000 | 76800/1152 | 8 | 15000 |
+| Standard\_EC64ads\_v5 | 64 | 512 | 2400 | 32 | 300000 / 4000 | 80000/1200 | 8 | 20000 |
+| Standard\_EC96ads\_v5 | 96 | 672 | 3600 | 32 | 450000 / 4000 | 80000/1200 | 8 | 20000 |
