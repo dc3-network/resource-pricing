@@ -31,9 +31,11 @@ import (
 // a cap; at or above it, the bill never reaches it.
 const capHours = 740
 
-// OnDemandPrice returns the on-demand price of an hourly and a monthly amount as an upstream states them ("" when absent):
-// hourly with the monthly amount as monthly_cap when it is a cap, else monthly, else nil when neither is a positive amount.
-// It fails with parse_error on an amount that is not a decimal.
+// OnDemandPrice returns the on-demand price per hour of an hourly and a monthly amount as an upstream states them ("" when
+// absent): the hourly amount, with the monthly amount as monthly_cap when it is a cap, or nil without a positive hourly
+// amount. Every published cloud price is per hour, and none of the providers whose amounts come through here (Vultr,
+// Linode, DigitalOcean's pricing pages) documents how many hours its month has, so a monthly amount alone is dropped
+// rather than converted by a guessed month. It fails with parse_error on an amount that is not a decimal.
 func OnDemandPrice(hourly string, monthly string, currency string) (*model.Price, error) {
 	h, hErr := positive(hourly)
 	m, mErr := positive(monthly)
@@ -49,8 +51,6 @@ func OnDemandPrice(hourly string, monthly string, currency string) (*model.Price
 		}
 
 		return p, nil
-	case m != "":
-		return &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_MONTH, Currency: currency, Amount: m}, nil
 	}
 
 	return nil, nil

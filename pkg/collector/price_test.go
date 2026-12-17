@@ -43,7 +43,9 @@ func TestOnDemandPrice(t *testing.T) {
 		// a four-week cap
 		{"0.00893", "6", hour("0.00893", "6")},
 		{"1.50", "", hour("1.5", "")},
-		{"0", "20.0", &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_MONTH, Currency: "USD", Amount: "20"}},
+		// a monthly amount alone is no price per hour
+		{"0", "20.0", nil},
+		{"", "20", nil},
 		// a zero monthly price is no cap
 		{"0.5", "0", hour("0.5", "")},
 		{"0", "0", nil},

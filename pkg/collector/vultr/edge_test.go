@@ -35,7 +35,7 @@ func num(s string) *json.Number {
 
 func TestToPrice(t *testing.T) {
 	capped, _ := toPrice(price{Hourly: num("0.0070"), Monthly: num("5")})
-	monthlyOnly, _ := toPrice(price{Hourly: num("0"), Monthly: num("20.0")})
+	monthlyOnly, monthlyErr := toPrice(price{Hourly: num("0"), Monthly: num("20.0")})
 	free, freeErr := toPrice(price{Hourly: num("0"), Monthly: num("0")})
 	none, noneErr := toPrice(price{})
 	_, badErr := toPrice(price{Hourly: num("1/2")})
@@ -43,7 +43,7 @@ func TestToPrice(t *testing.T) {
 	switch {
 	case capped.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR || capped.GetAmount() != "0.007" || capped.GetMonthlyCap() != "5":
 		t.Fatalf("capped: %v", capped)
-	case monthlyOnly.GetUnit() != model.PriceUnit_PRICE_UNIT_MONTH || monthlyOnly.GetAmount() != "20" || monthlyOnly.GetMonthlyCap() != "":
+	case monthlyOnly != nil || monthlyErr != nil:
 		t.Fatalf("monthly only: %v", monthlyOnly)
 	case free != nil || freeErr != nil:
 		t.Fatalf("free: %v %v", free, freeErr)
@@ -135,7 +135,7 @@ func fakePlans(n, bad, sold int) []plan {
 	out := make([]plan, 0, n+bad)
 
 	for i := range n + bad {
-		p := plan{ID: "p" + strconv.Itoa(i), price: price{Monthly: num("5")}, Locations: locations, DeployOnDemand: true, VCPUCount: 1, RAM: 1024, GPUBrand: "none"}
+		p := plan{ID: "p" + strconv.Itoa(i), price: price{Hourly: num("0.007"), Monthly: num("5")}, Locations: locations, DeployOnDemand: true, VCPUCount: 1, RAM: 1024, GPUBrand: "none"}
 
 		if i >= n {
 			p.GPUBrand = "NVIDIA"

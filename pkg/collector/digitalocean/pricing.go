@@ -350,11 +350,5 @@ func pageGPU(p plan) (*model.Gpu, error) {
 // toPrice returns the hourly price with the monthly price as its cap when it is one (see collector.OnDemandPrice), or nil
 // for a size without a positive hourly price.
 func toPrice(p pagePrice) (*model.Price, error) {
-	pr, pErr := collector.OnDemandPrice(p.Hourly.String(), p.Monthly.String(), currency)
-
-	if pErr != nil || pr.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR {
-		return nil, pErr
-	}
-
-	return pr, nil
+	return collector.OnDemandPrice(p.Hourly.String(), p.Monthly.String(), currency)
 }

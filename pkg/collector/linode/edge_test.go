@@ -39,14 +39,14 @@ func num(s string) *json.Number {
 
 func TestToPrice(t *testing.T) {
 	hourlyOnly, _ := toPrice(price{Hourly: num("1.50")})
-	monthlyOnly, _ := toPrice(price{Monthly: num("20.0")})
+	monthlyOnly, monthlyErr := toPrice(price{Monthly: num("20.0")})
 	none, noneErr := toPrice(price{})
 	_, badErr := toPrice(price{Hourly: num("1/2")})
 
 	switch {
 	case hourlyOnly.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR || hourlyOnly.GetAmount() != "1.5" || hourlyOnly.GetMonthlyCap() != "":
 		t.Fatalf("hourly only: %v", hourlyOnly)
-	case monthlyOnly.GetUnit() != model.PriceUnit_PRICE_UNIT_MONTH || monthlyOnly.GetAmount() != "20":
+	case monthlyOnly != nil || monthlyErr != nil:
 		t.Fatalf("monthly only: %v", monthlyOnly)
 	case none != nil || noneErr != nil:
 		t.Fatalf("no price: %v %v", none, noneErr)
