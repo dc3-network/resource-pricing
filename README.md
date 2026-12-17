@@ -29,11 +29,11 @@ Base URL: `https://dc3-network.github.io/resource-pricing/`
 
 | Path | Content |
 |---|---|
-| `/v1/index.json` | Manifest: every data file, changes files included, with its record (or change) count, size, SHA-256 and schema |
+| `/v1/index.json` | Manifest: every published data file, changes files included, with its record (or change) count, size, SHA-256 and schema |
 | `/v1/status.json` | Health of every source |
 | `/v1/cloud/<provider>/<region>.json` | One `CloudOfferFile` per provider and region |
 | `/v1/hardware/<vendor>.json` | One `HardwarePriceFile` per vendor |
-| `/v1/changes/<yyyy>/<yyyy-mm-dd>.json` | Records added, removed or changed that UTC day |
+| `/v1/changes/<yyyy>/<yyyy-mm-dd>.json` | Records added, removed or changed that UTC day; the last 90 days only |
 | `/v1/schema/` | JSON Schema for every file |
 | `/LICENSE` | Data licence (ODbL 1.0) |
 
@@ -70,6 +70,8 @@ Pages serves every file with `Access-Control-Allow-Origin: *`, so browsers can f
 
 A changes file lists each record added, removed or changed that day with its old and new record. Like every data file it stays under 20 MB: a source whose changes would push it over is listed without the records (id, change type and `large_price_move` only), or, if even that does not fit, left out, and its `status.json` message says `changes_abridged` or `changes_omitted`.
 
+The site publishes, and `index.json` lists, the changes files of the 90 UTC days ending on the day of the build (that day and the 89 before it), so the site stays within its 500 MB budget, which counts only what is published. Older changes files stay on the `data` branch, under `v1/changes/`.
+
 Data files are byte-identical between runs when prices have not changed, so the history of the [`data` branch](https://github.com/dc3-network/resource-pricing/tree/data) is the price history.
 
 ## JSON Schema
@@ -86,6 +88,8 @@ node scripts/validate-schema/validate.mjs --url https://dc3-network.github.io/re
 ## Freshness
 
 `index.json` carries `generated_at`. **Treat the data as stale when `generated_at` is more than 48 hours old.** Per-source health, including the last successful collection, is in `status.json`: a source that fails keeps its previous file and is marked `FAILED`, then `STALE` after three days. Each run carries this history forward from the published `status.json`; a run that cannot read it (anything but a 404, after retries) fails without publishing rather than reset it.
+
+A run also fails a source, keeping its previous files, when it would lose coverage: when the source's records fall by more than 30%, or when any of its region (or vendor) files that held at least 10 records is removed or loses more than 30% of them. Files under 10 records are exempt from the per-file check, since a few offers coming and going swing them past 30%. `status.json` then says `guard record_count_drop`, followed by the number of files when files lost coverage (`guard record_count_drop 2 files`). When a provider really did retire a region or shrink a file, a maintainer runs `collect-daily` by hand with `accept_drop` set to the source ids (comma-separated; `go tool mage collect:all` reads `ACCEPT_DROP`, the CLI `-accept-drop`): that run skips both checks for those sources and, when it accepts a drop, says `drop accepted` in their message.
 
 ## Sources
 
