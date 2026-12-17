@@ -173,9 +173,39 @@ func TestTrimFixture(t *testing.T) {
 		}
 	}
 
-	req, _ := http.NewRequest(http.MethodGet, overviewURL+"/general-purpose", nil)
+	// a page without machine types, such as another page the overview links, trims to one
+	req, _ := http.NewRequest(http.MethodGet, overviewURL+"/sole-tenant", nil)
+	trimmed, tErr := trimmer.TrimFixture(req, []byte("<html></html>"))
 
-	if _, tErr := trimmer.TrimFixture(req, []byte("<html></html>")); tErr == nil || tErr.Error() != collector.ClassFormat {
-		t.Fatalf("got %v", tErr)
+	if tErr != nil {
+		t.Fatal(tErr)
+	}
+
+	if p, pErr := parsePage(trimmed, nil); pErr != nil || len(p.instances) != 0 {
+		t.Fatalf("got %v, %v", p, pErr)
+	}
+}
+
+// BenchmarkParsePage parses and cross-checks the recorded general-purpose page.
+func BenchmarkParsePage(b *testing.B) {
+	req, _ := http.NewRequest(http.MethodGet, overviewURL+"/general-purpose", nil)
+	body, rErr := os.ReadFile(filepath.Join(fixtures, collector.FixtureName(req)))
+
+	if rErr != nil {
+		b.Fatal(rErr)
+	}
+
+	b.ReportAllocs()
+
+	for b.Loop() {
+		p, pErr := parsePage(body, nil)
+
+		if pErr != nil {
+			b.Fatal(pErr)
+		}
+
+		if err := p.crossCheck(); err != nil {
+			b.Fatal(err)
+		}
 	}
 }

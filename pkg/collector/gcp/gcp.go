@@ -45,15 +45,16 @@ const (
 	overviewURL  = "https://cloud.google.com" + overviewPath
 	// maxPageBytes bounds one page with headroom; the general-purpose page is about 35 MB, the others 3 to 5 MB.
 	maxPageBytes = 128 << 20
+	// maxOverviewBytes bounds the overview with headroom; it is about 640 KB.
+	maxOverviewBytes = 8 << 20
 	// fixtureRegion is kept in fixtures for every table, besides the region the page renders.
 	fixtureRegion = "europe-west1"
 )
 
-// Sanity floors that catch a change of upstream format. Today the overview links 6 category pages, which yield 547 machine
-// types in 46 regions, 575 of them priced in the rendered region (us-central1), and custom machine types of 7 families;
-// the rendered tables show every price read for their region.
+// Sanity floors that catch a change of upstream format. Today the overview links the 6 known category pages, which yield 549
+// machine types in 46 regions, 547 of them priced in the rendered region (us-central1), and custom machine types of 7
+// families; the rendered tables show every price read for their region.
 const (
-	minCategories    = 5
 	minMachineTypes  = 400
 	minRegions       = 40
 	minShown         = 400
@@ -63,6 +64,10 @@ const (
 
 // categoryLink matches the overview's links to category pages, such as /products/compute/pricing/general-purpose#e2.
 var categoryLink = regexp.MustCompile(`href="` + regexp.QuoteMeta(overviewURL) + `/([a-z0-9-]+)(?:#[^"]*)?"`)
+
+// knownCategories are the category pages the overview links today, as of December 2026; each must be linked and yield
+// machine types. Another linked page is read too, and skipped when it has none.
+var knownCategories = []string{"accelerator-optimized", "compute-optimized", "general-purpose", "memory-optimized", "network-optimized", "storage-optimized"}
 
 func init() {
 	collector.Register(ID, New)
@@ -119,6 +124,10 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 			return nil, pErr
 		}
 
+		if len(p.instances) == 0 && !slices.Contains(knownCategories, category) {
+			continue
+		}
+
 		if err := p.crossCheck(); err != nil {
 			return nil, err
 		}
@@ -141,9 +150,10 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	return &collector.Result{Offers: offers}, nil
 }
 
-// categories returns the category page slugs the overview links, sorted.
+// categories returns the category page slugs the overview links, sorted. A known category it does not link fails with
+// format_changed.
 func (c *Collector) categories(ctx context.Context) ([]string, error) {
-	body, gErr := c.client.GetBytes(ctx, overviewURL, nil, maxPageBytes)
+	body, gErr := c.client.GetBytes(ctx, overviewURL, nil, maxOverviewBytes)
 
 	if gErr != nil {
 		return nil, gErr
@@ -155,8 +165,10 @@ func (c *Collector) categories(ctx context.Context) ([]string, error) {
 		slugs[string(m[1])] = true
 	}
 
-	if len(slugs) < minCategories {
-		return nil, collector.Fail(collector.ClassFormat)
+	for _, known := range knownCategories {
+		if !slugs[known] {
+			return nil, collector.Fail(collector.ClassFormat)
+		}
 	}
 
 	return slices.Sorted(maps.Keys(slugs)), nil
@@ -250,8 +262,9 @@ func (n counts) check() error {
 }
 
 // result returns the offers with the memory of each GPU: the documented memory of the machine type's GPU, else the memory a
-// GPU price table gives for the model, else none. A machine type whose documented GPU count differs from its price table's
-// fails with format_changed, since the documentation's columns would then not be read as intended.
+// GPU price table gives for the model. A machine type whose documented GPU count differs from its price table's fails with
+// format_changed, since the documentation's columns would then not be read as intended; so does a GPU without memory (the
+// price tables give none for the A series models, so their documentation rows must be read).
 func (ds *dataset) result(docs map[string]gpuDoc) ([]*model.CloudOffer, error) {
 	out := make([]*model.CloudOffer, 0, len(ds.offers))
 
@@ -274,6 +287,10 @@ func (ds *dataset) result(docs map[string]gpuDoc) ([]*model.CloudOffer, error) {
 			}
 
 			g.VramGib = vram * min(gpus, 1)
+
+			if g.VramGib <= 0 {
+				return nil, collector.Fail(collector.ClassFormat)
+			}
 		}
 
 		out = append(out, o)
@@ -386,7 +403,7 @@ func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) 
 			labels = append(labels, e.label)
 
 			for _, in := range scratch.instances {
-				if in.region == p.region && bytes.Contains(p.rendered, []byte(">"+in.cell+"<")) {
+				if in.region == p.region {
 					cells = append(cells, in.cell)
 				}
 			}
@@ -426,8 +443,12 @@ func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) 
 
 	b.WriteString("<table>\n")
 
+	visible := p.shown(cells)
+
 	for _, cell := range slices.Compact(slices.Sorted(slices.Values(cells))) {
-		b.WriteString("<tr><td>" + cell + "</td></tr>\n")
+		if visible[cell] {
+			b.WriteString("<tr><td>" + cell + "</td></tr>\n")
+		}
 	}
 
 	b.WriteString("</table>\n<script>AF_initDataCallback({key: 'ds:0', hash: '1', data:" + string(data) + ", sideChannel: {}});</script>\n</body></html>\n")
