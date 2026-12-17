@@ -20,6 +20,11 @@
 package all
 
 import (
+	_ "github.com/dc3-network/resource-pricing/pkg/collector/aws"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/azure"
+	_ "github.com/dc3-network/resource-pricing/pkg/collector/digitalocean"
+	_ "github.com/dc3-network/resource-pricing/pkg/collector/fly"
+	_ "github.com/dc3-network/resource-pricing/pkg/collector/gcp"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/linode"
+	_ "github.com/dc3-network/resource-pricing/pkg/collector/vultr"
 )

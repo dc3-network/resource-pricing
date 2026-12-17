@@ -1,0 +1,74 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.fly.io/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.fly.io/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+> ## Agent Instructions
+> To set someone up on Fly.io from scratch, read https://fly.io/agents.md and follow it.
+> To connect a coding agent to Fly.io, run `fly setup agent`. It installs the Fly agent skills and the hosted Fly MCP server at https://mcp.fly.io (covering Fly apps, Managed Postgres, and Sprites). See https://docs.fly.io/model-context-protocol/setup-agent.md and https://mcp.fly.io/guide.md.
+> For plans, the Free plan ($1 of credit to start, $5 of usage a month once you add a card), and $4 Managed Postgres Developer plan, see https://fly.io/pricing.md and https://docs.fly.io/about/free-plan.md.
+
+# Regions
+
+> Find every Fly.io region code, see which regions have WireGuard gateways or host Managed Postgres, and check where your app runs with fly status.
+
+![Illustration by Annie Ruygt of servers in different regions with map markers](https://mintcdn.com/fly-io/izaS1l2UMuz6sm1H/images/regions-new.png?fit=max\&auto=format\&n=izaS1l2UMuz6sm1H\&q=85\&s=6f6e61f0f8d6890f907b56f2ea688563)
+
+Fly.io runs applications physically close to users: in datacenters around the world, on servers we run ourselves. You can deploy apps in regions worldwide, so your users in Tokyo, São Paulo, or Amsterdam connect to the nearest server through our global Anycast network.
+
+> [!NOTE]
+>
+> Run `fly platform regions` to get a list of regions.
+
+## Fly.io Regions
+
+You can host your apps in any of the following regions.
+
+| Region ID | Region Location | Gateway | MPG |
+| - | - | - | - |
+| ams | Amsterdam, Netherlands | ✓ | ✓ |
+| arn | Stockholm, Sweden | ✓ | |
+| cdg | Paris, France | ✓ | |
+| dfw | Dallas, Texas (US) | ✓ | ✓ |
+| ewr | Secaucus, NJ (US) | ✓ | |
+| fra | Frankfurt, Germany | ✓ | ✓ |
+| gru | Sao Paulo, Brazil | | ✓ |
+| iad | Ashburn, Virginia (US) | ✓ | ✓ |
+| jnb | Johannesburg, South Africa | | |
+| lax | Los Angeles, California (US) | ✓ | ✓ |
+| lhr | London, United Kingdom | ✓ | ✓ |
+| nrt | Tokyo, Japan | ✓ | ✓ |
+| ord | Chicago, Illinois (US) | ✓ | ✓ |
+| sin | Singapore, Singapore | ✓ | ✓ |
+| sjc | San Jose, California (US) | ✓ | ✓ |
+| syd | Sydney, Australia | ✓ | ✓ |
+| yyz | Toronto, Canada | ✓ | ✓ |
+
+* **Gateway regions:** "Gateway" regions also have WireGuard gateways, through which you connect to your organization's private network.
+* **MPG regions:** "MPG" regions can host [Managed Postgres](https://docs.fly.io/postgres) clusters.
+
+## Discovering your app's region
+
+View the list of Fly.io regions with [`fly platform regions`](https://docs.fly.io/flyctl/cmd/fly_platform_regions).
+
+You can see which regions your app is running in with [`fly status`](https://docs.fly.io/flyctl/cmd/fly_status).
+
+[Fly Volumes](https://docs.fly.io/volumes) and [Fly Machines](https://docs.fly.io/machines) are tied to the region they're created in.
+
+Learn more about Machine placement and regional capacity in this [guide](https://docs.fly.io/machines/guides-examples/machine-placement.md).
+
+When an application instance is started, the three-letter name for the region it's running in is stored in the Machine's `FLY_REGION`  environment variable. This, along with other [Runtime Environment](https://docs.fly.io/machines/runtime-environment.md) information, is visible to your app running on that instance.
+
+## Related reading
+
+* [Scaling to multiple regions](https://docs.fly.io/blueprints/resilient-apps-multiple-machines.md#scaling-to-multiple-regions) Read our guide for making your app resilient and globally distributed.
+* [Cost Management](https://docs.fly.io/about/cost-management.md) Find out how region choice, scaling strategy, and app architecture affect your Fly.io bill.
+* [Machine Placement and Regional Capacity](https://docs.fly.io/machines/guides-examples/machine-placement.md) Learn more about how the choice of region (and region capacity) affects where your Machines land.
+* [Dynamic Request Routing with fly‑replay](https://docs.fly.io/networking/dynamic-request-routing.md) Check out our guide to routing requests to specific regions or fallbacks using region codes.

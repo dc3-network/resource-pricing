@@ -1,0 +1,529 @@
+<!doctype html><html><body>
+<table class="v-align-middle">
+    <thead>
+        <tr><th style="text-align:right">Droplet Plans</th>
+        <th style="text-align:center">NYC1</th>
+        <th style="text-align:center">NYC2</th>
+        <th style="text-align:center">NYC3</th>
+        <th style="text-align:center">AMS3</th>
+        <th style="text-align:center">SFO2</th>
+        <th style="text-align:center">SFO3</th>
+        <th style="text-align:center">SGP1</th>
+        <th style="text-align:center">LON1</th>
+        <th style="text-align:center">FRA1</th>
+        <th style="text-align:center">TOR1</th>
+        <th style="text-align:center">BLR1</th>
+        <th style="text-align:center">SYD1</th>
+        <th style="text-align:center">ATL1</th>
+        <th style="text-align:center">RIC1</th>
+        <th style="text-align:center">MKC1</th>
+        <th style="text-align:center">MEM1</th>
+    </tr></thead>
+    <tbody><tr>
+            <td style="text-align:right">Basic</td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC2: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC3: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">AMS3: </span>Available</span></td><td style="text-align:center"><span data-tooltip="Premium AMD CPUs are not available.">
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SFO2: </span>Limited availability: <span class="availability-note">Premium AMD CPUs are not available.</span></span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SFO3: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SGP1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">LON1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">FRA1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">TOR1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">BLR1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SYD1: </span>Available</span></td><td style="text-align:center"><span data-tooltip="Only Premium CPUs are available.">
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">ATL1: </span>Limited availability: <span class="availability-note">Only Premium CPUs are available.</span></span></td><td style="text-align:center"><span data-tooltip="Only Premium Intel CPUs are available.">
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">RIC1: </span>Limited availability: <span class="availability-note">Only Premium Intel CPUs are available.</span></span></td><td style="text-align:center"><span data-tooltip="Only Premium Intel CPUs are available.">
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">MKC1: </span>Limited availability: <span class="availability-note">Only Premium Intel CPUs are available.</span></span></td><td style="text-align:center"></td></tr><tr>
+            <td style="text-align:right">General Purpose</td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC2: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC3: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">AMS3: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SFO2: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SFO3: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SGP1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">LON1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">FRA1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">TOR1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">BLR1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SYD1: </span>Available</span></td><td style="text-align:center"><span data-tooltip="Only Premium Intel CPUs are available.">
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">ATL1: </span>Limited availability: <span class="availability-note">Only Premium Intel CPUs are available.</span></span></td><td style="text-align:center"><span data-tooltip="Only Premium Intel CPUs are available.">
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">RIC1: </span>Limited availability: <span class="availability-note">Only Premium Intel CPUs are available.</span></span></td><td style="text-align:center"><span data-tooltip="Only Premium Intel CPUs are available.">
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">MKC1: </span>Limited availability: <span class="availability-note">Only Premium Intel CPUs are available.</span></span></td><td style="text-align:center"></td></tr><tr>
+            <td style="text-align:right">CPU-Optimized</td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC2: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC3: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">AMS3: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SFO2: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SFO3: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SGP1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">LON1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">FRA1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">TOR1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">BLR1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SYD1: </span>Available</span></td><td style="text-align:center"><span data-tooltip="Only Premium Intel CPUs are available.">
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">ATL1: </span>Limited availability: <span class="availability-note">Only Premium Intel CPUs are available.</span></span></td><td style="text-align:center"><span data-tooltip="Only Premium Intel CPUs are available.">
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">RIC1: </span>Limited availability: <span class="availability-note">Only Premium Intel CPUs are available.</span></span></td><td style="text-align:center"><span data-tooltip="Only Premium Intel CPUs are available.">
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">MKC1: </span>Limited availability: <span class="availability-note">Only Premium Intel CPUs are available.</span></span></td><td style="text-align:center"></td></tr><tr>
+            <td style="text-align:right">Memory-Optimized</td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC2: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC3: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">AMS3: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SFO2: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SFO3: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SGP1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">LON1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">FRA1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">TOR1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">BLR1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SYD1: </span>Available</span></td><td style="text-align:center"><span data-tooltip="Only Premium Intel CPUs are available.">
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">ATL1: </span>Limited availability: <span class="availability-note">Only Premium Intel CPUs are available.</span></span></td><td style="text-align:center"><span data-tooltip="Only Premium Intel CPUs are available.">
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">RIC1: </span>Limited availability: <span class="availability-note">Only Premium Intel CPUs are available.</span></span></td><td style="text-align:center"><span data-tooltip="Only Premium Intel CPUs are available.">
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">MKC1: </span>Limited availability: <span class="availability-note">Only Premium Intel CPUs are available.</span></span></td><td style="text-align:center"></td></tr><tr>
+            <td style="text-align:right">Storage-Optimized</td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC2: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC3: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">AMS3: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SFO2: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SFO3: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SGP1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">LON1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">FRA1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">TOR1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">BLR1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SYD1: </span>Available</span></td><td style="text-align:center"><span data-tooltip="Only Premium Intel CPUs are available.">
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">ATL1: </span>Limited availability: <span class="availability-note">Only Premium Intel CPUs are available.</span></span></td><td style="text-align:center"><span data-tooltip="Only Premium Intel CPUs are available.">
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">RIC1: </span>Limited availability: <span class="availability-note">Only Premium Intel CPUs are available.</span></span></td><td style="text-align:center"><span data-tooltip="Only Premium Intel CPUs are available.">
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle-half-stroke"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">MKC1: </span>Limited availability: <span class="availability-note">Only Premium Intel CPUs are available.</span></span></td><td style="text-align:center"></td></tr><tr>
+            <td style="text-align:right">v5</td><td style="text-align:center"></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC2: </span>Available</span></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SFO3: </span>Available</span></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">ATL1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">RIC1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">MKC1: </span>Available</span></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">MEM1: </span>Available</span></td></tr></tbody>
+</table>
+<table class="v-align-middle">
+    <thead>
+        <tr><th style="text-align:right">On-Demand Plans</th>
+        <th style="text-align:center">NYC1</th>
+        <th style="text-align:center">NYC2</th>
+        <th style="text-align:center">NYC3</th>
+        <th style="text-align:center">AMS3</th>
+        <th style="text-align:center">SFO2</th>
+        <th style="text-align:center">SFO3</th>
+        <th style="text-align:center">SGP1</th>
+        <th style="text-align:center">LON1</th>
+        <th style="text-align:center">FRA1</th>
+        <th style="text-align:center">TOR1</th>
+        <th style="text-align:center">BLR1</th>
+        <th style="text-align:center">SYD1</th>
+        <th style="text-align:center">ATL1</th>
+        <th style="text-align:center">RIC1</th>
+        <th style="text-align:center">MKC1</th>
+        <th style="text-align:center">MEM1</th>
+    </tr></thead>
+    <tbody><tr>
+            <td style="text-align:right">AMD Instinct MI300X</td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">ATL1: </span>Available</span></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td></tr><tr>
+            <td style="text-align:right">AMD Instinct MI325X</td><td style="text-align:center"></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC2: </span>Available</span></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">SFO3: </span>Available</span></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">TOR1: </span>Available</span></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">ATL1: </span>Available</span></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td></tr><tr>
+            <td style="text-align:right">NVIDIA H100</td><td style="text-align:center"></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC2: </span>Available</span></td><td style="text-align:center"></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">AMS3: </span>Available</span></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">TOR1: </span>Available</span></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td></tr><tr>
+            <td style="text-align:right">NVIDIA H200</td><td style="text-align:center"></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">NYC2: </span>Available</span></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">ATL1: </span>Available</span></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td></tr><tr>
+            <td style="text-align:right">NVIDIA L40S</td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">TOR1: </span>Available</span></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td></tr><tr>
+            <td style="text-align:right">NVIDIA RTX 4000 Ada</td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">TOR1: </span>Available</span></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td></tr><tr>
+            <td style="text-align:right">NVIDIA RTX 6000 Ada</td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"><span>
+    <span class="has-fa">
+        <i aria-hidden="true" class="fa-solid fa-circle"></i>
+    </span>
+</span>
+<span class="fa-sr-only"><span aria-hidden="true">TOR1: </span>Available</span></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td><td style="text-align:center"></td></tr></tbody>
+</table>
+</body></html>

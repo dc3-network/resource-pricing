@@ -31,6 +31,8 @@ enum FileKind {
   FILE_KIND_UNSPECIFIED = 0;
   FILE_KIND_CLOUD = 1;
   FILE_KIND_HARDWARE = 2;
+  // A day's change set: changes/<yyyy>/<yyyy-mm-dd>.json.
+  FILE_KIND_CHANGES = 3;
 }
 
 // Health of one source.
@@ -63,7 +65,7 @@ message Index {
   // SPDX identifier of the data licence.
   string license = 3;
   string attribution = 4;
-  // Published data files, sorted by path.
+  // Published data files, changes files included, sorted by path.
   repeated IndexFile files = 5;
 }
 
@@ -72,15 +74,16 @@ message IndexFile {
   // Path relative to /v1/.
   string path = 1;
   FileKind kind = 2;
-  // Provider (cloud) or vendor (hardware).
+  // Provider (cloud) or vendor (hardware); unset for changes files.
   string provider = 3;
+  // Records (cloud and hardware files) or changes (changes files) in the file.
   int32 records = 4;
   uint32 bytes = 5;
   // Lowercase hex SHA-256 of the file.
   string sha256 = 6;
   // Path, relative to /v1/, of the JSON Schema the file validates against.
   string schema = 7;
-  // Region of a cloud file (cloud/<provider>/<region>.json); unset for hardware files.
+  // Region of a cloud file (cloud/<provider>/<region>.json); unset for other files.
   string region = 8;
 }
 
@@ -111,13 +114,14 @@ message ChangeSet {
   repeated Change changes = 2;
 }
 
-// One record change.
+// One record change. An abridged change has neither old nor new: the day's changes of its source were too large for the
+// file size budget with their records, and status.json marks that source changes_abridged.
 message Change {
   string id = 1;
   ChangeType change = 2;
-  // Unset for CHANGE_TYPE_ADDED.
+  // Unset for CHANGE_TYPE_ADDED and for an abridged change.
   Record old = 3;
-  // Unset for CHANGE_TYPE_REMOVED.
+  // Unset for CHANGE_TYPE_REMOVED and for an abridged change.
   Record new = 4;
   // Set when a price amount moved by more than 50%.
   bool large_price_move = 5;

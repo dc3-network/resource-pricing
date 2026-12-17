@@ -23,15 +23,23 @@ import (
 
 	"github.com/dc3-network/resource-pricing/pkg/model"
 	"github.com/dc3-network/resource-pricing/pkg/store"
+	"google.golang.org/protobuf/proto"
 )
 
-// DataTree validates every data file under root against its schema and, for cloud and hardware files, the structural guards.
-// It calls report for each invalid file and returns how many there were.
-func DataTree(root string, schemas *Schemas, report func(rel string, problem error)) int {
+// DataTree validates every data file under root against its schema and, for cloud and hardware files, the structural guards
+// and, unless owners is nil, that a source in the registry publishes it (see Owned). It calls report for each invalid file and
+// returns how many there were.
+func DataTree(root string, schemas *Schemas, owners map[string]bool, report func(rel string, problem error)) int {
 	invalid := 0
 
 	wErr := store.WalkData(root, func(rel string, b []byte) error {
-		if problem := File(schemas, rel, b); problem != nil {
+		problem := Owned(rel, owners)
+
+		if problem == nil {
+			problem = File(schemas, rel, b)
+		}
+
+		if problem != nil {
 			invalid++
 			report(rel, problem)
 		}
@@ -45,6 +53,16 @@ func DataTree(root string, schemas *Schemas, report func(rel string, problem err
 	}
 
 	return invalid
+}
+
+// Owned rejects a provider or vendor file whose owner (store.Owner) is not in owners, the owners of the registry's publishable
+// sources (collector.Owners): a source removed from the registry or marked redistribute: no. A nil owners accepts every file.
+func Owned(rel string, owners map[string]bool) error {
+	if o := store.Owner(rel); owners != nil && o != "" && !owners[o] {
+		return guard(ClassUnowned, rel+": no source in the registry publishes "+o)
+	}
+
+	return nil
 }
 
 // cloudLocation checks that a cloud file sits at cloud/<provider>/<region>.json and holds only that provider and region.
@@ -66,34 +84,45 @@ func cloudLocation(rel string, f *model.CloudOfferFile) error {
 
 // File validates one data file at rel (relative to /v1/).
 func File(schemas *Schemas, rel string, b []byte) error {
+	_, dErr := Decode(schemas, rel, b)
+
+	return dErr
+}
+
+// Decode validates one data file at rel (relative to /v1/) like File and returns its decoded message.
+func Decode(schemas *Schemas, rel string, b []byte) (proto.Message, error) {
 	m, _ := store.MessageFor(rel)
 
 	if m == nil {
-		return guard(ClassSchema, "unexpected data file "+rel)
+		return nil, guard(ClassSchema, "unexpected data file "+rel)
 	}
 
 	if err := FileSize(rel, len(b)); err != nil {
-		return err
+		return nil, err
 	}
 
 	if err := schemas.Validate(SchemaFile(m), b); err != nil {
-		return err
+		return nil, err
 	}
 
 	if err := store.Unmarshal(b, m); err != nil {
-		return guard(ClassSchema, err.Error())
+		return nil, guard(ClassSchema, err.Error())
 	}
 
 	switch f := m.(type) {
 	case *model.CloudOfferFile:
 		if err := cloudLocation(rel, f); err != nil {
-			return err
+			return nil, err
 		}
 
-		return CloudFile(f)
+		if err := CloudFile(f); err != nil {
+			return nil, err
+		}
 	case *model.HardwarePriceFile:
-		return HardwareFile(f)
+		if err := HardwareFile(f); err != nil {
+			return nil, err
+		}
 	}
 
-	return nil
+	return m, nil
 }

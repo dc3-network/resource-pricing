@@ -22,7 +22,9 @@ import (
 	"context"
 	"io"
 	"log/slog"
+	"maps"
 	"path/filepath"
+	"slices"
 	"testing"
 	"time"
 
@@ -63,7 +65,7 @@ func states(s *model.Status) map[string]model.SourceState {
 // TestManualSources publishes hand-curated cloud and hardware files through the same guards, and fails a missing one.
 func TestManualSources(t *testing.T) {
 	cfg := baseConfig(t, []collector.Source{src("acme", "cloud", collector.MethodManual, collector.Daily), src("intel", "hardware", collector.MethodManual, collector.Daily), src("ghost", "cloud", collector.MethodManual, collector.Daily)})
-	price := &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_MONTH, Currency: "EUR", Amount: "9.99"}
+	price := &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: "EUR", Amount: "0.0137"}
 	offer := &model.CloudOffer{Id: "acme:fra:S:on_demand", Provider: "acme", Region: "fra", Sku: "S", Kind: model.OfferKind_OFFER_KIND_INSTANCE, Class: model.ResourceClass_RESOURCE_CLASS_VM, Resources: &model.Resources{Vcpu: 1, MemoryGib: 2}, Pricing: &model.CloudOffer_Price{Price: price}, Source: "acme"}
 	hw := &model.HardwarePrice{Id: "intel:cpu:x", Vendor: "intel", Category: model.HardwareCategory_HARDWARE_CATEGORY_CPU, Model: "X", Price: &model.ListPrice{Type: model.ListPriceType_LIST_PRICE_TYPE_RCP, Currency: "USD", Amount: "100"}, Source: "intel", SourceUrl: "https://example.com/x", AsOf: "2026-12-01"}
 
@@ -93,7 +95,7 @@ func TestManualSources(t *testing.T) {
 		t.Fatalf("hardware file: %v %v", ok, err)
 	}
 
-	if invalid := validate.DataTree(cfg.DataDir, cfg.Schemas, func(string, error) {}); invalid != 0 {
+	if invalid := validate.DataTree(cfg.DataDir, cfg.Schemas, collector.Owners(cfg.Sources), func(string, error) {}); invalid != 0 {
 		t.Fatalf("%d invalid files written", invalid)
 	}
 }
@@ -148,6 +150,7 @@ func TestConfigErrors(t *testing.T) {
 		"collector without source": {Collectors: map[string]collector.Collector{linode.ID: linode.New(client)}},
 		"declaration mismatch":     {Sources: []collector.Source{src(linode.ID, "cloud", collector.MethodAPI, collector.Hourly)}, Collectors: map[string]collector.Collector{linode.ID: linode.New(client)}},
 		"unknown --source":         {Sources: []collector.Source{lin}, Collectors: map[string]collector.Collector{linode.ID: linode.New(client)}, Only: "nope"},
+		"unknown --accept-drop":    {Sources: []collector.Source{lin}, Collectors: map[string]collector.Collector{linode.ID: linode.New(client)}, AcceptDrop: []string{linode.ID, "nope"}},
 	}
 
 	for name, cfg := range cases {
@@ -171,5 +174,78 @@ func TestClassify(t *testing.T) {
 		if got := Classify(err); got != want {
 			t.Errorf("Classify(%v) = %q; want %q", err, got, want)
 		}
+	}
+
+	// A wrapped classified error keeps its class, through one or several wrappers.
+	inner := &collector.Error{Class: collector.ClassHTTP, Status: 429}
+
+	if got := Classify(wrapped{wrapped{inner}}); got != "http_status 429" {
+		t.Errorf("wrapped: %q", got)
+	}
+
+	if got := Classify(joined{io.EOF, &validate.GuardError{Class: validate.ClassTooLarge}}); got != "guard "+validate.ClassTooLarge {
+		t.Errorf("joined: %q", got)
+	}
+
+	// A guard's note is published; its detail never is.
+	if got := Classify(&validate.GuardError{Class: validate.ClassCountDrop, Note: "2 files", Detail: "cloud/acme/r1.json 12 -> 0"}); got != "guard record_count_drop 2 files" {
+		t.Errorf("note: %q", got)
+	}
+}
+
+type wrapped struct{ inner error }
+
+func (w wrapped) Error() string { return "wrapped: " + w.inner.Error() }
+func (w wrapped) Unwrap() error { return w.inner }
+
+type joined []error
+
+func (j joined) Error() string   { return "joined" }
+func (j joined) Unwrap() []error { return j }
+
+// TestUnpublishedFilesRemoved removes the files of a source marked redistribute: no and of providers and vendors no longer in
+// the registry, on any run; a disabled source keeps its files and reports their records.
+func TestUnpublishedFilesRemoved(t *testing.T) {
+	off := src("off", "cloud", collector.MethodManual, collector.Daily)
+	off.Enabled = false
+	no := src("no", "cloud", collector.MethodManual, collector.Daily)
+	no.Redistribute = collector.RedistributeNo
+	hourly := src("hourly", "cloud", collector.MethodManual, collector.Hourly)
+	cfg := baseConfig(t, []collector.Source{off, no, hourly})
+	hw := &model.HardwarePrice{Id: "gonevendor:cpu:x", Vendor: "gonevendor", Category: model.HardwareCategory_HARDWARE_CATEGORY_CPU, Model: "X", Price: &model.ListPrice{Type: model.ListPriceType_LIST_PRICE_TYPE_RCP, Currency: "USD", Amount: "100"}, Source: "gonevendor"}
+
+	for _, p := range []string{"off", "no", "gone", "hourly"} {
+		for _, region := range []string{"r1", "r2"} {
+			if _, err := store.Write(cfg.DataDir, store.CloudPath(p, region), &model.CloudOfferFile{Provider: p, Offers: []*model.CloudOffer{cloudOffer(p, region, "a", "1")}}); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+
+	if _, err := store.Write(cfg.DataDir, store.HardwarePath("gonevendor"), &model.HardwarePriceFile{Vendor: "gonevendor", Prices: []*model.HardwarePrice{hw}}); err != nil {
+		t.Fatal(err)
+	}
+
+	status, rErr := Run(context.Background(), cfg)
+
+	if rErr != nil {
+		t.Fatal(rErr)
+	}
+
+	got := tree(t, cfg.DataDir)
+	want := []string{"cloud/hourly/r1.json", "cloud/hourly/r2.json", "cloud/off/r1.json", "cloud/off/r2.json"}
+
+	if keys := slices.Sorted(maps.Keys(got)); !slices.Equal(keys, want) {
+		t.Fatalf("files: %v", keys)
+	}
+
+	for _, st := range status.GetSources() {
+		if wantRecords := map[string]int32{"off": 2, "no": 0}[st.GetId()]; st.GetId() != "hourly" && st.GetRecords() != wantRecords {
+			t.Errorf("%s: records %d; want %d", st.GetId(), st.GetRecords(), wantRecords)
+		}
+	}
+
+	if invalid := validate.DataTree(cfg.DataDir, cfg.Schemas, collector.Owners(cfg.Sources), func(string, error) {}); invalid != 0 {
+		t.Fatalf("%d invalid files left", invalid)
 	}
 }

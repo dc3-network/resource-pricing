@@ -19,6 +19,7 @@
 package validate
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/dc3-network/resource-pricing/pkg/model"
@@ -40,6 +41,10 @@ func TestCloudFileGuards(t *testing.T) {
 		"zero amount":     func(o *model.CloudOffer) { o.GetPrice().Amount = "0" },
 		"negative cap":    func(o *model.CloudOffer) { o.GetPrice().MonthlyCap = "-1" },
 		"float amount":    func(o *model.CloudOffer) { o.GetPrice().Amount = "NaN" },
+		"padded amount":   func(o *model.CloudOffer) { o.GetPrice().Amount = "0.50" },
+		"exponent amount": func(o *model.CloudOffer) { o.GetPrice().Amount = "5e-1" },
+		"hex amount":      func(o *model.CloudOffer) { o.GetPrice().Amount = "0x10" },
+		"padded cap":      func(o *model.CloudOffer) { o.GetPrice().MonthlyCap = "360.0" },
 		"bad id":          func(o *model.CloudOffer) { o.Id = "acme:R1:Big.Box:on_demand" },
 		"global region":   func(o *model.CloudOffer) { o.Id, o.Region = "acme:global:Big.Box:on_demand", "global" },
 		"no resources":    func(o *model.CloudOffer) { o.Resources = nil },
@@ -78,9 +83,72 @@ func TestCloudFileGuards(t *testing.T) {
 	}
 }
 
+// TestPerHourGuard rejects a cloud price or market aggregate in any unit but PRICE_UNIT_HOUR.
+func TestPerHourGuard(t *testing.T) {
+	market := func(unit model.PriceUnit) *model.CloudOffer {
+		agg := &model.MarketAggregate{Unit: unit, Currency: "USD", Min: "1", P25: "1.5", Median: "2", Offers: 40}
+
+		return &model.CloudOffer{Id: "vast:us:H100:market", Provider: "vast", Region: "us", Sku: "H100", Kind: model.OfferKind_OFFER_KIND_MARKET_AGGREGATE, Class: model.ResourceClass_RESOURCE_CLASS_GPU, Pricing: &model.CloudOffer_Market{Market: agg}, Source: "vast"}
+	}
+
+	for value := range model.PriceUnit_name {
+		unit := model.PriceUnit(value)
+		priced := valid()
+		priced.GetPrice().Unit = unit
+		priceErr := CloudFile(&model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{priced}})
+		marketErr := CloudFile(&model.CloudOfferFile{Provider: "vast", Offers: []*model.CloudOffer{market(unit)}})
+
+		if unit == model.PriceUnit_PRICE_UNIT_HOUR {
+			if priceErr != nil || marketErr != nil {
+				t.Errorf("%s rejected: %v %v", unit, priceErr, marketErr)
+			}
+
+			continue
+		}
+
+		for name, gErr := range map[string]error{"price": priceErr, "market": marketErr} {
+			g, ok := gErr.(*GuardError)
+
+			if !ok || g.Class != ClassRecord || !strings.Contains(g.Detail, name+".unit is not PRICE_UNIT_HOUR") {
+				t.Errorf("%s %s: got %v", name, unit, gErr)
+			}
+		}
+	}
+}
+
 func TestCountDrop(t *testing.T) {
 	if CountDrop(100, 70) != nil || CountDrop(0, 1) != nil || CountDrop(100, 69) == nil {
 		t.Fatal("count drop threshold is not 30%")
+	}
+}
+
+func TestFileDrops(t *testing.T) {
+	prev := map[string]int{"a": 10, "b": 100, "c": 9, "d": 20}
+	cases := []struct {
+		next map[string]int
+		note string
+	}{
+		{map[string]int{"a": 7, "b": 70, "c": 9, "d": 14, "new": 1}, ""},
+		// A file under MinFileRecords may shrink or go.
+		{map[string]int{"a": 10, "b": 100, "d": 20}, ""},
+		{map[string]int{"a": 6, "b": 100, "c": 9, "d": 20}, "1 file"},
+		{map[string]int{"b": 69, "c": 1}, "3 files"},
+	}
+
+	for i, c := range cases {
+		fErr := FileDrops(prev, c.next)
+
+		if c.note == "" && fErr != nil {
+			t.Errorf("case %d: rejected: %v", i, fErr)
+		}
+
+		if g, ok := fErr.(*GuardError); c.note != "" && (!ok || g.Class != ClassCountDrop || g.Note != c.note) {
+			t.Errorf("case %d: %v; want note %q", i, fErr, c.note)
+		}
+	}
+
+	if FileDrops(nil, map[string]int{"a": 1}) != nil {
+		t.Error("a first import rejected")
 	}
 }
 
@@ -127,6 +195,7 @@ func TestMarketGuards(t *testing.T) {
 	for name, brk := range map[string]func(o *model.CloudOffer){
 		"zero offers":  func(o *model.CloudOffer) { o.GetMarket().Offers = 0 },
 		"zero median":  func(o *model.CloudOffer) { o.GetMarket().Median = "0" },
+		"padded min":   func(o *model.CloudOffer) { o.GetMarket().Min = "01" },
 		"wrong model":  func(o *model.CloudOffer) { o.Id = "vast:us:H100:on_demand" },
 		"no unit":      func(o *model.CloudOffer) { o.GetMarket().Unit = model.PriceUnit_PRICE_UNIT_UNSPECIFIED },
 		"bad currency": func(o *model.CloudOffer) { o.GetMarket().Currency = "" },
@@ -152,6 +221,7 @@ func TestHardwareGuards(t *testing.T) {
 	for name, brk := range map[string]func(p *model.HardwarePrice){
 		"zero amount":   func(p *model.HardwarePrice) { p.Price.Amount = "0" },
 		"bad max":       func(p *model.HardwarePrice) { p.Price.AmountMax = "x" },
+		"padded amount": func(p *model.HardwarePrice) { p.Price.Amount = "12460.00" },
 		"no type":       func(p *model.HardwarePrice) { p.Price.Type = model.ListPriceType_LIST_PRICE_TYPE_UNSPECIFIED },
 		"no category":   func(p *model.HardwarePrice) { p.Category = model.HardwareCategory_HARDWARE_CATEGORY_UNSPECIFIED },
 		"wrong vendor":  func(p *model.HardwarePrice) { p.Vendor = "amd" },
@@ -217,7 +287,7 @@ func TestDataTreeAndFile(t *testing.T) {
 
 	var bad []string
 
-	if n := DataTree(root, schemas, func(rel string, _ error) { bad = append(bad, rel) }); n != 3 {
+	if n := DataTree(root, schemas, nil, func(rel string, _ error) { bad = append(bad, rel) }); n != 3 {
 		t.Fatalf("invalid = %d (%v); want empty/r1.json, bad.json and odd/x.json", n, bad)
 	}
 
@@ -246,5 +316,34 @@ func TestLoadSchemasErrors(t *testing.T) {
 
 	if err := schemas.Validate(SchemaFile(&model.Status{}), []byte(`{`)); err == nil {
 		t.Fatal("malformed JSON accepted")
+	}
+}
+
+func TestOwned(t *testing.T) {
+	owners := map[string]bool{"cloud/acme": true, "hardware/intel": true}
+
+	for _, rel := range []string{"cloud/acme/r1.json", "hardware/intel.json", "changes/2026/2026-01-01.json"} {
+		if err := Owned(rel, owners); err != nil {
+			t.Errorf("%s: %v", rel, err)
+		}
+	}
+
+	for _, rel := range []string{"cloud/gone/r1.json", "hardware/amd.json"} {
+		if err := Owned(rel, owners); err == nil || err.(*GuardError).Class != ClassUnowned {
+			t.Errorf("%s: %v", rel, err)
+		}
+	}
+
+	if err := Owned("cloud/gone/r1.json", nil); err != nil {
+		t.Errorf("nil owners: %v", err)
+	}
+
+	root := t.TempDir()
+	schemas, _ := LoadSchemas("../../schema")
+	good, _ := store.Marshal(&model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{valid()}})
+	_ = store.WriteBytes(root, "v1/cloud/acme/r1.json", good)
+
+	if n := DataTree(root, schemas, map[string]bool{"cloud/other": true}, func(string, error) {}); n != 1 {
+		t.Fatalf("an unowned file passed DataTree: %d", n)
 	}
 }

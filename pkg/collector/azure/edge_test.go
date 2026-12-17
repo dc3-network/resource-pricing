@@ -19,13 +19,15 @@
 package azure
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
+	"io"
 	"maps"
 	"net/http"
-	"net/url"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -137,17 +139,17 @@ func replay(t *testing.T, pages ...page) *collector.HTTPClient {
 	t.Helper()
 
 	dir := t.TempDir()
-	link := endpoint + "?" + url.Values{"$filter": {filter()}}.Encode()
+	next := firstPage()
 
 	for _, p := range pages {
-		req, _ := http.NewRequest(http.MethodGet, link, nil)
+		req, _ := http.NewRequest(http.MethodGet, next, nil)
 		b, _ := json.Marshal(p)
 
 		if err := os.WriteFile(filepath.Join(dir, collector.FixtureName(req)), b, 0o644); err != nil {
 			t.Fatal(err)
 		}
 
-		link = p.NextPageLink
+		next = p.NextPageLink
 	}
 
 	return collector.NewReplayClient(dir)
@@ -204,5 +206,26 @@ func TestCollectRejectsForeignNextLink(t *testing.T) {
 
 	if _, cErr := New(client).(*Collector).prices(context.Background()); cErr == nil || cErr.Error() != collector.ClassParse {
 		t.Fatalf("got %v", cErr)
+	}
+}
+
+// endlessPages answers every request with one row and a next link back to the API, counting requests.
+type endlessPages struct {
+	requests int
+}
+
+func (e *endlessPages) RoundTrip(req *http.Request) (*http.Response, error) {
+	e.requests++
+	b, _ := json.Marshal(page{Items: []item{row("Standard_D2_v5", "0.1")}, NextPageLink: "https://prices.azure.com:443/api/retail/prices?$skip=" + strconv.Itoa(e.requests*1000)})
+
+	return &http.Response{StatusCode: http.StatusOK, Header: http.Header{}, Body: io.NopCloser(bytes.NewReader(b)), Request: req}, nil
+}
+
+func TestCollectStopsAtMaxPages(t *testing.T) {
+	pages := &endlessPages{}
+	client := collector.NewHTTPClient(collector.WithTransport(pages), collector.WithRateLimit(1e6))
+
+	if _, cErr := New(client).(*Collector).prices(context.Background()); cErr == nil || cErr.Error() != collector.ClassParse || pages.requests != maxPages {
+		t.Fatalf("got %v after %d requests", cErr, pages.requests)
 	}
 }

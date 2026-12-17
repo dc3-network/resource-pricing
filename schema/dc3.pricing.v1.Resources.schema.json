@@ -21,9 +21,10 @@
           "type": "string"
         }
       ],
-      "default": 0
+      "default": 0,
+      "description": "Memory in GiB (2^30 bytes), converted from the unit the provider states it in, taken literally (4096 MB is\n 3.814697265625 GiB)."
     },
-    "^(storageGib)$": {
+    "^(storageGb)$": {
       "anyOf": [
         {
           "type": "number"
@@ -40,7 +41,8 @@
           "type": "string"
         }
       ],
-      "default": 0
+      "default": 0,
+      "description": "Local instance storage in decimal GB (10^9 bytes), converted from the unit the provider states it in; unset when none."
     }
   },
   "properties": {
@@ -64,9 +66,10 @@
           "type": "string"
         }
       ],
-      "default": 0
+      "default": 0,
+      "description": "Memory in GiB (2^30 bytes), converted from the unit the provider states it in, taken literally (4096 MB is\n 3.814697265625 GiB)."
     },
-    "storage_gib": {
+    "storage_gb": {
       "anyOf": [
         {
           "type": "number"
@@ -83,7 +86,8 @@
           "type": "string"
         }
       ],
-      "default": 0
+      "default": 0,
+      "description": "Local instance storage in decimal GB (10^9 bytes), converted from the unit the provider states it in; unset when none."
     },
     "vcpu": {
       "anyOf": [

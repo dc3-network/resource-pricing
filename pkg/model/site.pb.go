@@ -47,6 +47,8 @@ const (
 	FileKind_FILE_KIND_UNSPECIFIED FileKind = 0
 	FileKind_FILE_KIND_CLOUD       FileKind = 1
 	FileKind_FILE_KIND_HARDWARE    FileKind = 2
+	// A day's change set: changes/<yyyy>/<yyyy-mm-dd>.json.
+	FileKind_FILE_KIND_CHANGES FileKind = 3
 )
 
 // Enum value maps for FileKind.
@@ -55,11 +57,13 @@ var (
 		0: "FILE_KIND_UNSPECIFIED",
 		1: "FILE_KIND_CLOUD",
 		2: "FILE_KIND_HARDWARE",
+		3: "FILE_KIND_CHANGES",
 	}
 	FileKind_value = map[string]int32{
 		"FILE_KIND_UNSPECIFIED": 0,
 		"FILE_KIND_CLOUD":       1,
 		"FILE_KIND_HARDWARE":    2,
+		"FILE_KIND_CHANGES":     3,
 	}
 )
 
@@ -215,7 +219,7 @@ type Index struct {
 	// SPDX identifier of the data licence.
 	License     string `protobuf:"bytes,3,opt,name=license,proto3" json:"license,omitempty"`
 	Attribution string `protobuf:"bytes,4,opt,name=attribution,proto3" json:"attribution,omitempty"`
-	// Published data files, sorted by path.
+	// Published data files, changes files included, sorted by path.
 	Files         []*IndexFile `protobuf:"bytes,5,rep,name=files,proto3" json:"files,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -292,15 +296,16 @@ type IndexFile struct {
 	// Path relative to /v1/.
 	Path string   `protobuf:"bytes,1,opt,name=path,proto3" json:"path,omitempty"`
 	Kind FileKind `protobuf:"varint,2,opt,name=kind,proto3,enum=dc3.pricing.v1.FileKind" json:"kind,omitempty"`
-	// Provider (cloud) or vendor (hardware).
+	// Provider (cloud) or vendor (hardware); unset for changes files.
 	Provider string `protobuf:"bytes,3,opt,name=provider,proto3" json:"provider,omitempty"`
-	Records  int32  `protobuf:"varint,4,opt,name=records,proto3" json:"records,omitempty"`
-	Bytes    uint32 `protobuf:"varint,5,opt,name=bytes,proto3" json:"bytes,omitempty"`
+	// Records (cloud and hardware files) or changes (changes files) in the file.
+	Records int32  `protobuf:"varint,4,opt,name=records,proto3" json:"records,omitempty"`
+	Bytes   uint32 `protobuf:"varint,5,opt,name=bytes,proto3" json:"bytes,omitempty"`
 	// Lowercase hex SHA-256 of the file.
 	Sha256 string `protobuf:"bytes,6,opt,name=sha256,proto3" json:"sha256,omitempty"`
 	// Path, relative to /v1/, of the JSON Schema the file validates against.
 	Schema string `protobuf:"bytes,7,opt,name=schema,proto3" json:"schema,omitempty"`
-	// Region of a cloud file (cloud/<provider>/<region>.json); unset for hardware files.
+	// Region of a cloud file (cloud/<provider>/<region>.json); unset for other files.
 	Region        string `protobuf:"bytes,8,opt,name=region,proto3" json:"region,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -581,14 +586,15 @@ func (x *ChangeSet) GetChanges() []*Change {
 	return nil
 }
 
-// One record change.
+// One record change. An abridged change has neither old nor new: the day's changes of its source were too large for the
+// file size budget with their records, and status.json marks that source changes_abridged.
 type Change struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
 	Id     string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Change ChangeType             `protobuf:"varint,2,opt,name=change,proto3,enum=dc3.pricing.v1.ChangeType" json:"change,omitempty"`
-	// Unset for CHANGE_TYPE_ADDED.
+	// Unset for CHANGE_TYPE_ADDED and for an abridged change.
 	Old *Record `protobuf:"bytes,3,opt,name=old,proto3" json:"old,omitempty"`
-	// Unset for CHANGE_TYPE_REMOVED.
+	// Unset for CHANGE_TYPE_REMOVED and for an abridged change.
 	New *Record `protobuf:"bytes,4,opt,name=new,proto3" json:"new,omitempty"`
 	// Set when a price amount moved by more than 50%.
 	LargePriceMove bool `protobuf:"varint,5,opt,name=large_price_move,json=largePriceMove,proto3" json:"large_price_move,omitempty"`
@@ -785,11 +791,12 @@ const file_dc3_pricing_v1_site_proto_rawDesc = "" +
 	"\x06Record\x122\n" +
 	"\x05offer\x18\x01 \x01(\v2\x1a.dc3.pricing.v1.CloudOfferH\x00R\x05offer\x12;\n" +
 	"\bhardware\x18\x02 \x01(\v2\x1d.dc3.pricing.v1.HardwarePriceH\x00R\bhardwareB\b\n" +
-	"\x06record*R\n" +
+	"\x06record*i\n" +
 	"\bFileKind\x12\x19\n" +
 	"\x15FILE_KIND_UNSPECIFIED\x10\x00\x12\x13\n" +
 	"\x0fFILE_KIND_CLOUD\x10\x01\x12\x16\n" +
-	"\x12FILE_KIND_HARDWARE\x10\x02*\xb5\x01\n" +
+	"\x12FILE_KIND_HARDWARE\x10\x02\x12\x15\n" +
+	"\x11FILE_KIND_CHANGES\x10\x03*\xb5\x01\n" +
 	"\vSourceState\x12\x1c\n" +
 	"\x18SOURCE_STATE_UNSPECIFIED\x10\x00\x12\x13\n" +
 	"\x0fSOURCE_STATE_OK\x10\x01\x12\x16\n" +

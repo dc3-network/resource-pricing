@@ -27,7 +27,6 @@ import (
 	"strconv"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
-	"github.com/dc3-network/resource-pricing/pkg/decimal"
 	"github.com/dc3-network/resource-pricing/pkg/model"
 )
 
@@ -38,11 +37,34 @@ const (
 	baseURL  = "https://api.linode.com/v4"
 	pageSize = 500
 	currency = "USD"
-	gib      = 1024
 	maxPages = 100
 )
 
+// Sanity floors that catch a change of upstream format: today the API lists 75 plan types and 2,475 availability rows, of
+// which 1,420 are available in 33 regions; every available plan is a listed type and every GPU plan names a known GPU.
+const (
+	minTypes        = 50
+	minRows         = 1600
+	minAvailable    = 1000
+	minRegions      = 25
+	maxUnknownPlans = 10
+	minGPUCoverage  = 0.5
+)
+
+// gpuModel finds the GPU in a GPU plan's label: "RTX4000 Ada" in "RTX4000 Ada x1 Small", "RTX6000" in
+// "Dedicated 32GB + RTX6000 GPU x1".
 var gpuModel = regexp.MustCompile(`RTX\s?[0-9]+(?:\s?Ada)?`)
+
+// gpus are Akamai's GPUs by the model a label names, as collector.GPUModel spells it, with the GPU each is and the memory
+// of one GPU in GB as Akamai states them (https://techdocs.akamai.com/cloud-computing/docs/gpu-compute-instances); the types
+// API lists neither. A label's "RTX6000" is the Quadro RTX 6000, not the RTX 6000 Ada or the RTX PRO 6000.
+var gpus = map[string]gpu{"RTX 4000 Ada": {"RTX 4000 Ada", 20}, "RTX 6000": {"Quadro RTX 6000", 24}}
+
+// gpu is a gpus entry: the GPU's model and the memory of one GPU, in GB as Akamai states it ("20 GB GDDR6").
+type gpu struct {
+	model string
+	vram  float64
+}
 
 func init() {
 	collector.Register(ID, New)
@@ -81,6 +103,13 @@ type regionPrice struct {
 	price
 }
 
+// linodeType is a plan of the types API. Both sizes are taken in MB, as stated (10^6 bytes; the stated unit is used
+// literally, whatever the plan's label rounds it to): the types reference gives "The Linode type's disk size in MB" and
+// memory without a unit ("Amount of RAM included in this Linode type",
+// https://techdocs.akamai.com/linode-api/reference/get-linode-types), and the Linode a type deploys states the same
+// figures as "The amount of RAM, in MB, this Linode has access to" and "The amount of storage space, in MB"
+// (https://techdocs.akamai.com/linode-api/reference/get-linode-instance, specs). So g6-standard-2's memory 4096 is
+// 3.814697265625 GiB and its disk 81920 is 81.92 GB.
 type linodeType struct {
 	ID                 string        `json:"id"`
 	Label              string        `json:"label"`
@@ -109,10 +138,25 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		return nil, tErr
 	}
 
+	if len(types) < minTypes {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
 	avail, aErr := fetchAll[availability](ctx, c.client, "/regions/availability")
 
 	if aErr != nil {
 		return nil, aErr
+	}
+
+	return offers(types, avail)
+}
+
+// offers builds the records of the available rows of avail. It fails with format_changed when the listing is implausibly
+// small, when more than maxUnknownPlans available rows name a plan that types does not list, or when fewer than
+// minGPUCoverage of the available GPU plans resolve (a label that names no GPU gpuModel recognizes leaves its plan out).
+func offers(types []linodeType, avail []availability) (*collector.Result, error) {
+	if len(avail) < minRows {
+		return nil, collector.Fail(collector.ClassFormat)
 	}
 
 	byPlan := make(map[string]linodeType, len(types))
@@ -121,13 +165,28 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		byPlan[t.ID] = t
 	}
 
-	offers := make([]*model.CloudOffer, 0, len(avail))
+	out := make([]*model.CloudOffer, 0, len(avail))
+	regions := map[string]bool{}
+	gpuPlans, gpuResolved := map[string]bool{}, map[string]bool{}
+	available, unknown := 0, 0
 
 	for _, a := range avail {
+		if !a.Available {
+			continue
+		}
+
+		available++
+		regions[a.Region] = true
 		t, ok := byPlan[a.Plan]
 
-		if !a.Available || !ok {
+		if !ok {
+			unknown++
+
 			continue
+		}
+
+		if t.GPUs > 0 {
+			gpuPlans[t.ID] = true
 		}
 
 		o, oErr := offer(t, a.Region)
@@ -136,12 +195,22 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 			return nil, oErr
 		}
 
-		if o != nil {
-			offers = append(offers, o)
+		if o == nil {
+			continue
+		}
+
+		out = append(out, o)
+
+		if t.GPUs > 0 {
+			gpuResolved[t.ID] = true
 		}
 	}
 
-	return &collector.Result{Offers: offers}, nil
+	if available < minAvailable || len(regions) < minRegions || unknown > maxUnknownPlans || float64(len(gpuResolved)) < minGPUCoverage*float64(len(gpuPlans)) {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
+	return &collector.Result{Offers: out}, nil
 }
 
 func fetchAll[T any](ctx context.Context, client *collector.HTTPClient, path string) ([]T, error) {
@@ -166,6 +235,7 @@ func fetchAll[T any](ctx context.Context, client *collector.HTTPClient, path str
 	return nil, collector.Fail(collector.ClassParse)
 }
 
+// offer returns nil when the plan has no price in region, or is a GPU plan whose label names no GPU gpuModel recognizes.
 func offer(t linodeType, region string) (*model.CloudOffer, error) {
 	p := t.Price
 
@@ -188,15 +258,27 @@ func offer(t linodeType, region string) (*model.CloudOffer, error) {
 		Sku:       t.ID,
 		Kind:      model.OfferKind_OFFER_KIND_INSTANCE,
 		Class:     model.ResourceClass_RESOURCE_CLASS_VM,
-		Resources: &model.Resources{Vcpu: float64(t.VCPUs), MemoryGib: float64(t.Memory) / gib, StorageGib: float64(t.Disk) / gib},
+		Resources: &model.Resources{Vcpu: float64(t.VCPUs), MemoryGib: collector.MB.GiB(float64(t.Memory)), StorageGb: collector.MB.GB(float64(t.Disk))},
 		Pricing:   &model.CloudOffer_Price{Price: pr},
 		Attrs:     map[string]string{"plan_class": t.Class},
 		Source:    ID,
 	}
 
 	if t.GPUs > 0 {
+		name := collector.GPUModel(gpuModel.FindString(t.Label))
+
+		if name == "" {
+			return nil, nil
+		}
+
+		g, known := gpus[name]
+
+		if known {
+			name = g.model
+		}
+
 		o.Class = model.ResourceClass_RESOURCE_CLASS_GPU
-		o.Resources.Gpu = &model.Gpu{Model: gpuModel.FindString(t.Label), Count: t.GPUs}
+		o.Resources.Gpu = &model.Gpu{Model: name, Count: t.GPUs, VramGb: collector.GB.GB(g.vram)}
 	}
 
 	if t.AcceleratedDevices > 0 {
@@ -206,27 +288,17 @@ func offer(t linodeType, region string) (*model.CloudOffer, error) {
 	return o, nil
 }
 
-// toPrice returns nil when the plan has no price in the region.
+// toPrice returns nil when the plan has no positive hourly price (see collector.OnDemandPrice). The monthly price is a
+// monthly_cap only when it caps the bill.
 func toPrice(p price) (*model.Price, error) {
-	hourly, hErr := amount(p.Hourly)
-	monthly, mErr := amount(p.Monthly)
-
-	switch {
-	case hErr != nil || mErr != nil:
-		return nil, collector.Fail(collector.ClassParse)
-	case hourly != "":
-		return &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: currency, Amount: hourly, MonthlyCap: monthly}, nil
-	case monthly != "":
-		return &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_MONTH, Currency: currency, Amount: monthly}, nil
-	}
-
-	return nil, nil
+	return collector.OnDemandPrice(text(p.Hourly), text(p.Monthly), currency)
 }
 
-func amount(n *json.Number) (string, error) {
+// text is the literal of a JSON number, or "" when it is missing.
+func text(n *json.Number) string {
 	if n == nil {
-		return "", nil
+		return ""
 	}
 
-	return decimal.Normalize(n.String())
+	return n.String()
 }

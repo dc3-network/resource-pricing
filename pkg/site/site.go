@@ -42,8 +42,11 @@ import (
 const (
 	// MaxSiteBytes is the size budget of the published site: half the 1 GB Pages limit.
 	MaxSiteBytes = 500 << 20
-	License      = "ODbL-1.0"
-	Attribution  = "DC3 Network Inc."
+	// ChangesDays is how many days of changes files the site publishes: the UTC day of the build and the days before it. The
+	// data branch keeps every changes file. It matches the 90 days of data branch history data:compact keeps.
+	ChangesDays = 90
+	License     = "ODbL-1.0"
+	Attribution = "DC3 Network Inc."
 )
 
 var (
@@ -63,7 +66,9 @@ type Config struct {
 	LicenseFile string
 	OutDir      string
 	Schemas     *validate.Schemas
-	Now         time.Time
+	// Owners are the owners of the files the registry's sources may publish (collector.Owners); nil skips the check.
+	Owners map[string]bool
+	Now    time.Time
 }
 
 // Build writes the site to cfg.OutDir, replacing anything there.
@@ -109,23 +114,36 @@ func Build(cfg Config) error {
 		return err
 	}
 
+	// The budget counts the output directory: what is published, without the changes files older than ChangesDays.
 	return checkBudget(cfg.OutDir, MaxSiteBytes)
 }
 
-// copyData copies every data file under DataDir/v1, validating each one, and returns the index entries of the cloud and hardware files.
+// copyData copies every data file under DataDir/v1 except changes files older than ChangesDays, validating each one, and returns
+// their index entries.
 func copyData(cfg Config) ([]*model.IndexFile, error) {
 	var files []*model.IndexFile
 
+	now := cfg.Now.UTC()
+	first := time.Date(now.Year(), now.Month(), now.Day()-(ChangesDays-1), 0, 0, 0, 0, time.UTC)
+
 	wErr := store.WalkData(cfg.DataDir, func(rel string, b []byte) error {
-		if err := validate.File(cfg.Schemas, rel, b); err != nil {
-			return ErrBuild.WithVars(rel + ": " + err.Error())
+		keep, kErr := published(rel, first)
+
+		if kErr != nil || !keep {
+			return kErr
 		}
 
-		m, kind := store.MessageFor(rel)
-
-		if kind != model.FileKind_FILE_KIND_UNSPECIFIED {
-			files = append(files, describe(rel, b, m, kind))
+		if err := validate.Owned(rel, cfg.Owners); err != nil {
+			return ErrBuild.WithVars(err.Error())
 		}
+
+		m, dErr := validate.Decode(cfg.Schemas, rel, b)
+
+		if dErr != nil {
+			return ErrBuild.WithVars(rel + ": " + dErr.Error())
+		}
+
+		files = append(files, describe(rel, b, m))
 
 		return store.WriteBytes(cfg.OutDir, path.Join(store.Version, rel), b)
 	})
@@ -137,28 +155,38 @@ func copyData(cfg Config) ([]*model.IndexFile, error) {
 	return files, nil
 }
 
-// describe returns the index entry of a validated cloud or hardware file.
-func describe(rel string, b []byte, m proto.Message, kind model.FileKind) *model.IndexFile {
-	_ = store.Unmarshal(b, m)
-	records := 0
+// published reports whether the data file at rel is published: every file but a changes file for a day before first.
+func published(rel string, first time.Time) (bool, error) {
+	if !strings.HasPrefix(rel, "changes/") {
+		return true, nil
+	}
+
+	day, pErr := time.Parse(time.DateOnly, strings.TrimSuffix(path.Base(rel), ".json"))
+
+	if pErr != nil {
+		return false, ErrBuild.WithVars("unexpected changes file " + rel)
+	}
+
+	return !day.Before(first), nil
+}
+
+// describe returns the index entry of a validated data file, decoded as m.
+func describe(rel string, b []byte, m proto.Message) *model.IndexFile {
+	sum := sha256.Sum256(b)
+	entry := &model.IndexFile{Path: rel, Bytes: uint32(len(b)), Sha256: hex.EncodeToString(sum[:]), Schema: "schema/" + validate.SchemaFile(m)}
+	// rel is cloud/<provider>/<region>.json, hardware/<vendor>.json or changes/<yyyy>/<yyyy-mm-dd>.json; validation checked it.
+	parts := strings.Split(strings.TrimSuffix(rel, ".json"), "/")
 
 	switch f := m.(type) {
 	case *model.CloudOfferFile:
-		records = len(f.GetOffers())
+		entry.Kind, entry.Provider, entry.Region, entry.Records = model.FileKind_FILE_KIND_CLOUD, parts[1], parts[2], int32(len(f.GetOffers()))
 	case *model.HardwarePriceFile:
-		records = len(f.GetPrices())
+		entry.Kind, entry.Provider, entry.Records = model.FileKind_FILE_KIND_HARDWARE, parts[1], int32(len(f.GetPrices()))
+	case *model.ChangeSet:
+		entry.Kind, entry.Records = model.FileKind_FILE_KIND_CHANGES, int32(len(f.GetChanges()))
 	}
 
-	sum := sha256.Sum256(b)
-	// rel is <kind>/<provider>.json, or <kind>/<provider>/<region>.json for a provider published by region.
-	parts := strings.Split(strings.TrimSuffix(rel, ".json"), "/")
-	f := &model.IndexFile{Path: rel, Kind: kind, Provider: parts[1], Records: int32(records), Bytes: uint32(len(b)), Sha256: hex.EncodeToString(sum[:]), Schema: "schema/" + validate.SchemaFile(m)}
-
-	if len(parts) == 3 {
-		f.Region = parts[2]
-	}
-
-	return f
+	return entry
 }
 
 func copySchemas(cfg Config) error {

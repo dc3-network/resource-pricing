@@ -46,8 +46,10 @@ var (
 	// constrainedSize is a constrained-vCPU size such as Standard_D32-16s_v3 (the memory of Standard_D32s_v3 with 16 vCPUs)
 	// or Standard_M176ds-44_3_v3 (Standard_M176ds_3_v3 with 44 vCPUs).
 	constrainedSize = regexp.MustCompile(`^(Standard_[A-Za-z]+[0-9]+)([a-z]*)-([0-9]+)(.*)$`)
-	calculatorGpu   = regexp.MustCompile(`^\s*([0-9]+/[0-9]+|[0-9]+(?:\.[0-9]+)?)\s*[xX]?\s*(.*)$`)
-	calculatorNoise = regexp.MustCompile(`(?i)\([^)]*\)|\b[0-9]+\s*GB\b`)
+	// calculatorGpu splits GPU text such as "8x H100", "1/2X A10" or "1/8th MI25 (2GB VRAM)" into quantity and model; the
+	// calculator states GPU memory in GB only ("8x 80GB A100 (NVlink)", "(16GB VRAM)").
+	calculatorGpu  = regexp.MustCompile(`^\s*([0-9]+/[0-9]+|[0-9]+(?:\.[0-9]+)?)(?:(?:st|nd|rd|th)\b)?\s*[xX]?\s*(.*)$`)
+	calculatorVram = regexp.MustCompile(`(?i)\b([0-9]+(?:\.[0-9]+)?)\s*GB\b`)
 )
 
 // spec is what a size provides.
@@ -57,7 +59,10 @@ type spec struct {
 	gpu       *model.Gpu
 }
 
-// calcOffer is the part of a calculator offer the collector reads.
+// calcOffer is the part of a calculator offer the collector reads. RAM carries no unit, and the response's own display
+// strings disagree on it: the sizes table renders it "{0} Gib" under "RAM" (table_gib_summary_1, table_header_ram) and the
+// Spot filter asks for "Min. RAM (GiBs)", while the size drop-down and summary say "{3} GB RAM" (dropdowndisplayname_4,
+// ram_size). It is kept in GiB, as the table states it; only sizes the documentation lacks use it.
 type calcOffer struct {
 	Cores float64 `json:"cores"`
 	RAM   float64 `json:"ram"`
@@ -78,6 +83,10 @@ func (c *Collector) fetchSpecs(ctx context.Context) (*specs, error) {
 		return nil, dErr
 	}
 
+	if len(docs.base) < minDocSizes {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
 	resp, gErr := c.client.Get(ctx, calculatorURL, nil)
 
 	if gErr != nil {
@@ -92,7 +101,7 @@ func (c *Collector) fetchSpecs(ctx context.Context) (*specs, error) {
 		return nil, pErr
 	}
 
-	if len(docs.base) < minDocSizes || len(calc) < minCalculatorSizes {
+	if len(calc) < minCalculatorSizes {
 		return nil, collector.Fail(collector.ClassFormat)
 	}
 
@@ -112,7 +121,7 @@ func (s *specs) resolve(sku string) (spec, bool) {
 
 	if m := constrainedSize.FindStringSubmatch(sku); m != nil {
 		sp, ok := s.resolve(m[1] + m[2] + m[4])
-		sp.vcpu = number(m[3])
+		sp.vcpu = collector.Number(m[3])
 
 		return sp, ok && sp.vcpu > 0
 	}
@@ -136,6 +145,11 @@ func (s *specs) direct(sku string) (spec, bool) {
 
 	if sp.gpu == nil && inCalc {
 		sp.gpu = c.gpu()
+
+		// A documented accelerator memory without a count (Standard_ND40rs_v2) is a total in GB; the calculator gives the count.
+		if total := s.docs.accelMemory[key]; sp.gpu != nil && sp.gpu.GetCount() > 0 && sp.gpu.GetVramGb() == 0 && total > 0 {
+			sp.gpu.VramGb = collector.GB.Each(total, float64(sp.gpu.GetCount()))
+		}
 	}
 
 	return sp, true
@@ -160,7 +174,8 @@ func calculatorKey(sku string) string {
 	return "linux-" + b.String() + "-" + strings.ToLower(tier)
 }
 
-// gpu parses the calculator's free-form GPU text, such as "8x H100", "1/2X A10" or "0.25".
+// gpu parses the calculator's free-form GPU text, such as "8x H100", "1/2X A10", "8x 80GB A100 (NVlink)" or "0.25". A
+// memory in the text is per GPU, or the partition's for a partition.
 func (o calcOffer) gpu() *model.Gpu {
 	m := calculatorGpu.FindStringSubmatch(o.GPU)
 
@@ -168,10 +183,13 @@ func (o calcOffer) gpu() *model.Gpu {
 		return nil
 	}
 
-	return gpu(m[1], 0, strings.Join(strings.Fields(calculatorNoise.ReplaceAllString(m[2], " ")), " "), 0)
+	vram := collector.Number(collector.FirstSubmatch(calculatorVram, m[2]))
+
+	return gpu(m[1], vram, collector.GPUModel(m[2]), memorySize{amount: vram, unit: collector.GB})
 }
 
-// parseCalculator stream-decodes the calculator response (about 65 MB) and keeps the Linux offers.
+// parseCalculator stream-decodes the calculator response (about 65 MB) up to the end of its offers and keeps the Linux
+// offers. A response without offers yields none.
 func parseCalculator(r io.Reader) (map[string]calcOffer, error) {
 	dec := json.NewDecoder(r)
 	out := map[string]calcOffer{}
@@ -219,9 +237,16 @@ func parseCalculator(r io.Reader) (map[string]calcOffer, error) {
 			}
 		}
 
+		// The rest of the response, a 46 MB "skus" object, is left unread; the caller closes the body.
 		if err := expectDelim(dec, '}'); err != nil {
 			return nil, err
 		}
+
+		return out, nil
+	}
+
+	if err := expectDelim(dec, '}'); err != nil {
+		return nil, err
 	}
 
 	return out, nil
@@ -236,8 +261,8 @@ func expectDelim(dec *json.Decoder, want json.Delim) error {
 }
 
 // TrimFixture keeps only what the collector reads, so the calculator (65 MB) and the documentation fit in fixtures:
-// the calculator's Linux offers' cores, RAM and GPU; the tables and includes of a documentation page; and the name, path
-// and type of a contents listing. Price pages are recorded as they are.
+// the calculator's Linux offers' cores, RAM and GPU; the tables, includes and GPU-naming lines of a documentation page;
+// the commit of a git reference; and the path, mode and type of each tree entry. Price pages are recorded as they are.
 func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) {
 	switch req.URL.Host {
 	case "azure.microsoft.com":
@@ -252,7 +277,7 @@ func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) 
 		var kept []string
 
 		for _, line := range strings.Split(string(body), "\n") {
-			if t := strings.TrimSpace(line); strings.HasPrefix(t, "|") || strings.Contains(t, "[!INCLUDE") {
+			if t := strings.TrimSpace(line); strings.HasPrefix(t, "|") || strings.Contains(t, "[!INCLUDE") || statedGpu.MatchString(t) {
 				kept = append(kept, t)
 			} else if len(kept) > 0 && kept[len(kept)-1] != "" {
 				kept = append(kept, "")
@@ -261,13 +286,17 @@ func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) 
 
 		return []byte(strings.Join(kept, "\n")), nil
 	case "api.github.com":
-		var entries []entry
+		var kept any = &ref{}
 
-		if err := json.Unmarshal(body, &entries); err != nil {
+		if strings.Contains(req.URL.Path, "/git/trees/") {
+			kept = &tree{}
+		}
+
+		if err := json.Unmarshal(body, kept); err != nil {
 			return nil, err
 		}
 
-		return json.Marshal(entries)
+		return json.Marshal(kept)
 	}
 
 	return body, nil

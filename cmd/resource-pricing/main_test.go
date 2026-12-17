@@ -57,9 +57,14 @@ func TestPreviousStatus(t *testing.T) {
 		t.Fatalf("good: %v %v", st, gErr)
 	}
 
-	for _, path := range []string{"/missing", "/broken", "/down"} {
-		if st, err := previousStatus(ctx, client, srv.URL+path); err != nil || len(st.GetSources()) != 0 {
-			t.Errorf("%s: want empty history, got %v %v", path, st, err)
+	// Only a 404 means there is no history; an unreachable or unreadable status stops the run rather than reset it.
+	if st, err := previousStatus(ctx, client, srv.URL+"/missing"); err != nil || len(st.GetSources()) != 0 {
+		t.Errorf("/missing: want empty history, got %v %v", st, err)
+	}
+
+	for _, path := range []string{"/broken", "/down"} {
+		if st, err := previousStatus(ctx, client, srv.URL+path); err == nil {
+			t.Errorf("%s: want an error, got %v", path, st)
 		}
 	}
 
@@ -100,6 +105,8 @@ func TestCollectReplayEndToEnd(t *testing.T) {
 	tmp := t.TempDir()
 	data, status, out := filepath.Join(tmp, "data"), filepath.Join(tmp, "status.json"), filepath.Join(tmp, "site")
 	common := []string{"--schema", root + "/schema", "--license", root + "/licenses/ODbL-1.0.txt"}
+	validateData := []string{"validate-data", "--schema", root + "/schema", "--sources", root + "/sources/sources.yaml", "--data", data}
+	buildSite := append([]string{"site", "--sources", root + "/sources/sources.yaml", "--data", data, "--status", status, "--out", out, "--now", "2026-12-14T07:20:00Z"}, common...)
 	collect := append([]string{"collect", "--sources", root + "/sources/sources.yaml", "--manual", root + "/manual", "--replay", root + "/testdata", "--data", data, "--status-out", status, "--now", "2026-12-14T07:17:00Z"}, common...)
 
 	if err := run(context.Background(), collect); err != nil {
@@ -110,11 +117,19 @@ func TestCollectReplayEndToEnd(t *testing.T) {
 		t.Fatal("unknown --source accepted")
 	}
 
-	if err := run(context.Background(), []string{"validate-data", "--schema", root + "/schema", "--data", data}); err != nil {
+	if err := run(context.Background(), append(collect, "--accept-drop", "linode, nope")); err == nil {
+		t.Fatal("unknown --accept-drop id accepted")
+	}
+
+	if err := run(context.Background(), append(collect, "--accept-drop", " linode,,vultr ")); err != nil {
 		t.Fatal(err)
 	}
 
-	if err := run(context.Background(), append([]string{"site", "--data", data, "--status", status, "--out", out, "--now", "2026-12-14T07:20:00Z"}, common...)); err != nil {
+	if err := run(context.Background(), validateData); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := run(context.Background(), buildSite); err != nil {
 		t.Fatal(err)
 	}
 
@@ -137,9 +152,22 @@ func TestCollectReplayEndToEnd(t *testing.T) {
 		}
 	}
 
+	// A valid file of a provider no source in the registry publishes is rejected by validate-data and site.
+	b, _ := os.ReadFile(filepath.Join(data, "v1", "cloud", "linode", "us-east.json"))
+	_ = store.WriteBytes(data, "v1/cloud/gone/us-east.json", b)
+
+	if err := run(context.Background(), validateData); err == nil {
+		t.Fatal("validate-data accepted a file no source publishes")
+	}
+
+	if err := run(context.Background(), buildSite); err == nil {
+		t.Fatal("site published a file no source publishes")
+	}
+
+	_ = os.RemoveAll(filepath.Join(data, "v1", "cloud", "gone"))
 	_ = store.WriteBytes(data, "v1/cloud/linode/us-east.json", []byte(`{"provider": "linode"}`+"\n"))
 
-	if err := run(context.Background(), []string{"validate-data", "--schema", root + "/schema", "--data", data}); err == nil {
+	if err := run(context.Background(), validateData); err == nil {
 		t.Fatal("validate-data accepted an empty provider file")
 	}
 }

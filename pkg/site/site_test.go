@@ -19,6 +19,7 @@
 package site
 
 import (
+	"maps"
 	"os"
 	"path/filepath"
 	"strings"
@@ -47,6 +48,12 @@ func TestBuild(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	cs := &model.ChangeSet{Date: "2026-12-14", Changes: []*model.Change{{Id: zeta.GetId(), Change: model.ChangeType_CHANGE_TYPE_ADDED, New: &model.Record{Record: &model.Record_Offer{Offer: zeta}}}}}
+
+	if _, err := store.Write(data, store.ChangesPath(now), cs); err != nil {
+		t.Fatal(err)
+	}
+
 	status := &model.Status{Sources: []*model.SourceStatus{{Id: "acme", State: model.SourceState_SOURCE_STATE_OK, LastAttempt: timestamppb.New(now), LastSuccess: timestamppb.New(now), Records: 1}, {Id: "broken", State: model.SourceState_SOURCE_STATE_FAILED, LastAttempt: timestamppb.New(now), Message: "http_status 503"}}}
 
 	if _, err := store.Write(data, "status.json", status); err != nil {
@@ -71,7 +78,14 @@ func TestBuild(t *testing.T) {
 		t.Fatalf("index.json: %v", err)
 	}
 
-	f := index.GetFiles()
+	// The day's changes file is listed first (index entries are sorted by path), as kind CHANGES with its change count.
+	changes := index.GetFiles()[0]
+
+	if changes.GetPath() != "changes/2026/2026-12-14.json" || changes.GetKind() != model.FileKind_FILE_KIND_CHANGES || changes.GetRecords() != 1 || changes.GetProvider() != "" || changes.GetSchema() != "schema/dc3.pricing.v1.ChangeSet.schema.json" {
+		t.Fatalf("changes entry: %v", changes)
+	}
+
+	f := index.GetFiles()[1:]
 
 	if len(f) != 2 || f[0].GetPath() != "cloud/acme/r1.json" || f[0].GetRecords() != 1 || f[0].GetProvider() != "acme" || f[0].GetRegion() != "r1" || len(f[0].GetSha256()) != 64 || f[0].GetSchema() != "schema/dc3.pricing.v1.CloudOfferFile.schema.json" {
 		t.Fatalf("index files: %v", f)
@@ -176,5 +190,101 @@ func TestEmptyDataTreeBuilds(t *testing.T) {
 
 	if !strings.Contains(string(html), "No data files published yet.") {
 		t.Fatal("empty index page")
+	}
+}
+
+// TestChangesRetention publishes and indexes only the changes files of the ChangesDays UTC days ending on the build's day; the
+// data tree keeps them all, and builds on the same day are byte-identical.
+func TestChangesRetention(t *testing.T) {
+	data := t.TempDir()
+	now := time.Date(2026, 12, 14, 0, 30, 0, 0, time.UTC)
+	price := &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: "USD", Amount: "0.5"}
+	offer := &model.CloudOffer{Id: "acme:r1:box:on_demand", Provider: "acme", Region: "r1", Sku: "box", Kind: model.OfferKind_OFFER_KIND_INSTANCE, Class: model.ResourceClass_RESOURCE_CLASS_VM, Resources: &model.Resources{Vcpu: 1, MemoryGib: 2}, Pricing: &model.CloudOffer_Price{Price: price}, Source: "acme"}
+	// Days before the build's day: up to ChangesDays-1 are published, ChangesDays and older are not.
+	ages := map[int]bool{0: true, 1: true, ChangesDays - 1: true, ChangesDays: false, ChangesDays + 1: false, 400: false}
+
+	for age := range ages {
+		day := now.AddDate(0, 0, -age)
+		cs := &model.ChangeSet{Date: day.Format(time.DateOnly), Changes: []*model.Change{{Id: offer.GetId(), Change: model.ChangeType_CHANGE_TYPE_ADDED, New: &model.Record{Record: &model.Record_Offer{Offer: offer}}}}}
+
+		if _, err := store.Write(data, store.ChangesPath(day), cs); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	_ = store.WriteBytes(data, "status.json", []byte("{}\n"))
+	schemas, _ := validate.LoadSchemas("../../schema")
+	cfg := Config{DataDir: data, SchemaDir: "../../schema", StatusFile: filepath.Join(data, "status.json"), LicenseFile: "../../licenses/ODbL-1.0.txt", Schemas: schemas, Now: now}
+	build := func(at time.Time) (string, map[string]bool) {
+		t.Helper()
+
+		b := cfg
+		b.OutDir, b.Now = filepath.Join(t.TempDir(), "site"), at
+
+		if err := Build(b); err != nil {
+			t.Fatal(err)
+		}
+
+		index := &model.Index{}
+
+		if ok, err := store.Load(b.OutDir, "v1/index.json", index); !ok || err != nil {
+			t.Fatalf("index.json: %v", err)
+		}
+
+		listed := map[string]bool{}
+
+		for _, f := range index.GetFiles() {
+			listed[f.GetPath()] = true
+		}
+
+		return b.OutDir, listed
+	}
+
+	out, listed := build(now)
+
+	for age, want := range ages {
+		rel := strings.TrimPrefix(store.ChangesPath(now.AddDate(0, 0, -age)), store.Version+"/")
+		_, sErr := os.Stat(filepath.Join(out, store.Version, rel))
+
+		if listed[rel] != want || (sErr == nil) != want {
+			t.Errorf("%s (%d days old): listed %v, published %v; want %v", rel, age, listed[rel], sErr == nil, want)
+		}
+
+		if _, err := os.Stat(filepath.Join(data, store.Version, rel)); err != nil {
+			t.Errorf("%s left the data tree", rel)
+		}
+	}
+
+	if len(listed) != 3 {
+		t.Fatalf("index lists %d changes files", len(listed))
+	}
+
+	// A rebuild at the same time writes the same index; the cut depends only on the build's UTC day, so a build later that day
+	// lists the same files.
+	again, _ := build(now)
+	first, _ := os.ReadFile(filepath.Join(out, "v1", "index.json"))
+	second, _ := os.ReadFile(filepath.Join(again, "v1", "index.json"))
+
+	if _, relisted := build(now.Add(23 * time.Hour)); !maps.Equal(listed, relisted) || string(first) != string(second) {
+		t.Fatal("builds differ")
+	}
+
+	// A changes file whose name is not a date fails the build.
+	_ = store.WriteBytes(data, "v1/changes/2026/latest.json", []byte("{}\n"))
+	cfg.OutDir = filepath.Join(t.TempDir(), "site")
+
+	if err := Build(cfg); err == nil {
+		t.Fatal("a changes file with no date was published")
+	}
+}
+
+func TestPublishedBoundary(t *testing.T) {
+	first := time.Date(2026, 9, 16, 0, 0, 0, 0, time.UTC)
+	cases := map[string]bool{"changes/2026/2026-09-16.json": true, "changes/2026/2026-09-15.json": false, "changes/2027/2027-01-01.json": true, "cloud/acme/r1.json": true, "hardware/acme.json": true}
+
+	for rel, want := range cases {
+		if got, pErr := published(rel, first); pErr != nil || got != want {
+			t.Errorf("published(%s) = %v, %v; want %v", rel, got, pErr, want)
+		}
 	}
 }

@@ -10,6 +10,11 @@ on:
         required: false
         default: ''
         type: string
+      accept_drop:
+        description: Comma-separated source ids whose record-count drop guards this run skips (a retired region or a shrunk file)
+        required: false
+        default: ''
+        type: string
 
 permissions: {}
 
@@ -25,7 +30,6 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,12 +45,14 @@ jobs:
       - name: Collect all daily sources
         if: inputs.source == ''
         env:
+          ACCEPT_DROP: ${{ inputs.accept_drop }}
           GITHUB_TOKEN: ${{ github.token }}
         run: go tool mage collect:all
       - name: Collect one source
         if: inputs.source != ''
         env:
           COLLECT_SOURCE: ${{ inputs.source }}
+          ACCEPT_DROP: ${{ inputs.accept_drop }}
           GITHUB_TOKEN: ${{ github.token }}
         run: go tool mage collect:source
       - run: go tool mage validate:data
@@ -80,10 +86,11 @@ jobs:
           path: build
       - run: go tool mage data:publish
 
-  # Runs on every successful collect so status.json stays current.
+  # Runs on every run whose collect and publish succeeded, so status.json stays current: publish succeeds when it pushed a data
+  # commit and when no data file changed. A failed publish never deploys data the data branch does not hold.
   deploy:
     needs: [collect, publish]
-    if: ${{ !cancelled() && needs.collect.result == 'success' }}
+    if: ${{ !cancelled() && needs.collect.result == 'success' && needs.publish.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment:
@@ -122,3 +129,40 @@ jobs:
         env:
           PAGES_URL: ${{ steps.deploy.outputs.page_url }}
         run: go tool mage validate:published
+
+  # Reports this run the same day, whether or not the jobs above succeeded: opens, comments on or closes the heartbeat issue.
+  # heartbeat.yml repeats the check weekly in case this workflow is disabled and cannot report.
+  heartbeat:
+    needs: [collect, publish, deploy]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: |
+            go.sum
+            tools/go.sum
+      # Absent when collect failed; the check then reads the published status.json.
+      - id: collected
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: collected
+          path: build
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+          HEARTBEAT_STATUS_FILE: ${{ steps.collected.outcome == 'success' && 'build/status.json' || '' }}
+          COLLECT_RESULT: ${{ needs.collect.result }}
+          PUBLISH_RESULT: ${{ needs.publish.result }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: go tool mage heartbeat:check

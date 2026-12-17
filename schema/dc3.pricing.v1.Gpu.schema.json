@@ -4,7 +4,7 @@
   "additionalProperties": false,
   "description": "GPUs included in an offer.",
   "patternProperties": {
-    "^(vramGib)$": {
+    "^(vramGb)$": {
       "anyOf": [
         {
           "type": "number"
@@ -22,7 +22,7 @@
         }
       ],
       "default": 0,
-      "description": "Memory per GPU, or of the partition when fraction is set."
+      "description": "Memory per GPU, or of the partition when fraction is set, in decimal GB (10^9 bytes), converted from the unit the source\n states it in (an \"80 GiB\" GPU is 85.89934592 GB; an \"80 GB\" one is 80)."
     }
   },
   "properties": {
@@ -65,7 +65,7 @@
       "default": "",
       "type": "string"
     },
-    "vram_gib": {
+    "vram_gb": {
       "anyOf": [
         {
           "type": "number"
@@ -83,7 +83,7 @@
         }
       ],
       "default": 0,
-      "description": "Memory per GPU, or of the partition when fraction is set."
+      "description": "Memory per GPU, or of the partition when fraction is set, in decimal GB (10^9 bytes), converted from the unit the source\n states it in (an \"80 GiB\" GPU is 85.89934592 GB; an \"80 GB\" one is 80)."
     }
   },
   "title": "Gpu",

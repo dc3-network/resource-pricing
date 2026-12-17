@@ -19,7 +19,9 @@
 package validate
 
 import (
+	"maps"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -34,11 +36,15 @@ const (
 	ClassRecord    = "invalid_record"
 	ClassCountDrop = "record_count_drop"
 	ClassTooLarge  = "file_too_large"
+	ClassUnowned   = "unowned_file"
 )
 
 const (
 	// maxDropPercent is the largest accepted record-count drop against the previous file.
 	maxDropPercent = 30
+	// MinFileRecords is the smallest previous file FileDrops checks: a smaller file swings by more than maxDropPercent when a
+	// few offers come and go.
+	MinFileRecords = 10
 	// MaxFileBytes is the size budget of one data file.
 	MaxFileBytes = 20 << 20
 )
@@ -48,9 +54,10 @@ var (
 	currencyPattern = regexp.MustCompile(`^[A-Z]{3}$`)
 )
 
-// GuardError is a rejected data file. Class is safe to publish; Detail is for logs only.
+// GuardError is a rejected data file. Class and Note are safe to publish; Detail is for logs only.
 type GuardError struct {
 	Class  string
+	Note   string
 	Detail string
 }
 
@@ -142,14 +149,14 @@ func price(p *model.Price, idModel string) string {
 		return "price.model is unspecified"
 	case idModel != strings.ToLower(strings.TrimPrefix(p.GetModel().String(), "PRICING_MODEL_")):
 		return "id model segment differs from price.model"
-	case p.GetUnit() == model.PriceUnit_PRICE_UNIT_UNSPECIFIED:
-		return "price.unit is unspecified"
+	case p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR:
+		return "price.unit is not PRICE_UNIT_HOUR; every cloud price is per hour"
 	case !currencyPattern.MatchString(p.GetCurrency()):
 		return "price.currency is not an ISO 4217 code"
-	case !decimal.Positive(p.GetAmount()):
-		return "price.amount is not a positive decimal"
-	case p.GetMonthlyCap() != "" && !decimal.Positive(p.GetMonthlyCap()):
-		return "price.monthly_cap is not a positive decimal"
+	case !amount(p.GetAmount()):
+		return "price.amount is not a positive canonical decimal"
+	case p.GetMonthlyCap() != "" && !amount(p.GetMonthlyCap()):
+		return "price.monthly_cap is not a positive canonical decimal"
 	}
 
 	return ""
@@ -159,12 +166,12 @@ func market(a *model.MarketAggregate, idModel string) string {
 	switch {
 	case idModel != "market":
 		return "id model segment of a market aggregate must be market"
-	case a.GetUnit() == model.PriceUnit_PRICE_UNIT_UNSPECIFIED:
-		return "market.unit is unspecified"
+	case a.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR:
+		return "market.unit is not PRICE_UNIT_HOUR; every cloud price is per hour"
 	case !currencyPattern.MatchString(a.GetCurrency()):
 		return "market.currency is not an ISO 4217 code"
-	case !decimal.Positive(a.GetMin()) || !decimal.Positive(a.GetP25()) || !decimal.Positive(a.GetMedian()):
-		return "market amounts are not positive decimals"
+	case !amount(a.GetMin()) || !amount(a.GetP25()) || !amount(a.GetMedian()):
+		return "market amounts are not positive canonical decimals"
 	case a.GetOffers() <= 0:
 		return "market.offers is not positive"
 	}
@@ -173,6 +180,12 @@ func market(a *model.MarketAggregate, idModel string) string {
 }
 
 // HardwareFile checks the structural rules of a hardware file that the JSON Schema cannot express.
+// amount reports whether s is a publishable amount: a positive decimal in the canonical form decimal.Normalize returns
+// (no exponent, no leading '+', no leading or trailing zeros), so equal prices are always published as equal strings.
+func amount(s string) bool {
+	return decimal.Positive(s) && decimal.Canonical(s)
+}
+
 func HardwareFile(f *model.HardwarePriceFile) error {
 	if len(f.GetPrices()) == 0 {
 		return guard(ClassNoRecords, f.GetVendor())
@@ -196,10 +209,10 @@ func HardwareFile(f *model.HardwarePriceFile) error {
 			return guard(ClassRecord, p.GetId()+": price.type is unspecified")
 		case !currencyPattern.MatchString(lp.GetCurrency()):
 			return guard(ClassRecord, p.GetId()+": price.currency is not an ISO 4217 code")
-		case !decimal.Positive(lp.GetAmount()):
-			return guard(ClassRecord, p.GetId()+": price.amount is not a positive decimal")
-		case lp.GetAmountMax() != "" && !decimal.Positive(lp.GetAmountMax()):
-			return guard(ClassRecord, p.GetId()+": price.amount_max is not a positive decimal")
+		case !amount(lp.GetAmount()):
+			return guard(ClassRecord, p.GetId()+": price.amount is not a positive canonical decimal")
+		case lp.GetAmountMax() != "" && !amount(lp.GetAmountMax()):
+			return guard(ClassRecord, p.GetId()+": price.amount_max is not a positive canonical decimal")
 		}
 
 		seen[p.GetId()] = true
@@ -210,7 +223,12 @@ func HardwareFile(f *model.HardwarePriceFile) error {
 
 // FileSize rejects a data file over MaxFileBytes.
 func FileSize(rel string, n int) error {
-	if n > MaxFileBytes {
+	return FileSizeWithin(rel, n, MaxFileBytes)
+}
+
+// FileSizeWithin rejects a data file over limit bytes.
+func FileSizeWithin(rel string, n int, limit int) error {
+	if n > limit {
 		return guard(ClassTooLarge, rel+" is "+strconv.Itoa(n)+" bytes")
 	}
 
@@ -224,4 +242,29 @@ func CountDrop(prev int, next int) error {
 	}
 
 	return nil
+}
+
+// FileDrops rejects new files that lose coverage: a previous file of at least MinFileRecords records that is gone or whose
+// record count fell by more than 30%. prev and next map each file's path to its record count; the note counts the files.
+func FileDrops(prev map[string]int, next map[string]int) error {
+	var dropped []string
+
+	for _, rel := range slices.Sorted(maps.Keys(prev)) {
+		if prev[rel] >= MinFileRecords && CountDrop(prev[rel], next[rel]) != nil {
+			dropped = append(dropped, rel+" "+strconv.Itoa(prev[rel])+" -> "+strconv.Itoa(next[rel]))
+		}
+	}
+
+	if len(dropped) == 0 {
+		return nil
+	}
+
+	g := guard(ClassCountDrop, "files lost more than 30% of their records: "+strings.Join(dropped, ", "))
+	g.Note = strconv.Itoa(len(dropped)) + " files"
+
+	if len(dropped) == 1 {
+		g.Note = "1 file"
+	}
+
+	return g
 }

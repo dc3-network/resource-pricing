@@ -81,8 +81,13 @@ func TestCollectFixtures(t *testing.T) {
 
 	gpu := byID["linode:us-ord:g2-gpu-rtx4000a1-s:on_demand"].GetResources().GetGpu()
 
-	if gpu.GetModel() != "RTX4000 Ada" || gpu.GetCount() != 1 {
+	if gpu.GetModel() != "RTX 4000 Ada" || gpu.GetCount() != 1 || gpu.GetVramGb() != 20 {
 		t.Errorf("gpu: got %v", gpu)
+	}
+
+	// The API states memory 4096 and disk 81920 in MB, taken literally.
+	if r := byID["linode:us-east:g6-standard-2:on_demand"].GetResources(); r.GetMemoryGib() != 3.814697265625 || r.GetStorageGb() != 81.92 {
+		t.Errorf("g6-standard-2 resources: got %v", r)
 	}
 
 	// Plans Linode lists as unavailable everywhere (legacy RTX6000) produce no records.

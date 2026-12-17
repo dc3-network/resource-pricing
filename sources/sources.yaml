@@ -12,6 +12,17 @@
 # enabled       false disables the source
 # notes         optional; e.g. why a source was switched to manual
 sources:
+  - id: aws
+    kind: cloud
+    provider: aws
+    method: scrape
+    cadence: daily
+    required_env: []
+    docs_url: https://aws.amazon.com/ec2/pricing/on-demand/
+    terms_url: https://aws.amazon.com/terms/
+    redistribute: unknown
+    enabled: true
+    notes: The public per-location JSON the EC2 On-Demand pricing page loads (b0.p.awsstatic.com, plan ec2-ondemand-without-sec-sel), mapped to region codes by the page's locations index. Linux, shared tenancy, no pre-installed software; regions and Local Zones (Wavelength Zones left out). Local instance storage is disk count times disk size, in GB as AWS states it (EBS-only types 0). GPUs and other accelerators (with accelerator memory) from the EC2 instance type documentation (docs.aws.amazon.com/ec2/latest/instancetypes); for GPU types it lacks (p3, p2, g3s), counts and memory from the AWS Batch GPU jobs table, named by the Deep Learning AMI GPU list or, for p2 and g3s, AWS's retired P2 and G3 product pages (via the Internet Archive); g7.metal from the G7 product page, applied only while its vCPU count matches. The previous generation page and the fallback guides are skipped when unreadable.
   - id: azure
     kind: cloud
     provider: azure
@@ -22,7 +33,40 @@ sources:
     terms_url: https://www.microsoft.com/en-us/legal/terms-of-use
     redistribute: unknown
     enabled: true
-    notes: Linux on-demand VM meters (Windows, Cloud Services, dedicated hosts, spot and low priority excluded upstream and again per row). Specs from github.com/MicrosoftDocs/azure-compute-docs (CC BY 4.0), then the pricing calculator's public data; sizes with neither are left out.
+    notes: Linux on-demand VM meters (Windows, Cloud Services, dedicated hosts, spot and low priority excluded upstream and again per row). Specs from github.com/MicrosoftDocs/azure-compute-docs (CC BY 4.0) at the head commit of main, then the pricing calculator's public data; sizes with neither are left out.
+  - id: digitalocean
+    kind: cloud
+    provider: digitalocean
+    method: api
+    cadence: daily
+    required_env: []
+    docs_url: https://docs.digitalocean.com/reference/api/reference/product-catalog-public-preview/
+    terms_url: https://www.digitalocean.com/legal/terms-of-service-agreement
+    redistribute: unknown
+    enabled: true
+    notes: Primary source the Product Catalog API (public preview, unauthenticated), GET /v2/catalog/product-groups/{droplets,gpu-droplet-standard}/skus (price_source catalog). Every record is priced per hour. CPU sizes at the list rate per second (list_rate, else rate) times 3600, computed exactly (a finite decimal times a whole number), with the catalog's monthly cap when it caps the bill (672 hours); this keeps the catalog's precision and so differs in the last places from the pricing page's hourly price, which is rounded to 5 places (s-1vcpu-1gb 0.0000024801587302 * 3600 = 0.00892857142872 against the page's 0.00893; across the 138 sizes both list today none is equal and the largest gap is 0.04%), and the catalog, the primary source, is published. GPU sizes, whose catalog rate is rounded, per hour at monthly_cap / 744, which must round to the rate and match the GPU pricing page, without a cap. A catalog size keeps the catalog's specs and takes api_only from the droplets page. Fallback for sizes the catalog lacks (today the v5 configurations, which it gives no size slug, Premium Intel memory- and storage-optimized sizes and c-2) the data embedded in the public pricing pages (www.digitalocean.com/pricing/droplets, /pricing/gpu-droplets), priced per hour as the pages state it (price_source pricing_page). A page size is used only when the catalog has no size of its slug or, for a GPU size, of its GPU model and count; a page GPU size that matches a catalog size by model and count but not by GPU memory, or the reverse, fails the source. cpu_type (shared or dedicated) on every CPU size, from the catalog or the page's category and v5 slug prefix (s5- shared, g5- dedicated). Either source failing fails the whole source. Regions per plan type and CPU option from docs.digitalocean.com/platform/regional-availability. Spot GPU Droplets are left out.
+  - id: fly
+    kind: cloud
+    provider: fly
+    method: scrape
+    cadence: daily
+    required_env: []
+    docs_url: https://fly.io/pricing.md
+    terms_url: https://fly.io/legal/terms-of-service/
+    redistribute: unknown
+    enabled: true
+    notes: Every record per hour. Machine presets at the hourly price of fly.io/pricing.md, and additional RAM per GB-hour, for Ashburn times each region's multiplier (from the same page); regions from docs.fly.io/reference/regions.md. A preset's sku is its size and RAM in MB (shared-cpu-1x-256mb), as fly.io sizes a Machine with --vm-size and --vm-memory. Its memory_gib takes the preset label's MB or GB literally (256MB is 0.2384185791015625 GiB, 2GB 1.862645149230957). pricing.md states additional RAM per month only ("$6.00 per GB per month"), rounded from the rate per second fly.io bills it at (Machines bill by the second), which only the pricing docs page docs.fly.io/about/pricing states, as the RAM_PRICE_PER_GB_SECOND constant (0.000002316) of the script that renders its per-second, per-hour and per-month table; the docs' month is 30 days ("Monthly Machine prices assume 30 days of continuous runtime"; SECONDS_PER_MONTH 2592e3), and 0.000002316 over 30 days is 6.003072, the docs' "about $6". Additional RAM is published at that rate times 3600, exactly (0.0083376 per GB-hour in Ashburn); the rate over 30 days must round to pricing.md's monthly price or the source fails. $6.00 over 720 hours, 0.008333..., is neither fly.io's rate nor a finite decimal. No GPUs are listed. Volumes, snapshots, stopped Machine rootfs, egress and dedicated IPv4, which the page prices separately, are left out until storage, egress and IPv4 COMPONENT records are added.
+  - id: gcp
+    kind: cloud
+    provider: gcp
+    method: scrape
+    cadence: daily
+    required_env: []
+    docs_url: https://cloud.google.com/products/compute/pricing
+    terms_url: https://policies.google.com/terms
+    redistribute: unknown
+    enabled: true
+    notes: Compute Engine on-demand machine type prices per region from the public pricing pages (the category pages the overview links), which embed every region's tables; no API key (the Cloud Billing Catalog API needs one). Custom machine types as per-vCPU and per-GiB COMPONENT records; sole-tenant nodes, extended memory, GPUs priced separately, disks and licenses are left out. The A series GPU table (a2, a3, a4) lists us-central1 only, so those machine types are published for that region alone. GPU memory per machine type from the GPU documentation served as Markdown (docs.cloud.google.com/compute/docs/gpus.md.txt), in GB as Google states it.
   - id: linode
     kind: cloud
     provider: linode
@@ -33,4 +77,15 @@ sources:
     terms_url: https://www.linode.com/legal-tos/
     redistribute: unknown
     enabled: true
-    notes: Plans per region from GET /v4/regions/availability (unauthenticated); region_prices overrides applied.
+    notes: Plans per region from GET /v4/regions/availability (unauthenticated); region_prices overrides applied. The GPU model comes from the plan label and GPU memory per model from Akamai's GPU documentation (techdocs.akamai.com/cloud-computing/docs/gpu-compute-instances), which the API does not list; a GPU plan whose label names no known GPU is left out.
+  - id: vultr
+    kind: cloud
+    provider: vultr
+    method: api
+    cadence: daily
+    required_env: []
+    docs_url: https://www.vultr.com/api/
+    terms_url: https://www.vultr.com/legal/tos/
+    redistribute: unknown
+    enabled: true
+    notes: Cloud and bare metal plans per listed location from GET /v2/plans and /v2/plans-metal (unauthenticated); location_cost overrides applied. The API's type is published as plan_type (vc2, vhf, ...) for cloud plans and as disk_type (SSD, NVMe) for bare metal plans. GPU plans that leave gpu_count or gpu_type null (vdm) take their GPU from Vultr's Cloud GPU pricing tables (via the Internet Archive) while their vCPU counts match; others are left out.

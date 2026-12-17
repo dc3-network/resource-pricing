@@ -266,7 +266,8 @@ func (PricingModel) EnumDescriptor() ([]byte, []int) {
 	return file_dc3_pricing_v1_cloud_proto_rawDescGZIP(), []int{3}
 }
 
-// The unit a price amount is charged per.
+// The unit a price amount is charged per. Every published cloud price and market aggregate is PRICE_UNIT_HOUR; the other
+// values are kept because /v1 only changes additively, and are never published.
 type PriceUnit int32
 
 const (
@@ -554,11 +555,14 @@ func (*CloudOffer_Market) isCloudOffer_Pricing() {}
 
 // Resources included in an offer.
 type Resources struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Vcpu          float64                `protobuf:"fixed64,1,opt,name=vcpu,proto3" json:"vcpu,omitempty"`
-	MemoryGib     float64                `protobuf:"fixed64,2,opt,name=memory_gib,json=memoryGib,proto3" json:"memory_gib,omitempty"`
-	StorageGib    float64                `protobuf:"fixed64,3,opt,name=storage_gib,json=storageGib,proto3" json:"storage_gib,omitempty"`
-	Gpu           *Gpu                   `protobuf:"bytes,4,opt,name=gpu,proto3" json:"gpu,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Vcpu  float64                `protobuf:"fixed64,1,opt,name=vcpu,proto3" json:"vcpu,omitempty"`
+	// Memory in GiB (2^30 bytes), converted from the unit the provider states it in, taken literally (4096 MB is
+	// 3.814697265625 GiB).
+	MemoryGib float64 `protobuf:"fixed64,2,opt,name=memory_gib,json=memoryGib,proto3" json:"memory_gib,omitempty"`
+	// Local instance storage in decimal GB (10^9 bytes), converted from the unit the provider states it in; unset when none.
+	StorageGb     float64 `protobuf:"fixed64,3,opt,name=storage_gb,json=storageGb,proto3" json:"storage_gb,omitempty"`
+	Gpu           *Gpu    `protobuf:"bytes,4,opt,name=gpu,proto3" json:"gpu,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -607,9 +611,9 @@ func (x *Resources) GetMemoryGib() float64 {
 	return 0
 }
 
-func (x *Resources) GetStorageGib() float64 {
+func (x *Resources) GetStorageGb() float64 {
 	if x != nil {
-		return x.StorageGib
+		return x.StorageGb
 	}
 	return 0
 }
@@ -627,8 +631,9 @@ type Gpu struct {
 	Model string                 `protobuf:"bytes,1,opt,name=model,proto3" json:"model,omitempty"`
 	// Whole GPUs; 0 when the offer gets a partition of one GPU (see fraction).
 	Count int32 `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
-	// Memory per GPU, or of the partition when fraction is set.
-	VramGib float64 `protobuf:"fixed64,3,opt,name=vram_gib,json=vramGib,proto3" json:"vram_gib,omitempty"`
+	// Memory per GPU, or of the partition when fraction is set, in decimal GB (10^9 bytes), converted from the unit the source
+	// states it in (an "80 GiB" GPU is 85.89934592 GB; an "80 GB" one is 80).
+	VramGb float64 `protobuf:"fixed64,3,opt,name=vram_gb,json=vramGb,proto3" json:"vram_gb,omitempty"`
 	// Share of one GPU, in (0, 1), for an offer that gets a partition of a GPU; unset otherwise.
 	Fraction      float64 `protobuf:"fixed64,4,opt,name=fraction,proto3" json:"fraction,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -679,9 +684,9 @@ func (x *Gpu) GetCount() int32 {
 	return 0
 }
 
-func (x *Gpu) GetVramGib() float64 {
+func (x *Gpu) GetVramGb() float64 {
 	if x != nil {
-		return x.VramGib
+		return x.VramGb
 	}
 	return 0
 }
@@ -697,10 +702,12 @@ func (x *Gpu) GetFraction() float64 {
 type Price struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Model PricingModel           `protobuf:"varint,1,opt,name=model,proto3,enum=dc3.pricing.v1.PricingModel" json:"model,omitempty"`
-	Unit  PriceUnit              `protobuf:"varint,2,opt,name=unit,proto3,enum=dc3.pricing.v1.PriceUnit" json:"unit,omitempty"`
+	// Always PRICE_UNIT_HOUR: every cloud price is per hour.
+	Unit PriceUnit `protobuf:"varint,2,opt,name=unit,proto3,enum=dc3.pricing.v1.PriceUnit" json:"unit,omitempty"`
 	// ISO 4217 code, in the source currency.
 	Currency string `protobuf:"bytes,3,opt,name=currency,proto3" json:"currency,omitempty"`
-	Amount   string `protobuf:"bytes,4,opt,name=amount,proto3" json:"amount,omitempty"`
+	// Price per hour of the offer; for a component offer, per unit of the component per hour (e.g. per GiB of memory per hour).
+	Amount string `protobuf:"bytes,4,opt,name=amount,proto3" json:"amount,omitempty"`
 	// Monthly ceiling on usage-based billing, in the same currency; unset when there is none.
 	MonthlyCap    string `protobuf:"bytes,5,opt,name=monthly_cap,json=monthlyCap,proto3" json:"monthly_cap,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -774,12 +781,13 @@ func (x *Price) GetMonthlyCap() string {
 
 // Aggregate statistics over a volatile market. Amounts are decimal strings.
 type MarketAggregate struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Unit     PriceUnit              `protobuf:"varint,1,opt,name=unit,proto3,enum=dc3.pricing.v1.PriceUnit" json:"unit,omitempty"`
-	Currency string                 `protobuf:"bytes,2,opt,name=currency,proto3" json:"currency,omitempty"`
-	Min      string                 `protobuf:"bytes,3,opt,name=min,proto3" json:"min,omitempty"`
-	P25      string                 `protobuf:"bytes,4,opt,name=p25,proto3" json:"p25,omitempty"`
-	Median   string                 `protobuf:"bytes,5,opt,name=median,proto3" json:"median,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Always PRICE_UNIT_HOUR: every cloud price is per hour.
+	Unit     PriceUnit `protobuf:"varint,1,opt,name=unit,proto3,enum=dc3.pricing.v1.PriceUnit" json:"unit,omitempty"`
+	Currency string    `protobuf:"bytes,2,opt,name=currency,proto3" json:"currency,omitempty"`
+	Min      string    `protobuf:"bytes,3,opt,name=min,proto3" json:"min,omitempty"`
+	P25      string    `protobuf:"bytes,4,opt,name=p25,proto3" json:"p25,omitempty"`
+	Median   string    `protobuf:"bytes,5,opt,name=median,proto3" json:"median,omitempty"`
 	// Number of market offers aggregated.
 	Offers        int32 `protobuf:"varint,6,opt,name=offers,proto3" json:"offers,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -885,18 +893,18 @@ const file_dc3_pricing_v1_cloud_proto_rawDesc = "" +
 	"AttrsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\t\n" +
-	"\apricing\"\x86\x01\n" +
+	"\apricing\"\x84\x01\n" +
 	"\tResources\x12\x12\n" +
 	"\x04vcpu\x18\x01 \x01(\x01R\x04vcpu\x12\x1d\n" +
 	"\n" +
-	"memory_gib\x18\x02 \x01(\x01R\tmemoryGib\x12\x1f\n" +
-	"\vstorage_gib\x18\x03 \x01(\x01R\n" +
-	"storageGib\x12%\n" +
-	"\x03gpu\x18\x04 \x01(\v2\x13.dc3.pricing.v1.GpuR\x03gpu\"h\n" +
+	"memory_gib\x18\x02 \x01(\x01R\tmemoryGib\x12\x1d\n" +
+	"\n" +
+	"storage_gb\x18\x03 \x01(\x01R\tstorageGb\x12%\n" +
+	"\x03gpu\x18\x04 \x01(\v2\x13.dc3.pricing.v1.GpuR\x03gpu\"f\n" +
 	"\x03Gpu\x12\x14\n" +
 	"\x05model\x18\x01 \x01(\tR\x05model\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x05R\x05count\x12\x19\n" +
-	"\bvram_gib\x18\x03 \x01(\x01R\avramGib\x12\x1a\n" +
+	"\x05count\x18\x02 \x01(\x05R\x05count\x12\x17\n" +
+	"\avram_gb\x18\x03 \x01(\x01R\x06vramGb\x12\x1a\n" +
 	"\bfraction\x18\x04 \x01(\x01R\bfraction\"\xbf\x01\n" +
 	"\x05Price\x122\n" +
 	"\x05model\x18\x01 \x01(\x0e2\x1c.dc3.pricing.v1.PricingModelR\x05model\x12-\n" +

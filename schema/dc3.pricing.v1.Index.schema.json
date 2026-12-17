@@ -20,7 +20,7 @@
       "type": "string"
     },
     "files": {
-      "description": "Published data files, sorted by path.",
+      "description": "Published data files, changes files included, sorted by path.",
       "items": {
         "$ref": "dc3.pricing.v1.IndexFile.schema.json"
       },

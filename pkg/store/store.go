@@ -134,6 +134,65 @@ func CloudPaths(root string, provider string) ([]string, error) {
 	return rels, nil
 }
 
+// Owner returns the owner of a data file path relative to /v1/: cloud/<provider> for a cloud file, hardware/<vendor> for a
+// vendor file, "" for any other file (a changes file). A source owns the files of its kind and provider.
+func Owner(rel string) string {
+	parts := strings.Split(rel, "/")
+
+	switch {
+	case len(parts) >= 2 && parts[0] == "cloud":
+		return path.Join(parts[0], parts[1])
+	case len(parts) == 2 && parts[0] == "hardware":
+		return path.Join(parts[0], strings.TrimSuffix(parts[1], ".json"))
+	}
+
+	return ""
+}
+
+// Owners lists the owners (see Owner) with files in the data tree under root: one per cloud provider directory and per
+// vendor file.
+func Owners(root string) ([]string, error) {
+	var owners []string
+
+	for _, kind := range []string{"cloud", "hardware"} {
+		dir := path.Join(Version, kind)
+		entries, rErr := os.ReadDir(filepath.Join(root, filepath.FromSlash(dir)))
+
+		if os.IsNotExist(rErr) {
+			continue
+		}
+
+		if rErr != nil {
+			return nil, ErrIO.WithVars("read", dir, rErr.Error())
+		}
+
+		for _, e := range entries {
+			if strings.HasPrefix(e.Name(), ".") || (kind == "hardware" && (e.IsDir() || !strings.HasSuffix(e.Name(), ".json"))) {
+				continue
+			}
+
+			owners = append(owners, Owner(path.Join(kind, e.Name())))
+		}
+	}
+
+	return owners, nil
+}
+
+// RemoveOwner removes every file of owner (see Owner) from the data tree under root.
+func RemoveOwner(root string, owner string) error {
+	if strings.HasPrefix(owner, "hardware/") {
+		return Remove(root, path.Join(Version, owner+".json"))
+	}
+
+	rel := path.Join(Version, owner)
+
+	if err := os.RemoveAll(filepath.Join(root, filepath.FromSlash(rel))); err != nil {
+		return ErrIO.WithVars("remove", rel, err.Error())
+	}
+
+	return nil
+}
+
 // HardwarePath is the data-tree path of a vendor file.
 func HardwarePath(vendor string) string {
 	return path.Join(Version, "hardware", vendor+".json")
@@ -235,7 +294,7 @@ func MessageFor(rel string) (proto.Message, model.FileKind) {
 	case strings.HasPrefix(rel, "hardware/"):
 		return &model.HardwarePriceFile{}, model.FileKind_FILE_KIND_HARDWARE
 	case strings.HasPrefix(rel, "changes/"):
-		return &model.ChangeSet{}, model.FileKind_FILE_KIND_UNSPECIFIED
+		return &model.ChangeSet{}, model.FileKind_FILE_KIND_CHANGES
 	}
 
 	return nil, model.FileKind_FILE_KIND_UNSPECIFIED

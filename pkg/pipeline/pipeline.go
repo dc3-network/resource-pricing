@@ -24,7 +24,7 @@ import (
 	"context"
 	"log/slog"
 	"os"
-	"path/filepath"
+	"runtime/debug"
 	"slices"
 	"strconv"
 	"strings"
@@ -42,11 +42,17 @@ import (
 // staleAfter is how long a failing source stays FAILED before it becomes STALE.
 const staleAfter = 72 * time.Hour
 
-// collectTimeout bounds one collector run.
-const collectTimeout = 20 * time.Minute
+// collectTimeout bounds one collector run. The slowest source, Azure, takes 88 s, and about 5 minutes when its API throttles
+// (measured 2026-12-17); twice that leaves headroom without letting one hung source hold the run for long.
+const collectTimeout = 10 * time.Minute
 
-// maxParallel is how many collectors run at once.
-const maxParallel = 4
+// maxParallel is how many collectors run at once. It is at least the number of daily sources, so all of them run in one round
+// and a run's collection is bounded by one collectTimeout, well inside the collect job's 45-minute limit. Sources on different
+// hosts do not contend; sources on one host share the client's per-host rate limit.
+const maxParallel = 8
+
+// noteDropAccepted marks, in status.message, a record-count drop accepted by Config.AcceptDrop.
+const noteDropAccepted = "drop accepted"
 
 var (
 	ErrUnknownSource = errors.New("unknown source %q; known sources: %s")
@@ -68,14 +74,17 @@ type Config struct {
 	// Only restricts the run to one source id; empty runs every source of Cadence.
 	Only    string
 	Cadence collector.Cadence
+	// AcceptDrop lists source ids whose record-count drop guards are skipped on this run: a maintainer's override for a
+	// provider that retired a region or shrank a file.
+	AcceptDrop []string
 	// IgnoreCredentials runs collectors whose RequiredEnv is unset (fixture replay only).
 	IgnoreCredentials bool
 	Log               *slog.Logger
 }
 
-// Run collects the selected sources and returns the new status. A failing source never fails the run;
-// only configuration errors do. Sources are collected concurrently, then validated and written one at a time in id order,
-// so the data tree and the day's change set never depend on which collector finished first.
+// Run collects the selected sources and returns the new status. A failing source never fails the run; only configuration
+// errors and a failure to write the day's change set do. Sources are collected concurrently, then validated and written one at
+// a time in id order, so the data tree and the day's change set never depend on which collector finished first.
 func Run(ctx context.Context, cfg Config) (*model.Status, error) {
 	if err := checkConfig(cfg); err != nil {
 		return nil, err
@@ -85,13 +94,17 @@ func Run(ctx context.Context, cfg Config) (*model.Status, error) {
 		return nil, err
 	}
 
+	if err := removeUnpublished(cfg); err != nil {
+		return nil, err
+	}
+
 	prev := map[string]*model.SourceStatus{}
 
 	for _, s := range cfg.Previous.GetSources() {
 		prev[s.GetId()] = s
 	}
 
-	r := &run{cfg: cfg, now: timestamppb.New(cfg.Now.UTC().Truncate(time.Second))}
+	r := &run{cfg: cfg, now: timestamppb.New(cfg.Now.UTC().Truncate(time.Second)), changes: newDayChanges(cfg)}
 	out := &model.Status{}
 	var jobs []*job
 
@@ -111,8 +124,14 @@ func Run(ctx context.Context, cfg Config) (*model.Status, error) {
 
 	for _, j := range jobs {
 		st := r.finish(j)
+		// The records are written; dropping them lets the next source's be collected while this one's are freed.
+		j.res = nil
 		cfg.Log.Info("source done", "source", j.src.ID, "state", st.GetState().String(), "records", st.GetRecords(), "message", st.GetMessage())
 		out.Sources = append(out.Sources, st)
+	}
+
+	if err := r.changes.write(); err != nil {
+		return nil, err
 	}
 
 	slices.SortFunc(out.Sources, func(a *model.SourceStatus, b *model.SourceStatus) int {
@@ -148,8 +167,10 @@ func checkConfig(cfg Config) error {
 		}
 	}
 
-	if cfg.Only != "" && !slices.Contains(ids, cfg.Only) {
-		return ErrUnknownSource.WithVars(cfg.Only, strings.Join(ids, ", "))
+	for _, id := range append([]string{cfg.Only}, cfg.AcceptDrop...) {
+		if id != "" && !slices.Contains(ids, id) {
+			return ErrUnknownSource.WithVars(id, strings.Join(ids, ", "))
+		}
 	}
 
 	return nil
@@ -166,27 +187,28 @@ func copyLicense(cfg Config) error {
 }
 
 type run struct {
-	cfg Config
-	now *timestamppb.Timestamp
+	cfg     Config
+	now     *timestamppb.Timestamp
+	changes *dayChanges
 }
 
 // job is one selected source. A job without a collector was settled by start and is not collected.
 type job struct {
-	src   collector.Source
-	st    *model.SourceStatus
-	c     collector.Collector
-	prior published
-	res   *collector.Result
-	err   error
+	src collector.Source
+	st  *model.SourceStatus
+	c   collector.Collector
+	res *collector.Result
+	err error
 }
 
-// start settles disabled and credential-less sources and prepares the rest for collection.
+// start settles disabled and credential-less sources and prepares the rest for collection. The published files of a collected
+// source are read only once its collection is done, so they are not held in memory while every collector runs.
 func (r *run) start(src collector.Source, prev *model.SourceStatus) *job {
-	prior := load(r.cfg.DataDir, src)
-	j := &job{src: src, prior: prior, st: &model.SourceStatus{Id: src.ID, LastAttempt: r.now, LastSuccess: prev.GetLastSuccess(), Records: int32(len(prior.records))}}
+	j := &job{src: src, st: &model.SourceStatus{Id: src.ID, LastAttempt: r.now, LastSuccess: prev.GetLastSuccess()}}
 
 	if !src.Built() {
 		j.st.State = model.SourceState_SOURCE_STATE_DISABLED
+		j.st.Records = int32(len(load(r.cfg.DataDir, src).records))
 
 		return j
 	}
@@ -196,6 +218,7 @@ func (r *run) start(src collector.Source, prev *model.SourceStatus) *job {
 	if missing := collector.MissingEnv(c); len(missing) > 0 && !r.cfg.IgnoreCredentials {
 		j.st.State = model.SourceState_SOURCE_STATE_SKIPPED_NO_CREDENTIALS
 		j.st.Message = "missing " + strings.Join(missing, ", ")
+		j.st.Records = int32(len(load(r.cfg.DataDir, src).records))
 
 		return j
 	}
@@ -223,11 +246,24 @@ func (r *run) collect(ctx context.Context, jobs []*job) {
 			cctx, cancel := context.WithTimeout(ctx, collectTimeout)
 			defer cancel()
 
-			j.res, j.err = j.c.Collect(cctx)
+			j.res, j.err = r.collectOne(cctx, j.c)
 		})
 	}
 
 	wg.Wait()
+}
+
+// collectOne runs c, turning a panic into an internal_error failure of that source alone. The panic value may hold upstream
+// data, so only the stack is logged.
+func (r *run) collectOne(ctx context.Context, c collector.Collector) (res *collector.Result, cErr error) {
+	defer func() {
+		if p := recover(); p != nil {
+			r.cfg.Log.Error("collector panicked", "source", c.ID(), "stack", string(debug.Stack()))
+			res, cErr = nil, collector.Fail(collector.ClassInternal)
+		}
+	}()
+
+	return c.Collect(ctx)
 }
 
 // finish validates and writes the records of a collected job and returns its status.
@@ -237,6 +273,9 @@ func (r *run) finish(j *job) *model.SourceStatus {
 	if j.c == nil {
 		return st
 	}
+
+	prior := load(r.cfg.DataDir, j.src)
+	st.Records = int32(len(prior.records))
 
 	if j.err != nil {
 		return r.fail(st, j.err)
@@ -248,7 +287,7 @@ func (r *run) finish(j *job) *model.SourceStatus {
 		return r.fail(st, eErr)
 	}
 
-	moves, wErr := r.write(files, records, j.prior)
+	moves, written, wErr := r.write(j.src.ID, files, records, prior)
 
 	if wErr != nil {
 		return r.fail(st, wErr)
@@ -257,10 +296,13 @@ func (r *run) finish(j *job) *model.SourceStatus {
 	st.State = model.SourceState_SOURCE_STATE_OK
 	st.LastSuccess = r.now
 	st.Records = int32(len(records))
+	var notes []string
 
 	if moves > 0 {
-		st.Message = "large_price_move " + strconv.Itoa(moves)
+		notes = append(notes, "large_price_move "+strconv.Itoa(moves))
 	}
+
+	st.Message = strings.Join(append(notes, written...), "; ")
 
 	return st
 }
@@ -273,27 +315,51 @@ func (r *run) collectorFor(src collector.Source) collector.Collector {
 	return r.cfg.Collectors[src.ID]
 }
 
-// write validates the new files, writes them, removes the files they replace and records the changes.
-// It returns the number of large price moves. Nothing is written unless every file passes.
-func (r *run) write(files []dataFile, records []*model.Record, prior published) (int, error) {
+// write validates the new files and their changes, writes the files, removes the files they replace and stages the changes for
+// the day's change set. It returns the number of large price moves and notes for status.message: an accepted record-count drop
+// and changes that could not be published in full. Nothing is written unless every file and the day's change set with these
+// changes pass.
+func (r *run) write(id string, files []dataFile, records []*model.Record, prior published) (int, []string, error) {
 	// The same checks validate:data runs over the whole tree.
 	for _, f := range files {
 		if err := validate.File(r.cfg.Schemas, strings.TrimPrefix(f.rel, store.Version+"/"), f.b); err != nil {
-			return 0, err
+			return 0, nil, err
 		}
 	}
 
-	count := len(prior.records)
+	var notes []string
+	accepted, dErr := r.dropGuards(id, files, len(records), prior)
 
-	if err := validate.CountDrop(count, len(records)); err != nil {
-		return 0, err
+	if dErr != nil {
+		return 0, nil, dErr
+	}
+
+	if accepted {
+		notes = append(notes, noteDropAccepted)
+	}
+
+	var changes []*model.Change
+
+	// A source's first import is not a change.
+	if len(prior.records) > 0 {
+		changes = store.Diff(prior.records, records)
+	}
+
+	staged, note, sErr := r.changes.stage(changes)
+
+	if sErr != nil {
+		return 0, nil, sErr
+	}
+
+	if note != "" {
+		notes = append(notes, note)
 	}
 
 	written := make(map[string]bool, len(files))
 
 	for _, f := range files {
 		if err := store.WriteBytes(r.cfg.DataDir, f.rel, f.b); err != nil {
-			return 0, err
+			return 0, nil, err
 		}
 
 		written[f.rel] = true
@@ -305,50 +371,41 @@ func (r *run) write(files []dataFile, records []*model.Record, prior published) 
 		}
 
 		if err := store.Remove(r.cfg.DataDir, rel); err != nil {
-			return 0, err
+			return 0, nil, err
 		}
 	}
 
-	// A source's first import is not a change.
-	if count == 0 {
-		return 0, nil
-	}
+	r.changes.commit(staged)
 
-	changes := store.Diff(prior.records, records)
-
-	if len(changes) == 0 {
-		return 0, nil
-	}
-
-	return store.LargeMoves(changes), r.recordChanges(changes)
+	return store.LargeMoves(changes), notes, nil
 }
 
-func (r *run) recordChanges(changes []*model.Change) error {
-	rel := store.ChangesPath(r.cfg.Now)
-	cs := &model.ChangeSet{}
+// dropGuards rejects new files that lose more than 30% of the source's records (validate.CountDrop) or of any one previous file
+// (validate.FileDrops). For a source in AcceptDrop a drop is logged and accepted instead, and reported as true.
+func (r *run) dropGuards(id string, files []dataFile, records int, prior published) (bool, error) {
+	next := make(map[string]int, len(files))
 
-	if _, err := store.Load(r.cfg.DataDir, rel, cs); err != nil {
-		return err
+	for _, f := range files {
+		next[f.rel] = f.records
 	}
 
-	cs.Date = r.cfg.Now.UTC().Format(time.DateOnly)
-	store.MergeChanges(cs, changes)
+	dErr := validate.CountDrop(len(prior.records), records)
 
-	if len(cs.GetChanges()) == 0 {
-		return os.RemoveAll(filepath.Join(r.cfg.DataDir, filepath.FromSlash(rel)))
+	if dErr == nil {
+		dErr = validate.FileDrops(prior.counts, next)
 	}
 
-	b, mErr := store.Marshal(cs)
-
-	if mErr != nil {
-		return mErr
+	if dErr == nil {
+		return false, nil
 	}
 
-	if err := r.cfg.Schemas.Validate(validate.SchemaFile(cs), b); err != nil {
-		return err
+	if !slices.Contains(r.cfg.AcceptDrop, id) {
+		return false, dErr
 	}
 
-	return store.WriteBytes(r.cfg.DataDir, rel, b)
+	r.cfg.Log.Warn("record-count drop accepted", "source", id, "detail", detail(dErr))
+
+	return true, nil
 }
 
 // fail marks st FAILED, or STALE once the last success is older than staleAfter. The previous file is kept.
@@ -365,13 +422,19 @@ func (r *run) fail(st *model.SourceStatus, cause error) *model.SourceStatus {
 	return st
 }
 
-// Classify maps an error to its publishable message: a fixed class plus, for HTTP errors, the status code.
+// Classify maps an error to its publishable message: a fixed class plus, for HTTP errors, the status code. A wrapped
+// classified error keeps its class.
 func Classify(err error) string {
-	switch e := err.(type) {
-	case *collector.Error:
+	if e, ok := as[*collector.Error](err); ok {
 		return e.Error()
-	case *validate.GuardError:
-		return "guard " + e.Class
+	}
+
+	if g, ok := as[*validate.GuardError](err); ok && g.Note != "" {
+		return "guard " + g.Class + " " + g.Note
+	}
+
+	if g, ok := as[*validate.GuardError](err); ok {
+		return "guard " + g.Class
 	}
 
 	return collector.ClassInternal
@@ -379,9 +442,31 @@ func Classify(err error) string {
 
 // detail is logged, never published. Collector errors carry no upstream data by construction.
 func detail(err error) string {
-	if g, ok := err.(*validate.GuardError); ok {
+	if g, ok := as[*validate.GuardError](err); ok {
 		return g.Detail
 	}
 
 	return err.Error()
+}
+
+// as finds the first error of type T in err's tree, following Unwrap() error and Unwrap() []error as the standard errors.As does.
+func as[T error](err error) (T, bool) {
+	var zero T
+
+	if t, ok := err.(T); ok {
+		return t, true
+	}
+
+	switch u := err.(type) {
+	case interface{ Unwrap() error }:
+		return as[T](u.Unwrap())
+	case interface{ Unwrap() []error }:
+		for _, e := range u.Unwrap() {
+			if t, ok := as[T](e); ok {
+				return t, true
+			}
+		}
+	}
+
+	return zero, false
 }

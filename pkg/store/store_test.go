@@ -83,6 +83,34 @@ func TestDiffAndMerge(t *testing.T) {
 	}
 }
 
+// TestMergeAbridged folds changes without records by their change types; the result stays abridged.
+func TestMergeAbridged(t *testing.T) {
+	day := Abridge(Diff([]*model.Record{offer("a", "1"), offer("b", "1"), offer("c", "1")}, []*model.Record{offer("b", "1.1"), offer("c", "2"), offer("d", "1"), offer("e", "1")}))
+
+	for _, c := range day {
+		if !Abridged(c) {
+			t.Fatalf("not abridged: %v", c)
+		}
+	}
+
+	cs := &model.ChangeSet{}
+	MergeChanges(cs, day)
+	first := cs.GetChanges()
+	// a: removed then added; b: changed then removed; c: changed (large) then changed again; d: added then removed; e: added then changed.
+	MergeChanges(cs, Diff([]*model.Record{offer("b", "1.1"), offer("c", "2"), offer("d", "1"), offer("e", "1")}, []*model.Record{offer("a", "1"), offer("c", "2.1"), offer("e", "5")}))
+	want := map[string]model.ChangeType{"a": model.ChangeType_CHANGE_TYPE_CHANGED, "b": model.ChangeType_CHANGE_TYPE_REMOVED, "c": model.ChangeType_CHANGE_TYPE_CHANGED, "e": model.ChangeType_CHANGE_TYPE_ADDED}
+
+	if len(cs.GetChanges()) != len(want) || len(first) != 5 {
+		t.Fatalf("got %v", cs.GetChanges())
+	}
+
+	for _, c := range cs.GetChanges() {
+		if want[c.GetId()] != c.GetChange() || !Abridged(c) || c.GetLargePriceMove() != (c.GetId() == "c") {
+			t.Fatalf("unexpected change %v", c)
+		}
+	}
+}
+
 func TestLoadAndWrite(t *testing.T) {
 	root := t.TempDir()
 	f := &model.CloudOfferFile{}
@@ -146,7 +174,7 @@ func TestPathsAndMessages(t *testing.T) {
 		t.Fatal(HardwarePath("intel"))
 	}
 
-	kinds := map[string]model.FileKind{"cloud/a.json": model.FileKind_FILE_KIND_CLOUD, "cloud/aws/us-east-1.json": model.FileKind_FILE_KIND_CLOUD, "hardware/b.json": model.FileKind_FILE_KIND_HARDWARE, "changes/2026/2026-01-01.json": model.FileKind_FILE_KIND_UNSPECIFIED}
+	kinds := map[string]model.FileKind{"cloud/a.json": model.FileKind_FILE_KIND_CLOUD, "cloud/aws/us-east-1.json": model.FileKind_FILE_KIND_CLOUD, "hardware/b.json": model.FileKind_FILE_KIND_HARDWARE, "changes/2026/2026-01-01.json": model.FileKind_FILE_KIND_CHANGES}
 
 	for rel, want := range kinds {
 		if m, k := MessageFor(rel); m == nil || k != want {
@@ -189,5 +217,41 @@ func TestRecordHelpers(t *testing.T) {
 
 	if RecordAmount(market) != "2.5" || RecordID(hw[0]) != "intel:cpu:x" || RecordAmount(hw[0]) != "100" {
 		t.Fatal("record helpers")
+	}
+}
+
+func TestOwners(t *testing.T) {
+	for rel, want := range map[string]string{"cloud/aws/us-east-1.json": "cloud/aws", "hardware/intel.json": "hardware/intel", "changes/2026/2026-01-01.json": "", "LICENSE": ""} {
+		if got := Owner(rel); got != want {
+			t.Errorf("Owner(%q) = %q; want %q", rel, got, want)
+		}
+	}
+
+	root := t.TempDir()
+
+	if owners, err := Owners(root); err != nil || len(owners) != 0 {
+		t.Fatalf("empty tree: %v %v", owners, err)
+	}
+
+	for _, rel := range []string{"v1/cloud/aws/r1.json", "v1/cloud/aws/r2.json", "v1/cloud/gcp/r1.json", "v1/hardware/intel.json", "v1/hardware/.tmp-x", "v1/changes/2026/2026-01-01.json"} {
+		if err := WriteBytes(root, rel, []byte("{}\n")); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	owners, oErr := Owners(root)
+
+	if oErr != nil || strings.Join(owners, ",") != "cloud/aws,cloud/gcp,hardware/intel" {
+		t.Fatalf("owners %v %v", owners, oErr)
+	}
+
+	for _, o := range []string{"cloud/aws", "hardware/intel"} {
+		if err := RemoveOwner(root, o); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	if owners, err := Owners(root); err != nil || strings.Join(owners, ",") != "cloud/gcp" {
+		t.Fatalf("after removal: %v %v", owners, err)
 	}
 }

@@ -40,8 +40,8 @@ func TestCollectFixtures(t *testing.T) {
 		byID[o.GetId()] = o
 	}
 
-	// The recorded pages hold 5,000 rows: three are unpriced and 164 are sizes without documented specs.
-	if len(byID) != 4833 || len(res.Offers) != len(byID) {
+	// The recorded pages hold 5,000 rows: three are unpriced and 162 are sizes without specs.
+	if len(byID) != 4835 || len(res.Offers) != len(byID) {
 		t.Fatalf("%d offers, %d distinct", len(res.Offers), len(byID))
 	}
 
@@ -50,11 +50,11 @@ func TestCollectFixtures(t *testing.T) {
 		class      model.ResourceClass
 		resources  *model.Resources
 	}{
-		{"azure:westus3:Standard_ND96isr_H100_v5:on_demand", "98.32", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 96, MemoryGib: 1900, Gpu: &model.Gpu{Model: "H100", Count: 8, VramGib: 80}}},
+		{"azure:westus3:Standard_ND96isr_H100_v5:on_demand", "98.32", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 96, MemoryGib: 1900, Gpu: &model.Gpu{Model: "H100", Count: 8, VramGb: 80}}},
 		// a partition of a GPU
-		{"azure:eastus:Standard_NV6ads_A10_v5:on_demand", "0.454", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 6, MemoryGib: 55, Gpu: &model.Gpu{Model: "A10", Fraction: 1.0 / 6, VramGib: 4}}},
-		// a constrained-vCPU size of Standard_E32ads_v6, in a non-primary meter region
-		{"azure:francecentral:Standard_E32-16ads_v6:on_demand", "2.726", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 16, MemoryGib: 256}},
+		{"azure:eastus:Standard_NV6ads_A10_v5:on_demand", "0.454", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 6, MemoryGib: 55, Gpu: &model.Gpu{Model: "A10", Fraction: 1.0 / 6, VramGb: 4}}},
+		// a constrained-vCPU size of Standard_E32ads_v6, in a non-primary meter region; its page states "Memory (GB)": 256 GB
+		{"azure:francecentral:Standard_E32-16ads_v6:on_demand", "2.726", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 16, MemoryGib: 238.4185791015625}},
 		// a zero-priced row is dropped
 		{"azure:germanywestcentral:Standard_M128bs_2_v4:on_demand", "", model.ResourceClass_RESOURCE_CLASS_VM, nil},
 		// a size Microsoft does not document is dropped

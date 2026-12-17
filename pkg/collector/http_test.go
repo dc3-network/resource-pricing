@@ -20,6 +20,7 @@ package collector
 
 import (
 	"context"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -179,5 +180,100 @@ func TestCallerHeadersAreSent(t *testing.T) {
 
 	if err := fast().GetJSON(context.Background(), srv.URL, http.Header{"Authorization": {"Bearer x"}}, &struct{}{}); err != nil || got != "Bearer x" {
 		t.Fatalf("got %q, %v", got, err)
+	}
+}
+
+// TestRetriesBodyReadFailures cuts the first response off mid-body: the read failure is retried, not returned.
+func TestRetriesBodyReadFailures(t *testing.T) {
+	var calls atomic.Int32
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		if calls.Add(1)%2 == 1 {
+			w.Header().Set("Content-Length", "100")
+			_, _ = w.Write([]byte(`{"ok": tr`))
+
+			return
+		}
+
+		_, _ = w.Write([]byte(`{"ok": true}`))
+	}))
+	defer srv.Close()
+
+	var v struct{ OK bool }
+
+	if err := fast().GetJSON(context.Background(), srv.URL, nil, &v); err != nil || !v.OK || calls.Load() != 2 {
+		t.Fatalf("got %v, %v after %d calls", v, err, calls.Load())
+	}
+
+	b, gErr := fast().GetBytes(context.Background(), srv.URL, nil, 1<<10)
+
+	if gErr != nil || string(b) != `{"ok": true}` || calls.Load() != 4 {
+		t.Fatalf("GetBytes: %q, %v after %d calls", b, gErr, calls.Load())
+	}
+}
+
+func TestBodyLimits(t *testing.T) {
+	srv, calls := server(t, `{"data": "0123456789"}`)
+	c := fast()
+	c.jsonLimit, c.streamLimit = 8, 8
+
+	if err := c.GetJSON(context.Background(), srv.URL, nil, &struct{}{}); err == nil || err.Error() != ClassDecode || calls.Load() != 1 {
+		t.Fatalf("GetJSON over its limit: %v after %d calls", err, calls.Load())
+	}
+
+	if _, err := c.GetBytes(context.Background(), srv.URL, nil, 8); err == nil || err.Error() != ClassDecode {
+		t.Fatalf("GetBytes over its limit: %v", err)
+	}
+
+	resp, gErr := c.Get(context.Background(), srv.URL, nil)
+
+	if gErr != nil {
+		t.Fatal(gErr)
+	}
+
+	defer resp.Body.Close()
+
+	if _, err := io.ReadAll(resp.Body); err == nil {
+		t.Fatal("Get streamed past its limit")
+	}
+}
+
+func TestAcceptHeader(t *testing.T) {
+	var got string
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got = r.Header.Get("Accept")
+		_, _ = w.Write([]byte(`{}`))
+	}))
+	defer srv.Close()
+
+	ctx := context.Background()
+	caller := http.Header{"Accept": {"application/vnd.github+json"}}
+
+	if err := fast().GetJSON(ctx, srv.URL, nil, &struct{}{}); err != nil || got != "application/json" {
+		t.Fatalf("GetJSON: Accept %q, %v", got, err)
+	}
+
+	if err := fast().GetJSON(ctx, srv.URL, caller, &struct{}{}); err != nil || got != "application/vnd.github+json" || len(caller) != 1 {
+		t.Fatalf("GetJSON with the caller's Accept: %q, %v", got, err)
+	}
+
+	if _, err := fast().GetBytes(ctx, srv.URL, nil, 1<<10); err != nil || got != "" {
+		t.Fatalf("GetBytes: Accept %q, %v", got, err)
+	}
+
+	if _, err := fast().GetBytes(ctx, srv.URL, http.Header{"Accept": {"text/markdown"}}, 1<<10); err != nil || got != "text/markdown" {
+		t.Fatalf("GetBytes with the caller's Accept: %q, %v", got, err)
+	}
+}
+
+func TestRetryAfter(t *testing.T) {
+	now := time.Date(2026, 12, 17, 7, 0, 0, 0, time.UTC)
+	cases := map[string]time.Duration{"": 0, "3": 3 * time.Second, "-5": 0, "soon": 0, now.Add(90 * time.Second).Format(http.TimeFormat): 90 * time.Second, now.Add(-time.Minute).Format(http.TimeFormat): 0}
+
+	for v, want := range cases {
+		if got := retryAfter(v, now); got != want {
+			t.Errorf("retryAfter(%q) = %s; want %s", v, got, want)
+		}
 	}
 }

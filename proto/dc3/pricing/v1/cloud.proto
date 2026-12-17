@@ -61,7 +61,8 @@ enum PricingModel {
   PRICING_MODEL_RESERVED = 3;
 }
 
-// The unit a price amount is charged per.
+// The unit a price amount is charged per. Every published cloud price and market aggregate is PRICE_UNIT_HOUR; the other
+// values are kept because /v1 only changes additively, and are never published.
 enum PriceUnit {
   PRICE_UNIT_UNSPECIFIED = 0;
   PRICE_UNIT_SECOND = 1;
@@ -108,8 +109,11 @@ message CloudOffer {
 // Resources included in an offer.
 message Resources {
   double vcpu = 1;
+  // Memory in GiB (2^30 bytes), converted from the unit the provider states it in, taken literally (4096 MB is
+  // 3.814697265625 GiB).
   double memory_gib = 2;
-  double storage_gib = 3;
+  // Local instance storage in decimal GB (10^9 bytes), converted from the unit the provider states it in; unset when none.
+  double storage_gb = 3;
   Gpu gpu = 4;
 }
 
@@ -118,8 +122,9 @@ message Gpu {
   string model = 1;
   // Whole GPUs; 0 when the offer gets a partition of one GPU (see fraction).
   int32 count = 2;
-  // Memory per GPU, or of the partition when fraction is set.
-  double vram_gib = 3;
+  // Memory per GPU, or of the partition when fraction is set, in decimal GB (10^9 bytes), converted from the unit the source
+  // states it in (an "80 GiB" GPU is 85.89934592 GB; an "80 GB" one is 80).
+  double vram_gb = 3;
   // Share of one GPU, in (0, 1), for an offer that gets a partition of a GPU; unset otherwise.
   double fraction = 4;
 }
@@ -127,9 +132,11 @@ message Gpu {
 // A single list price. Amounts are decimal strings and exclude tax.
 message Price {
   PricingModel model = 1;
+  // Always PRICE_UNIT_HOUR: every cloud price is per hour.
   PriceUnit unit = 2;
   // ISO 4217 code, in the source currency.
   string currency = 3;
+  // Price per hour of the offer; for a component offer, per unit of the component per hour (e.g. per GiB of memory per hour).
   string amount = 4;
   // Monthly ceiling on usage-based billing, in the same currency; unset when there is none.
   string monthly_cap = 5;
@@ -137,6 +144,7 @@ message Price {
 
 // Aggregate statistics over a volatile market. Amounts are decimal strings.
 message MarketAggregate {
+  // Always PRICE_UNIT_HOUR: every cloud price is per hour.
   PriceUnit unit = 1;
   string currency = 2;
   string min = 3;
