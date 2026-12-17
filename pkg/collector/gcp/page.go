@@ -43,6 +43,11 @@ import (
 // A table has four entries per region: hourly ([3]) and monthly ([2]) prices, each without and with (trailing 1) the
 // commitment columns. The views repeat the on-demand price, which is read wherever it is given per hour; some tables show
 // it only in the view with commitment columns.
+//
+// The accelerator-optimized page's A series table (a2, a3 and a4 machine types) is the exception: its drop-down and its
+// four entries hold us-central1 alone, and the rendered table has no region drop-down, so those machine types are priced
+// for us-central1 only, although Google's GPU regions documentation lists them in more regions (A2 Standard in 10, A3 High
+// in 17, as of December 2026). No other pricing page lists them.
 var (
 	dataStart    = regexp.MustCompile(`AF_initDataCallback\(\{[^{}]*?\bdata:`)
 	selected     = regexp.MustCompile(`aria-selected="true" data-value="([^"]+)"`)

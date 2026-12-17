@@ -272,12 +272,23 @@ func TestOffers(t *testing.T) {
 	ds.vram["RTX PRO 6000"] = 96
 	g4 := instance{region: "us-central1", sku: "g4-standard-6", amount: "0.64688", vcpu: 6, memoryGiB: 22, gpuModel: "RTX PRO 6000", gpuCount: 0.125, gpu: true}
 	a3 := instance{region: "us-central1", sku: "a3-highgpu-8g", amount: "88.49", vcpu: 208, memoryGiB: 1871, gpuModel: "H100", gpuCount: 8, gpu: true}
+	mega := instance{region: "us-central1", sku: "a3-megagpu-8g", amount: "93.4", vcpu: 208, memoryGiB: 1872, gpuModel: "H100", gpuCount: 8, gpu: true}
 
-	if err := ds.add("accelerator-optimized", &page{instances: []instance{g4, a3}, components: []component{{region: "us-central1", family: "n2", memory: true, amount: "0.004"}}}); err != nil {
+	if err := ds.add("accelerator-optimized", &page{instances: []instance{g4, a3, mega}, components: []component{{region: "us-central1", family: "n2", memory: true, amount: "0.004"}}}); err != nil {
 		t.Fatal(err)
 	}
 
-	for _, o := range ds.result() {
+	if _, err := ds.result(map[string]gpuDoc{"a3-highgpu-8g": {count: 4, vram: 160}}); err == nil || err.Error() != collector.ClassFormat {
+		t.Fatalf("documented count differs: %v", err)
+	}
+
+	offers, rErr := ds.result(map[string]gpuDoc{"a3-highgpu-8g": {count: 8, vram: 80}, "g2-standard-4": {count: 1, vram: 24}})
+
+	if rErr != nil {
+		t.Fatal(rErr)
+	}
+
+	for _, o := range offers {
 		g := o.GetResources().GetGpu()
 
 		switch o.GetSku() {
@@ -286,7 +297,11 @@ func TestOffers(t *testing.T) {
 				t.Errorf("fraction: %v", o)
 			}
 		case "a3-highgpu-8g":
-			if g.GetCount() != 8 || g.GetFraction() != 0 || g.GetVramGib() != 0 {
+			if g.GetCount() != 8 || g.GetFraction() != 0 || g.GetVramGib() != 80 {
+				t.Errorf("documented memory: %v", o)
+			}
+		case "a3-megagpu-8g":
+			if g.GetCount() != 8 || g.GetVramGib() != 0 {
 				t.Errorf("unknown memory: %v", o)
 			}
 		default:
@@ -327,13 +342,13 @@ func TestCategories(t *testing.T) {
 	}
 }
 
-// mutated copies the recorded fixtures into a directory, replacing old with new in the fixture of path.
-func mutated(t *testing.T, path string, old string, replacement string) *collector.HTTPClient {
+// mutated copies the recorded fixtures into a directory, replacing old with new in the fixture of rawURL.
+func mutated(t *testing.T, rawURL string, old string, replacement string) *collector.HTTPClient {
 	t.Helper()
 
 	dir := t.TempDir()
 	files, _ := filepath.Glob(filepath.Join(fixtures, "*.json"))
-	req, _ := http.NewRequest(http.MethodGet, overviewURL+path, nil)
+	req, _ := http.NewRequest(http.MethodGet, rawURL, nil)
 	target := collector.FixtureName(req)
 
 	for _, f := range files {
@@ -362,13 +377,15 @@ func mutated(t *testing.T, path string, old string, replacement string) *collect
 // TestCollectFormatChecks changes one recorded page at a time so that a sanity check fails; TestCountsFloors covers each floor.
 func TestCollectFormatChecks(t *testing.T) {
 	cases := map[string]*collector.HTTPClient{
-		"no embedded data":        mutated(t, "/storage-optimized", "AF_initDataCallback", "X"),
-		"broken embedded data":    mutated(t, "/accelerator-optimized", `"Iowa (us-central1)",[`, `"Iowa (us-central1)",[[`),
-		"rendered prices differ":  mutated(t, "/general-purpose", "<tr><td>$0.", "<tr><td>$9."),
-		"rendered region differs": mutated(t, "/compute-optimized", `Iowa (us-central1)"></div>`, `Belgium (europe-west1)"></div>`),
-		"no machine types":        mutated(t, "/network-optimized", "Machine Type", "Machine Kind"),
-		"too few custom families": mutated(t, "/general-purpose", "-custom-vcpus-and-memory", "-other"),
-		"too few machine types":   mutated(t, "/general-purpose", "Virtual CPUs", "Threads"),
+		"no embedded data":        mutated(t, overviewURL+"/storage-optimized", "AF_initDataCallback", "X"),
+		"broken embedded data":    mutated(t, overviewURL+"/accelerator-optimized", `"Iowa (us-central1)",[`, `"Iowa (us-central1)",[[`),
+		"rendered prices differ":  mutated(t, overviewURL+"/general-purpose", "<tr><td>$0.", "<tr><td>$9."),
+		"rendered region differs": mutated(t, overviewURL+"/compute-optimized", `Iowa (us-central1)"></div>`, `Belgium (europe-west1)"></div>`),
+		"no machine types":        mutated(t, overviewURL+"/network-optimized", "Machine Type", "Machine Kind"),
+		"too few custom families": mutated(t, overviewURL+"/general-purpose", "-custom-vcpus-and-memory", "-other"),
+		"too few machine types":   mutated(t, overviewURL+"/general-purpose", "Virtual CPUs", "Threads"),
+		"no GPU memory column":    mutated(t, gpuDocsURL, "| GPU memory (GB", "| Memory per GPU (GB"),
+		"GPU counts differ":       mutated(t, gpuDocsURL, "| 1,000 | 8 | 640 |", "| 1,000 | 4 | 640 |"),
 	}
 
 	for name, client := range cases {

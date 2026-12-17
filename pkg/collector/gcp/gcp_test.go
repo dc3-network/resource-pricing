@@ -34,7 +34,10 @@ import (
 
 const fixtures = "../../../testdata/gcp"
 
-var idPattern = regexp.MustCompile(`^([a-z0-9-]+):([a-z0-9-]+):([^:\s]+):(on_demand|spot|reserved|market)(:[a-z0-9_.-]+)?$`)
+var (
+	idPattern = regexp.MustCompile(`^([a-z0-9-]+):([a-z0-9-]+):([^:\s]+):(on_demand|spot|reserved|market)(:[a-z0-9_.-]+)?$`)
+	aSeries   = regexp.MustCompile(`^a[0-9]+-`)
+)
 
 func TestCollectFixtures(t *testing.T) {
 	res, cErr := New(collector.NewReplayClient(fixtures)).Collect(context.Background())
@@ -72,8 +75,13 @@ func TestCollectFixtures(t *testing.T) {
 		{"gcp:asia-northeast2:c4-standard-2:on_demand", "0.12439532", vm, &model.Resources{Vcpu: 2, MemoryGib: 7}},
 		{"gcp:us-central1:m3-ultramem-32:on_demand", "6.0912", vm, &model.Resources{Vcpu: 32, MemoryGib: 976}},
 		{"gcp:us-central1:z3-highmem-14-standardlssd:on_demand", "1.769304123", vm, &model.Resources{Vcpu: 14, MemoryGib: 112, StorageGib: 3000}},
-		// GPU memory from the GPU price table; the page gives none for H100
-		{"gcp:us-central1:a3-highgpu-8g:on_demand", "88.490000119", gpu, &model.Resources{Vcpu: 208, MemoryGib: 1871, StorageGib: 6000, Gpu: &model.Gpu{Model: "H100", Count: 8}}},
+		// GPU memory per machine type from the GPU documentation, in GB as Google states it: A100 40 GB (a2-highgpu) and 80 GB (a2-ultragpu)
+		{"gcp:us-central1:a2-highgpu-1g:on_demand", "3.673385", gpu, &model.Resources{Vcpu: 12, MemoryGib: 85, Gpu: &model.Gpu{Model: "A100", Count: 1, VramGib: 40}}},
+		{"gcp:us-central1:a2-ultragpu-1g:on_demand", "5.06879789", gpu, &model.Resources{Vcpu: 12, MemoryGib: 170, StorageGib: 275, Gpu: &model.Gpu{Model: "A100", Count: 1, VramGib: 80}}},
+		{"gcp:us-central1:a3-highgpu-8g:on_demand", "88.490000119", gpu, &model.Resources{Vcpu: 208, MemoryGib: 1871, StorageGib: 6000, Gpu: &model.Gpu{Model: "H100", Count: 8, VramGib: 80}}},
+		{"gcp:us-central1:a3-ultragpu-8g:on_demand", "84.806908493", gpu, &model.Resources{Vcpu: 224, MemoryGib: 2952, StorageGib: 12000, Gpu: &model.Gpu{Model: "H200", Count: 8, VramGib: 141}}},
+		// the A series table prices us-central1 alone (see page.go)
+		{"gcp:europe-west4:a2-highgpu-1g:on_demand", "", gpu, nil},
 		{"gcp:us-central1:g4-standard-6:on_demand", "0.64688", gpu, &model.Resources{Vcpu: 6, MemoryGib: 22, Gpu: &model.Gpu{Model: "RTX PRO 6000", Fraction: 0.125, VramGib: 12}}},
 		{"gcp:us-central1:g2-standard-4:on_demand", "0.706832276", gpu, &model.Resources{Vcpu: 4, MemoryGib: 16, Gpu: &model.Gpu{Model: "L4", Count: 1, VramGib: 24}}},
 		// not sold on demand ("N/A")
@@ -126,6 +134,10 @@ func TestCollectFixtures(t *testing.T) {
 			t.Fatalf("offer without resources: %v", o)
 		case (o.GetClass() == gpu) != (o.GetResources().GetGpu() != nil):
 			t.Fatalf("GPU class without a GPU: %v", o)
+		case o.GetClass() == gpu && o.GetResources().GetGpu().GetVramGib() <= 0:
+			t.Fatalf("GPU without memory: %v", o)
+		case aSeries.MatchString(o.GetSku()) && o.GetRegion() != "us-central1":
+			t.Fatalf("A series outside us-central1: %v", o)
 		}
 	}
 }
@@ -146,8 +158,8 @@ func TestTrimFixture(t *testing.T) {
 		t.Fatal("not a Trimmer")
 	}
 
-	for _, category := range []string{"", "/general-purpose", "/accelerator-optimized"} {
-		req, _ := http.NewRequest(http.MethodGet, overviewURL+category, nil)
+	for _, rawURL := range []string{overviewURL, overviewURL + "/general-purpose", overviewURL + "/accelerator-optimized", gpuDocsURL} {
+		req, _ := http.NewRequest(http.MethodGet, rawURL, nil)
 		body, rErr := os.ReadFile(filepath.Join(fixtures, collector.FixtureName(req)))
 
 		if rErr != nil {
@@ -157,7 +169,7 @@ func TestTrimFixture(t *testing.T) {
 		trimmed, tErr := trimmer.TrimFixture(req, body)
 
 		if tErr != nil || !bytes.Equal(trimmed, body) {
-			t.Errorf("%q: trimmed %d bytes of %d: %v", category, len(trimmed), len(body), tErr)
+			t.Errorf("%s: trimmed %d bytes of %d: %v", rawURL, len(trimmed), len(body), tErr)
 		}
 	}
 

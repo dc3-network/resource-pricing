@@ -19,7 +19,7 @@
 // Package gcp collects Google Compute Engine on-demand (Linux) machine type prices for every region from Google's public
 // pricing pages, without an API key: the pricing overview links one page per machine family category, and each page embeds
 // its price tables for every region (see page.go). Custom machine types are priced per vCPU and GiB of memory and are
-// published as COMPONENT records.
+// published as COMPONENT records. GPU memory comes from Google's GPU documentation (see docs.go).
 package gcp
 
 import (
@@ -91,6 +91,18 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		return nil, cErr
 	}
 
+	md, mErr := c.client.GetBytes(ctx, gpuDocsURL, nil, maxDocBytes)
+
+	if mErr != nil {
+		return nil, mErr
+	}
+
+	docs, dErr := parseGPUDocs(md)
+
+	if dErr != nil {
+		return nil, dErr
+	}
+
 	ds := newDataset()
 
 	// Pages are read one at a time, so only one is held in memory.
@@ -120,7 +132,13 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		return nil, err
 	}
 
-	return &collector.Result{Offers: ds.result()}, nil
+	offers, rErr := ds.result(docs)
+
+	if rErr != nil {
+		return nil, rErr
+	}
+
+	return &collector.Result{Offers: offers}, nil
 }
 
 // categories returns the category page slugs the overview links, sorted.
@@ -231,25 +249,37 @@ func (n counts) check() error {
 	return nil
 }
 
-// result returns the offers with the GPU memory of each GPU type, when a GPU price table gives the model's memory.
-func (ds *dataset) result() []*model.CloudOffer {
+// result returns the offers with the memory of each GPU: the documented memory of the machine type's GPU, else the memory a
+// GPU price table gives for the model, else none. A machine type whose documented GPU count differs from its price table's
+// fails with format_changed, since the documentation's columns would then not be read as intended.
+func (ds *dataset) result(docs map[string]gpuDoc) ([]*model.CloudOffer, error) {
 	out := make([]*model.CloudOffer, 0, len(ds.offers))
 
 	for _, o := range ds.offers {
 		if g := o.GetResources().GetGpu(); g != nil {
-			share := g.GetFraction()
+			gpus := g.GetFraction()
 
-			if share == 0 {
-				share = 1
+			if gpus == 0 {
+				gpus = float64(g.GetCount())
 			}
 
-			g.VramGib = ds.vram[g.GetModel()] * share
+			vram := ds.vram[g.GetModel()]
+
+			if doc, ok := docs[o.GetSku()]; ok {
+				if doc.count != gpus {
+					return nil, collector.Fail(collector.ClassFormat)
+				}
+
+				vram = doc.vram
+			}
+
+			g.VramGib = vram * min(gpus, 1)
 		}
 
 		out = append(out, o)
 	}
 
-	return out
+	return out, nil
 }
 
 func instanceOffer(category string, in instance) *model.CloudOffer {
@@ -307,8 +337,12 @@ func componentOffer(category string, c component) *model.CloudOffer {
 // TrimFixture keeps only what the collector reads, so the pages (up to 35 MB) fit in fixtures: the overview's category
 // links; and of a category page, its rendered region selection and the rendered prices of that region, plus the embedded
 // tables reduced to one view per region with records, for the rendered region and fixtureRegion, and for every region of
-// the page's first machine type table.
+// the page's first machine type table. The GPU documentation is small and kept whole.
 func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) {
+	if req.URL.Host == docsHost {
+		return body, nil
+	}
+
 	if req.URL.Path == overviewPath {
 		return bytes.Join(categoryLink.FindAll(body, -1), []byte("\n")), nil
 	}

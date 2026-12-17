@@ -66,7 +66,7 @@ sources:
     terms_url: https://policies.google.com/terms
     redistribute: unknown
     enabled: true
-    notes: Compute Engine on-demand machine type prices per region from the public pricing pages (the category pages the overview links), which embed every region's tables; no API key (the Cloud Billing Catalog API needs one). Custom machine types as per-vCPU and per-GiB COMPONENT records; sole-tenant nodes, extended memory, GPUs priced separately, disks and licenses are left out.
+    notes: Compute Engine on-demand machine type prices per region from the public pricing pages (the category pages the overview links), which embed every region's tables; no API key (the Cloud Billing Catalog API needs one). Custom machine types as per-vCPU and per-GiB COMPONENT records; sole-tenant nodes, extended memory, GPUs priced separately, disks and licenses are left out. The A series GPU table (a2, a3, a4) lists us-central1 only, so those machine types are published for that region alone. GPU memory per machine type from the GPU documentation served as Markdown (docs.cloud.google.com/compute/docs/gpus.md.txt), in GB as Google states it.
   - id: linode
     kind: cloud
     provider: linode
