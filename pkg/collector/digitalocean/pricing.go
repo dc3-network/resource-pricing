@@ -23,7 +23,6 @@ import (
 	"maps"
 	"regexp"
 	"slices"
-	"strconv"
 	"strings"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
@@ -238,7 +237,7 @@ func trimPage(page []byte) []byte {
 // disk or, for a GPU size, GPU memory, or a v5 slug of neither v5 prefix, fails with format_changed rather than publish a
 // zero or a guess.
 func pageOffer(p plan) (*model.CloudOffer, error) {
-	vcpu, memory, storage := number(p.CPUs.String()), number(p.Memory.String()), number(p.Disk.Boot.String())
+	vcpu, memory, storage := collector.Number(p.CPUs.String()), collector.Number(p.Memory.String()), collector.Number(p.Disk.Boot.String())
 
 	if !slugPattern.MatchString(p.Slug) || vcpu <= 0 || memory <= 0 || p.Price.Hourly == "" {
 		return nil, nil
@@ -332,14 +331,14 @@ func pageGPU(p plan) (*model.Gpu, error) {
 	count := 1.0
 
 	if p.GPU.Variant != "" {
-		count = number(p.GPU.Variant.String())
+		count = collector.Number(p.GPU.Variant.String())
 	}
 
 	if count < 1 || count != float64(int32(count)) {
 		return nil, nil
 	}
 
-	vram := number(p.GPU.Memory.String())
+	vram := collector.Number(p.GPU.Memory.String())
 
 	if vram <= 0 {
 		return nil, collector.Fail(collector.ClassFormat)
@@ -358,15 +357,4 @@ func toPrice(p pagePrice) (*model.Price, error) {
 	}
 
 	return pr, nil
-}
-
-// number parses a page number such as "0.5" or "25"; anything else is 0.
-func number(s string) float64 {
-	f, pErr := strconv.ParseFloat(s, 64)
-
-	if pErr != nil || f < 0 {
-		return 0
-	}
-
-	return f
 }

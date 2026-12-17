@@ -100,7 +100,7 @@ func TestResources(t *testing.T) {
 }
 
 func TestGPUModel(t *testing.T) {
-	cases := map[[2]string]string{{"NVIDIA", "NVIDIA_A100_SXM"}: "A100 SXM", {"AMD", "AMD_MI300X"}: "MI300X", {"NVIDIA", "GH200"}: "GH200", {"NVIDIA", "NVIDIA"}: "NVIDIA"}
+	cases := map[[2]string]string{{"NVIDIA", "NVIDIA_A100_SXM"}: "A100", {"AMD", "AMD_MI300X"}: "MI300X", {"NVIDIA", "GH200"}: "GH200", {"NVIDIA", "NVIDIA"}: ""}
 
 	for in, want := range cases {
 		if got := gpuModel(in[0], in[1]); got != want {

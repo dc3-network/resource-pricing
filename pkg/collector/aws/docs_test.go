@@ -73,14 +73,14 @@ func TestAcceleratorGpu(t *testing.T) {
 		want *model.Gpu
 	}{
 		{accelerator{name: "NVIDIA H100 GPU", count: 8, memoryGiB: 80}, &model.Gpu{Model: "H100", Count: 8, VramGib: 80}},
-		{accelerator{name: "AMD Radeon Pro V520 GPU", count: 2, memoryGiB: 8}, &model.Gpu{Model: "Radeon Pro V520", Count: 2, VramGib: 8}},
+		{accelerator{name: "AMD Radeon Pro V520 GPU", count: 2, memoryGiB: 8}, &model.Gpu{Model: "V520", Count: 2, VramGib: 8}},
 		// form factor, architecture and product line are not part of the model, as the other collectors publish it
 		{accelerator{name: "NVIDIA RTX PRO Server 6000 GPU", count: 1, memoryGiB: 96}, &model.Gpu{Model: "RTX PRO 6000", Count: 1, VramGib: 96}},
 		{accelerator{name: "NVIDIA RTX PRO 6000 Blackwell Server Edition", count: 1, memoryGiB: 96}, &model.Gpu{Model: "RTX PRO 6000", Count: 1, VramGib: 96}},
 		{accelerator{name: "NVIDIA L40S Tensor Core", count: 1, memoryGiB: 48}, &model.Gpu{Model: "L40S", Count: 1, VramGib: 48}},
 		{accelerator{name: "NVIDIA Blackwell GB200", count: 4, memoryGiB: 185}, &model.Gpu{Model: "GB200", Count: 4, VramGib: 185}},
 		{accelerator{name: "NVIDIA L4 GPU", count: 0.5, memoryGiB: 11.18}, &model.Gpu{Model: "L4", Fraction: 0.5, VramGib: 11.18}},
-		{accelerator{name: "AMD Radeon™ Pro V520 GPU", count: 1, memoryGiB: 8}, &model.Gpu{Model: "Radeon Pro V520", Count: 1, VramGib: 8}},
+		{accelerator{name: "AMD Radeon™ Pro V520 GPU", count: 1, memoryGiB: 8}, &model.Gpu{Model: "V520", Count: 1, VramGib: 8}},
 		{accelerator{name: "NVIDIA Tesla V100", count: 1, memoryGiB: 16}, &model.Gpu{Model: "V100", Count: 1, VramGib: 16}},
 		{accelerator{name: "NVIDIA L4 GPU", count: 1.5}, nil},
 		{accelerator{name: "GPU", count: 1}, nil},

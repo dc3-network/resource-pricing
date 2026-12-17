@@ -29,6 +29,7 @@ import (
 	"strings"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
+	"github.com/dc3-network/resource-pricing/pkg/collector/markdown"
 	"github.com/dc3-network/resource-pricing/pkg/decimal"
 	"github.com/dc3-network/resource-pricing/pkg/model"
 )
@@ -147,8 +148,8 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 // Prose is matched with its whitespace collapsed, so a sentence that the hard-wrapped Markdown reflows still matches.
 func parsePricing(md string) (*pricing, error) {
 	prose := strings.Join(strings.Fields(md), " ")
-	ram := firstSubmatch(extraRAM, prose)
-	base := firstSubmatch(baseRegion, prose)
+	ram := collector.FirstSubmatch(extraRAM, prose)
+	base := collector.FirstSubmatch(baseRegion, prose)
 
 	if !strings.Contains(prose, usdPrices) || ram == "" {
 		return nil, collector.Fail(collector.ClassFormat)
@@ -162,11 +163,11 @@ func parsePricing(md string) (*pricing, error) {
 
 	p := &pricing{ram: ramPrice, multipliers: map[string]string{}}
 	seen := map[string]bool{}
-	var regionTable *table
+	var regionTable *markdown.Table
 
-	for _, t := range tables(md) {
+	for _, t := range markdown.Tables(md, markdown.StripMarkup()) {
 		switch {
-		case t.column("preset") == 0 && t.column("per hour") > 0 && t.column("per month") > 0:
+		case t.Column("preset") == 0 && t.Column("per hour") > 0 && t.Column("per month") > 0:
 			presets, sErr := parsePresets(t, seen)
 
 			if sErr != nil {
@@ -174,7 +175,7 @@ func parsePricing(md string) (*pricing, error) {
 			}
 
 			p.presets = append(p.presets, presets...)
-		case t.column("code") >= 0 && t.column("multiplier") >= 0:
+		case t.Column("code") >= 0 && t.Column("multiplier") >= 0:
 			regionTable = &t
 		}
 	}
@@ -197,12 +198,12 @@ func parsePricing(md string) (*pricing, error) {
 
 // parsePresets reads the preset rows of a compute table. Rows that are not presets, such as stopped Machine storage, are
 // skipped. seen holds the skus of every compute table read so far: a preset listed twice fails with format_changed.
-func parsePresets(t table, seen map[string]bool) ([]preset, error) {
-	hour, month := t.column("per hour"), t.column("per month")
+func parsePresets(t markdown.Table, seen map[string]bool) ([]preset, error) {
+	hour, month := t.Column("per hour"), t.Column("per month")
 	var out []preset
 
-	for _, row := range t.rows {
-		pr, ok, lErr := parseLabel(cell(row, 0))
+	for _, row := range t.Rows {
+		pr, ok, lErr := parseLabel(collector.Cell(row, 0))
 
 		if lErr != nil {
 			return nil, lErr
@@ -217,8 +218,8 @@ func parsePresets(t table, seen map[string]bool) ([]preset, error) {
 		}
 
 		seen[pr.sku] = true
-		hourly, hErr := money(cell(row, hour))
-		monthly, mErr := money(cell(row, month))
+		hourly, hErr := money(collector.Cell(row, hour))
+		monthly, mErr := money(collector.Cell(row, month))
 
 		if hErr != nil || mErr != nil {
 			return nil, collector.Fail(collector.ClassParse)
@@ -263,21 +264,21 @@ func parseLabel(label string) (preset, bool, error) {
 
 // parseMultipliers reads the region table. A column headed by a preset label holds that preset's 30-day price in the
 // region, which must agree with the preset's Ashburn price times the multiplier.
-func (p *pricing) parseMultipliers(t table) error {
-	code, mult := t.column("code"), t.column("multiplier")
+func (p *pricing) parseMultipliers(t markdown.Table) error {
+	code, mult := t.Column("code"), t.Column("multiplier")
 	samples := map[int]*big.Rat{}
 
 	for _, pr := range p.presets {
-		for i, h := range t.header {
+		for i, h := range t.Header {
 			if sample, ok, _ := parseLabel(h); ok && sample.sku == pr.sku {
 				samples[i] = pr.monthly
 			}
 		}
 	}
 
-	for _, row := range t.rows {
-		region := strings.ToLower(cell(row, code))
-		multiplier, nErr := decimal.Normalize(cell(row, mult))
+	for _, row := range t.Rows {
+		region := strings.ToLower(collector.Cell(row, code))
+		multiplier, nErr := decimal.Normalize(collector.Cell(row, mult))
 
 		if !regionCode.MatchString(region) || nErr != nil || !decimal.Positive(multiplier) {
 			return collector.Fail(collector.ClassParse)
@@ -290,7 +291,7 @@ func (p *pricing) parseMultipliers(t table) error {
 		p.multipliers[region] = multiplier
 
 		for i, monthly := range samples {
-			shown, sErr := money(cell(row, i))
+			shown, sErr := money(collector.Cell(row, i))
 
 			if sErr != nil {
 				return sErr
@@ -313,15 +314,15 @@ func (p *pricing) parseMultipliers(t table) error {
 func parseRegions(md string) ([]string, error) {
 	var out []string
 
-	for _, t := range tables(md) {
-		id := t.column("region id")
+	for _, t := range markdown.Tables(md, markdown.StripMarkup()) {
+		id := t.Column("region id")
 
 		if id != 0 {
 			continue
 		}
 
-		for _, row := range t.rows {
-			region := strings.ToLower(cell(row, id))
+		for _, row := range t.Rows {
+			region := strings.ToLower(collector.Cell(row, id))
 
 			if !regionCode.MatchString(region) {
 				return nil, collector.Fail(collector.ClassParse)
@@ -434,86 +435,4 @@ func money(s string) (*big.Rat, error) {
 	}
 
 	return r, nil
-}
-
-func firstSubmatch(re *regexp.Regexp, s string) string {
-	if m := re.FindStringSubmatch(s); m != nil {
-		return m[1]
-	}
-
-	return ""
-}
-
-// table is one Markdown table: a lowercase header and its body rows, with cells trimmed.
-type table struct {
-	header []string
-	rows   [][]string
-}
-
-// column returns the index of the header equal to name, or -1.
-func (t table) column(name string) int {
-	for i, h := range t.header {
-		if h == name {
-			return i
-		}
-	}
-
-	return -1
-}
-
-func cell(row []string, i int) string {
-	if i < 0 || i >= len(row) {
-		return ""
-	}
-
-	return row[i]
-}
-
-// tables splits Markdown into its tables. A table is a run of lines starting with '|': a header, a separator, then rows.
-func tables(md string) []table {
-	var out []table
-	var cur *table
-
-	for _, line := range strings.Split(md, "\n") {
-		line = strings.TrimSpace(line)
-
-		if !strings.HasPrefix(line, "|") {
-			cur = nil
-
-			continue
-		}
-
-		cells := splitRow(line)
-
-		switch {
-		case cur == nil:
-			out = append(out, table{header: lower(cells)})
-			cur = &out[len(out)-1]
-		case strings.Trim(strings.Join(cells, ""), "-: ") == "":
-		default:
-			cur.rows = append(cur.rows, cells)
-		}
-	}
-
-	return out
-}
-
-func splitRow(line string) []string {
-	parts := strings.Split(strings.Trim(line, "|"), "|")
-
-	for i, p := range parts {
-		parts[i] = strings.TrimSpace(strings.NewReplacer("*", "", "`", "", `\`, "").Replace(p))
-	}
-
-	return parts
-}
-
-func lower(cells []string) []string {
-	out := make([]string, len(cells))
-
-	for i, c := range cells {
-		out[i] = strings.ToLower(c)
-	}
-
-	return out
 }

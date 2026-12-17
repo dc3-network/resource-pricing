@@ -47,9 +47,8 @@ var (
 	// or Standard_M176ds-44_3_v3 (Standard_M176ds_3_v3 with 44 vCPUs).
 	constrainedSize = regexp.MustCompile(`^(Standard_[A-Za-z]+[0-9]+)([a-z]*)-([0-9]+)(.*)$`)
 	// calculatorGpu splits GPU text such as "8x H100", "1/2X A10" or "1/8th MI25 (2GB VRAM)" into quantity and model.
-	calculatorGpu   = regexp.MustCompile(`^\s*([0-9]+/[0-9]+|[0-9]+(?:\.[0-9]+)?)(?:(?:st|nd|rd|th)\b)?\s*[xX]?\s*(.*)$`)
-	calculatorNoise = regexp.MustCompile(`(?i)\([^)]*\)|\b[0-9]+\s*GB\b`)
-	calculatorVram  = regexp.MustCompile(`(?i)\b([0-9]+(?:\.[0-9]+)?)\s*GB\b`)
+	calculatorGpu  = regexp.MustCompile(`^\s*([0-9]+/[0-9]+|[0-9]+(?:\.[0-9]+)?)(?:(?:st|nd|rd|th)\b)?\s*[xX]?\s*(.*)$`)
+	calculatorVram = regexp.MustCompile(`(?i)\b([0-9]+(?:\.[0-9]+)?)\s*GB\b`)
 )
 
 // spec is what a size provides.
@@ -118,7 +117,7 @@ func (s *specs) resolve(sku string) (spec, bool) {
 
 	if m := constrainedSize.FindStringSubmatch(sku); m != nil {
 		sp, ok := s.resolve(m[1] + m[2] + m[4])
-		sp.vcpu = number(m[3])
+		sp.vcpu = collector.Number(m[3])
 
 		return sp, ok && sp.vcpu > 0
 	}
@@ -180,9 +179,9 @@ func (o calcOffer) gpu() *model.Gpu {
 		return nil
 	}
 
-	vram := number(firstSubmatch(calculatorVram, m[2]))
+	vram := collector.Number(collector.FirstSubmatch(calculatorVram, m[2]))
 
-	return gpu(m[1], vram, strings.Join(strings.Fields(calculatorNoise.ReplaceAllString(m[2], " ")), " "), vram)
+	return gpu(m[1], vram, collector.GPUModel(m[2]), vram)
 }
 
 // parseCalculator stream-decodes the calculator response (about 65 MB) up to the end of its offers and keeps the Linux

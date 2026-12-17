@@ -463,10 +463,10 @@ func parseStorage(s string) (float64, bool) {
 		return 0, false
 	}
 
-	disks, each := 1.0, number(m[2])
+	disks, each := 1.0, collector.Number(m[2])
 
 	if m[1] != "" {
-		disks = number(m[1])
+		disks = collector.Number(m[1])
 	}
 
 	if each <= 0 {

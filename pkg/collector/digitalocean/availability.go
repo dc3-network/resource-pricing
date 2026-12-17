@@ -50,7 +50,6 @@ var limits = map[string]func(option string) bool{
 
 var (
 	regionCode = regexp.MustCompile(`^[a-z]+[0-9]+$`)
-	gpuNoise   = regexp.MustCompile(`(?i)\b(nvidia|amd|hgx|instinct|generation)\b|™|,.*$`)
 	gpuCount   = regexp.MustCompile(`\s*×\s*[0-9]+\s*$`)
 )
 
@@ -70,9 +69,10 @@ type availability struct {
 }
 
 // gpuModel reduces a GPU description such as "NVIDIA HGX H100×8" or "AMD Instinct™ MI300X" to the model, "H100" or
-// "MI300X". The availability page names models the same way, with a qualifier after a comma ("NVIDIA B300, air-cooled").
+// "MI300X" (see collector.GPUModel). The availability page names models the same way, with a qualifier after a comma
+// ("NVIDIA B300, air-cooled").
 func gpuModel(s string) string {
-	return strings.Join(strings.Fields(gpuNoise.ReplaceAllString(gpuCount.ReplaceAllString(s, ""), " ")), " ")
+	return collector.GPUModel(gpuCount.ReplaceAllString(s, ""))
 }
 
 // tables returns the page's tables keyed by their lowercase title, the first header cell. A repeated title keeps the first.
@@ -91,7 +91,7 @@ func tables(page []byte) (map[string]table, error) {
 		}
 
 		t := readTable(n)
-		title := strings.ToLower(cell(t.header, 0))
+		title := strings.ToLower(collector.Cell(t.header, 0))
 
 		if _, seen := out[title]; !seen && title != "" {
 			out[title] = t
@@ -140,14 +140,6 @@ func text(n *html.Node) string {
 	return strings.Join(strings.Fields(b.String()), " ")
 }
 
-func cell(row []string, i int) string {
-	if i < 0 || i >= len(row) {
-		return ""
-	}
-
-	return row[i]
-}
-
 // parse reads t as an availability table, failing with format_changed on a header that is not a region code, a cell that
 // is neither empty, available nor limited, or a note outside limits.
 func (t table) parse() (*availability, error) {
@@ -164,11 +156,11 @@ func (t table) parse() (*availability, error) {
 	}
 
 	for _, row := range t.rows {
-		label := cell(row, 0)
+		label := collector.Cell(row, 0)
 		offered := map[string]string{}
 
 		for i, region := range a.regions {
-			note, ok, sErr := status(cell(row, i+1), t.header[i+1])
+			note, ok, sErr := status(collector.Cell(row, i+1), t.header[i+1])
 
 			if sErr != nil {
 				return nil, sErr
@@ -241,7 +233,7 @@ func trimAvailability(page []byte) ([]byte, error) {
 			continue
 		}
 
-		if title := strings.ToLower(cell(readTable(n).header, 0)); title != dropletTable && title != gpuTable {
+		if title := strings.ToLower(collector.Cell(readTable(n).header, 0)); title != dropletTable && title != gpuTable {
 			continue
 		}
 

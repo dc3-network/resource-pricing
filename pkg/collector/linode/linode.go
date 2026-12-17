@@ -56,9 +56,16 @@ const (
 // "Dedicated 32GB + RTX6000 GPU x1".
 var gpuModel = regexp.MustCompile(`RTX\s?[0-9]+(?:\s?Ada)?`)
 
-// gpuVRAM is the memory of one GPU in GB as Akamai states it per GPU model
-// (https://techdocs.akamai.com/cloud-computing/docs/gpu-compute-instances); the types API does not list it.
-var gpuVRAM = map[string]float64{"RTX4000 Ada": 20, "RTX6000": 24}
+// gpus are Akamai's GPUs by the model a label names, as collector.GPUModel spells it, with the GPU each is and the memory
+// of one GPU in GB as Akamai states them (https://techdocs.akamai.com/cloud-computing/docs/gpu-compute-instances); the types
+// API lists neither. A label's "RTX6000" is the Quadro RTX 6000, not the RTX 6000 Ada or the RTX PRO 6000.
+var gpus = map[string]gpu{"RTX 4000 Ada": {"RTX 4000 Ada", 20}, "RTX 6000": {"Quadro RTX 6000", 24}}
+
+// gpu is a gpus entry: the GPU's model and the memory of one GPU.
+type gpu struct {
+	model string
+	vram  float64
+}
 
 func init() {
 	collector.Register(ID, New)
@@ -252,14 +259,20 @@ func offer(t linodeType, region string) (*model.CloudOffer, error) {
 	}
 
 	if t.GPUs > 0 {
-		g := gpuModel.FindString(t.Label)
+		name := collector.GPUModel(gpuModel.FindString(t.Label))
 
-		if g == "" {
+		if name == "" {
 			return nil, nil
 		}
 
+		g, known := gpus[name]
+
+		if known {
+			name = g.model
+		}
+
 		o.Class = model.ResourceClass_RESOURCE_CLASS_GPU
-		o.Resources.Gpu = &model.Gpu{Model: g, Count: t.GPUs, VramGib: gpuVRAM[g]}
+		o.Resources.Gpu = &model.Gpu{Model: name, Count: t.GPUs, VramGib: g.vram}
 	}
 
 	if t.AcceleratedDevices > 0 {

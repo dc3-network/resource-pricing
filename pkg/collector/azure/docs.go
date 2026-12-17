@@ -26,10 +26,10 @@ import (
 	"path"
 	"regexp"
 	"slices"
-	"strconv"
 	"strings"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
+	"github.com/dc3-network/resource-pricing/pkg/collector/markdown"
 	"github.com/dc3-network/resource-pricing/pkg/model"
 )
 
@@ -53,19 +53,14 @@ const (
 var skippedDirs = []string{"includes", "lifecycle", "media", "retirement"}
 
 var (
-	sup            = regexp.MustCompile(`(?s)<sup>.*?</sup>`)
-	tag            = regexp.MustCompile(`<[^>]*>`)
-	link           = regexp.MustCompile(`\[([^\]]*)\]\([^)]*\)`)
 	sizeName       = regexp.MustCompile(`^(Standard|Basic)_[A-Za-z0-9_-]+$`)
 	bareSize       = regexp.MustCompile(`^[A-Z][A-Za-z0-9_-]*[0-9][A-Za-z0-9_-]*$`)
 	specInclude    = regexp.MustCompile(`\[!INCLUDE \[[^\]]*\]\((\./includes/[A-Za-z0-9._-]+-specs\.md)\)\]`)
 	summaryInclude = regexp.MustCompile(`\[!INCLUDE \[[^\]]*\]\((\./includes/[A-Za-z0-9._-]+-summary\.md)\)\]`)
 	gpuMemory      = regexp.MustCompile(`(?i)\(\s*([0-9]+(?:\.[0-9]+)?)\s*GI?B\s*\)`)
-	gpuNoise       = regexp.MustCompile(`(?i)\([^)]*\)|\b(nvidia|amd|tesla|pcie|gpus?)\b|™`)
 	// statedGpu finds a GPU named in prose, such as "NVIDIA GB200 Tensor Core GPUs" or "NVIDIA Blackwell B300 GPUs".
-	statedGpu  = regexp.MustCompile(`(?i)\bNVIDIA\s+(?:Blackwell\s+)?([A-Z]+[0-9]+[A-Z0-9]*)(?:\s+Tensor\s+Core)?\s+GPUs?\b`)
-	commitSha  = regexp.MustCompile(`^[0-9a-f]{40}$`)
-	cellMarkup = strings.NewReplacer("*", "", "`", "", `\`, "")
+	statedGpu = regexp.MustCompile(`(?i)\bNVIDIA\s+(?:Blackwell\s+)?([A-Z]+[0-9]+[A-Z0-9]*)(?:\s+Tensor\s+Core)?\s+GPUs?\b`)
+	commitSha = regexp.MustCompile(`^[0-9a-f]{40}$`)
 )
 
 // refObject is the object a GitHub git reference points at.
@@ -216,28 +211,28 @@ func (c *Collector) readPage(ctx context.Context, base string, pagePath string, 
 	text := string(b)
 	accel := map[string]accelerator{}
 
-	for _, t := range tables(text) {
-		if t.header[0] != "size name" && t.header[0] != "size" {
+	for _, t := range docTables(text) {
+		if t.Header[0] != "size name" && t.Header[0] != "size" {
 			continue
 		}
 
-		vcpu, memory := t.column("vcpu", "cores"), t.column("memory")
-		count, accelMemory := t.column("accelerators"), t.column("accelerator-memory", "accelerator memory")
+		vcpu, memory := t.Column("vcpu", "cores"), t.Column("memory")
+		count, accelMemory := t.Column("accelerators"), t.Column("accelerator-memory", "accelerator memory")
 
-		for _, cells := range t.rows {
-			size, ok := normalizeSize(cell(cells, 0))
+		for _, cells := range t.Rows {
+			size, ok := normalizeSize(collector.Cell(cells, 0))
 
 			if !ok {
 				continue
 			}
 
-			v, m := number(cell(cells, vcpu)), number(cell(cells, memory))
+			v, m := collector.Number(collector.Cell(cells, vcpu)), collector.Number(collector.Cell(cells, memory))
 
 			if _, seen := docs.base[size]; !seen && v > 0 && m > 0 {
 				docs.base[size] = spec{vcpu: v, memoryGiB: m}
 			}
 
-			q, am := cell(cells, count), number(cell(cells, accelMemory))
+			q, am := collector.Cell(cells, count), collector.Number(collector.Cell(cells, accelMemory))
 
 			if _, seen := docs.accelMemory[size]; q == "" && am > 0 && !seen {
 				docs.accelMemory[size] = am
@@ -278,7 +273,7 @@ func (c *Collector) readPage(ctx context.Context, base string, pagePath string, 
 // gives the board's 16 GB.
 func perGPUFits(accel map[string]accelerator, perGPU float64) bool {
 	for _, a := range accel {
-		q := quantity(a.qty)
+		q := collector.Quantity(a.qty)
 
 		if q < 1 || a.memory <= 0 || near(a.memory, perGPU) || near(a.memory, perGPU*q) {
 			continue
@@ -303,14 +298,14 @@ func (c *Collector) readInclude(ctx context.Context, base string, pagePath strin
 		return "", 0, gErr
 	}
 
-	for _, t := range tables(string(b)) {
-		for _, cells := range t.rows {
-			if !strings.EqualFold(cell(cells, 0), "accelerators") {
+	for _, t := range docTables(string(b)) {
+		for _, cells := range t.Rows {
+			if !strings.EqualFold(collector.Cell(cells, 0), "accelerators") {
 				continue
 			}
 
-			desc := cell(cells, 2)
-			name := gpuModelName(desc)
+			desc := collector.Cell(cells, 2)
+			name := collector.GPUModel(desc)
 
 			if name != "" && !strings.ContainsAny(name, "0123456789") {
 				stated, sErr := c.statedModel(ctx, base, pagePath, text)
@@ -320,11 +315,11 @@ func (c *Collector) readInclude(ctx context.Context, base string, pagePath strin
 				}
 
 				if stated != "" {
-					name = stated
+					name = collector.GPUModel(stated)
 				}
 			}
 
-			return name, number(firstSubmatch(gpuMemory, desc)), nil
+			return name, collector.Number(collector.FirstSubmatch(gpuMemory, desc)), nil
 		}
 	}
 
@@ -333,7 +328,7 @@ func (c *Collector) readInclude(ctx context.Context, base string, pagePath strin
 
 // statedModel returns the GPU named in the prose of a page or else of its summary include, or "".
 func (c *Collector) statedModel(ctx context.Context, base string, pagePath string, text string) (string, error) {
-	if m := firstSubmatch(statedGpu, text); m != "" {
+	if m := collector.FirstSubmatch(statedGpu, text); m != "" {
 		return strings.ToUpper(m), nil
 	}
 
@@ -343,7 +338,7 @@ func (c *Collector) statedModel(ctx context.Context, base string, pagePath strin
 		return "", gErr
 	}
 
-	return strings.ToUpper(firstSubmatch(statedGpu, string(b))), nil
+	return strings.ToUpper(collector.FirstSubmatch(statedGpu, string(b))), nil
 }
 
 // readLinked reads the include whose relative path is the first group of re in a page's text, if re matches.
@@ -373,7 +368,7 @@ func (c *Collector) readLinked(ctx context.Context, base string, pagePath string
 // Whole GPUs take perGPU when it is given, since the per-size column is not consistently a total, and otherwise the
 // per-size memory divided by the count; a partition takes the per-size memory.
 func gpu(qty string, sizeMemory float64, name string, perGPU float64) *model.Gpu {
-	q := quantity(qty)
+	q := collector.Quantity(qty)
 
 	switch {
 	case q <= 0:
@@ -393,26 +388,6 @@ func gpu(qty string, sizeMemory float64, name string, perGPU float64) *model.Gpu
 	return &model.Gpu{Model: name, Count: int32(q), VramGib: vram}
 }
 
-// gpuModelName reduces an accelerator description such as "Nvidia PCIe A100 GPU (80GB)" to the model, "A100".
-func gpuModelName(s string) string {
-	return strings.Join(strings.Fields(gpuNoise.ReplaceAllString(s, " ")), " ")
-}
-
-// quantity parses "2", "0.25" or "1/6"; anything else is 0.
-func quantity(s string) float64 {
-	if num, den, ok := strings.Cut(s, "/"); ok {
-		n, d := number(num), number(den)
-
-		if n <= 0 || d <= 0 {
-			return 0
-		}
-
-		return n / d
-	}
-
-	return number(s)
-}
-
 // normalizeSize returns the lowercase size name of a table cell; older tables omit the "Standard_" prefix.
 func normalizeSize(s string) (string, bool) {
 	s = strings.ReplaceAll(s, " ", "_")
@@ -424,100 +399,8 @@ func normalizeSize(s string) (string, bool) {
 	return strings.ToLower(s), sizeName.MatchString(s)
 }
 
-// number parses a table value such as "1,900" or "8"; anything else is 0.
-func number(s string) float64 {
-	f, pErr := strconv.ParseFloat(strings.ReplaceAll(strings.TrimSpace(s), ",", ""), 64)
-
-	if pErr != nil || f < 0 {
-		return 0
-	}
-
-	return f
-}
-
-func firstSubmatch(re *regexp.Regexp, s string) string {
-	if m := re.FindStringSubmatch(s); m != nil {
-		return m[1]
-	}
-
-	return ""
-}
-
-// table is one Markdown table: a lowercase header and its body rows, with cells stripped of markup.
-type table struct {
-	header []string
-	rows   [][]string
-}
-
-// column returns the index of the first header that starts with one of prefixes, or -1.
-func (t table) column(prefixes ...string) int {
-	for i, h := range t.header {
-		for _, p := range prefixes {
-			if strings.HasPrefix(h, p) {
-				return i
-			}
-		}
-	}
-
-	return -1
-}
-
-func cell(cells []string, i int) string {
-	if i < 0 || i >= len(cells) {
-		return ""
-	}
-
-	return cells[i]
-}
-
-// tables splits Markdown into its tables. A table is a run of lines starting with '|': a header, a separator, then rows.
-func tables(md string) []table {
-	var out []table
-	var cur *table
-
-	for _, line := range strings.Split(md, "\n") {
-		line = strings.TrimSpace(line)
-
-		if !strings.HasPrefix(line, "|") {
-			cur = nil
-
-			continue
-		}
-
-		cells := splitRow(line)
-
-		switch {
-		case cur == nil:
-			out = append(out, table{header: lower(cells)})
-			cur = &out[len(out)-1]
-		case strings.Trim(strings.Join(cells, ""), "-: ") == "":
-		default:
-			cur.rows = append(cur.rows, cells)
-		}
-	}
-
-	return out
-}
-
-func splitRow(line string) []string {
-	parts := strings.Split(strings.Trim(line, "|"), "|")
-
-	for i, p := range parts {
-		p = sup.ReplaceAllString(p, "")
-		p = link.ReplaceAllString(p, "$1")
-		p = tag.ReplaceAllString(p, " ")
-		parts[i] = strings.TrimSpace(cellMarkup.Replace(p))
-	}
-
-	return parts
-}
-
-func lower(cells []string) []string {
-	out := make([]string, len(cells))
-
-	for i, c := range cells {
-		out[i] = strings.ToLower(c)
-	}
-
-	return out
+// docTables returns the tables of a size page or include, with cells stripped of footnotes, HTML and Markdown markup, and
+// columns matched by prefix ("vcpus (qty.)" is the vcpu column).
+func docTables(md string) []markdown.Table {
+	return markdown.Tables(md, markdown.StripHTML(), markdown.StripMarkup(), markdown.MatchPrefix())
 }

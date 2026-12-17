@@ -26,7 +26,6 @@ import (
 	"math"
 	"regexp"
 	"slices"
-	"strconv"
 	"strings"
 	"unicode/utf8"
 
@@ -64,7 +63,6 @@ var (
 	gpuMemory    = regexp.MustCompile(`^([0-9]+(?:\.[0-9]+)?)\s*GB\b`)
 	tag          = regexp.MustCompile(`<[^>]*>`)
 	headerNoise  = regexp.MustCompile(`[^a-z0-9()]+`)
-	nvidia       = regexp.MustCompile(`(?i)\bnvidia\b|\bvirtual workstation\b`)
 
 	// The accelerator-optimized tables list a machine type's resources in one cell: "GPUs: 1/8 vCPUs: 6 Memory: 22GiB".
 	componentGPUs   = regexp.MustCompile(`GPUs:\s*([0-9]+(?:/[0-9]+)?)\b`)
@@ -712,7 +710,7 @@ func (p *page) add(title string, e entry) int {
 	_, hasComponents := cols[colComponents]
 	_, hasItem := cols[colItem]
 	_, hasGPUMemory := cols[colGPUMemory]
-	family := firstSubmatch(customTable, title)
+	family := collector.FirstSubmatch(customTable, title)
 	n := 0
 
 	for _, row := range e.rows {
@@ -752,11 +750,11 @@ func readInstance(region string, cols map[string]int, row []string) (instance, b
 
 	if _, hasComponents := cols[colComponents]; hasComponents {
 		comp := plain(at(row, cols, colComponents))
-		in.vcpu = number(firstSubmatch(componentVCPUs, comp))
-		in.memoryGiB = number(firstSubmatch(componentMemory, comp))
-		in.storageGiB = number(firstSubmatch(componentSSD, comp))
-		in.gpuModel = gpuName(plain(at(row, cols, colGPU)))
-		in.gpuCount = quantity(firstSubmatch(componentGPUs, comp))
+		in.vcpu = collector.Number(collector.FirstSubmatch(componentVCPUs, comp))
+		in.memoryGiB = collector.Number(collector.FirstSubmatch(componentMemory, comp))
+		in.storageGiB = collector.Number(collector.FirstSubmatch(componentSSD, comp))
+		in.gpuModel = collector.GPUModel(plain(at(row, cols, colGPU)))
+		in.gpuCount = collector.Quantity(collector.FirstSubmatch(componentGPUs, comp))
 		in.gpu = true
 		// A GPU count is whole or a partition of one GPU; another fraction, such as 3/2, has no GPU record.
 		whole := in.gpuCount <= 1 || in.gpuCount == math.Trunc(in.gpuCount)
@@ -764,9 +762,9 @@ func readInstance(region string, cols map[string]int, row []string) (instance, b
 		return in, in.vcpu > 0 && in.memoryGiB > 0 && in.gpuModel != "" && in.gpuCount > 0 && whole
 	}
 
-	in.vcpu = number(plain(at(row, cols, colVCPU)))
-	in.memoryGiB = number(firstSubmatch(quantityGiB, plain(at(row, cols, colMemory))))
-	in.storageGiB = number(firstSubmatch(quantityGiB, plain(at(row, cols, colSSD))))
+	in.vcpu = collector.Number(plain(at(row, cols, colVCPU)))
+	in.memoryGiB = collector.Number(collector.FirstSubmatch(quantityGiB, plain(at(row, cols, colMemory))))
+	in.storageGiB = collector.Number(collector.FirstSubmatch(quantityGiB, plain(at(row, cols, colSSD))))
 
 	return in, in.vcpu > 0 && in.memoryGiB > 0
 }
@@ -793,8 +791,8 @@ func readComponent(region string, family string, cols map[string]int, row []stri
 // readGPUMemory reads the first row of a GPU model ("NVIDIA L4", "1 GPU", "24 GB GDDR6"); the rows for more GPUs span the
 // model cell and are shorter than the header.
 func readGPUMemory(cols map[string]int, row []string) (string, float64, bool) {
-	name := gpuName(plain(at(row, cols, colModel)))
-	vram := number(firstSubmatch(gpuMemory, plain(at(row, cols, colGPUMemory))))
+	name := collector.GPUModel(plain(at(row, cols, colModel)))
+	vram := collector.Number(collector.FirstSubmatch(gpuMemory, plain(at(row, cols, colGPUMemory))))
 
 	return name, vram, name != "" && plain(at(row, cols, colGPUs)) == "1 GPU" && vram > 0
 }
@@ -839,49 +837,10 @@ func at(row []string, cols map[string]int, col string) string {
 
 // regionCode returns the region code of a drop-down label such as "Iowa (us-central1)", or "".
 func regionCode(label string) string {
-	return firstSubmatch(regionLabel, label)
-}
-
-// gpuName reduces "Nvidia H100" or "NVIDIA L4 Virtual Workstation" to the model, "H100" or "L4".
-func gpuName(s string) string {
-	return strings.Join(strings.Fields(nvidia.ReplaceAllString(s, " ")), " ")
+	return collector.FirstSubmatch(regionLabel, label)
 }
 
 // plain returns the text of an HTML fragment with whitespace collapsed.
 func plain(s string) string {
 	return strings.Join(strings.Fields(html.UnescapeString(tag.ReplaceAllString(s, " "))), " ")
-}
-
-// number parses "1,488" or "0.2"; anything else, or a negative value, is 0.
-func number(s string) float64 {
-	f, pErr := strconv.ParseFloat(strings.ReplaceAll(s, ",", ""), 64)
-
-	if pErr != nil || f < 0 {
-		return 0
-	}
-
-	return f
-}
-
-// quantity parses a GPU count, "2" or a partition such as "1/8"; anything else is 0.
-func quantity(s string) float64 {
-	if num, den, ok := strings.Cut(s, "/"); ok {
-		n, d := number(num), number(den)
-
-		if n <= 0 || d <= 0 {
-			return 0
-		}
-
-		return n / d
-	}
-
-	return number(s)
-}
-
-func firstSubmatch(re *regexp.Regexp, s string) string {
-	if m := re.FindStringSubmatch(s); m != nil {
-		return m[1]
-	}
-
-	return ""
 }

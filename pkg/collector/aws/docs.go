@@ -23,10 +23,10 @@ import (
 	"html"
 	"math"
 	"regexp"
-	"strconv"
 	"strings"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
+	"github.com/dc3-network/resource-pricing/pkg/collector/markdown"
 	"github.com/dc3-network/resource-pricing/pkg/model"
 )
 
@@ -93,10 +93,6 @@ var (
 	sizeRe    = regexp.MustCompile(`^` + size + `$`)
 	countRe   = regexp.MustCompile(`^[1-9][0-9]*$`)
 	familyRe  = regexp.MustCompile(`(?m)^\+ \[Amazon EC2 ([A-Za-z0-9-]+) Instances\]\([^)]*\) have up to ([1-9][0-9]*) (\S.*?) GPUs\.[ \t]*$`)
-	// gpuNoise is what the guides add to a GPU's model: vendor, product line, architecture and form factor ("NVIDIA RTX PRO
-	// Server 6000 GPU", "NVIDIA RTX PRO 6000 Blackwell Server Edition", "NVIDIA L40S Tensor Core"), so models match the other
-	// collectors' ("RTX PRO 6000", "L40S").
-	gpuNoise = regexp.MustCompile(`(?i)\b(nvidia|amd|tesla|blackwell|server edition|server|tensor core|gpus?)\b|™`)
 )
 
 // accelerator is what the documentation says about an instance type's accelerators. memoryGiB is per accelerator, or of
@@ -259,7 +255,7 @@ func parseAccelerator(desc string, mem string) (accelerator, bool) {
 		return accelerator{}, false
 	}
 
-	count := number(m[1])
+	count := collector.Number(m[1])
 
 	if count <= 0 {
 		return accelerator{}, false
@@ -285,21 +281,21 @@ func parseAccelerator(desc string, mem string) (accelerator, bool) {
 // left out; a type listed twice keeps its first row.
 func parseBatchGPUs(page string) map[string]accelerator {
 	out := map[string]accelerator{}
-	inTable := false
 
-	for _, line := range strings.Split(page, "\n") {
-		cs := markdownCells(line)
+	for _, t := range markdown.Tables(page) {
+		if t.Column("instance type") != 0 || t.Column("gpus") != 1 || t.Column("gpu memory") != 2 {
+			continue
+		}
 
-		switch {
-		case len(cs) < 3:
-			inTable = false
-		case column(cs, "instance type") == 0 && column(cs, "gpus") == 1 && column(cs, "gpu memory") == 2:
-			inTable = true
-		case inTable && instanceType.MatchString(cs[0]) && countRe.MatchString(cs[1]):
-			count, total := number(cs[1]), toGiB(sizeRe.FindStringSubmatch(cs[2]))
+		for _, row := range t.Rows {
+			if len(row) < 3 || !instanceType.MatchString(row[0]) || !countRe.MatchString(row[1]) {
+				continue
+			}
 
-			if _, seen := out[cs[0]]; !seen && total > 0 {
-				out[cs[0]] = accelerator{count: count, memoryGiB: round(total / count)}
+			count, total := collector.Number(row[1]), toGiB(sizeRe.FindStringSubmatch(row[2]))
+
+			if _, seen := out[row[0]]; !seen && total > 0 {
+				out[row[0]] = accelerator{count: count, memoryGiB: round(total / count)}
 			}
 		}
 	}
@@ -316,7 +312,7 @@ func parseFamilyGPUs(page string) map[string]familyGPU {
 		family := strings.ToLower(m[1])
 
 		if _, seen := out[family]; !seen {
-			out[family] = familyGPU{name: m[3], maxCount: number(m[2])}
+			out[family] = familyGPU{name: m[3], maxCount: collector.Number(m[2])}
 		}
 	}
 
@@ -332,7 +328,7 @@ func toGiB(m []string) float64 {
 		return 0
 	}
 
-	n := number(m[1])
+	n := collector.Number(m[1])
 
 	if m[2] == "TiB" {
 		return n * 1024
@@ -347,9 +343,10 @@ func round(f float64) float64 {
 }
 
 // gpu returns the GPU of an instance type, or nil when the type has no documented accelerator or a count that is neither a
-// whole number nor a partition of one GPU.
+// whole number nor a partition of one GPU. The guides' names ("NVIDIA RTX PRO Server 6000 GPU", "NVIDIA L40S Tensor Core")
+// are reduced to the model as every collector names it (see collector.GPUModel).
 func (a accelerator) gpu() *model.Gpu {
-	gpuModel := strings.Join(strings.Fields(gpuNoise.ReplaceAllString(a.name, " ")), " ")
+	gpuModel := collector.GPUModel(a.name)
 
 	switch {
 	case a.count <= 0 || gpuModel == "":
@@ -363,7 +360,7 @@ func (a accelerator) gpu() *model.Gpu {
 	return &model.Gpu{Model: gpuModel, Count: int32(a.count), VramGib: a.memoryGiB}
 }
 
-// cells returns the cells of a table row as text, without footnote markers.
+// cells returns the cells of an HTML table row as text, without footnote markers.
 func cells(rowHTML string) []string {
 	var out []string
 
@@ -375,24 +372,7 @@ func cells(rowHTML string) []string {
 	return out
 }
 
-// markdownCells returns the trimmed cells of a Markdown table line ("| a | b |"), or nil for any other line.
-func markdownCells(line string) []string {
-	s := strings.TrimSpace(line)
-
-	if len(s) < 2 || s[0] != '|' || s[len(s)-1] != '|' {
-		return nil
-	}
-
-	out := strings.Split(s[1:len(s)-1], "|")
-
-	for i, c := range out {
-		out[i] = strings.TrimSpace(c)
-	}
-
-	return out
-}
-
-// column returns the index of the header equal to name, ignoring case, or -1.
+// column returns the index of the HTML table header cell equal to name, ignoring case, or -1.
 func column(header []string, name string) int {
 	for i, h := range header {
 		if strings.EqualFold(h, name) {
@@ -401,15 +381,4 @@ func column(header []string, name string) int {
 	}
 
 	return -1
-}
-
-// number parses "1,152" or "2.79"; anything else is 0.
-func number(s string) float64 {
-	f, pErr := strconv.ParseFloat(strings.ReplaceAll(strings.TrimSpace(s), ",", ""), 64)
-
-	if pErr != nil || f < 0 {
-		return 0
-	}
-
-	return f
 }

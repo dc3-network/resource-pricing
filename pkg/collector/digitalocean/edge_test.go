@@ -772,7 +772,7 @@ func TestCatalogSizes(t *testing.T) {
 	disks := map[string]float64{}
 
 	for _, p := range in.pageDroplets {
-		disks[p.Slug] = number(p.Disk.Boot.String())
+		disks[p.Slug] = collector.Number(p.Disk.Boot.String())
 	}
 
 	differ := 0

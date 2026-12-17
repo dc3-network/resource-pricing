@@ -23,6 +23,7 @@ import (
 	"strings"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
+	"github.com/dc3-network/resource-pricing/pkg/collector/markdown"
 )
 
 // GPU memory comes from Google's GPU machine types documentation, which docs.cloud.google.com serves as Markdown. Each GPU
@@ -44,10 +45,7 @@ const (
 	minDocTypes = 25
 )
 
-var (
-	docHeaderNoise = regexp.MustCompile(`[^a-z0-9 ]+`)
-	docSeparator   = regexp.MustCompile(`^[|:\- ]+$`)
-)
+var docHeaderNoise = regexp.MustCompile(`[^a-z0-9 ]+`)
 
 // gpuDoc is what the documentation says about one machine type's GPUs.
 type gpuDoc struct {
@@ -61,43 +59,25 @@ type gpuDoc struct {
 // first row. Too few machine types fail with format_changed.
 func parseGPUDocs(md []byte) (map[string]gpuDoc, error) {
 	docs := map[string]gpuDoc{}
-	inTable, count, memory := false, -1, -1
 
-	for _, line := range strings.Split(string(md), "\n") {
-		line = strings.TrimSpace(line)
-
-		if !strings.HasPrefix(line, "|") {
-			inTable = false
-
-			continue
-		}
-
-		if docSeparator.MatchString(line) {
-			continue
-		}
-
-		cells := docCells(line)
-
-		if !inTable {
-			inTable = true
-			count, memory = docColumns(cells)
-
-			continue
-		}
+	for _, t := range markdown.Tables(string(md)) {
+		count, memory := docColumns(t.Header)
 
 		if count < 0 || memory < 0 {
 			continue
 		}
 
-		sku := strings.Trim(docCell(cells, 0), "`")
-		n := quantity(docCell(cells, count))
-		total := number(docCell(cells, memory))
+		for _, row := range t.Rows {
+			sku := strings.Trim(collector.Cell(row, 0), "`")
+			n := collector.Quantity(collector.Cell(row, count))
+			total := collector.Number(collector.Cell(row, memory))
 
-		if _, seen := docs[sku]; seen || !machineType.MatchString(sku) || n <= 0 || total <= 0 {
-			continue
+			if _, seen := docs[sku]; seen || !machineType.MatchString(sku) || n <= 0 || total <= 0 {
+				continue
+			}
+
+			docs[sku] = gpuDoc{count: n, vram: total / n}
 		}
-
-		docs[sku] = gpuDoc{count: n, vram: total / n}
 	}
 
 	if len(docs) < minDocTypes {
@@ -107,17 +87,17 @@ func parseGPUDocs(md []byte) (map[string]gpuDoc, error) {
 	return docs, nil
 }
 
-// docColumns returns the indexes of the GPU count and GPU memory columns of a table header whose first column is the machine
-// type, or -1 for a column it lacks.
+// docColumns returns the indexes of the GPU count and GPU memory columns of a lowercase table header whose first column is
+// the machine type, or -1 for a column it lacks.
 func docColumns(header []string) (int, int) {
 	count, memory := -1, -1
 
-	if !strings.EqualFold(docCell(header, 0), "machine type") {
+	if collector.Cell(header, 0) != "machine type" {
 		return count, memory
 	}
 
 	for i, h := range header {
-		name := strings.Join(strings.Fields(docHeaderNoise.ReplaceAllString(strings.ToLower(h), " ")), " ")
+		name := strings.Join(strings.Fields(docHeaderNoise.ReplaceAllString(h, " ")), " ")
 
 		switch {
 		case count < 0 && strings.HasSuffix(name, "gpu count"):
@@ -128,23 +108,4 @@ func docColumns(header []string) (int, int) {
 	}
 
 	return count, memory
-}
-
-// docCells splits a table row into its cells, trimmed; a cell's Markdown is kept.
-func docCells(line string) []string {
-	cells := strings.Split(strings.Trim(line, "|"), "|")
-
-	for i, c := range cells {
-		cells[i] = strings.TrimSpace(c)
-	}
-
-	return cells
-}
-
-func docCell(cells []string, i int) string {
-	if i < 0 || i >= len(cells) {
-		return ""
-	}
-
-	return cells[i]
 }

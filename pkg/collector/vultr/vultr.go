@@ -281,9 +281,9 @@ func offer(p plan, region string) (*model.CloudOffer, error) {
 	return o, nil
 }
 
-// resources returns nil when the plan lacks vCPUs or memory, or is a GPU plan whose GPU count or model is unset and that
-// pricingPageGPUs does not describe. A bare metal plan's vCPUs are its hardware threads; gpu_vram_gb is the plan's total
-// GPU memory.
+// resources returns nil when the plan lacks vCPUs or memory, or is a GPU plan whose GPU count or model is unset (or names
+// the brand alone) and that pricingPageGPUs does not describe. A bare metal plan's vCPUs are its hardware threads;
+// gpu_vram_gb is the plan's total GPU memory.
 func resources(p plan) (*model.Resources, model.ResourceClass) {
 	class := model.ResourceClass_RESOURCE_CLASS_VM
 	res := &model.Resources{Vcpu: p.VCPUCount, MemoryGib: p.RAM / mib}
@@ -305,7 +305,13 @@ func resources(p plan) (*model.Resources, model.ResourceClass) {
 		return res, class
 	}
 
-	if p.GPUCount == nil || *p.GPUCount <= 0 || p.GPUType == nil || *p.GPUType == "" {
+	name := ""
+
+	if p.GPUType != nil {
+		name = gpuModel(p.GPUBrand, *p.GPUType)
+	}
+
+	if p.GPUCount == nil || *p.GPUCount <= 0 || name == "" {
 		g, ok := pricingPageGPUs[p.ID]
 
 		if !ok || g.vcpu != res.Vcpu {
@@ -317,7 +323,7 @@ func resources(p plan) (*model.Resources, model.ResourceClass) {
 		return res, model.ResourceClass_RESOURCE_CLASS_GPU
 	}
 
-	res.Gpu = &model.Gpu{Model: gpuModel(p.GPUBrand, *p.GPUType), Count: *p.GPUCount}
+	res.Gpu = &model.Gpu{Model: name, Count: *p.GPUCount}
 
 	if p.GPUVRAMGB != nil {
 		res.Gpu.VramGib = *p.GPUVRAMGB / float64(*p.GPUCount)
@@ -326,7 +332,8 @@ func resources(p plan) (*model.Resources, model.ResourceClass) {
 	return res, model.ResourceClass_RESOURCE_CLASS_GPU
 }
 
-// gpuModel spells gpu_type without its brand prefix: NVIDIA_A100_SXM is "A100 SXM", AMD_MI300X is "MI300X".
+// gpuModel names the GPU of gpu_type without its brand prefix (see collector.GPUModel): NVIDIA_A100_SXM is "A100",
+// AMD_MI300X is "MI300X".
 func gpuModel(brand, gpuType string) string {
 	name := gpuType
 
@@ -334,7 +341,7 @@ func gpuModel(brand, gpuType string) string {
 		name = name[len(brand)+1:]
 	}
 
-	return strings.ReplaceAll(name, "_", " ")
+	return collector.GPUModel(name)
 }
 
 // toPrice returns nil when the plan has no positive price. The monthly price is a monthly_cap only when it caps the bill.

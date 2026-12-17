@@ -36,9 +36,9 @@ const fixtures = "../../../testdata/azure"
 
 func TestTablesAndCells(t *testing.T) {
 	md := "intro\n| Size Name | vCPUs (Qty.) | Memory (GiB) |\n| --- | --- | --- |\n| [Standard_D2s_v5](x.md) | 2<sup>1</sup> | **1,900** |\nprose\n| Part | Qty |\n|---|---|\n| Accelerators | 8 |"
-	got := tables(md)
+	got := docTables(md)
 
-	if len(got) != 2 || got[0].header[1] != "vcpus (qty.)" || got[0].rows[0][0] != "Standard_D2s_v5" || got[0].rows[0][1] != "2" || number(got[0].rows[0][2]) != 1900 || got[1].rows[0][0] != "Accelerators" {
+	if len(got) != 2 || got[0].Header[1] != "vcpus (qty.)" || got[0].Column("vcpu") != 1 || got[0].Rows[0][0] != "Standard_D2s_v5" || got[0].Rows[0][1] != "2" || collector.Number(got[0].Rows[0][2]) != 1900 || got[1].Rows[0][0] != "Accelerators" {
 		t.Fatalf("tables: %#v", got)
 	}
 
@@ -78,9 +78,9 @@ func TestGpuParsing(t *testing.T) {
 		}
 	}
 
-	for in, want := range map[string]string{"Nvidia PCIe A100 GPU (80GB)": "A100", "Nvidia Tesla T4 GPU (16GB)": "T4", "AMD Instinct MI300X GPU (192GB)": "Instinct MI300X", "AMD Radeon™ Pro V710": "Radeon Pro V710"} {
-		if got := gpuModelName(in); got != want {
-			t.Errorf("gpuModelName(%q) = %q", in, got)
+	for in, want := range map[string]string{"Nvidia PCIe A100 GPU (80GB)": "A100", "Nvidia Tesla T4 GPU (16GB)": "T4", "AMD Instinct MI300X GPU (192GB)": "MI300X", "AMD Radeon™ Pro V710": "V710"} {
+		if got := collector.GPUModel(in); got != want {
+			t.Errorf("GPUModel(%q) = %q", in, got)
 		}
 	}
 
@@ -278,7 +278,7 @@ func TestFormatChecks(t *testing.T) {
 		"standard_nv48s_v3":              {Model: "M60", Count: 4, VramGib: 8},
 		"standard_nv24":                  {Model: "M60", Count: 2, VramGib: 16},
 		"standard_nd96amsr_a100_v4":      {Model: "A100", Count: 8, VramGib: 80},
-		"standard_nd96isr_mi300x_v5":     {Model: "Instinct MI300X", Count: 8, VramGib: 192},
+		"standard_nd96isr_mi300x_v5":     {Model: "MI300X", Count: 8, VramGib: 192},
 		"standard_nd128isr_ndr_gb200_v6": {Model: "GB200", Count: 4, VramGib: 192},
 		"standard_nd128isr_gb300_v6":     {Model: "B300", Count: 4, VramGib: 288},
 	}
