@@ -55,7 +55,7 @@ sources:
     terms_url: https://fly.io/legal/terms-of-service/
     redistribute: unknown
     enabled: true
-    notes: Machine presets (hourly) and additional RAM (per GB-month) for Ashburn times each region's multiplier, both from fly.io/pricing.md; regions from docs.fly.io/reference/regions.md. No GPUs are listed.
+    notes: Machine presets (hourly) and additional RAM (per GB-month) for Ashburn times each region's multiplier, both from fly.io/pricing.md; regions from docs.fly.io/reference/regions.md. A preset's sku is its size and RAM in MB (shared-cpu-1x-256mb), as fly.io sizes a Machine with --vm-size and --vm-memory. No GPUs are listed. Volumes, snapshots, stopped Machine rootfs, egress and dedicated IPv4, which the page prices separately, are left out until storage, egress and IPv4 COMPONENT records are added.
   - id: gcp
     kind: cloud
     provider: gcp
@@ -77,7 +77,7 @@ sources:
     terms_url: https://www.linode.com/legal-tos/
     redistribute: unknown
     enabled: true
-    notes: Plans per region from GET /v4/regions/availability (unauthenticated); region_prices overrides applied.
+    notes: Plans per region from GET /v4/regions/availability (unauthenticated); region_prices overrides applied. The GPU model comes from the plan label and GPU memory per model from Akamai's GPU documentation (techdocs.akamai.com/cloud-computing/docs/gpu-compute-instances), which the API does not list; a GPU plan whose label names no known GPU is left out.
   - id: vultr
     kind: cloud
     provider: vultr
@@ -88,4 +88,4 @@ sources:
     terms_url: https://www.vultr.com/legal/tos/
     redistribute: unknown
     enabled: true
-    notes: Cloud and bare metal plans per listed location from GET /v2/plans and /v2/plans-metal (unauthenticated); location_cost overrides applied. GPU plans that leave gpu_count or gpu_type null (vdm) take their GPU from Vultr's Cloud GPU pricing tables (via the Internet Archive) while their vCPU counts match; others are left out.
+    notes: Cloud and bare metal plans per listed location from GET /v2/plans and /v2/plans-metal (unauthenticated); location_cost overrides applied. The API's type is published as plan_type (vc2, vhf, ...) for cloud plans and as disk_type (SSD, NVMe) for bare metal plans. GPU plans that leave gpu_count or gpu_type null (vdm) take their GPU from Vultr's Cloud GPU pricing tables (via the Internet Archive) while their vCPU counts match; others are left out.
