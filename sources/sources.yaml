@@ -37,14 +37,14 @@ sources:
   - id: digitalocean
     kind: cloud
     provider: digitalocean
-    method: scrape
+    method: api
     cadence: daily
     required_env: []
-    docs_url: https://www.digitalocean.com/pricing/droplets
+    docs_url: https://docs.digitalocean.com/reference/api/reference/product-catalog-public-preview/
     terms_url: https://www.digitalocean.com/legal/terms-of-service-agreement
     redistribute: unknown
     enabled: true
-    notes: Droplet and on-demand GPU Droplet sizes from the data embedded in the public pricing pages (droplets, gpu-droplets); regions per plan type and CPU option from docs.digitalocean.com/platform/regional-availability. No API token. GPU spot and commitment prices are left out (no vCPU or memory listed).
+    notes: Product Catalog API (public preview, unauthenticated), GET /v2/catalog/product-groups/{droplets,gpu-droplet-standard}/skus; per-second list rate and monthly cap as the catalog states them. Regions per plan type and CPU option from docs.digitalocean.com/platform/regional-availability. v5 Droplet configurations are left out (the catalog gives them no size slug), as are spot GPU Droplets (another group).
   - id: fly
     kind: cloud
     provider: fly

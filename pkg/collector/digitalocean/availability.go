@@ -38,13 +38,6 @@ const (
 	limited      = "Limited availability:"
 )
 
-// CPU options of the droplets page that availability notes refer to.
-const (
-	regular      = "regular"
-	premiumIntel = "premiumIntel"
-	premiumAMD   = "premiumAMD"
-)
-
 // limits are the availability notes a region may carry, as the CPU options they allow. "" is a region without a note.
 // Any other note fails the source with format_changed rather than being guessed at.
 var limits = map[string]func(option string) bool{
@@ -55,7 +48,10 @@ var limits = map[string]func(option string) bool{
 	"Only Regular CPUs are available.":       func(o string) bool { return o == regular },
 }
 
-var regionCode = regexp.MustCompile(`^[a-z]+[0-9]+$`)
+var (
+	regionCode = regexp.MustCompile(`^[a-z]+[0-9]+$`)
+	gpuNoise   = regexp.MustCompile(`(?i)\b(nvidia|amd|hgx|instinct|generation)\b|™|,.*$`)
+)
 
 // table is one HTML table: its header cells and its body rows, as text.
 type table struct {
@@ -64,10 +60,18 @@ type table struct {
 }
 
 // availability is a parsed availability table: its regions in page order and, per row label, the note of each region the
-// row's plans are offered in.
+// row's plans are offered in. The GPU table's rows are keyed by gpuKey, and names holds each key's model as the table
+// spells it.
 type availability struct {
 	regions []string
 	rows    map[string]map[string]string
+	names   map[string]string
+}
+
+// gpuModel reduces a GPU row label such as "NVIDIA RTX 4000 Ada" or "AMD Instinct MI300X" to the model, "RTX 4000 Ada" or
+// "MI300X". A qualifier after a comma is dropped: "NVIDIA B300, air-cooled" is "B300".
+func gpuModel(s string) string {
+	return strings.Join(strings.Fields(gpuNoise.ReplaceAllString(s, " ")), " ")
 }
 
 // tables returns the page's tables keyed by their lowercase title, the first header cell. A repeated title keeps the first.

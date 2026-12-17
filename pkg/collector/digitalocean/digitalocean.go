@@ -16,19 +16,17 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// Package digitalocean collects DigitalOcean droplet and GPU droplet list prices from the public pricing pages (see
-// pricing.go), in the regions the public regional availability page lists each plan type in (see availability.go). Prices
-// are the same in every region. No API token is used.
+// Package digitalocean collects DigitalOcean Droplet and on-demand GPU Droplet list prices from the unauthenticated Product
+// Catalog API (public preview, see catalog.go), in the regions the public regional availability page lists each plan type
+// in (see availability.go). Prices are the same in every region.
 package digitalocean
 
 import (
 	"context"
 	"maps"
-	"math/big"
 	"net/http"
 	"regexp"
 	"slices"
-	"strconv"
 	"strings"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
@@ -41,31 +39,31 @@ const (
 	// ID is the source registry id.
 	ID              = "digitalocean"
 	provider        = "digitalocean"
-	wwwHost         = "www.digitalocean.com"
 	docsHost        = "docs.digitalocean.com"
-	dropletsURL     = "https://" + wwwHost + "/pricing/droplets"
-	gpuDropletsURL  = "https://" + wwwHost + "/pricing/gpu-droplets"
 	availabilityURL = "https://" + docsHost + "/platform/regional-availability/"
 	currency        = "USD"
 	maxPageBytes    = 8 << 20
-	// capHours separates a monthly cap from a monthly estimate. Classic droplets bill by the hour up to 672 hours (four
-	// weeks), so their monthly price caps the month; v5 and GPU droplets bill every hour, and their monthly price is 744
-	// hours (31 days). A monthly price below capHours hourly charges is a cap.
-	capHours = 700
+	// gpuGroupPrefix starts the id of every GPU Droplet group; spotGroup is the spot one.
+	gpuGroupPrefix = "gpu-droplet-"
+	spotGroup      = "gpu-droplet-spot"
 )
 
-// Sanity floors that catch a change of upstream format: today the droplets page lists 292 sizes, the GPU droplets page 14,
-// the availability tables have 16 regions, the on-demand GPU table 7 models, and 10 of the 14 GPU sizes have a model the
-// table lists (B300 and MI350X are listed only as spot and contract).
+// Sanity floors that catch a change of upstream format. Today the droplets group has 267 size SKUs, 138 of them with a size
+// slug (the 129 v5 configurations have none), the GPU group 11 sizes, the availability tables 16 regions and 7 on-demand GPU
+// models, and every GPU size has a model the table lists.
 const (
-	minDropletSizes = 200
+	minDropletSKUs  = 200
+	minDropletSizes = 100
 	minGPUSizes     = 8
 	minRegions      = 10
 	minGPUModels    = 4
 	minGPUCoverage  = 0.5
 )
 
-var sku = regexp.MustCompile(`^[^:\s]+$`)
+// categories maps a plan category to its row of the availability page's Droplets table.
+var categories = map[string]string{basic: "Basic", "generalPurpose": "General Purpose", "cpuOptimized": "CPU-Optimized", "memoryOptimized": "Memory-Optimized", "storageOptimized": "Storage-Optimized", v5: "v5"}
+
+var slugPattern = regexp.MustCompile(`^[^:\s]+$`)
 
 func init() {
 	collector.Register(ID, New)
@@ -85,16 +83,15 @@ func (c *Collector) Provider() string           { return provider }
 func (c *Collector) Cadence() collector.Cadence { return collector.Daily }
 func (c *Collector) RequiredEnv() []string      { return nil }
 
-// Collect emits one on-demand hourly record per size and region the availability page offers its plan type in. Sizes
-// without vCPUs, memory or an hourly price, and GPU sizes whose GPU is unknown, are left out.
+// Collect emits one on-demand per-second record per size and region the availability page offers its plan type in.
 func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
-	droplets, dErr := c.fetch(ctx, dropletsURL, dropletPlans)
+	droplets, dErr := c.fetchGroup(ctx, dropletsGroup)
 
 	if dErr != nil {
 		return nil, dErr
 	}
 
-	gpus, gErr := c.fetch(ctx, gpuDropletsURL, gpuDropletPlans)
+	gpus, gErr := c.fetchGroup(ctx, gpuGroup)
 
 	if gErr != nil {
 		return nil, gErr
@@ -115,18 +112,8 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	return build(droplets, gpus, dropletAvail, gpuAvail)
 }
 
-func (c *Collector) fetch(ctx context.Context, rawURL string, parse func([]byte) ([]plan, error)) ([]plan, error) {
-	page, gErr := c.client.GetBytes(ctx, rawURL, nil, maxPageBytes)
-
-	if gErr != nil {
-		return nil, gErr
-	}
-
-	return parse(page)
-}
-
 // availabilities parses the Droplets and on-demand GPU tables, failing with format_changed when either is missing or too small
-// or the Droplets table lacks a category's row. GPU rows are keyed by model, as gpuModel spells it.
+// or the Droplets table lacks a category's row. GPU rows are keyed by gpuKey.
 func availabilities(page []byte) (*availability, *availability, error) {
 	all, tErr := tables(page)
 
@@ -135,41 +122,41 @@ func availabilities(page []byte) (*availability, *availability, error) {
 	}
 
 	// A missing table parses to no regions, which the floor below rejects.
-	droplets, gpus := all[dropletTable], all[gpuTable]
-	dropletAvail, dErr := droplets.parse()
+	dropletAvail, dErr := all[dropletTable].parse()
 
 	if dErr != nil {
 		return nil, nil, dErr
 	}
 
-	gpuAvail, gErr := gpus.parse()
+	gpuAvail, gErr := all[gpuTable].parse()
 
 	if gErr != nil {
 		return nil, nil, gErr
 	}
 
 	// Rows of one model ("NVIDIA B300, air-cooled" and "NVIDIA B300, liquid-cooled") merge, in label order.
-	byModel := map[string]map[string]string{}
+	byModel, names := map[string]map[string]string{}, map[string]string{}
 
 	for _, label := range slices.Sorted(maps.Keys(gpuAvail.rows)) {
-		m := strings.ToLower(gpuModel(label))
+		name := gpuModel(label)
+		key := gpuKey(name)
 
-		if m == "" {
+		if key == "" {
 			continue
 		}
 
-		if byModel[m] == nil {
-			byModel[m] = map[string]string{}
+		if byModel[key] == nil {
+			byModel[key], names[key] = map[string]string{}, name
 		}
 
 		for region, note := range gpuAvail.rows[label] {
-			if _, ok := byModel[m][region]; !ok {
-				byModel[m][region] = note
+			if _, ok := byModel[key][region]; !ok {
+				byModel[key][region] = note
 			}
 		}
 	}
 
-	gpuAvail.rows = byModel
+	gpuAvail.rows, gpuAvail.names = byModel, names
 
 	if len(dropletAvail.regions) < minRegions || len(gpuAvail.regions) < minRegions || len(gpuAvail.rows) < minGPUModels {
 		return nil, nil, collector.Fail(collector.ClassFormat)
@@ -184,184 +171,219 @@ func availabilities(page []byte) (*availability, *availability, error) {
 	return dropletAvail, gpuAvail, nil
 }
 
-// build turns plans into offers, failing with format_changed when the pages yield implausibly few sizes or too few GPU sizes
-// match an availability row. A slug listed twice keeps its first listing.
-func build(droplets []plan, gpus []plan, dropletAvail *availability, gpuAvail *availability) (*collector.Result, error) {
+// build turns catalog SKUs into offers, failing with format_changed when the catalog yields implausibly few sizes or too few
+// GPU sizes match an availability row. A slug listed twice keeps its first listing.
+func build(droplets []sku, gpus []sku, dropletAvail *availability, gpuAvail *availability) (*collector.Result, error) {
 	var offers []*model.CloudOffer
 
 	seen := map[string]bool{}
-	dropletSizes, gpuSizes, gpuOffered := 0, 0, 0
+	dropletSKUs, dropletSizes, gpuSizes, gpuOffered := 0, 0, 0, 0
 
-	for _, p := range slices.Concat(droplets, gpus) {
-		template, tErr := offer(p)
+	for _, s := range droplets {
+		template, category, option, oErr := dropletOffer(s)
 
-		if tErr != nil {
-			return nil, tErr
+		if oErr != nil {
+			return nil, oErr
 		}
 
-		if template == nil || seen[p.Slug] {
+		if category != "" {
+			dropletSKUs++
+		}
+
+		if template == nil || seen[template.GetSku()] {
 			continue
 		}
 
-		seen[p.Slug] = true
-		regions := dropletAvail.regionsFor(categories[p.category], p.cpuOption)
-
-		if p.category != gpuClass {
-			dropletSizes++
-		} else {
-			gpuSizes++
-			regions = gpuAvail.regionsFor(strings.ToLower(template.GetResources().GetGpu().GetModel()), "")
-			gpuOffered += min(len(regions), 1)
-		}
-
-		for _, region := range regions {
-			o := proto.CloneOf(template)
-			o.Region = region
-			o.Id = provider + ":" + region + ":" + o.GetSku() + ":on_demand"
-			offers = append(offers, o)
-		}
+		seen[template.GetSku()] = true
+		dropletSizes++
+		offers = place(offers, template, dropletAvail.regionsFor(categories[category], option))
 	}
 
-	if dropletSizes < minDropletSizes || gpuSizes < minGPUSizes || float64(gpuOffered) < minGPUCoverage*float64(gpuSizes) {
+	for _, s := range gpus {
+		template, key, oErr := gpuOffer(s)
+
+		if oErr != nil {
+			return nil, oErr
+		}
+
+		if template == nil || seen[template.GetSku()] {
+			continue
+		}
+
+		seen[template.GetSku()] = true
+		gpuSizes++
+		name, listed := gpuAvail.names[key]
+
+		if !listed {
+			continue
+		}
+
+		template.Resources.Gpu.Model = name
+		regions := gpuAvail.regionsFor(key, "")
+		gpuOffered += min(len(regions), 1)
+		offers = place(offers, template, regions)
+	}
+
+	if dropletSKUs < minDropletSKUs || dropletSizes < minDropletSizes || gpuSizes < minGPUSizes || float64(gpuOffered) < minGPUCoverage*float64(gpuSizes) {
 		return nil, collector.Fail(collector.ClassFormat)
 	}
 
 	return &collector.Result{Offers: offers}, nil
 }
 
-// offer converts a plan into an offer without a region, or returns nil for a size outside the dataset: no usable slug,
-// vCPUs, memory or hourly price, or a GPU size without a GPU model and count.
-func offer(p plan) (*model.CloudOffer, error) {
-	vcpu, memory, storage := number(p.CPUs.String()), number(p.Memory.String()), number(p.Disk.Boot.String())
-
-	if !sku.MatchString(p.Slug) || vcpu <= 0 || memory <= 0 || p.Price.Hourly == "" {
-		return nil, nil
+// place appends a copy of template per region.
+func place(offers []*model.CloudOffer, template *model.CloudOffer, regions []string) []*model.CloudOffer {
+	for _, region := range regions {
+		o := proto.CloneOf(template)
+		o.Region = region
+		o.Id = provider + ":" + region + ":" + o.GetSku() + ":on_demand"
+		offers = append(offers, o)
 	}
 
-	pr, pErr := toPrice(p.Price)
+	return offers
+}
 
-	if pErr != nil || pr == nil {
+// dropletOffer converts a SKU of the droplets group into an offer without a region, with its category and CPU option. A SKU
+// that is not a size (Public IPv4, Custom Images) has no category; a v5 configuration, which the catalog gives no size
+// slug, and a size without a positive price have a category but no offer. A size outside the known groups, without a
+// required attribute, of an unknown plan or, v5 aside, without a size slug fails with format_changed.
+func dropletOffer(s sku) (*model.CloudOffer, string, string, error) {
+	a := s.attrs()
+
+	if !isSize(a) {
+		return nil, "", "", nil
+	}
+
+	if !dropletGroups[s.Group.ID] {
+		return nil, "", "", collector.Fail(collector.ClassFormat)
+	}
+
+	category, option, cErr := classify(s, a)
+
+	if cErr != nil {
+		return nil, "", "", cErr
+	}
+
+	slug := a[attrSlug].Value
+
+	if slug == "" && category == v5 {
+		return nil, category, option, nil
+	}
+
+	o, oErr := sizeOffer(s, a, slug, category)
+
+	if oErr != nil || o == nil {
+		return nil, category, option, oErr
+	}
+
+	if option != "" {
+		o.Attrs["cpu_option"] = option
+	}
+
+	return o, category, option, nil
+}
+
+// gpuOffer converts a SKU of the on-demand GPU group into an offer without a region or GPU model name, with the gpuKey of
+// its model. A SKU that is not a size, or has no positive price, has no offer. A spot or unknown group, a missing attribute
+// or a GPU count that is not whole fails with format_changed.
+func gpuOffer(s sku) (*model.CloudOffer, string, error) {
+	a := s.attrs()
+
+	if !isSize(a) {
+		return nil, "", nil
+	}
+
+	if !strings.HasPrefix(s.Group.ID, gpuGroupPrefix) || s.Group.ID == spotGroup {
+		return nil, "", collector.Fail(collector.ClassFormat)
+	}
+
+	count, cErr := quantity(a, attrGPUCount, "")
+
+	if cErr != nil {
+		return nil, "", cErr
+	}
+
+	if count != float64(int32(count)) {
+		return nil, "", collector.Fail(collector.ClassFormat)
+	}
+
+	gpuName, nErr := textAttr(a, attrGPUModel)
+
+	if nErr != nil {
+		return nil, "", nErr
+	}
+
+	// gpu_vram_gb is the memory of all of a size's GPUs: 640 for eight H100s.
+	vram, vErr := quantity(a, attrGPUVRAM, gib)
+
+	if vErr != nil {
+		return nil, "", vErr
+	}
+
+	o, oErr := sizeOffer(s, a, a[attrSlug].Value, gpuClass)
+
+	if oErr != nil || o == nil {
+		return nil, "", oErr
+	}
+
+	o.Class = model.ResourceClass_RESOURCE_CLASS_GPU
+	o.Resources.Gpu = &model.Gpu{Count: int32(count), VramGib: vram / count}
+
+	return o, gpuKey(gpuName), nil
+}
+
+// sizeOffer builds the offer of a size without a region, or returns nil when its list price is not positive. A size slug
+// that cannot be part of an id, a missing vCPU, memory or disk attribute, or an unknown price fails with format_changed.
+func sizeOffer(s sku, a map[string]attribute, slug string, category string) (*model.CloudOffer, error) {
+	if !slugPattern.MatchString(slug) {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
+	vcpu, vErr := quantity(a, attrVCPU, "")
+
+	if vErr != nil {
+		return nil, vErr
+	}
+
+	memory, mErr := quantity(a, attrMemory, gib)
+
+	if mErr != nil {
+		return nil, mErr
+	}
+
+	disk, dErr := quantity(a, attrDisk, gib)
+
+	if dErr != nil {
+		return nil, dErr
+	}
+
+	amount, monthlyCap, pErr := listPrice(s)
+
+	if pErr != nil || !decimal.Positive(amount) {
 		return nil, pErr
 	}
 
 	o := &model.CloudOffer{
 		Provider:  provider,
-		Sku:       p.Slug,
+		Sku:       slug,
 		Kind:      model.OfferKind_OFFER_KIND_INSTANCE,
 		Class:     model.ResourceClass_RESOURCE_CLASS_VM,
-		Resources: &model.Resources{Vcpu: vcpu, MemoryGib: memory, StorageGib: storage},
-		Pricing:   &model.CloudOffer_Price{Price: pr},
-		Attrs:     map[string]string{"plan_category": p.category, collector.AttrPriceScope: collector.Global},
+		Resources: &model.Resources{Vcpu: vcpu, MemoryGib: memory, StorageGib: disk},
+		Pricing:   &model.CloudOffer_Price{Price: &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_SECOND, Currency: currency, Amount: amount, MonthlyCap: monthlyCap}},
+		Attrs:     map[string]string{"plan_category": category, "catalog_sku": s.SKU, collector.AttrPriceScope: collector.Global},
 		Source:    ID,
 	}
 
-	if p.cpuOption != "" {
-		o.Attrs["cpu_option"] = p.cpuOption
+	if q := transfer(s); q != "" {
+		o.Attrs["transfer_gib"] = q
 	}
-
-	if p.API {
-		o.Attrs["api_only"] = "true"
-	}
-
-	if q := number(p.Price.TransferQuota.String()); q > 0 {
-		o.Attrs["transfer_gib"] = strconv.FormatFloat(q, 'f', -1, 64)
-	}
-
-	if p.category != gpuClass {
-		return o, nil
-	}
-
-	g := gpu(p)
-
-	if g == nil {
-		return nil, nil
-	}
-
-	o.Class = model.ResourceClass_RESOURCE_CLASS_GPU
-	o.Resources.Gpu = g
 
 	return o, nil
 }
 
-// gpu returns the GPUs of a GPU size, or nil when the model or a whole count is unknown.
-func gpu(p plan) *model.Gpu {
-	name := gpuModel(p.Description)
-
-	if p.GPU == nil || name == "" {
-		return nil
-	}
-
-	count := 1.0
-
-	if p.GPU.Variant != "" {
-		count = number(p.GPU.Variant.String())
-	}
-
-	if count < 1 || count != float64(int32(count)) {
-		return nil
-	}
-
-	return &model.Gpu{Model: name, Count: int32(count), VramGib: number(p.GPU.Memory.String()) / count}
-}
-
-// toPrice returns the hourly price with the monthly price as its cap when the monthly price is one (see capHours), or nil
-// for a size without a positive hourly price.
-func toPrice(p price) (*model.Price, error) {
-	hourly, hErr := decimal.Normalize(p.Hourly.String())
-
-	if hErr != nil {
-		return nil, collector.Fail(collector.ClassParse)
-	}
-
-	if !decimal.Positive(hourly) {
-		return nil, nil
-	}
-
-	pr := &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: currency, Amount: hourly}
-
-	if p.Monthly == "" {
-		return pr, nil
-	}
-
-	monthly, mErr := decimal.Normalize(p.Monthly.String())
-
-	if mErr != nil {
-		return nil, collector.Fail(collector.ClassParse)
-	}
-
-	if isCap(hourly, monthly) {
-		pr.MonthlyCap = monthly
-	}
-
-	return pr, nil
-}
-
-// isCap reports whether monthly is below capHours charges of hourly. Both are normalized decimals.
-func isCap(hourly string, monthly string) bool {
-	h, _ := decimal.Parse(hourly)
-	m, _ := decimal.Parse(monthly)
-
-	return m.Sign() > 0 && m.Cmp(new(big.Rat).Mul(h, big.NewRat(capHours, 1))) < 0
-}
-
-// number parses a page number such as "0.5" or "25"; anything else is 0.
-func number(s string) float64 {
-	f, pErr := strconv.ParseFloat(s, 64)
-
-	if pErr != nil || f < 0 {
-		return 0
-	}
-
-	return f
-}
-
-// TrimFixture keeps only what the collector reads, so the pages fit in fixtures: the payload scripts of a pricing page
-// and the Droplets and on-demand GPU tables of the availability page.
+// TrimFixture keeps only the availability page's Droplets and on-demand GPU tables; catalog pages are recorded whole.
 func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) {
-	switch req.URL.Host {
-	case wwwHost:
-		return trimPage(body), nil
-	case docsHost:
+	if req.URL.Host == docsHost {
 		return trimAvailability(body)
 	}
 
