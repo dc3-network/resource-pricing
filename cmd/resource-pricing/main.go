@@ -297,13 +297,23 @@ func checkHeartbeat(ctx context.Context, args []string) error {
 	fs := flag.NewFlagSet("heartbeat", flag.ContinueOnError)
 	statusURL := fs.String("status-url", "https://dc3-network.github.io/resource-pricing/v1/status.json", "published status.json")
 	repo := fs.String("repo", os.Getenv("GITHUB_REPOSITORY"), "owner/name")
+	statusFile := fs.String("status-file", "", "local status.json, read instead of --status-url (which the issue still links)")
 	workflows := fs.String("workflows", ".github/workflows/collect-daily.yml,.github/workflows/collect-hourly.yml", "comma-separated collect workflow paths")
+	jobs := fs.String("jobs", "", "comma-separated name=result job results of the checked run, e.g. collect=success,publish=failure")
+	runURL := fs.String("run-url", "", "the checked run, linked from the issue")
 
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
 
-	return heartbeat.Check(ctx, heartbeat.Config{StatusURL: *statusURL, Repo: *repo, Token: os.Getenv("GITHUB_TOKEN"), Workflows: strings.Split(*workflows, ","), Log: log})
+	var results []heartbeat.Job
+
+	for _, j := range idList(*jobs) {
+		name, result, _ := strings.Cut(j, "=")
+		results = append(results, heartbeat.Job{Name: name, Result: result})
+	}
+
+	return heartbeat.Check(ctx, heartbeat.Config{StatusURL: *statusURL, StatusFile: *statusFile, Repo: *repo, Token: os.Getenv("GITHUB_TOKEN"), Workflows: strings.Split(*workflows, ","), Jobs: results, RunURL: *runURL, Log: log})
 }
 
 // idList splits a comma-separated list of ids, ignoring blanks and surrounding spaces.

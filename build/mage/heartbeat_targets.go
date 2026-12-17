@@ -19,12 +19,31 @@
 package mage
 
 import (
+	"os"
+	"strings"
+
 	"github.com/magefile/mage/mg"
 )
 
 type Heartbeat mg.Namespace
 
-// Check opens an issue if a source is STALE or FAILED or a collect workflow is disabled for inactivity. Needs GITHUB_TOKEN.
+// Check keeps the heartbeat issue in step with collector health: STALE or FAILED sources, collect workflows disabled for
+// inactivity and, after a collect run, its failed jobs. Needs GITHUB_TOKEN; reads HEARTBEAT_STATUS_FILE, RUN_URL and
+// COLLECT_RESULT, PUBLISH_RESULT and DEPLOY_RESULT when set.
 func (Heartbeat) Check() error {
-	return cli("heartbeat", "--status-url", pagesURL()+"v1/status.json")
+	args := []string{"heartbeat", "--status-url", pagesURL() + "v1/status.json", "--run-url", os.Getenv(EnvRunURL)}
+
+	if f := os.Getenv(EnvHeartbeatStatusFile); f != "" {
+		args = append(args, "--status-file", f)
+	}
+
+	var jobs []string
+
+	for _, j := range [][2]string{{"collect", EnvCollectResult}, {"publish", EnvPublishResult}, {"deploy", EnvDeployResult}} {
+		if r := os.Getenv(j[1]); r != "" {
+			jobs = append(jobs, j[0]+"="+r)
+		}
+	}
+
+	return cli(append(args, "--jobs", strings.Join(jobs, ","))...)
 }

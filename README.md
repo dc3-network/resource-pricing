@@ -93,6 +93,14 @@ node scripts/validate-schema/validate.mjs --url https://dc3-network.github.io/re
 
 A run also fails a source, keeping its previous files, when it would lose coverage: when the source's records fall by more than 30%, or when any of its region (or vendor) files that held at least 10 records is removed or loses more than 30% of them. Files under 10 records are exempt from the per-file check, since a few offers coming and going swing them past 30%. `status.json` then says `guard record_count_drop`, followed by the number of files when files lost coverage (`guard record_count_drop 2 files`). When a provider really did retire a region or shrink a file, a maintainer runs `collect-daily` by hand with `accept_drop` set to the source ids (comma-separated; `go tool mage collect:all` reads `ACCEPT_DROP`, the CLI `-accept-drop`): that run skips both checks for those sources and, when it accepts a drop, says `drop accepted` in their message.
 
+## Notifications
+
+Problems are reported in a single GitHub issue, [*Heartbeat: collector health needs attention*](https://github.com/dc3-network/resource-pricing/issues?q=is%3Aissue+%22Heartbeat%3A+collector+health+needs+attention%22); watch the repository (or that issue) to be notified. A problem is a source that is `FAILED` or `STALE` in `status.json`, a `collect-daily` job that ended in anything but success (a job skipped because an earlier one failed is not reported again), or a collect workflow that GitHub disabled for inactivity.
+
+The `heartbeat` job runs at the end of every `collect-daily` run, whether or not the run succeeded, and reads the `status.json` that run wrote (the published one when the run wrote none). It opens the issue when there are problems and none is open, listing them with links to the run and to `status.json`. While it is open, it comments only when the set of problems changes, so the same problems do not post every day, and once no problems remain it comments that all sources are healthy and closes the issue. The [`heartbeat`](.github/workflows/heartbeat.yml) workflow repeats the check every Monday as a backstop, since a disabled `collect-daily` cannot report; it sees no job results, so it keeps the job failures last reported until the next `collect-daily` run.
+
+A source failed by `guard record_count_drop` carries a hint in the issue: if the drop is expected, run `collect-daily` from the Actions tab (*Run workflow*) with `accept_drop` set to that source id, as described under [Freshness](#freshness). That run's heartbeat closes the issue when nothing else is wrong.
+
 ## Sources
 
 The source registry is [`sources/sources.yaml`](sources/sources.yaml); current health is at [`/v1/status.json`](https://dc3-network.github.io/resource-pricing/v1/status.json) and on the [index page](https://dc3-network.github.io/resource-pricing/).

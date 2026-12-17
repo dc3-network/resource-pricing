@@ -38,6 +38,12 @@ const (
 	EnvCollectSource = "COLLECT_SOURCE"
 	EnvAcceptDrop    = "ACCEPT_DROP"
 	EnvBaseRef       = "GITHUB_BASE_REF"
+	// Read by heartbeat:check; all optional. HEARTBEAT_STATUS_FILE is read instead of the published status.json.
+	EnvHeartbeatStatusFile = "HEARTBEAT_STATUS_FILE"
+	EnvRunURL              = "RUN_URL"
+	EnvCollectResult       = "COLLECT_RESULT"
+	EnvPublishResult       = "PUBLISH_RESULT"
+	EnvDeployResult        = "DEPLOY_RESULT"
 
 	defaultPagesURL = "https://dc3-network.github.io/resource-pricing/"
 	dataBranch      = "data"

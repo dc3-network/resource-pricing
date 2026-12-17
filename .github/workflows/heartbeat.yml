@@ -8,6 +8,7 @@ on:
 permissions: {}
 
 jobs:
+  # Backstop for the heartbeat job in collect-daily.yml, which cannot report when GitHub disables that workflow for inactivity.
   heartbeat:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
