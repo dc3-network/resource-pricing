@@ -23,6 +23,17 @@ sources:
     redistribute: unknown
     enabled: true
     notes: Linux on-demand VM meters (Windows, Cloud Services, dedicated hosts, spot and low priority excluded upstream and again per row). Specs from github.com/MicrosoftDocs/azure-compute-docs (CC BY 4.0), then the pricing calculator's public data; sizes with neither are left out.
+  - id: fly
+    kind: cloud
+    provider: fly
+    method: scrape
+    cadence: daily
+    required_env: []
+    docs_url: https://fly.io/pricing.md
+    terms_url: https://fly.io/legal/terms-of-service/
+    redistribute: unknown
+    enabled: true
+    notes: Machine presets (hourly) and additional RAM (per GB-month) for Ashburn times each region's multiplier, both from fly.io/pricing.md; regions from docs.fly.io/reference/regions.md. No GPUs are listed.
   - id: linode
     kind: cloud
     provider: linode
