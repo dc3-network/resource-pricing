@@ -22,14 +22,17 @@ import (
 	"context"
 	"encoding/json"
 	"html"
+	"io"
 	"net/http"
 	"os"
 	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
+	"github.com/dc3-network/resource-pricing/pkg/model"
 )
 
 // gpuCatalogURL is the recorded first (and only) page of the catalog's GPU group.
@@ -214,9 +217,9 @@ func TestGPUModelAndKey(t *testing.T) {
 	}
 
 	// The catalog's gpu_model values meet the table's model names.
-	for catalog, table := range map[string]string{"nvidia_h100": "H100", "nvidia_rtx4000_ada": "RTX 4000 Ada", "nvidia_rtx6000_ada": "RTX 6000 Ada", "amd_mi325x": "MI325X", "nvidia_l40s": "L40S"} {
-		if gpuKey(catalog) != gpuKey(table) || gpuKey(table) == "" {
-			t.Errorf("%q and %q: %q, %q", catalog, table, gpuKey(catalog), gpuKey(table))
+	for catalogModel, tableModel := range map[string]string{"nvidia_h100": "H100", "nvidia_rtx4000_ada": "RTX 4000 Ada", "nvidia_rtx6000_ada": "RTX 6000 Ada", "amd_mi325x": "MI325X", "nvidia_l40s": "L40S"} {
+		if gpuKey(catalogModel) != gpuKey(tableModel) || gpuKey(tableModel) == "" {
+			t.Errorf("%q and %q: %q, %q", catalogModel, tableModel, gpuKey(catalogModel), gpuKey(tableModel))
 		}
 	}
 }
@@ -226,25 +229,69 @@ func TestListPrice(t *testing.T) {
 		p                  price
 		amount, monthlyCap string
 	}{
-		// list_rate is the unrounded list rate; rate is rounded to 12 places
+		// list_rate is the unrounded list rate; rate is rounded to 12 places. 6 is 672 hourly charges: a cap.
 		{price{Currency: "USD", Unit: perSecond, Rate: "0.000002480159", ListRate: "0.0000024801587302", MonthlyCap: "6.00"}, "0.0000024801587302", "6"},
-		{price{Currency: "USD", Unit: perSecond, Rate: "0.001225000000", MonthlyCap: "3281.04"}, "0.001225", "3281.04"},
+		// 3281.04 is 744 charges of 4.41 an hour: no cap
+		{price{Currency: "USD", Unit: perSecond, Rate: "0.001225000000", MonthlyCap: "3281.04"}, "0.001225", ""},
+		// 565.44 is 744.00000039 charges of the rounded rate's 0.7599999996 an hour: no cap
+		{price{Currency: "USD", Unit: perSecond, Rate: "0.000211111111", MonthlyCap: "565.44"}, "0.000211111111", ""},
+		// just below and at the 740-hour threshold: 1 a second is 3600 an hour
+		{price{Currency: "USD", Unit: perSecond, Rate: "1", MonthlyCap: "2663999.99"}, "1", "2663999.99"},
+		{price{Currency: "USD", Unit: perSecond, Rate: "1", MonthlyCap: "2664000"}, "1", ""},
 		{price{Currency: "USD", Unit: perSecond, Rate: "0.1"}, "0.1", ""},
 		{price{Currency: "USD", Unit: perSecond, Rate: "0.1", MonthlyCap: "0.00"}, "0.1", ""},
-		{price{Currency: "USD", Unit: perSecond, Rate: "0", MonthlyCap: "0.00"}, "0", ""},
 	}
 
 	for _, c := range cases {
-		amount, monthlyCap, pErr := listPrice(sku{Prices: []price{c.p}})
+		p, pErr := listPrice(sku{Prices: []price{c.p}})
 
-		if pErr != nil || amount != c.amount || monthlyCap != c.monthlyCap {
-			t.Errorf("%v: got %q %q %v", c.p, amount, monthlyCap, pErr)
+		if pErr != nil || p.GetAmount() != c.amount || p.GetMonthlyCap() != c.monthlyCap || p.GetUnit() != model.PriceUnit_PRICE_UNIT_SECOND || p.GetCurrency() != "USD" {
+			t.Errorf("%v: got %v %v", c.p, p, pErr)
 		}
 	}
 
+	if p, pErr := listPrice(sku{Prices: []price{{Currency: "USD", Unit: perSecond, Rate: "0", MonthlyCap: "0.00"}}}); p != nil || pErr != nil {
+		t.Errorf("zero rate: %v %v", p, pErr)
+	}
+
 	for _, bad := range []price{{Currency: "USD", Unit: perSecond, Rate: "x"}, {Currency: "USD", Unit: perSecond, Rate: "1", MonthlyCap: "1/2"}} {
-		if _, _, err := listPrice(sku{Prices: []price{bad}}); err == nil || err.Error() != collector.ClassParse {
+		if _, err := listPrice(sku{Prices: []price{bad}}); err == nil || err.Error() != collector.ClassParse {
 			t.Errorf("%v: %v", bad, err)
+		}
+	}
+}
+
+// TestHourlyPrice prices a size with a rounded rate per hour, from its 744-hour monthly cap, only when that hourly price
+// terminates, rounds to the rate at its stated places and agrees with the pricing page.
+func TestHourlyPrice(t *testing.T) {
+	gpu := func(rate string, listRate string, monthlyCap string) sku {
+		return sku{Prices: []price{{Currency: "USD", Unit: perSecond, Rate: rate, ListRate: listRate, MonthlyCap: monthlyCap}}}
+	}
+	cases := []struct {
+		name     string
+		s        sku
+		page     string
+		expected string
+	}{
+		{"rounded rate, page agrees", gpu("0.000211111111", "", "565.44"), "0.76", "0.76"},
+		{"rounded rate, no page", gpu("0.000211111111", "", "565.44"), "", "0.76"},
+		{"rounded rate, 6 places", gpu("0.001225", "", "3281.04"), "", "4.41"},
+		{"rate rounded up", gpu("0.005755555556", "", "15415.68"), "", "20.72"},
+		{"page disagrees", gpu("0.000211111111", "", "565.44"), "0.77", ""},
+		{"cap not 744 hours of the rate", gpu("0.000211111111", "", "511.68"), "", ""},
+		{"rate truncated, not rounded", gpu("0.005755555555", "", "15415.68"), "", ""},
+		{"hourly price does not terminate", gpu("0.000000000373", "", "0.001"), "", ""},
+		{"list rate stated", gpu("0.000002480159", "0.0000024801587302", "6"), "", ""},
+		{"no cap", gpu("0.000211111111", "", ""), "", ""},
+		{"zero cap", gpu("0", "", "0"), "", ""},
+		{"rate with an exponent", gpu("2.11111111E-4", "", "565.44"), "", ""},
+	}
+
+	for _, c := range cases {
+		p := hourlyPrice(c.s, c.page)
+
+		if p.GetAmount() != c.expected || (p != nil && (p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR || p.GetMonthlyCap() != "" || p.GetCurrency() != "USD")) {
+			t.Errorf("%s: got %v", c.name, p)
 		}
 	}
 }
@@ -323,23 +370,28 @@ func TestClassifyRecorded(t *testing.T) {
 			continue
 		}
 
-		category, option, cErr := classify(s, a)
+		category, option, cpuType, cErr := classify(s, a)
 
 		if cErr != nil || categories[category] == "" || (option == "") != (category == v5) || (a[attrSlug].Value == "") != (category == v5) {
 			t.Errorf("%s %q: %q %q %v", s.SKU, s.DisplayName, category, option, cErr)
 		}
 
-		seen[category+"/"+option]++
+		// Basic sizes are shared-CPU, the other bundled plans dedicated; v5 configurations are either.
+		if (category == basic && cpuType != shared) || (category != basic && category != v5 && cpuType != dedicated) || (category == v5 && strings.HasPrefix(s.DisplayName, "Shared") != (cpuType == shared)) {
+			t.Errorf("%s %q: cpu type %q", s.SKU, s.DisplayName, cpuType)
+		}
+
+		seen[category+"/"+option+"/"+cpuType]++
 	}
 
-	for _, key := range []string{"basic/regular", "basic/premiumIntel", "basic/premiumAMD", "generalPurpose/regular", "generalPurpose/premiumIntel", "cpuOptimized/premiumIntel", "memoryOptimized/regular", "storageOptimized/regular", "v5/"} {
+	for _, key := range []string{"basic/regular/shared", "basic/premiumIntel/shared", "basic/premiumAMD/shared", "generalPurpose/regular/dedicated", "generalPurpose/premiumIntel/dedicated", "cpuOptimized/premiumIntel/dedicated", "memoryOptimized/regular/dedicated", "storageOptimized/regular/dedicated", "v5//shared", "v5//dedicated"} {
 		if seen[key] == 0 {
 			t.Errorf("no %s sizes", key)
 		}
 	}
 
-	if seen["v5/"] != 129 {
-		t.Errorf("%d v5 sizes", seen["v5/"])
+	if seen["v5//shared"]+seen["v5//dedicated"] != 129 {
+		t.Errorf("%d v5 sizes", seen["v5//shared"]+seen["v5//dedicated"])
 	}
 }
 
@@ -349,7 +401,7 @@ func TestFormatChecks(t *testing.T) {
 	in := recordedSources(t)
 	droplets, gpus := in.droplets, in.gpus
 	dropletAvail, gpuAvail := recordedAvailability(t)
-	basicSize, gpuSize := "s-1vcpu-1gb", "gpu-h100x8-640gb"
+	basicSize, gpuSlug := "s-1vcpu-1gb", "gpu-h100x8-640gb"
 	with := func(f func(*sources)) sources {
 		c := in
 		f(&c)
@@ -359,7 +411,7 @@ func TestFormatChecks(t *testing.T) {
 	onDroplet := func(f func(*sku)) sources {
 		return with(func(c *sources) { c.droplets = edit(t, droplets, basicSize, f) })
 	}
-	onGPU := func(f func(*sku)) sources { return with(func(c *sources) { c.gpus = edit(t, gpus, gpuSize, f) }) }
+	onGPU := func(f func(*sku)) sources { return with(func(c *sources) { c.gpus = edit(t, gpus, gpuSlug, f) }) }
 
 	var noV5, sameSlug []sku
 
@@ -391,7 +443,7 @@ func TestFormatChecks(t *testing.T) {
 	}
 
 	// A second catalog GPU size of the H100x8's model and count, under another slug.
-	twin := edit(t, gpus, gpuSize, func(s *sku) { setAttr(s, attrSlug, "gpu-h100x8-640gb-b", "") })
+	twin := edit(t, gpus, gpuSlug, func(s *sku) { setAttr(s, attrSlug, "gpu-h100x8-640gb-b", "") })
 	twin = append(slices.Clone(gpus), twin[slices.IndexFunc(twin, func(s sku) bool { return slugOf(s) == "gpu-h100x8-640gb-b" })])
 	renamed := slices.Clone(in.pageGPUs)
 
@@ -399,13 +451,33 @@ func TestFormatChecks(t *testing.T) {
 		renamed[i].Description = "Accelerator X" + renamed[i].Description
 	}
 
+	// A v5 configuration of a CPU type other than Shared or Dedicated: v5 sizes skip the display name's CPU type check.
+	burstable := slices.Clone(droplets)
+	v5At := slices.IndexFunc(burstable, func(s sku) bool { return v5Name.MatchString(s.DisplayName) })
+	burstable[v5At].Attributes = slices.Clone(burstable[v5At].Attributes)
+	setAttr(&burstable[v5At], attrCPUType, "Burstable", "")
+	// The page's H100x8 with twice the GPU memory: the same model and count as the catalog's, but other specs.
+	page := func(slug string, f func(*plan)) []plan {
+		out := slices.Clone(in.pageGPUs)
+		i := slices.IndexFunc(out, func(p plan) bool { return p.Slug == slug })
+		f(&out[i])
+
+		return out
+	}
+	moreMemory := page(gpuSlug, func(p *plan) { p.GPU = &gpuSpec{Variant: "8", Memory: "1280"} })
+	// A page GPU size of another model with the specs of the catalog's H100x8.
+	otherModel := page("gpu-b300x8-2304gb", func(p *plan) { p.Slug, p.GPU = "gpu-z100x8-640gb", &gpuSpec{Variant: "8", Memory: "640"} })
+
 	builds := map[string]sources{
-		"size without vcpu":        onDroplet(func(s *sku) { setAttr(s, attrVCPU, "", "") }),
-		"vcpu not a number":        onDroplet(func(s *sku) { setAttr(s, attrVCPU, "one", "") }),
-		"memory in another unit":   onDroplet(func(s *sku) { setAttr(s, attrMemory, "1", "GB") }),
-		"size without disk":        onDroplet(func(s *sku) { setAttr(s, attrDisk, "", "") }),
-		"size without cpu type":    onDroplet(func(s *sku) { setAttr(s, attrCPUType, "", "") }),
-		"size without plan family": onDroplet(func(s *sku) { setAttr(s, attrFamily, "", "") }),
+		"unknown cpu type":               with(func(c *sources) { c.droplets = burstable }),
+		"page gpu of other specs":        with(func(c *sources) { c.pageGPUs = moreMemory }),
+		"page gpu specs of another name": with(func(c *sources) { c.pageGPUs = otherModel }),
+		"size without vcpu":              onDroplet(func(s *sku) { setAttr(s, attrVCPU, "", "") }),
+		"vcpu not a number":              onDroplet(func(s *sku) { setAttr(s, attrVCPU, "one", "") }),
+		"memory in another unit":         onDroplet(func(s *sku) { setAttr(s, attrMemory, "1", "GB") }),
+		"size without disk":              onDroplet(func(s *sku) { setAttr(s, attrDisk, "", "") }),
+		"size without cpu type":          onDroplet(func(s *sku) { setAttr(s, attrCPUType, "", "") }),
+		"size without plan family":       onDroplet(func(s *sku) { setAttr(s, attrFamily, "", "") }),
 		"unknown plan family": with(func(c *sources) {
 			c.droplets = edit(t, droplets, "m-2vcpu-16gb", func(s *sku) { setAttr(s, attrFamily, "Burstable", "") })
 		}),
@@ -476,7 +548,8 @@ func TestFormatChecks(t *testing.T) {
 	}
 }
 
-// TestSizesLeftOut leaves out SKUs that are not sizes, v5 sizes without a slug and sizes without a positive price.
+// TestSizesLeftOut leaves out SKUs that are not sizes and v5 sizes without a slug, and leaves a size without a positive
+// price unpriced.
 func TestSizesLeftOut(t *testing.T) {
 	cases := map[string]sku{
 		"public ipv4":  {SKU: "1-DR-DROPL-0IPV4", DisplayName: "Public IPv4", Group: group{ID: dropletsGroup}, Prices: []price{{Currency: "USD", Unit: perSecond, Rate: "0"}}},
@@ -486,12 +559,14 @@ func TestSizesLeftOut(t *testing.T) {
 	}
 
 	for name, s := range cases {
-		if o, category, _, oErr := dropletOffer(s); o != nil || oErr != nil || (category == "") != (name == "public ipv4" || name == "custom image") {
+		o, category, _, oErr := dropletOffer(s)
+
+		if oErr != nil || (o != nil) != (name == "free") || o.GetPricing() != nil || (category == "") != (name == "public ipv4" || name == "custom image") {
 			t.Errorf("%s: %v %q %v", name, o, category, oErr)
 		}
 	}
 
-	if o, _, oErr := gpuOffer(sku{SKU: "1-DR-DROPL-0IPV4", Group: group{ID: "gpu-droplet-h100"}}); o != nil || oErr != nil {
+	if o, oErr := gpuOffer(sku{SKU: "1-DR-DROPL-0IPV4", Group: group{ID: "gpu-droplet-h100"}}); o != nil || oErr != nil {
 		t.Errorf("gpu add-on: %v %v", o, oErr)
 	}
 }
@@ -504,7 +579,7 @@ func TestFetchGroupChecksTotal(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	p.TotalCount++
+	*p.TotalCount++
 	dir := t.TempDir()
 	req, _ := http.NewRequest(http.MethodGet, gpuCatalogURL, nil)
 	b, _ := json.Marshal(p)
@@ -517,6 +592,68 @@ func TestFetchGroupChecksTotal(t *testing.T) {
 
 	if _, err := c.fetchGroup(context.Background(), gpuGroup); err == nil || err.Error() != collector.ClassFormat {
 		t.Fatalf("got %v", err)
+	}
+}
+
+// catalogServer answers a catalog search with the body for its page_token ("" for the first page), counting requests.
+type catalogServer struct {
+	page     func(token string) string
+	requests int
+}
+
+func (c *catalogServer) RoundTrip(req *http.Request) (*http.Response, error) {
+	c.requests++
+
+	return &http.Response{StatusCode: http.StatusOK, Header: http.Header{}, Body: io.NopCloser(strings.NewReader(c.page(req.URL.Query().Get("page_token")))), Request: req}, nil
+}
+
+// TestFetchGroupPaging follows page tokens to the end of a listing, failing with format_changed when a page lacks
+// total_count or the listing does not hold total_count SKUs, and with parse_error when it does not end within maxPages.
+func TestFetchGroupPaging(t *testing.T) {
+	threePages := func(total string, first string) func(string) string {
+		return func(token string) string {
+			switch token {
+			case "":
+				return `{"skus":[{"sku":"1"}],` + first + `"next_page_token":"b"}`
+			case "b":
+				return `{"skus":[{"sku":"2"}],"total_count":` + total + `,"next_page_token":"c"}`
+			}
+
+			return `{"skus":[{"sku":"3"}],"total_count":` + total + `}`
+		}
+	}
+	fetch := func(page func(string) string) ([]sku, *catalogServer, error) {
+		server := &catalogServer{page: page}
+		c := &Collector{client: collector.NewHTTPClient(collector.WithTransport(server), collector.WithBackoff(time.Millisecond), collector.WithRateLimit(1000))}
+		skus, fErr := c.fetchGroup(context.Background(), gpuGroup)
+
+		return skus, server, fErr
+	}
+
+	if skus, server, fErr := fetch(threePages("3", `"total_count":3,`)); fErr != nil || len(skus) != 3 || skus[2].SKU != "3" || server.requests != 3 {
+		t.Fatalf("three pages: %v %v", skus, fErr)
+	}
+
+	failures := map[string]func(string) string{
+		"more skus than total_count":   threePages("4", `"total_count":4,`),
+		"fewer skus than total_count":  threePages("2", `"total_count":2,`),
+		"page without total_count":     threePages("3", ""),
+		"empty page, null total_count": func(string) string { return `{"skus":[],"total_count":null}` },
+	}
+
+	for name, page := range failures {
+		if _, _, err := fetch(page); err == nil || err.Error() != collector.ClassFormat {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+
+	// A listing that never ends stops after maxPages requests.
+	endless := func(token string) string {
+		return `{"skus":[{"sku":"x` + token + `"}],"total_count":1,"next_page_token":"x` + token + `"}`
+	}
+
+	if _, server, err := fetch(endless); err == nil || err.Error() != collector.ClassParse || server.requests != maxPages {
+		t.Fatalf("endless listing: %v after %d requests", err, server.requests)
 	}
 }
 
@@ -607,6 +744,68 @@ func TestFallback(t *testing.T) {
 
 	if from := got["gpu-h100x8-640gb"]; len(from) != 1 || !from[fromCatalog] {
 		t.Errorf("relabeled: %v", from)
+	}
+}
+
+// TestCatalogSizes keeps a size the catalog lists the catalog's: its specs where the page disagrees (the page lists a
+// smaller disk for 15 sizes), unpriced rather than priced from the page when the catalog has no price, and with the page's
+// api_only flag.
+func TestCatalogSizes(t *testing.T) {
+	in := recordedSources(t)
+	dropletAvail, gpuAvail := recordedAvailability(t)
+	bySKU := func(c sources) map[string]*model.CloudOffer {
+		res, bErr := build(c, dropletAvail, gpuAvail)
+
+		if bErr != nil {
+			t.Fatal(bErr)
+		}
+
+		out := map[string]*model.CloudOffer{}
+
+		for _, o := range res.Offers {
+			out[o.GetSku()] = o
+		}
+
+		return out
+	}
+	got := bySKU(in)
+	disks := map[string]float64{}
+
+	for _, p := range in.pageDroplets {
+		disks[p.Slug] = number(p.Disk.Boot.String())
+	}
+
+	differ := 0
+
+	for slug, o := range got {
+		if o.GetAttrs()[attrPriceSource] == fromCatalog && disks[slug] > 0 && disks[slug] != o.GetResources().GetStorageGib() {
+			differ++
+		}
+	}
+
+	if o := got["m3-16vcpu-128gb"]; differ != 15 || disks["m3-16vcpu-128gb"] != 1170 || o.GetResources().GetStorageGib() != 1200 || o.GetAttrs()[attrPriceSource] != fromCatalog {
+		t.Errorf("disk: %d sizes differ, %v", differ, o)
+	}
+
+	var apiOnly []string
+
+	for slug, o := range got {
+		if o.GetAttrs()[attrAPIOnly] == "true" {
+			apiOnly = append(apiOnly, slug)
+		}
+	}
+
+	if slices.Sort(apiOnly); !slices.Equal(apiOnly, []string{"s-1vcpu-1gb-intel", "s-1vcpu-2gb-intel", "s-2vcpu-2gb-intel", "s-2vcpu-4gb-intel", "s-4vcpu-8gb-intel", "s-8vcpu-16gb-intel"}) || got["s-1vcpu-1gb-intel"].GetAttrs()[attrPriceSource] != fromCatalog {
+		t.Errorf("api_only: %v", apiOnly)
+	}
+
+	unpriced := func(s *sku) { s.Prices[0].Rate, s.Prices[0].ListRate, s.Prices[0].MonthlyCap = "0", "", "" }
+	got = bySKU(sources{droplets: edit(t, in.droplets, "c-4-intel", unpriced), gpus: edit(t, in.gpus, "gpu-4000adax1-20gb", unpriced), pageDroplets: in.pageDroplets, pageGPUs: in.pageGPUs})
+
+	for _, slug := range []string{"c-4-intel", "gpu-4000adax1-20gb", "gpu-rtx4000x1-20gb"} {
+		if got[slug] != nil {
+			t.Errorf("unpriced catalog size emitted: %v", got[slug])
+		}
 	}
 }
 

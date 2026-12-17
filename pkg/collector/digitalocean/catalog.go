@@ -20,6 +20,7 @@ package digitalocean
 
 import (
 	"context"
+	"math/big"
 	"net/url"
 	"regexp"
 	"strconv"
@@ -27,11 +28,13 @@ import (
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
 	"github.com/dc3-network/resource-pricing/pkg/decimal"
+	"github.com/dc3-network/resource-pricing/pkg/model"
 )
 
 // The Product Catalog API (public preview) lists what DigitalOcean sells as SKUs in a tree of product groups. Searching a
 // group returns the SKUs of the group and its children, sorted by SKU, a page at a time:
-// {"skus":[sku, ...], "total_count":n, "next_page_token":"..."}, the token left out on the last page.
+// {"skus":[sku, ...], "total_count":n, "next_page_token":"..."}, the token left out on the last page. The docs make
+// total_count required and page_size 1 to 100.
 const (
 	apiBase = "https://api.digitalocean.com/v2/catalog/product-groups/"
 	// dropletsGroup holds the CPU Droplet plans, plus SKUs that are not sizes (Public IPv4, Custom Images).
@@ -44,6 +47,11 @@ const (
 	// perSecond is the only price unit of a size today; gib the unit of its memory, disk and GPU memory.
 	perSecond = "ITEM_PER_SECOND"
 	gib       = "GIB"
+	// billedHours is the month of a size billed every hour (GPU, v5): 744 hours (31 days). Each of today's GPU sizes has a
+	// monthly_cap of exactly 744 times its pricing page's hourly price.
+	billedHours = 744
+	// secondsPerHour converts a rate per second to one per hour.
+	secondsPerHour = 3600
 )
 
 // Catalog attribute names.
@@ -59,7 +67,8 @@ const (
 	attrGPUVRAM  = "gpu_vram_gb"
 )
 
-// Plan categories, as the dataset's plan_category attribute spells them, and CPU options, as cpu_option does.
+// Plan categories, as the dataset's plan_category attribute spells them, CPU options, as cpu_option does, and CPU types, as
+// cpu_type does.
 const (
 	basic        = "basic"
 	v5           = "v5"
@@ -67,6 +76,8 @@ const (
 	regular      = "regular"
 	premiumIntel = "premiumIntel"
 	premiumAMD   = "premiumAMD"
+	shared       = "shared"
+	dedicated    = "dedicated"
 )
 
 // dropletGroups are the groups under droplets that hold sizes. A size in any other group fails the source with
@@ -79,6 +90,9 @@ var families = map[string]string{"General Purpose": "generalPurpose", "CPU Optim
 // options maps the CPU option a bundled plan's display name states, after its CPU type, to cpu_option.
 var options = map[string]string{"Regular": regular, "Premium Intel": premiumIntel, "Premium AMD": premiumAMD}
 
+// cpuTypes maps a size's cpu_type attribute to the dataset's cpu_type.
+var cpuTypes = map[string]string{"Shared": shared, "Dedicated": dedicated}
+
 var (
 	// bundled is the display name of a bundled plan: "Dedicated Premium Intel CPU Optimized Droplets - 4VCPU 8GB RAM 50GB".
 	bundled = regexp.MustCompile(`^(Shared|Dedicated) (Regular|Premium Intel|Premium AMD) `)
@@ -87,11 +101,15 @@ var (
 	// gpuVendor is the vendor prefix of a gpu_model value such as nvidia_h100.
 	gpuVendor = regexp.MustCompile(`^(nvidia|amd)_`)
 	nonAlnum  = regexp.MustCompile(`[^a-z0-9]+`)
+	// plainDecimal is a rate as the catalog states it, without an exponent; its group is the fractional digits.
+	plainDecimal = regexp.MustCompile(`^[0-9]+(?:\.([0-9]*))?$`)
 )
 
+// skuPage is a page of a search. total_count is a pointer so that a page without it fails rather than reads as an empty
+// listing: page sizes above 100 have answered 200 with "skus":[] and "total_count":null (today they answer 400).
 type skuPage struct {
 	SKUs          []sku  `json:"skus"`
-	TotalCount    int    `json:"total_count"`
+	TotalCount    *int   `json:"total_count"`
 	NextPageToken string `json:"next_page_token"`
 }
 
@@ -114,8 +132,10 @@ type attribute struct {
 	Unit  string `json:"unit"`
 }
 
-// price is one way a SKU is charged. rate is the rate charged now, rounded to 12 decimal places; list_rate, when present,
-// is the list rate unrounded, which the products endpoint documents as its rate. monthly_cap is the most charged in a month.
+// price is one way a SKU is charged. The docs define rate, the price per unit, and monthly_cap, the most charged in a month,
+// left out when there is no cap; they do not mention list_rate. Droplet sizes carry list_rate, the rate unrounded, and a
+// rate rounded to 12 places (0.000002480159 for 0.0000024801587302, 6 / 672 / 3600). GPU sizes carry no list_rate, so
+// their rate is rounded (0.000211111111 for 0.76 / 3600); see hourlyPrice.
 type price struct {
 	Currency   string `json:"currency"`
 	Unit       string `json:"unit"`
@@ -129,8 +149,8 @@ type allowance struct {
 	Unit     string `json:"unit"`
 }
 
-// fetchGroup returns every SKU of a group and its children, failing with format_changed when a complete listing does not
-// hold total_count SKUs.
+// fetchGroup returns every SKU of a group and its children, failing with format_changed when a page lacks total_count or a
+// complete listing does not hold total_count SKUs, and with parse_error when the listing does not end within maxPages.
 func (c *Collector) fetchGroup(ctx context.Context, id string) ([]sku, error) {
 	var out []sku
 
@@ -149,10 +169,14 @@ func (c *Collector) fetchGroup(ctx context.Context, id string) ([]sku, error) {
 			return nil, err
 		}
 
+		if p.TotalCount == nil {
+			return nil, collector.Fail(collector.ClassFormat)
+		}
+
 		out = append(out, p.SKUs...)
 		token = p.NextPageToken
 
-		if token == "" && len(out) != p.TotalCount {
+		if token == "" && len(out) != *p.TotalCount {
 			return nil, collector.Fail(collector.ClassFormat)
 		}
 
@@ -217,55 +241,65 @@ func textAttr(a map[string]attribute, name string) (string, error) {
 	return v, nil
 }
 
-// classify returns a droplet size's category and CPU option. v5 configurations have no CPU option; a bundled plan's
-// option is in its display name, whose CPU type must agree with cpu_type. Anything else fails with format_changed.
-func classify(s sku, a map[string]attribute) (string, string, error) {
+// classify returns a droplet size's category, CPU option and CPU type, as cpu_type spells it. v5 configurations have no CPU
+// option; a bundled plan's option is in its display name, whose CPU type must agree with cpu_type. Anything else, including
+// a cpu_type other than Shared or Dedicated, fails with format_changed.
+func classify(s sku, a map[string]attribute) (string, string, string, error) {
 	cpuType, cErr := textAttr(a, attrCPUType)
 
 	if cErr != nil {
-		return "", "", cErr
+		return "", "", "", cErr
 	}
 
 	family, fErr := textAttr(a, attrFamily)
 
 	if fErr != nil {
-		return "", "", fErr
+		return "", "", "", fErr
+	}
+
+	kind, known := cpuTypes[cpuType]
+
+	if !known {
+		return "", "", "", collector.Fail(collector.ClassFormat)
 	}
 
 	if v5Name.MatchString(s.DisplayName) {
-		return v5, "", nil
+		return v5, "", kind, nil
 	}
 
 	m := bundled.FindStringSubmatch(s.DisplayName)
 
 	if m == nil || m[1] != cpuType {
-		return "", "", collector.Fail(collector.ClassFormat)
+		return "", "", "", collector.Fail(collector.ClassFormat)
 	}
 
-	if cpuType == "Shared" {
-		return basic, options[m[2]], nil
+	if kind == shared {
+		return basic, options[m[2]], kind, nil
 	}
 
 	category, ok := families[family]
 
 	if !ok {
-		return "", "", collector.Fail(collector.ClassFormat)
+		return "", "", "", collector.Fail(collector.ClassFormat)
 	}
 
-	return category, options[m[2]], nil
+	return category, options[m[2]], kind, nil
 }
 
-// listPrice returns a size's only price as its list rate and monthly cap, normalized, or empty strings for a price that is
-// not positive. A SKU charged more than one way, per another unit or in another currency fails with format_changed.
-func listPrice(s sku) (string, string, error) {
+// listPrice returns a size's only price per second at its list rate (list_rate, else rate), with its monthly cap only when
+// the cap limits the bill (collector.IsMonthlyCap, the hourly rate being the rate times 3600 exactly): droplets keep their
+// 672-hour caps, while the 744-hour monthly_cap of a size billed every hour is no cap. It returns nil for a rate that is not
+// positive. A SKU charged more than one way, per another unit or in another currency fails with format_changed, an amount
+// that is not a decimal with parse_error.
+func listPrice(s sku) (*model.Price, error) {
 	if len(s.Prices) != 1 {
-		return "", "", collector.Fail(collector.ClassFormat)
+		return nil, collector.Fail(collector.ClassFormat)
 	}
 
 	p := s.Prices[0]
 
 	if p.Unit != perSecond || p.Currency != currency {
-		return "", "", collector.Fail(collector.ClassFormat)
+		return nil, collector.Fail(collector.ClassFormat)
 	}
 
 	listed := p.ListRate
@@ -277,24 +311,84 @@ func listPrice(s sku) (string, string, error) {
 	amount, aErr := decimal.Normalize(listed)
 
 	if aErr != nil {
-		return "", "", collector.Fail(collector.ClassParse)
+		return nil, collector.Fail(collector.ClassParse)
 	}
 
-	if !decimal.Positive(amount) || p.MonthlyCap == "" {
-		return amount, "", nil
+	monthlyCap := ""
+
+	if p.MonthlyCap != "" {
+		m, mErr := decimal.Normalize(p.MonthlyCap)
+
+		if mErr != nil {
+			return nil, collector.Fail(collector.ClassParse)
+		}
+
+		monthlyCap = m
 	}
 
-	monthlyCap, mErr := decimal.Normalize(p.MonthlyCap)
-
-	if mErr != nil {
-		return "", "", collector.Fail(collector.ClassParse)
+	if !decimal.Positive(amount) {
+		return nil, nil
 	}
 
-	if !decimal.Positive(monthlyCap) {
-		return amount, "", nil
+	pr := &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_SECOND, Currency: currency, Amount: amount}
+	// amount is a normalized decimal, so it parses, and the hourly rate, a whole multiple, terminates.
+	rate, _ := decimal.Parse(amount)
+	hourly, hErr := decimal.Format(rate.Mul(rate, big.NewRat(secondsPerHour, 1)), amount)
+
+	if hErr == nil && monthlyCap != "" && collector.IsMonthlyCap(hourly, monthlyCap) {
+		pr.MonthlyCap = monthlyCap
 	}
 
-	return amount, monthlyCap, nil
+	return pr, nil
+}
+
+// hourlyPrice returns the exact price per hour of a size whose catalog rate is rounded, or nil to keep the rate per second
+// listPrice returns. A size without list_rate (every GPU size) has a rate rounded to 12 places: 0.000211111111 a second is
+// $0.7599999996 an hour, where the pricing page lists $0.76. Its exact rate per second, monthly_cap / (744 * 3600), seldom
+// terminates as a decimal (0.76 / 3600 = 0.000211111...), so it cannot be stated per second; the exact hourly price,
+// monthly_cap / 744, can. hourlyPrice returns that price per hour when it terminates, rounds half up to rate at the places
+// rate is stated to, and equals page, the pricing page's hourly price of the size ("" when the page does not list it), so
+// that every GPU record, from the catalog or a pricing page, is priced per hour. 744 hourly charges are no monthly cap.
+func hourlyPrice(s sku, page string) *model.Price {
+	if len(s.Prices) != 1 || s.Prices[0].ListRate != "" || s.Prices[0].MonthlyCap == "" {
+		return nil
+	}
+
+	p := s.Prices[0]
+	places := plainDecimal.FindStringSubmatch(p.Rate)
+	rate, rErr := decimal.Parse(p.Rate)
+	monthlyCap, mErr := decimal.Parse(p.MonthlyCap)
+
+	if places == nil || rErr != nil || mErr != nil || monthlyCap.Sign() <= 0 {
+		return nil
+	}
+
+	exact := new(big.Rat).Quo(monthlyCap, big.NewRat(billedHours, 1))
+	exactRate := new(big.Rat).Quo(exact, big.NewRat(secondsPerHour, 1))
+	hourly, hErr := decimal.Format(exact, p.MonthlyCap)
+
+	if hErr != nil || !roundsTo(exactRate, rate, len(places[1])) || (page != "" && page != hourly) {
+		return nil
+	}
+
+	// hourly is positive, so the price is per hour.
+	pr, pErr := collector.OnDemandPrice(hourly, p.MonthlyCap, currency)
+
+	if pErr != nil {
+		return nil
+	}
+
+	return pr
+}
+
+// roundsTo reports whether a positive x, rounded half up to places fractional digits, is want.
+func roundsTo(x *big.Rat, want *big.Rat, places int) bool {
+	scale := new(big.Rat).SetInt(new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(places)), nil))
+	scaled := new(big.Rat).Mul(x, scale)
+	// floor(scaled + 1/2) is (2 * num + den) / (2 * den), the denominator being positive.
+	rounded := new(big.Int).Quo(new(big.Int).Add(new(big.Int).Lsh(scaled.Num(), 1), scaled.Denom()), new(big.Int).Lsh(scaled.Denom(), 1))
+
+	return x.Sign() > 0 && new(big.Rat).SetInt(rounded).Cmp(new(big.Rat).Mul(want, scale)) == 0
 }
 
 // transfer returns the free outbound transfer a size includes, in GiB, or "" when it does not state exactly one in GiB.
