@@ -21,6 +21,7 @@ package aws
 import (
 	"context"
 	"html"
+	"math"
 	"regexp"
 	"strconv"
 	"strings"
@@ -32,15 +33,28 @@ import (
 // Accelerators come from the EC2 instance type documentation, which serves each page as Markdown too: the "Performance
 // specifications" table of the accelerated computing and previous generation pages gives each type's accelerators
 // ("8 x NVIDIA H100 GPU", "0.125 x NVIDIA L4 GPU") and accelerator memory ("640 GiB (8 x 80 GiB)", "2.79 GiB").
+//
+// GPU instance types those pages leave out (p3, still sold) fall back to two other AWS guides that serve Markdown: the AWS
+// Batch "Run GPU jobs" table gives each type's GPU count and total GPU memory ("| p3.8xlarge | 4 | 64 GiB |"), and the Deep
+// Learning AMI "Recommended GPU Instances" list names each family's GPU ("Amazon EC2 P3 Instances have up to 8 NVIDIA Tesla
+// V100 GPUs"). A type is filled from them only when the list names its exact family (p3, not p3dn or g3s).
 const (
-	docsBase    = "https://docs.aws.amazon.com/ec2/latest/instancetypes/"
-	maxDocBytes = 1 << 20
-	// Sanity floor: today the two pages document accelerators for 99 instance types.
+	docsBase      = "https://docs.aws.amazon.com/ec2/latest/instancetypes/"
+	batchGPUsURL  = "https://docs.aws.amazon.com/batch/latest/userguide/gpu-jobs.md"
+	familyGPUsURL = "https://docs.aws.amazon.com/dlami/latest/devguide/gpu.md"
+	maxDocBytes   = 1 << 20
+	// Sanity floors: today the two instance type pages document accelerators for 99 instance types, the Batch table lists
+	// 85 types and the Deep Learning AMI list names the GPUs of 13 families.
 	minDocAccelerators = 60
+	minBatchGPUs       = 40
+	minFamilyGPUs      = 8
 )
 
 // docPages are the accelerated computing and previous generation pages; a type documented by both keeps the first.
 var docPages = []string{"ac.md", "pg.md"}
+
+// size matches a size and its unit as the guides label GPU memory: "80 GiB", "2,016 GB", "1.5 TiB".
+const size = `([0-9][0-9,]*(?:\.[0-9]+)?)\s*(GiB|GB|TiB)`
 
 var (
 	tableRe   = regexp.MustCompile(`(?s)<table>(.*?)</table>`)
@@ -49,22 +63,31 @@ var (
 	supRe     = regexp.MustCompile(`(?s)<sup>.*?</sup>`)
 	tagRe     = regexp.MustCompile(`<[^>]*>`)
 	accelRe   = regexp.MustCompile(`^([0-9]+(?:\.[0-9]+)?)\s*x\s+(\S.*)$`)
-	perUnitRe = regexp.MustCompile(`(?i)\(\s*[0-9]+\s*x\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*GI?B\s*\)`)
-	totalRe   = regexp.MustCompile(`(?i)^([0-9][0-9,]*(?:\.[0-9]+)?)\s*GI?B\b`)
-	gpuNoise  = regexp.MustCompile(`(?i)\b(nvidia|amd|gpus?)\b|™`)
+	perUnitRe = regexp.MustCompile(`\(\s*[0-9]+\s*x\s*` + size + `\s*\)`)
+	totalRe   = regexp.MustCompile(`^` + size + `\b`)
+	sizeRe    = regexp.MustCompile(`^` + size + `$`)
+	countRe   = regexp.MustCompile(`^[1-9][0-9]*$`)
+	familyRe  = regexp.MustCompile(`(?m)^\+ \[Amazon EC2 ([A-Za-z0-9-]+) Instances\]\([^)]*\) have up to ([1-9][0-9]*) (\S.*?) GPUs\.[ \t]*$`)
+	gpuNoise  = regexp.MustCompile(`(?i)\b(nvidia|amd|tesla|gpus?)\b|™`)
 )
 
 // accelerator is what the documentation says about an instance type's accelerators. memoryGiB is per accelerator, or of
-// the partition when count is below 1. The documentation spells some sizes in GB and others in GiB for the same quantity
-// (the H200's 141 GB is "141 GiB"), so both are read as given.
+// the partition when count is below 1, in GiB (see toGiB).
 type accelerator struct {
 	name      string
 	count     float64
 	memoryGiB float64
 }
 
-// fetchDocs returns the accelerators of every documented instance type, and fails with format_changed when a page has no
-// accelerator table or the pages document implausibly few types.
+// familyGPU is the GPU of an instance family and the largest GPU count of its types, as the Deep Learning AMI list says.
+type familyGPU struct {
+	name     string
+	maxCount float64
+}
+
+// fetchDocs returns the accelerators of every documented instance type, then of the GPU instance types the Batch and Deep
+// Learning AMI guides describe and the instance type pages do not. It fails with format_changed when a page has no
+// accelerator table, or a page documents implausibly few types or families.
 func (c *Collector) fetchDocs(ctx context.Context) (map[string]accelerator, error) {
 	out := map[string]accelerator{}
 
@@ -82,6 +105,42 @@ func (c *Collector) fetchDocs(ctx context.Context) (map[string]accelerator, erro
 
 	if len(out) < minDocAccelerators {
 		return nil, collector.Fail(collector.ClassFormat)
+	}
+
+	batch, bErr := c.client.GetBytes(ctx, batchGPUsURL, nil, maxDocBytes)
+
+	if bErr != nil {
+		return nil, bErr
+	}
+
+	sizes := parseBatchGPUs(string(batch))
+
+	if len(sizes) < minBatchGPUs {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
+	list, fErr := c.client.GetBytes(ctx, familyGPUsURL, nil, maxDocBytes)
+
+	if fErr != nil {
+		return nil, fErr
+	}
+
+	families := parseFamilyGPUs(string(list))
+
+	if len(families) < minFamilyGPUs {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
+	for instance, a := range sizes {
+		family, _, _ := strings.Cut(instance, ".")
+		f, named := families[family]
+
+		if _, documented := out[instance]; documented || !named || a.count > f.maxCount {
+			continue
+		}
+
+		a.name = f.name
+		out[instance] = a
 	}
 
 	return out, nil
@@ -147,16 +206,82 @@ func parseAccelerator(desc string, mem string) (accelerator, bool) {
 	a := accelerator{name: strings.TrimSpace(m[2]), count: count}
 
 	if pm := perUnitRe.FindStringSubmatch(mem); pm != nil {
-		a.memoryGiB = number(pm[1])
+		a.memoryGiB = toGiB(pm)
 	} else if tm := totalRe.FindStringSubmatch(strings.TrimSpace(mem)); tm != nil {
-		a.memoryGiB = number(tm[1])
+		a.memoryGiB = toGiB(tm)
 
 		if count > 1 {
-			a.memoryGiB /= count
+			a.memoryGiB = round(a.memoryGiB / count)
 		}
 	}
 
 	return a, true
+}
+
+// parseBatchGPUs returns the GPU count and per-GPU memory of each row of the Batch guide's Markdown table headed
+// "Instance type | GPUs | GPU memory", whose memory is the instance's total. A row whose count or memory does not parse is
+// left out; a type listed twice keeps its first row.
+func parseBatchGPUs(page string) map[string]accelerator {
+	out := map[string]accelerator{}
+	inTable := false
+
+	for _, line := range strings.Split(page, "\n") {
+		cs := markdownCells(line)
+
+		switch {
+		case len(cs) < 3:
+			inTable = false
+		case column(cs, "instance type") == 0 && column(cs, "gpus") == 1 && column(cs, "gpu memory") == 2:
+			inTable = true
+		case inTable && instanceType.MatchString(cs[0]) && countRe.MatchString(cs[1]):
+			count, total := number(cs[1]), toGiB(sizeRe.FindStringSubmatch(cs[2]))
+
+			if _, seen := out[cs[0]]; !seen && total > 0 {
+				out[cs[0]] = accelerator{count: count, memoryGiB: round(total / count)}
+			}
+		}
+	}
+
+	return out
+}
+
+// parseFamilyGPUs returns the GPU each line of the Deep Learning AMI list names, by lowercase family ("p3"); a family
+// listed twice keeps its first line.
+func parseFamilyGPUs(page string) map[string]familyGPU {
+	out := map[string]familyGPU{}
+
+	for _, m := range familyRe.FindAllStringSubmatch(page, -1) {
+		family := strings.ToLower(m[1])
+
+		if _, seen := out[family]; !seen {
+			out[family] = familyGPU{name: m[3], maxCount: number(m[2])}
+		}
+	}
+
+	return out
+}
+
+// toGiB returns a size match (number, unit) in GiB, or 0 for no match. GPU memory is recorded as the vendor states it, as
+// every collector records it: capacities are marketed in binary units (an "80 GB" H100 has 80 GiB), and the guides label
+// one quantity either way (the H200's "141 GiB", the Rubin's "288 GB"), so GB and GiB are both read as GiB, with no decimal
+// GB-to-GiB conversion. Only a binary unit of another scale is normalized: TiB times 1,024.
+func toGiB(m []string) float64 {
+	if m == nil {
+		return 0
+	}
+
+	n := number(m[1])
+
+	if m[2] == "TiB" {
+		return n * 1024
+	}
+
+	return n
+}
+
+// round rounds to hundredths.
+func round(f float64) float64 {
+	return math.Round(f*100) / 100
 }
 
 // gpu returns the GPU of an instance type, or nil when the type has no documented accelerator or a count that is neither a
@@ -183,6 +308,23 @@ func cells(rowHTML string) []string {
 	for _, m := range cellRe.FindAllStringSubmatch(rowHTML, -1) {
 		text := tagRe.ReplaceAllString(supRe.ReplaceAllString(m[1], ""), " ")
 		out = append(out, strings.Join(strings.Fields(html.UnescapeString(text)), " "))
+	}
+
+	return out
+}
+
+// markdownCells returns the trimmed cells of a Markdown table line ("| a | b |"), or nil for any other line.
+func markdownCells(line string) []string {
+	s := strings.TrimSpace(line)
+
+	if len(s) < 2 || s[0] != '|' || s[len(s)-1] != '|' {
+		return nil
+	}
+
+	out := strings.Split(s[1:len(s)-1], "|")
+
+	for i, c := range out {
+		out[i] = strings.TrimSpace(c)
 	}
 
 	return out

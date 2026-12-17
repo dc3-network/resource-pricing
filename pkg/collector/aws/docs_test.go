@@ -21,6 +21,7 @@ package aws
 import (
 	"context"
 	"fmt"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -32,6 +33,10 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
+const batchTable = "|  Instance type  |  GPUs  |  GPU memory  |  vCPUs  |  Memory  |  Network bandwidth  | \n| --- | --- | --- | --- | --- | --- | \n"
+
+const familyLine = "+ [Amazon EC2 %s Instances](https://aws.amazon.com/ec2/instance-types/%s/) have up to 8 NVIDIA Tesla V100 GPUs.\n"
+
 const perfTable = "<table>\n<thead>\n  <tr><th>Instance type</th><th>Memory (GiB)</th><th>vCPUs</th><th>Accelerators</th><th>Accelerator memory</th></tr>\n</thead>\n<tbody>\n"
 
 func TestParseAccelerator(t *testing.T) {
@@ -42,7 +47,11 @@ func TestParseAccelerator(t *testing.T) {
 	}{
 		{"8 x NVIDIA H100 GPU", "640 GiB (8 x 80 GiB)", accelerator{name: "NVIDIA H100 GPU", count: 8, memoryGiB: 80}, true},
 		{"0.125 x NVIDIA L4 GPU", "2.79 GiB", accelerator{name: "NVIDIA L4 GPU", count: 0.125, memoryGiB: 2.79}, true},
+		// GB and GiB are both read as GiB: GPU memory is recorded as the vendor states it, never converted from decimal GB
 		{"8 x NVIDIA Rubin GPU", "2,016 GB (8 x 252 GB)", accelerator{name: "NVIDIA Rubin GPU", count: 8, memoryGiB: 252}, true},
+		{"4 x NVIDIA Rubin GPU", "1,152 GB", accelerator{name: "NVIDIA Rubin GPU", count: 4, memoryGiB: 288}, true},
+		{"8 x NVIDIA H200 GPU", "1128 GiB (8 x 141 GiB)", accelerator{name: "NVIDIA H200 GPU", count: 8, memoryGiB: 141}, true},
+		{"1 x NVIDIA T4 GPU", "16 Gb", accelerator{name: "NVIDIA T4 GPU", count: 1}, true},
 		{"4 x NVIDIA L4 GPU", "88 GiB", accelerator{name: "NVIDIA L4 GPU", count: 4, memoryGiB: 22}, true},
 		{"1 x AWS Inferentia2 inference accelerator", "", accelerator{name: "AWS Inferentia2 inference accelerator", count: 1}, true},
 		{"✗ No", "✗ No", accelerator{}, false},
@@ -67,6 +76,7 @@ func TestAcceleratorGpu(t *testing.T) {
 		{accelerator{name: "NVIDIA RTX PRO Server 6000 GPU", count: 1, memoryGiB: 96}, &model.Gpu{Model: "RTX PRO Server 6000", Count: 1, VramGib: 96}},
 		{accelerator{name: "NVIDIA L4 GPU", count: 0.5, memoryGiB: 11.18}, &model.Gpu{Model: "L4", Fraction: 0.5, VramGib: 11.18}},
 		{accelerator{name: "AMD Radeon™ Pro V520 GPU", count: 1, memoryGiB: 8}, &model.Gpu{Model: "Radeon Pro V520", Count: 1, VramGib: 8}},
+		{accelerator{name: "NVIDIA Tesla V100", count: 1, memoryGiB: 16}, &model.Gpu{Model: "V100", Count: 1, VramGib: 16}},
 		{accelerator{name: "NVIDIA L4 GPU", count: 1.5}, nil},
 		{accelerator{name: "GPU", count: 1}, nil},
 		{accelerator{}, nil},
@@ -76,6 +86,48 @@ func TestAcceleratorGpu(t *testing.T) {
 		if got := c.a.gpu(); !proto.Equal(got, c.want) {
 			t.Errorf("%+v: got %v", c.a, got)
 		}
+	}
+}
+
+func TestToGiB(t *testing.T) {
+	cases := map[string]float64{"80 GiB": 80, "2.79 GiB": 2.79, "1,128 GiB": 1128, "141 GiB": 141, "252 GB": 252, "288 GB": 288, "1 GB": 1, "1.5 TiB": 1536, "16 Gb": 0, "16 gib": 0, "16": 0, "": 0}
+
+	for in, want := range cases {
+		if got := toGiB(sizeRe.FindStringSubmatch(in)); got != want {
+			t.Errorf("toGiB(%q) = %v", in, got)
+		}
+	}
+}
+
+func TestParseBatchGPUs(t *testing.T) {
+	page := "intro\n| Instance type | vCPUs |\n| --- | --- |\n| m5.large | 2 |\n\n" + batchTable +
+		"| p3.8xlarge | 4 | 64 GiB | 32 | 244 GiB | 10 Gbps |\n" +
+		"| p2.16xlarge | 16 | 192 GiB | 64 | 732 GiB | 20 Gbps |\n" +
+		"| trn2.48xlarge | 16 | 1.5 TiB | 192 | 2 TiB | 3.2 Tbps |\n" +
+		"| x9.large | 2 | 48 GB | 8 | 32 GiB | 10 Gbps |\n" +
+		"| p3.8xlarge | 2 | 32 GiB | 32 | 244 GiB | 10 Gbps |\n" +
+		"| g9.xlarge | 0 | 16 GiB | 4 | 16 GiB | 10 Gbps |\n" +
+		"| g9.2xlarge | 1 | 16 Gbps | 4 | 16 GiB | 10 Gbps |\n" +
+		"| g6.16.xlarge | 1 | 24 GiB | 64 | 256 GiB | 25 Gbps |\n" +
+		"\n**Note**\n| g9.4xlarge | 1 | 16 GiB | 4 | 16 GiB | 10 Gbps |\n"
+	want := map[string]accelerator{"p3.8xlarge": {count: 4, memoryGiB: 16}, "p2.16xlarge": {count: 16, memoryGiB: 12}, "trn2.48xlarge": {count: 16, memoryGiB: 96}, "x9.large": {count: 2, memoryGiB: 24}}
+
+	if got := parseBatchGPUs(page); !maps.Equal(got, want) {
+		t.Fatalf("got %+v", got)
+	}
+}
+
+func TestParseFamilyGPUs(t *testing.T) {
+	page := "# Recommended GPU Instances\n\n" +
+		"+ [Amazon EC2 P3 Instances](https://aws.amazon.com/ec2/instance-types/p3/) have up to 8 NVIDIA Tesla V100 GPUs.\n" +
+		"+ [Amazon EC2 P6e-GB200 Instances](https://aws.amazon.com/ec2/instance-types/p6/) have up to 4 NVIDIA Blackwell GB200 GPUs. \n" +
+		"+ [Amazon EC2 P3 Instances](https://aws.amazon.com/ec2/instance-types/p3/) have up to 4 NVIDIA Tesla K80 GPUs.\n" +
+		"+ [Amazon EC2 G5g Instances](https://aws.amazon.com/ec2/instance-types/g5g/) have Arm64-based [AWS Graviton2 processors](https://aws.amazon.com/ec2/graviton/).\n" +
+		"See [Amazon EC2 G4 Instances](https://aws.amazon.com/ec2/instance-types/g4/) have up to 4 NVIDIA T4 GPUs.\n"
+	want := map[string]familyGPU{"p3": {name: "NVIDIA Tesla V100", maxCount: 8}, "p6e-gb200": {name: "NVIDIA Blackwell GB200", maxCount: 4}}
+
+	if got := parseFamilyGPUs(page); !maps.Equal(got, want) {
+		t.Fatalf("got %+v", got)
 	}
 }
 
@@ -104,46 +156,108 @@ func TestParseAccelerators(t *testing.T) {
 	}
 }
 
+// docsSite is the four documentation pages fetchDocs reads, served from a temporary directory.
+type docsSite struct {
+	ac, pg, batch, families string
+}
+
+func (d docsSite) fetch(t *testing.T) (map[string]accelerator, error) {
+	t.Helper()
+
+	dir := t.TempDir()
+
+	for rawURL, body := range map[string]string{docsBase + "ac.md": d.ac, docsBase + "pg.md": d.pg, batchGPUsURL: d.batch, familyGPUsURL: d.families} {
+		req, _ := http.NewRequest(http.MethodGet, rawURL, nil)
+
+		if err := os.WriteFile(filepath.Join(dir, collector.FixtureName(req)), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	return New(collector.NewReplayClient(dir)).(*Collector).fetchDocs(context.Background())
+}
+
 func TestFetchDocsFormatChecks(t *testing.T) {
-	var many strings.Builder
+	var many, batch, families strings.Builder
 
 	many.WriteString(perfTable)
+	batch.WriteString(batchTable)
 
 	for i := range minDocAccelerators {
 		fmt.Fprintf(&many, "  <tr><td>p9.x%d</td><td>8.00</td><td>2</td><td>1 x NVIDIA T4 GPU</td><td>16 GiB (1 x 16 GiB)</td></tr>\n", i)
 	}
 
-	many.WriteString("</tbody>\n</table>\n")
-
-	cases := map[string]struct {
-		ac, pg string
-		ok     bool
-	}{
-		"at floor":          {many.String(), perfTable + "</tbody></table>", true},
-		"below floor":       {strings.Replace(many.String(), "p9.x0<", "p9.x1<", 1), perfTable + "</tbody></table>", false},
-		"page has no table": {many.String(), "# Previous generation\n", false},
+	for i := range minBatchGPUs {
+		fmt.Fprintf(&batch, "| p9.x%d | 2 | 32 GiB | 8 | 61 GiB | 10 Gbps |\n", i)
 	}
 
-	for name, c := range cases {
-		dir := t.TempDir()
+	for i := range minFamilyGPUs {
+		fmt.Fprintf(&families, familyLine, fmt.Sprintf("Q%d", i), fmt.Sprintf("q%d", i))
+	}
 
-		for page, body := range map[string]string{"ac.md": c.ac, "pg.md": c.pg} {
-			req, _ := http.NewRequest(http.MethodGet, docsBase+page, nil)
+	many.WriteString("</tbody>\n</table>\n")
+	ok := docsSite{many.String(), perfTable + "</tbody></table>", batch.String(), families.String()}
+	cases := map[string]func(d *docsSite){
+		"page has no table":    func(d *docsSite) { d.pg = "# Previous generation\n" },
+		"docs below floor":     func(d *docsSite) { d.ac = strings.Replace(d.ac, "p9.x0<", "p9.x1<", 1) },
+		"batch below floor":    func(d *docsSite) { d.batch = strings.Replace(d.batch, "| p9.x0 |", "| p9.x1 |", 1) },
+		"batch header changed": func(d *docsSite) { d.batch = strings.Replace(d.batch, "GPU memory", "GPU memory (GB)", 1) },
+		"families below floor": func(d *docsSite) { d.families = strings.Replace(d.families, "EC2 Q0 ", "EC2 Q1 ", 1) },
+		"family list reworded": func(d *docsSite) { d.families = strings.ReplaceAll(d.families, "have up to", "feature up to") },
+	}
 
-			if err := os.WriteFile(filepath.Join(dir, collector.FixtureName(req)), []byte(body), 0o644); err != nil {
-				t.Fatal(err)
-			}
-		}
+	if accels, dErr := ok.fetch(t); dErr != nil || len(accels) != minDocAccelerators {
+		t.Fatalf("at floors: %d accelerators, %v", len(accels), dErr)
+	}
 
-		accels, dErr := New(collector.NewReplayClient(dir)).(*Collector).fetchDocs(context.Background())
+	for name, edit := range cases {
+		d := ok
+		edit(&d)
 
-		if (dErr == nil) != c.ok || (dErr != nil && dErr.Error() != collector.ClassFormat) || (c.ok && len(accels) != minDocAccelerators) {
+		if accels, dErr := d.fetch(t); dErr == nil || dErr.Error() != collector.ClassFormat {
 			t.Errorf("%s: %d accelerators, %v", name, len(accels), dErr)
 		}
 	}
 }
 
-// TestRecordedDocs checks the recorded pages: every GPU family documented, the first page winning for a type on both.
+// TestFetchDocsFallback fills a GPU instance type the instance type pages lack from the Batch table and the family list, only
+// for a family the list names exactly and a count within its maximum, and never overrides the instance type pages.
+func TestFetchDocsFallback(t *testing.T) {
+	var many, batch, families strings.Builder
+
+	many.WriteString(perfTable)
+	batch.WriteString(batchTable)
+
+	for i := range minDocAccelerators {
+		fmt.Fprintf(&many, "  <tr><td>p9.x%d</td><td>8.00</td><td>2</td><td>1 x NVIDIA T4 GPU</td><td>16 GiB (1 x 16 GiB)</td></tr>\n", i)
+		fmt.Fprintf(&batch, "| p9.x%d | 2 | 32 GiB | 8 | 61 GiB | 10 Gbps |\n", i)
+	}
+
+	for i := range minFamilyGPUs {
+		fmt.Fprintf(&families, familyLine, fmt.Sprintf("Q%d", i), fmt.Sprintf("q%d", i))
+	}
+
+	many.WriteString("</tbody>\n</table>\n")
+	batch.WriteString("| p3.8xlarge | 4 | 64 GiB | 32 | 244 GiB | 10 Gbps |\n| p3.32xlarge | 16 | 256 GiB | 128 | 976 GiB | 50 Gbps |\n| p3dn.24xlarge | 8 | 256 GiB | 96 | 768 GiB | 100 Gbps |\n| p2.xlarge | 1 | 12 GiB | 4 | 61 GiB | High |\n")
+	fmt.Fprintf(&families, familyLine, "P3", "p3")
+	fmt.Fprintf(&families, familyLine, "P9", "p9")
+	accels, dErr := docsSite{many.String(), perfTable + "</tbody></table>", batch.String(), families.String()}.fetch(t)
+
+	if dErr != nil {
+		t.Fatal(dErr)
+	}
+
+	want := map[string]*model.Gpu{"p3.8xlarge": {Model: "V100", Count: 4, VramGib: 16}, "p9.x0": {Model: "T4", Count: 1, VramGib: 16}, "p3.32xlarge": nil, "p3dn.24xlarge": nil, "p2.xlarge": nil}
+
+	for instance, g := range want {
+		if got := accels[instance].gpu(); !proto.Equal(got, g) {
+			t.Errorf("%s: got %v", instance, got)
+		}
+	}
+}
+
+// TestRecordedDocs checks the recorded pages: every GPU family documented, the first page winning for a type on both, GB
+// read as GiB, and the GPU instance types only the Batch and Deep Learning AMI guides describe.
 func TestRecordedDocs(t *testing.T) {
 	accels, dErr := New(collector.NewReplayClient(fixtures)).(*Collector).fetchDocs(context.Background())
 
@@ -152,10 +266,20 @@ func TestRecordedDocs(t *testing.T) {
 	}
 
 	want := map[string]*model.Gpu{
-		"p6-b200.48xlarge": {Model: "B200", Count: 8, VramGib: 179},
-		"g3.4xlarge":       {Model: "M60", Count: 1, VramGib: 8},
-		"g6f.4xlarge":      {Model: "L4", Fraction: 0.5, VramGib: 11.18},
-		"g5.12xlarge":      {Model: "A10G", Count: 4, VramGib: 22},
+		"p6-b200.48xlarge":  {Model: "B200", Count: 8, VramGib: 179},
+		"p5e.48xlarge":      {Model: "H200", Count: 8, VramGib: 141},
+		"p7-rubin.48xlarge": {Model: "Rubin", Count: 8, VramGib: 252},
+		"g3.4xlarge":        {Model: "M60", Count: 1, VramGib: 8},
+		"g6f.4xlarge":       {Model: "L4", Fraction: 0.5, VramGib: 11.18},
+		"g5.12xlarge":       {Model: "A10G", Count: 4, VramGib: 22},
+		"p3dn.24xlarge":     {Model: "V100", Count: 8, VramGib: 32},
+		"p3.2xlarge":        {Model: "V100", Count: 1, VramGib: 16},
+		"p3.8xlarge":        {Model: "V100", Count: 4, VramGib: 16},
+		"p3.16xlarge":       {Model: "V100", Count: 8, VramGib: 16},
+		// the family list names no P2, G3s or G7 metal GPU
+		"p2.xlarge":  nil,
+		"g3s.xlarge": nil,
+		"g7.metal":   nil,
 	}
 
 	for instance, g := range want {

@@ -25,6 +25,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 	"time"
 
@@ -231,9 +232,13 @@ func TestLocationsFloor(t *testing.T) {
 		t.Fatalf("got %v", lErr)
 	}
 
-	locs, lErr := New(newSite(minLocations, "AWS Local Zone", 1).client(t, false)).(*Collector).locations(context.Background())
+	enough := newSite(minLocations, "AWS Local Zone", 1)
+	// A Wavelength Zone's index code is its Price List region code, which is no zone name or network border group.
+	enough.index["Test (wl)"] = location{Name: "Test (wl)", Code: "ap-northeast-1-wl1-kix1", Type: "AWS Wavelength Zone"}
+	enough.md["regionAttributes"] = map[string][]string{"Location": append(enough.md["regionAttributes"].(map[string][]string)["Location"], "Test (wl)")}
+	locs, lErr := New(enough.client(t, false)).(*Collector).locations(context.Background())
 
-	if lErr != nil || len(locs) != minLocations || locs[0].Code != "xx-test-0" || locs[1].Code != "xx-test-1" {
+	if lErr != nil || len(locs) != minLocations || locs[0].Code != "xx-test-0" || locs[1].Code != "xx-test-1" || slices.ContainsFunc(locs, func(l location) bool { return l.Type == "AWS Wavelength Zone" }) {
 		t.Fatalf("got %v, %v", locs, lErr)
 	}
 }
