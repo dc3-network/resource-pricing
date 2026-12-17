@@ -21,9 +21,12 @@ package vultr
 import (
 	"context"
 	"encoding/json"
+	"io"
 	"net/http"
 	"os"
 	"path/filepath"
+	"strconv"
+	"strings"
 	"testing"
 	"time"
 
@@ -148,6 +151,17 @@ func TestCollectFixtures(t *testing.T) {
 		}
 	}
 
+	// type is the plan family on /plans and the disk type on /plans-metal.
+	vc2, metal := byID["vultr:ewr:vc2-1c-1gb:on_demand"].GetAttrs(), byID["vultr:ewr:vbm-4c-32gb:on_demand"].GetAttrs()
+
+	if _, has := vc2["disk_type"]; vc2["plan_type"] != "vc2" || has {
+		t.Errorf("cloud plan attrs: %v", vc2)
+	}
+
+	if _, has := metal["plan_type"]; metal["disk_type"] != "SSD" || metal["bare_metal"] != "true" || has {
+		t.Errorf("bare metal attrs: %v", metal)
+	}
+
 	// The vdm plans' GPUs come from pricingPageGPUs; the others from the API.
 	gpus := map[string]*model.Gpu{"vbm-72c-480gb-gh200-gpu": {Model: "GH200", Count: 1, VramGib: 96}, "vbm-112c-2048gb-8-h100-gpu": {Model: "H100", Count: 8, VramGib: 80}, "vcg-a16-6c-60g-16vram": {Model: "A16", Count: 1, VramGib: 16}, "vcg-a100-12c-120g-80vram": {Model: "A100", Count: 1, VramGib: 80}}
 
@@ -211,5 +225,28 @@ func TestCursorPagination(t *testing.T) {
 
 	if fErr != nil || len(got) != 2 || got[0].ID != "a" || got[1].ID != "b" {
 		t.Fatalf("got %v %v", got, fErr)
+	}
+}
+
+// endless answers every request with one plan and a new next cursor.
+type endless struct {
+	calls int
+}
+
+func (e *endless) RoundTrip(req *http.Request) (*http.Response, error) {
+	e.calls++
+	body := `{"plans": [{"id": "p"}], "meta": {"links": {"next": "c` + strconv.Itoa(e.calls) + `"}}}`
+
+	return &http.Response{StatusCode: http.StatusOK, Header: http.Header{"Content-Type": {"application/json"}}, Body: io.NopCloser(strings.NewReader(body)), Request: req}, nil
+}
+
+// TestCursorPaginationLimit stops a cursor that never ends after maxPages pages with parse_error.
+func TestCursorPaginationLimit(t *testing.T) {
+	rt := &endless{}
+	client := collector.NewHTTPClient(collector.WithTransport(rt), collector.WithRateLimit(1e6))
+	got, fErr := fetchAll(context.Background(), client, "/plans", false)
+
+	if got != nil || fErr == nil || fErr.Error() != collector.ClassParse || rt.calls != maxPages {
+		t.Fatalf("got %d plans, %v after %d requests", len(got), fErr, rt.calls)
 	}
 }

@@ -144,11 +144,13 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 
 // parsePricing reads the preset table, the additional-RAM price and the region multiplier table, and checks them against
 // each other: the base region's multiplier is 1, and every regional sample price matches its preset times the multiplier.
+// Prose is matched with its whitespace collapsed, so a sentence that the hard-wrapped Markdown reflows still matches.
 func parsePricing(md string) (*pricing, error) {
-	ram := firstSubmatch(extraRAM, md)
-	base := firstSubmatch(baseRegion, md)
+	prose := strings.Join(strings.Fields(md), " ")
+	ram := firstSubmatch(extraRAM, prose)
+	base := firstSubmatch(baseRegion, prose)
 
-	if !strings.Contains(md, usdPrices) || ram == "" {
+	if !strings.Contains(prose, usdPrices) || ram == "" {
 		return nil, collector.Fail(collector.ClassFormat)
 	}
 
@@ -159,12 +161,13 @@ func parsePricing(md string) (*pricing, error) {
 	}
 
 	p := &pricing{ram: ramPrice, multipliers: map[string]string{}}
+	seen := map[string]bool{}
 	var regionTable *table
 
 	for _, t := range tables(md) {
 		switch {
 		case t.column("preset") == 0 && t.column("per hour") > 0 && t.column("per month") > 0:
-			presets, sErr := parsePresets(t)
+			presets, sErr := parsePresets(t, seen)
 
 			if sErr != nil {
 				return nil, sErr
@@ -192,41 +195,70 @@ func parsePricing(md string) (*pricing, error) {
 	return p, nil
 }
 
-// parsePresets reads the preset rows of the compute table. Rows that are not presets, such as stopped Machine storage, are skipped.
-func parsePresets(t table) ([]preset, error) {
+// parsePresets reads the preset rows of a compute table. Rows that are not presets, such as stopped Machine storage, are
+// skipped. seen holds the skus of every compute table read so far: a preset listed twice fails with format_changed.
+func parsePresets(t table, seen map[string]bool) ([]preset, error) {
 	hour, month := t.column("per hour"), t.column("per month")
-	seen := map[string]bool{}
 	var out []preset
 
 	for _, row := range t.rows {
-		m := presetLabel.FindStringSubmatch(cell(row, 0))
+		pr, ok, lErr := parseLabel(cell(row, 0))
 
-		if m == nil {
+		if lErr != nil {
+			return nil, lErr
+		}
+
+		if !ok {
 			continue
 		}
 
-		if seen[m[1]] {
+		if seen[pr.sku] {
 			return nil, collector.Fail(collector.ClassFormat)
 		}
 
-		seen[m[1]] = true
+		seen[pr.sku] = true
 		hourly, hErr := money(cell(row, hour))
 		monthly, mErr := money(cell(row, month))
-		vcpu, vErr := strconv.ParseFloat(m[3], 64)
-		memory, rErr := strconv.ParseFloat(m[4], 64)
 
-		if hErr != nil || mErr != nil || vErr != nil || rErr != nil || vcpu <= 0 || memory <= 0 {
+		if hErr != nil || mErr != nil {
 			return nil, collector.Fail(collector.ClassParse)
 		}
 
-		if strings.EqualFold(m[5], "MB") {
-			memory /= mib
-		}
-
-		out = append(out, preset{sku: m[1], cpuKind: m[2], vcpu: vcpu, memoryGiB: memory, hourly: hourly, monthly: monthly})
+		pr.hourly, pr.monthly = hourly, monthly
+		out = append(out, pr)
 	}
 
 	return out, nil
+}
+
+// parseLabel reads a preset label such as "shared-cpu-1x · 256MB" into an unpriced preset whose sku names the fly.io size
+// and its memory in MB, as fly.io sizes a Machine (--vm-size shared-cpu-1x --vm-memory 256): "shared-cpu-1x-256mb". It
+// reports false for a label that is not a preset.
+func parseLabel(label string) (preset, bool, error) {
+	m := presetLabel.FindStringSubmatch(label)
+
+	if m == nil {
+		return preset{}, false, nil
+	}
+
+	vcpu, vErr := strconv.ParseFloat(m[3], 64)
+	memory, rErr := decimal.Parse(m[4])
+
+	if vErr != nil || rErr != nil || vcpu <= 0 || memory.Sign() <= 0 {
+		return preset{}, false, collector.Fail(collector.ClassParse)
+	}
+
+	if strings.EqualFold(m[5], "GB") {
+		memory.Mul(memory, big.NewRat(mib, 1))
+	}
+
+	if !memory.IsInt() {
+		return preset{}, false, collector.Fail(collector.ClassParse)
+	}
+
+	gib, _ := new(big.Rat).Quo(memory, big.NewRat(mib, 1)).Float64()
+
+	return preset{sku: m[1] + "-" + memory.Num().String() + "mb", cpuKind: m[2], vcpu: vcpu, memoryGiB: gib}, true, nil
 }
 
 // parseMultipliers reads the region table. A column headed by a preset label holds that preset's 30-day price in the
@@ -237,7 +269,7 @@ func (p *pricing) parseMultipliers(t table) error {
 
 	for _, pr := range p.presets {
 		for i, h := range t.header {
-			if m := presetLabel.FindStringSubmatch(h); m != nil && m[1] == pr.sku {
+			if sample, ok, _ := parseLabel(h); ok && sample.sku == pr.sku {
 				samples[i] = pr.monthly
 			}
 		}

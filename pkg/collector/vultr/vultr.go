@@ -260,14 +260,18 @@ func offer(p plan, region string) (*model.CloudOffer, error) {
 		Class:     class,
 		Resources: res,
 		Pricing:   &model.CloudOffer_Price{Price: pr},
-		Attrs:     map[string]string{"plan_type": p.Type, "invoice_type": p.InvoiceType},
+		Attrs:     map[string]string{"invoice_type": p.InvoiceType},
 		Source:    ID,
 	}
 
+	// type is the plan family (vc2, vhf, vcg, ...) on /plans and the disk type (SSD, NVMe) on /plans-metal.
 	if p.metal {
+		o.Attrs["disk_type"] = p.Type
 		o.Attrs["bare_metal"] = "true"
 		o.Attrs["cpu_model"] = p.CPUModel
 		o.Attrs["cpu_cores"] = strconv.FormatInt(p.CPUCores, 10)
+	} else {
+		o.Attrs["plan_type"] = p.Type
 	}
 
 	if p.StorageType != "" {
