@@ -1,0 +1,78 @@
+The NVadsA10v5-series virtual machines are powered by NVIDIA A10 GPUs and AMD EPYC 74F3V(Milan) CPUs with a base frequency of 3.2 GHz, all-cores peak frequency of 4.0 GHz. With NVadsA10v5-series Azure is introducing virtual machines with partial NVIDIA GPUs. Pick the right sized virtual machine for GPU accelerated graphics applications and virtual desktops starting at 1/6th of a GPU with 4-GiB frame buffer to a full A10 GPU with 24-GiB frame buffer. Each virtual machine instance in NVadsA10v5-series comes with a GRID license. This license gives you the flexibility to use an NV instance as a virtual workstation for a single user, or 25 concurrent users can connect to the VM for a virtual application scenario.
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 6 - 72 vCPUs | AMD EPYC 74F3v (Milan) [x86-64] |
+| Memory | 55 - 880 GiB |  |
+| Local Storage | 1 Disk | 180 - 2,880 GiB |
+| Remote Storage | 4 - 32 Disks | 6,400 - 80,000 IOPS 100 - 1,200 MBps |
+| Network | 1 - 8 NICs | 5,000 - 80,000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | 1/6 - 2 GPUs | Nvidia A10 GPU (24GB) |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_NV6ads\_A10\_v5 | 6 | 55 |
+| Standard\_NV12ads\_A10\_v5 | 12 | 110 |
+| Standard\_NV18ads\_A10\_v5 | 18 | 220 |
+| Standard\_NV36ads\_A10\_v5 | 36 | 440 |
+| Standard\_NV36adms\_A10\_v5 | 36 | 880 |
+| Standard\_NV72ads\_A10\_v5 | 72 | 880 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) |
+| --- | --- | --- |
+| Standard\_NV6ads\_A10\_v5 | 1 | 180 |
+| Standard\_NV12ads\_A10\_v5 | 1 | 360 |
+| Standard\_NV18ads\_A10\_v5 | 1 | 720 |
+| Standard\_NV36ads\_A10\_v5 | 1 | 1,440 |
+| Standard\_NV36adms\_A10\_v5 | 1 | 2,880 |
+| Standard\_NV72ads\_A10\_v5 | 1 | 2,880 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Disk IOPS | Uncached Disk Speed (MBps) |
+| --- | --- | --- | --- |
+| Standard\_NV6ads\_A10\_v5 | 4 | 6,400 | 100 |
+| Standard\_NV12ads\_A10\_v5 | 4 | 12,800 | 200 |
+| Standard\_NV18ads\_A10\_v5 | 8 | 25,600 | 384 |
+| Standard\_NV36ads\_A10\_v5 | 16 | 51,200 | 768 |
+| Standard\_NV36adms\_A10\_v5 | 32 | 51,200 | 768 |
+| Standard\_NV72ads\_A10\_v5 | 32 | 80,000 | 1,200 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_NV6ads\_A10\_v5 | 1 | 5,000 |
+| Standard\_NV12ads\_A10\_v5 | 2 | 10,000 |
+| Standard\_NV18ads\_A10\_v5 | 4 | 20,000 |
+| Standard\_NV36ads\_A10\_v5 | 4 | 40,000 |
+| Standard\_NV36adms\_A10\_v5 | 8 | 80,000 |
+| Standard\_NV72ads\_A10\_v5 | 8 | 80,000 |
+
+[](#tab/sizeaccelerators)
+
+| Size Name | Accelerators (Qty.) | Accelerator-Memory (GB) |
+| --- | --- | --- |
+| Standard\_NV6ads\_A10\_v5 | 1/6 | 4 |
+| Standard\_NV12ads\_A10\_v5 | 1/3 | 8 |
+| Standard\_NV18ads\_A10\_v5 | 1/2 | 12 |
+| Standard\_NV36ads\_A10\_v5 | 1 | 24 |
+| Standard\_NV36adms\_A10\_v5 | 1 | 24 |
+| Standard\_NV72ads\_A10\_v5 | 2 | 48 |
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates#live-migration) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Local temporary storage](../../overview#local-temporary-storage) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |

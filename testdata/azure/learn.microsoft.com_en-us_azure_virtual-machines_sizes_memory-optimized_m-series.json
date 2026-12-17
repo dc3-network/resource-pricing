@@ -1,0 +1,100 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 8 - 128 vCPUs | Intel Xeon E7-8890 v3 (Haswell) [x86-64] Intel Xeon Platinum 8280M (Cascade Lake) [x86-64] and Intel Xeon 4th Gen Scalable (Sapphire Rapids) [x86-64] |
+| Memory | 218.75 - 3892 GiB |  |
+| Local Storage | 1 Disk | 256 - 14336 GiB 10000 - 250000 IOPS (RR) 100 - 1600 MBps (RR) |
+| Remote Storage | 8 - 64 Disks | 5000/125 - 80000/2000 IOPS 5000/125 - 80000/2000 MBps |
+| Network | 4 - 8 NICs | 2000 - 32000 Mbps |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_M8ms | 8 | 218.75 |
+| Standard\_M16ms | 16 | 437.5 |
+| Standard\_M32ts | 32 | 192 |
+| Standard\_M32ls | 32 | 256 |
+| Standard\_M32ms | 32 | 875 |
+| Standard\_M64s | 64 | 1,024 |
+| Standard\_M64ls | 64 | 512 |
+| Standard\_M64ms | 64 | 1,792 |
+| Standard\_M128s | 128 | 2,048 |
+| Standard\_M128ms | 128 | 3,892 |
+| Standard\_M64 | 64 | 1,024 |
+| Standard\_M64m | 64 | 1,792 |
+| Standard\_M128 | 128 | 2,048 |
+| Standard\_M128m | 128 | 3,892 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Max Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Max Temp Disk Random Read (RR)^1^IOPS | Max Temp Disk Random Read (RR)^1^Throughput (MB/s) | Max Temp Disk Cache Size (GiB) | Max Temp Disk Burst^2^IOPS | Max Temp Disk Burst^2^Throughput (MB/s) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Standard\_M8ms | 1 | 256 | 10,000 | 100 | 793 | 10,000 | 250 |
+| Standard\_M16ms | 1 | 512 | 20,000 | 200 | 1,587 | 20,000 | 500 |
+| Standard\_M32ts | 1 | 1,024 | 40,000 | 400 | 3,174 | 40,000 | 1,000 |
+| Standard\_M32ls | 1 | 1,024 | 40,000 | 400 | 3,174 | 40,000 | 1,000 |
+| Standard\_M32ms | 1 | 1,024 | 40,000 | 400 | 3,174 | 40,000 | 1,000 |
+| Standard\_M64s | 1 | 2,048 | 80,000 | 800 | 6,348 | 80,000 | 2,000 |
+| Standard\_M64ls | 1 | 2,048 | 80,000 | 800 | 6,348 | 80,000 | 2,000 |
+| Standard\_M64ms | 1 | 2,048 | 80,000 | 800 | 6,348 | 80,000 | 2,000 |
+| Standard\_M128s | 1 | 4,096 | 160,000 | 1,600 | 12,696 | 250,000 | 4,000 |
+| Standard\_M128ms | 1 | 4,096 | 160,000 | 1,600 | 12,696 | 250,000 | 4,000 |
+| Standard\_M64 | 1 | 7,168 | 80,000 | 800 | 1,228 | 80,000 | 2,000 |
+| Standard\_M64m | 1 | 7,168 | 80,000 | 800 | 1,228 | 80,000 | 2,000 |
+| Standard\_M128 | 1 | 14,336 | 250,000 | 1,600 | 2456 | 250,000 | 4,000 |
+| Standard\_M128m | 1 | 14,336 | 250,000 | 1,600 | 2456 | 250,000 | 4,000 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Max Uncached Premium SSD IOPS | Max Uncached Premium SSD Throughput (MB/s) | Max Uncached Premium SSD Burst^1^IOPS | Max Uncached Premium SSD Burst^1^Throughput (MB/s) |
+| --- | --- | --- | --- | --- | --- |
+| Standard\_M8ms | 8 | 5,000 | 125 | 10,000 | 250 |
+| Standard\_M16ms | 16 | 10,000 | 250 | 20,000 | 500 |
+| Standard\_M32ts | 32 | 20,000 | 500 | 40,000 | 1,000 |
+| Standard\_M32ls | 32 | 20,000 | 500 | 40,000 | 1,000 |
+| Standard\_M32ms | 32 | 20,000 | 500 | 40,000 | 1,000 |
+| Standard\_M64s | 64 | 40,000 | 1,000 | 80,000 | 2,000 |
+| Standard\_M64ls | 64 | 40,000 | 1,000 | 80,000 | 2,000 |
+| Standard\_M64ms | 64 | 40,000 | 1,000 | 80,000 | 2,000 |
+| Standard\_M128s | 64 | 80,000 | 2,000 | 80,000 | 4,000 |
+| Standard\_M128ms | 64 | 80,000 | 2,000 | 80,000 | 4,000 |
+| Standard\_M64 | 64 | 40,000 | 1,000 | 80,000 | 2,000 |
+| Standard\_M64m | 64 | 40,000 | 1,000 | 80,000 | 2,000 |
+| Standard\_M128 | 64 | 80,000 | 2,000 | 80,000 | 4,000 |
+| Standard\_M128m | 64 | 80,000 | 2,000 | 80,000 | 4,000 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard\_M8ms | 4 | 2,000 |
+| Standard\_M16ms | 8 | 4,000 |
+| Standard\_M32ts | 8 | 8,000 |
+| Standard\_M32ls | 8 | 8,000 |
+| Standard\_M32ms | 8 | 8,000 |
+| Standard\_M64s | 8 | 16,000 |
+| Standard\_M64ls | 8 | 16,000 |
+| Standard\_M64ms | 8 | 16,000 |
+| Standard\_M128s | 8 | 30,000 |
+| Standard\_M128ms | 8 | 30,000 |
+| Standard\_M64 | 8 | 16,000 |
+| Standard\_M64m | 8 | 16,000 |
+| Standard\_M128 | 8 | 32,000 |
+| Standard\_M128m | 8 | 32,000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-virtual-machine-accelerated-networking) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Supported |
+| [Hibernation](../../hibernate-resume) | Not Supported |
+| [Write Accelerator](/en-us/azure/virtual-machines/how-to-enable-write-accelerator) | Supported |

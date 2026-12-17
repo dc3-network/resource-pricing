@@ -53,6 +53,13 @@ func TestTables(t *testing.T) {
 		}
 	}
 
+	learn := "| Part | Quantity^Count Units^ |\n| --- | --- |\n| Standard\\_D15\\_v2 ^1^ | 25000 ^2^ |\n| 2^10 | x |"
+	want := []Table{{Header: []string{"part", "quantity"}, Rows: [][]string{{"Standard_D15_v2", "25000"}, {"2^10", "x"}}}}
+
+	if got := Tables(learn, StripSuperscript(), StripMarkup()); !reflect.DeepEqual(got, want) {
+		t.Errorf("superscript: got %#v", got)
+	}
+
 	if got := Tables("no tables\n\nhere"); got != nil {
 		t.Errorf("no tables: got %#v", got)
 	}

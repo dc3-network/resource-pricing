@@ -22,8 +22,11 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -202,54 +205,88 @@ func override(t *testing.T, bodies map[string]string, fallback ...string) *colle
 	return collector.NewReplayClient(append([]string{dir}, fallback...)...)
 }
 
-// recordedSha is the docs commit the fixtures were recorded at.
-func recordedSha(t *testing.T) string {
+// tocBody is a table of contents linking each href.
+func tocBody(t *testing.T, hrefs ...string) string {
 	t.Helper()
 
-	req, _ := http.NewRequest(http.MethodGet, headRef, nil)
+	items := make([]tocItem, len(hrefs))
+
+	for i, h := range hrefs {
+		items[i] = tocItem{Href: h}
+	}
+
+	b, mErr := json.Marshal(toc{Items: []tocItem{{Href: "overview", Children: items}}})
+
+	if mErr != nil {
+		t.Fatal(mErr)
+	}
+
+	return string(b)
+}
+
+// recordedToc is the recorded table of contents with hrefs added to its links.
+func recordedToc(t *testing.T, hrefs ...string) string {
+	t.Helper()
+
+	req, _ := http.NewRequest(http.MethodGet, tocURL, nil)
 	b, rErr := os.ReadFile(filepath.Join(fixtures, collector.FixtureName(req)))
 
 	if rErr != nil {
 		t.Fatal(rErr)
 	}
 
-	var r ref
+	var recorded toc
 
-	if err := json.Unmarshal(b, &r); err != nil {
+	if err := json.Unmarshal(b, &recorded); err != nil {
 		t.Fatal(err)
 	}
 
-	return r.Object.SHA
+	for _, h := range hrefs {
+		recorded.Items = append(recorded.Items, tocItem{Href: h})
+	}
+
+	out, mErr := json.Marshal(recorded)
+
+	if mErr != nil {
+		t.Fatal(mErr)
+	}
+
+	return string(out)
 }
 
-// TestFormatChecks fails the source with format_changed when a spec source stops parsing, with parse_error when a
-// listing points outside the documentation, and with the HTTP status of a page that cannot be read.
-func TestFormatChecks(t *testing.T) {
-	sha := recordedSha(t)
-	fake := strings.Repeat("0", 40)
-	head := `{"object": {"sha": "` + fake + `", "type": "commit"}}`
-	listing := func(paths ...string) map[string]string {
-		entries := make([]string, len(paths))
+// articles returns n distinct size article hrefs and, for each, the body given.
+func articles(n int, body string) ([]string, map[string]string) {
+	hrefs, bodies := make([]string, n), map[string]string{}
 
-		for i, p := range paths {
-			entries[i] = `{"path": "` + p + `", "mode": "100644", "type": "blob"}`
-		}
-
-		return map[string]string{headRef: head, treeURL(fake): `{"truncated": false, "tree": [` + strings.Join(entries, ",") + `]}`}
+	for i := range n {
+		hrefs[i] = "sizes/general-purpose/x" + strconv.Itoa(i) + "-series"
+		bodies[vmDocs+hrefs[i]] = body
 	}
+
+	return hrefs, bodies
+}
+
+// TestFormatChecks fails the source with format_changed when a spec source stops parsing, and with the HTTP status of a
+// page that cannot be read.
+func TestFormatChecks(t *testing.T) {
+	few, fewBodies := articles(minDocArticles, "| Size Name | vCPUs (Qty.) | Memory (GiB) |\n| --- | --- | --- |\n| Standard_X2 | 2 | 8 |\n")
+	fewBodies[tocURL] = tocBody(t, few...)
+	bare, bareBodies := articles(minDocArticles, "# A page without tables\n")
+	bareBodies[tocURL] = tocBody(t, bare...)
 	cases := map[string]struct {
 		bodies map[string]string
 		want   string
 	}{
-		"calculator lost its offers":    {map[string]string{calculatorURL: `{"offers": {"linux-a1-basic": {"cores": 1, "ram": 1}}}`}, collector.ClassFormat},
-		"docs listing empty":            {listing(), collector.ClassFormat},
-		"docs listing truncated":        {map[string]string{headRef: head, treeURL(fake): `{"truncated": true, "tree": []}`}, collector.ClassFormat},
-		"docs listing outside the root": {listing("../../other/x.md"), collector.ClassParse},
-		"docs path traversal":           {listing("gpu-accelerated/../../../x.md"), collector.ClassParse},
-		"head is not a commit":          {map[string]string{headRef: `{"object": {"sha": "` + fake + `", "type": "tag"}}`}, collector.ClassParse},
-		"head sha unsafe":               {map[string]string{headRef: `{"object": {"sha": "../../x", "type": "commit"}}`}, collector.ClassParse},
-		// The first page is recorded; the second is not, a 404 that fails the source.
-		"page missing mid-listing": {map[string]string{treeURL(sha): `{"truncated": false, "tree": [{"path": "compute-optimized/f-family.md", "mode": "100644", "type": "blob"}, {"path": "compute-optimized/zz-missing.md", "mode": "100644", "type": "blob"}]}`}, "http_status 404"},
+		"calculator lost its offers": {map[string]string{calculatorURL: `{"offers": {"linux-a1-basic": {"cores": 1, "ram": 1}}}`}, collector.ClassFormat},
+		"toc empty":                  {map[string]string{tocURL: `{"items": []}`}, collector.ClassFormat},
+		"toc not json":               {map[string]string{tocURL: `<html></html>`}, collector.ClassDecode},
+		// links outside sizes/, in skipped directories, or nested deeper are not size articles
+		"toc without size articles": {map[string]string{tocURL: tocBody(t, "overview", "sizes/overview", "sizes/lifecycle/x", "sizes/retirement/x", "sizes/a/b/c", "/previous-versions/azure/virtual-machines/sizes/retirement/x", "sizes/general-purpose/../../../x/y", "https://example.com/en-us/azure/virtual-machines/sizes/a/b")}, collector.ClassFormat},
+		// pages without size tables: the Markdown is no longer served, or no longer as tables
+		"pages without size tables": {bareBodies, collector.ClassFormat},
+		"too few sizes":             {fewBodies, collector.ClassFormat},
+		// The recorded pages are; the added one is not, a 404 that fails the source.
+		"page missing mid-listing": {map[string]string{tocURL: recordedToc(t, "sizes/compute-optimized/zz-missing-series")}, "http_status 404"},
 	}
 
 	for name, c := range cases {
@@ -260,8 +297,15 @@ func TestFormatChecks(t *testing.T) {
 		}
 	}
 
+	// A size article linked from a listed page but no longer served is skipped.
+	linking := map[string]string{tocURL: recordedToc(t, "sizes/compute-optimized/zz-linking-series"), vmDocs + "sizes/compute-optimized/zz-linking-series": "See the [retired series](../gpu-accelerated/zz-gone-series).\n"}
+
+	if _, err := New(override(t, linking, fixtures)).(*Collector).fetchSpecs(context.Background()); err != nil {
+		t.Errorf("linked page gone: %v", err)
+	}
+
 	// Too few documented sizes fail before the calculator is requested: it is not in this replay, so a request would be a 404.
-	if _, sErr := New(override(t, listing())).(*Collector).fetchSpecs(context.Background()); sErr == nil || sErr.Error() != collector.ClassFormat {
+	if _, sErr := New(override(t, fewBodies)).(*Collector).fetchSpecs(context.Background()); sErr == nil || sErr.Error() != collector.ClassFormat {
 		t.Errorf("docs checked first: %v", sErr)
 	}
 
@@ -271,7 +315,8 @@ func TestFormatChecks(t *testing.T) {
 		t.Fatalf("recorded specs: %v", sErr)
 	}
 
-	// NVv3 counts each GPU of a two-GPU M60 board: its include's 16 GB is the board's, the size table's 8 GB per GPU holds.
+	// NVv3 counts each GPU of a two-GPU M60 board: its host specifications' 16 GB is the board's, the size table's 8 GB per
+	// GPU holds.
 	want := map[string]*model.Gpu{
 		"standard_nv12s_v3":              {Model: "M60", Count: 1, VramGb: 8},
 		"standard_nv24s_v3":              {Model: "M60", Count: 2, VramGb: 8},
@@ -281,6 +326,8 @@ func TestFormatChecks(t *testing.T) {
 		"standard_nd96isr_mi300x_v5":     {Model: "MI300X", Count: 8, VramGb: 192},
 		"standard_nd128isr_ndr_gb200_v6": {Model: "GB200", Count: 4, VramGb: 206.158430208},
 		"standard_nd128isr_gb300_v6":     {Model: "B300", Count: 4, VramGb: 288},
+		// NCv3 is not in the table of contents; the NC family overview links its page.
+		"standard_nc24rs_v3": {Model: "V100", Count: 4, VramGb: 16},
 	}
 
 	for size, g := range want {
@@ -294,45 +341,66 @@ func TestFormatChecks(t *testing.T) {
 	}
 }
 
-// TestReadPage reads a page's sizes and the GPU of its specs include, at the base it is given.
+// TestListPages keeps the distinct size articles of the table of contents, at any depth, sorted.
+func TestListPages(t *testing.T) {
+	body := `{"items": [{"href": "sizes/overview#general-purpose", "children": [{"href": "sizes/general-purpose/dv5-series"}, {"href": "./sizes/general-purpose/av2-series?view=x#tab"}, {"children": [{"href": "/en-us/azure/virtual-machines/sizes/gpu-accelerated/nvv3-series"}]}]}, {"href": "sizes/general-purpose/dv5-series"}, {"href": "sizes/includes/x"}, {"href": "linux/quick-create-cli"}]}`
+	got, lErr := New(override(t, map[string]string{tocURL: body})).(*Collector).listPages(context.Background())
+	want := []string{vmDocs + "sizes/general-purpose/av2-series", vmDocs + "sizes/general-purpose/dv5-series", vmDocs + "sizes/gpu-accelerated/nvv3-series"}
+
+	if lErr != nil || !slices.Equal(got, want) {
+		t.Fatalf("got %v, %v", got, lErr)
+	}
+}
+
+// TestLinkedArticles resolves a page's links and keeps those naming a size article.
+func TestLinkedArticles(t *testing.T) {
+	text := "See [NCv3](ncv3-series), [ND](../gpu-accelerated/nd-series#sizes), [Dv5](/en-us/azure/virtual-machines/sizes/general-purpose/dv5-series), [quotas](../../quotas), [retired](../lifecycle/retirement/x), [other](https://example.com/en-us/azure/virtual-machines/sizes/a/b) and [bad](%zz).\n| [Standard\\_NC6s\\_v3](ncv3-series) | 6 |"
+	got := linkedArticles(vmDocs+"sizes/gpu-accelerated/nc-family", text)
+	want := []string{vmDocs + "sizes/gpu-accelerated/ncv3-series", vmDocs + "sizes/gpu-accelerated/nd-series", vmDocs + "sizes/general-purpose/dv5-series", vmDocs + "sizes/gpu-accelerated/ncv3-series"}
+
+	if !slices.Equal(got, want) {
+		t.Fatalf("got %v", got)
+	}
+
+	if linkedArticles("%zz", text) != nil {
+		t.Fatal("bad page URL")
+	}
+}
+
+// TestReadPage reads a page's sizes and the GPU of its host specifications.
 func TestReadPage(t *testing.T) {
-	base := rawRepo + strings.Repeat("1", 40) + "/"
-	dir := docsRoot + "/gpu-accelerated/"
-	sizes := "| Size Name | vCPUs (Qty.) | Memory (GiB) |\n| --- | --- | --- |\n| Standard_X8 | 8 | 64 |\n| Standard_X16 | 16 | 128 |\n| Standard_X32 | 32 | 256 |\n"
+	pageURL := vmDocs + "sizes/gpu-accelerated/x-series"
+	sizes := "| Size Name | vCPUs (Qty.) | Memory (GiB) |\n| --- | --- | --- |\n| Standard\\_X8 | 8 | 64 |\n| Standard\\_X16 ^1^ | 16 | 128 |\n| Standard\\_X32 | 32 | 256 |\n"
 	accel := "\n| Size Name | Accelerators (Qty.) | Accelerator-Memory (GB) |\n| --- | --- | --- |\n"
-	specInc := "[!INCLUDE [specs](./includes/x-series-specs.md)]\n"
-	include := func(desc string) string {
-		return "| Part | Quantity | Specs |\n|---|---|---|\n| Accelerators | 1 - 4 GPUs | " + desc + " |\n"
+	host := func(desc string) string {
+		return "| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |\n| --- | --- | --- |\n| Accelerators | 1 - 4 GPUs | " + desc + " |\n\n"
 	}
 	cases := map[string]struct {
-		page, include, summary string
-		want                   map[string]*model.Gpu
+		page string
+		want map[string]*model.Gpu
 	}{
-		// per-size figures are totals: the include's per-GPU memory
-		"totals": {sizes + accel + "| Standard_X8 | 1/2 | 40 |\n| Standard_X16 | 1 | 80 |\n| Standard_X32 | 4 | 320 |\n" + specInc, include("Nvidia H100 GPU (80GB)"), "", map[string]*model.Gpu{"standard_x8": {Model: "H100", Fraction: 0.5, VramGb: 40}, "standard_x16": {Model: "H100", Count: 1, VramGb: 80}, "standard_x32": {Model: "H100", Count: 4, VramGb: 80}}},
+		// per-size figures are totals: the host specifications' per-GPU memory
+		"totals": {host("Nvidia H100 GPU (80GB)") + sizes + accel + "| Standard_X8 | 1/2 | 40 |\n| Standard_X16 | 1 | 80 |\n| Standard_X32 | 4 | 320 |\n", map[string]*model.Gpu{"standard_x8": {Model: "H100", Fraction: 0.5, VramGb: 40}, "standard_x16": {Model: "H100", Count: 1, VramGb: 80}, "standard_x32": {Model: "H100", Count: 4, VramGb: 80}}},
 		// a per-size figure that is the per-GPU memory
-		"per gpu": {sizes + accel + "| Standard_X32 | 8 | 80 |\n" + specInc, include("Nvidia A100 GPU (80GB)"), "", map[string]*model.Gpu{"standard_x32": {Model: "A100", Count: 8, VramGb: 80}}},
-		// a row contradicting the include: the per-size figures divided by the count, on every row of the page
-		"board memory": {sizes + accel + "| Standard_X8 | 1 | 8 |\n| Standard_X16 | 2 | 16 |\n| Standard_X32 | 4 | 32 |\n" + specInc, include("Nvidia Tesla M60 GPU (16GB)"), "", map[string]*model.Gpu{"standard_x8": {Model: "M60", Count: 1, VramGb: 8}, "standard_x16": {Model: "M60", Count: 2, VramGb: 8}, "standard_x32": {Model: "M60", Count: 4, VramGb: 8}}},
-		// an architecture in the include gives way to the GPU its summary names
-		"stated model":    {sizes + accel + "| Standard_X32 | 4 | 192 |\n[!INCLUDE [summary](./includes/x-series-summary.md)]\n" + specInc, include("Nvidia Blackwell GPU (192 GiB)"), "These VMs leverage the NVIDIA GB200 Tensor Core GPUs, built on Blackwell.\n", map[string]*model.Gpu{"standard_x32": {Model: "GB200", Count: 4, VramGb: 206.158430208}}},
-		"no stated model": {sizes + accel + "| Standard_X32 | 4 | 192 |\n" + specInc, include("Nvidia Blackwell GPU (192 GiB)"), "", map[string]*model.Gpu{"standard_x32": {Model: "Blackwell", Count: 4, VramGb: 206.158430208}}},
+		"per gpu": {host("Nvidia A100 GPU (80GB)") + sizes + accel + "| Standard_X32 | 8 | 80 |\n", map[string]*model.Gpu{"standard_x32": {Model: "A100", Count: 8, VramGb: 80}}},
+		// a row contradicting the host specifications: the per-size figures divided by the count, on every row of the page
+		"board memory": {host("Nvidia Tesla M60 GPU (16GB)") + sizes + accel + "| Standard_X8 | 1 | 8 |\n| Standard_X16 | 2 | 16 |\n| Standard_X32 | 4 | 32 |\n", map[string]*model.Gpu{"standard_x8": {Model: "M60", Count: 1, VramGb: 8}, "standard_x16": {Model: "M60", Count: 2, VramGb: 8}, "standard_x32": {Model: "M60", Count: 4, VramGb: 8}}},
+		// an architecture in the host specifications gives way to the GPU the prose names
+		"stated model":    {"These VMs leverage the NVIDIA GB200 Tensor Core GPUs, built on Blackwell.\n\n" + host("Nvidia Blackwell GPU (192 GiB)") + sizes + accel + "| Standard_X32 | 4 | 192 |\n", map[string]*model.Gpu{"standard_x32": {Model: "GB200", Count: 4, VramGb: 206.158430208}}},
+		"no stated model": {host("Nvidia Blackwell GPU (192 GiB)") + sizes + accel + "| Standard_X32 | 4 | 192 |\n", map[string]*model.Gpu{"standard_x32": {Model: "Blackwell", Count: 4, VramGb: 206.158430208}}},
+		// no host specifications: the GPU is unnamed, its memory the per-size figure divided by the count
+		"no host specs": {sizes + accel + "| Standard_X32 | 4 | 320 |\n", map[string]*model.Gpu{"standard_x32": {Count: 4, VramGb: 80}}},
 	}
 
 	for name, c := range cases {
-		bodies := map[string]string{base + dir + "x-series.md": c.page, base + dir + "includes/x-series-specs.md": c.include}
-
-		if c.summary != "" {
-			bodies[base+dir+"includes/x-series-summary.md"] = c.summary
-		}
-
 		docs := &docSizes{base: map[string]spec{}, gpus: map[string]*model.Gpu{}, accelMemory: map[string]float64{}}
+		_, sized, rErr := New(override(t, map[string]string{pageURL: c.page})).(*Collector).readPage(context.Background(), pageURL, docs)
 
-		if err := New(override(t, bodies)).(*Collector).readPage(context.Background(), base, dir+"x-series.md", docs); err != nil {
-			t.Fatalf("%s: %v", name, err)
+		if rErr != nil || !sized {
+			t.Fatalf("%s: %v, %v", name, sized, rErr)
 		}
 
-		if len(docs.base) != 3 || docs.base["standard_x32"].memoryGiB != 256 || len(docs.gpus) != len(c.want) {
+		if len(docs.base) != 3 || docs.base["standard_x16"].memoryGiB != 128 || len(docs.gpus) != len(c.want) {
 			t.Errorf("%s: %v %v", name, docs.base, docs.gpus)
 		}
 
@@ -343,35 +411,57 @@ func TestReadPage(t *testing.T) {
 		}
 	}
 
-	// A row with accelerator memory but no count keeps the memory for the calculator's count; no include is read.
+	// A row with accelerator memory but no count keeps the memory for the calculator's count.
 	docs := &docSizes{base: map[string]spec{}, gpus: map[string]*model.Gpu{}, accelMemory: map[string]float64{}}
-	noCount := map[string]string{base + dir + "y.md": sizes + accel + "| Standard_X32 |  | 256 |\n" + specInc}
+	noCount := map[string]string{pageURL: host("Nvidia Tesla V100 GPU (32GB)") + sizes + accel + "| Standard_X32 |  | 256 |\n"}
 
-	if err := New(override(t, noCount)).(*Collector).readPage(context.Background(), base, dir+"y.md", docs); err != nil || docs.accelMemory["standard_x32"] != 256 || len(docs.gpus) != 0 {
+	if _, _, err := New(override(t, noCount)).(*Collector).readPage(context.Background(), pageURL, docs); err != nil || docs.accelMemory["standard_x32"] != 256 || len(docs.gpus) != 0 {
 		t.Fatalf("no count: %v %v %v", err, docs.accelMemory, docs.gpus)
+	}
+
+	// A page without a size table, such as a family overview, adds nothing.
+	overview := map[string]string{pageURL: "# Overview\n\n" + host("Nvidia H100 GPU (80GB)")}
+
+	if _, sized, err := New(override(t, overview)).(*Collector).readPage(context.Background(), pageURL, docs); err != nil || sized {
+		t.Fatalf("overview: %v, %v", sized, err)
 	}
 }
 
 // TestReadPageMemoryUnit converts memory from the unit its header states and fails on a header that states none.
 func TestReadPageMemoryUnit(t *testing.T) {
-	base := rawRepo + strings.Repeat("1", 40) + "/"
-	dir := docsRoot + "/memory-optimized/"
+	pageURL := vmDocs + "sizes/memory-optimized/e-series"
 	cases := map[string]float64{"Memory (GiB)": 16, "Memory: GiB": 16, "Memory (GB)": 14.901161193847656}
 
 	for header, want := range cases {
-		page := "| Size Name | vCPUs (Qty.) | " + header + " | Memory Bandwidth (GB/s) |\n| --- | --- | --- | --- |\n| Standard_E2s_v5 | 2 | 16 | 50 |\n"
+		page := "| Size Name | vCPUs (Qty.) | " + header + " | Memory Bandwidth (GB/s) |\n| --- | --- | --- | --- |\n| Standard\\_E2s\\_v5 | 2 | 16 | 50 |\n"
 		docs := &docSizes{base: map[string]spec{}, gpus: map[string]*model.Gpu{}, accelMemory: map[string]float64{}}
 
-		if err := New(override(t, map[string]string{base + dir + "e.md": page})).(*Collector).readPage(context.Background(), base, dir+"e.md", docs); err != nil || docs.base["standard_e2s_v5"].memoryGiB != want {
+		if _, _, err := New(override(t, map[string]string{pageURL: page})).(*Collector).readPage(context.Background(), pageURL, docs); err != nil || docs.base["standard_e2s_v5"].memoryGiB != want {
 			t.Errorf("%s: %v %v", header, err, docs.base)
 		}
 	}
 
 	docs := &docSizes{base: map[string]spec{}, gpus: map[string]*model.Gpu{}, accelMemory: map[string]float64{}}
-	unitless := map[string]string{base + dir + "e.md": "| Size Name | vCPUs (Qty.) | Memory |\n| --- | --- | --- |\n| Standard_E2s_v5 | 2 | 16 |\n"}
+	unitless := map[string]string{pageURL: "| Size Name | vCPUs (Qty.) | Memory |\n| --- | --- | --- |\n| Standard_E2s_v5 | 2 | 16 |\n"}
 
-	if err := New(override(t, unitless)).(*Collector).readPage(context.Background(), base, dir+"e.md", docs); err == nil || err.Error() != collector.ClassFormat {
+	if _, _, err := New(override(t, unitless)).(*Collector).readPage(context.Background(), pageURL, docs); err == nil || err.Error() != collector.ClassFormat {
 		t.Errorf("unitless memory header: %v", err)
+	}
+}
+
+// TestMarkdownRequested asks Learn for Markdown: without the Accept header it serves HTML.
+func TestMarkdownRequested(t *testing.T) {
+	var accept string
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		accept = r.Header.Get("Accept")
+	}))
+	defer srv.Close()
+
+	docs := &docSizes{base: map[string]spec{}, gpus: map[string]*model.Gpu{}, accelMemory: map[string]float64{}}
+
+	if _, _, err := New(collector.NewHTTPClient()).(*Collector).readPage(context.Background(), srv.URL, docs); err != nil || accept != "text/markdown" {
+		t.Fatalf("Accept %q, %v", accept, err)
 	}
 }
 
@@ -389,39 +479,23 @@ func TestTrimFixture(t *testing.T) {
 		t.Fatalf("calculator: %s %v", calc, cErr)
 	}
 
-	md, _ := c.TrimFixture(req(rawRepo+strings.Repeat("0", 40)+"/"+docsRoot+"/x.md"), []byte("---\ntitle: x\n---\n# H\n| a | b |\n|---|---|\n| 1 | 2 |\ntext\n\n[!INCLUDE [s](./includes/x-specs.md)]\nmore\n| c |\nIt has four NVIDIA Blackwell B300 GPUs.\n"))
+	md, _ := c.TrimFixture(req(vmDocs+"sizes/gpu-accelerated/x-series"), []byte("---\ntitle: x\n---\n# H\n| a | b |\n|---|---|\n| 1 | 2 |\ntext\n\n- [link](../x)\nmore\n| c |\nIt has four NVIDIA Blackwell B300 GPUs.\nSee [NCv3](ncv3-series), [quotas](../../quotas) and [ND](../gpu-accelerated/nd-series#sizes).\n"))
 
-	if string(md) != "| a | b |\n|---|---|\n| 1 | 2 |\n\n[!INCLUDE [s](./includes/x-specs.md)]\n\n| c |\nIt has four NVIDIA Blackwell B300 GPUs.\n" {
+	if string(md) != "| a | b |\n|---|---|\n| 1 | 2 |\n\n| c |\nIt has four NVIDIA Blackwell B300 GPUs.\n[](ncv3-series) [](../gpu-accelerated/nd-series#sizes)\n" {
 		t.Fatalf("markdown: %q", md)
 	}
 
-	head, _ := c.TrimFixture(req(headRef), []byte(`{"ref": "refs/heads/main", "node_id": "x", "object": {"sha": "abc", "type": "commit", "url": "u"}}`))
+	contents, _ := c.TrimFixture(req(tocURL), []byte(`{"items": [{"href": "overview", "toc_title": "Overview", "children": [{"href": "sizes/a/b", "displayName": "x", "expanded": true}]}, {"toc_title": "Group"}], "metadata": {"brand": "azure"}}`))
 
-	if string(head) != `{"object":{"sha":"abc","type":"commit"}}` {
-		t.Fatalf("ref: %s", head)
+	if string(contents) != `{"items":[{"href":"overview","children":[{"href":"sizes/a/b"}]},{}]}` {
+		t.Fatalf("toc: %s", contents)
 	}
 
-	listing, _ := c.TrimFixture(req(treeURL("abc")), []byte(`{"sha": "t", "url": "u", "tree": [{"path": "a/b.md", "mode": "100644", "type": "blob", "sha": "x", "size": 1, "url": "u"}], "truncated": false}`))
-
-	if string(listing) != `{"truncated":false,"tree":[{"path":"a/b.md","mode":"100644","type":"blob"}]}` {
-		t.Fatalf("listing: %s", listing)
+	if _, err := c.TrimFixture(req(tocURL), []byte(`<html>`)); err == nil {
+		t.Fatal("toc not json trimmed")
 	}
 
 	if body, _ := c.TrimFixture(req(endpoint), []byte("raw")); string(body) != "raw" {
 		t.Fatal("price page trimmed")
-	}
-}
-
-func TestGithubHeader(t *testing.T) {
-	t.Setenv("GITHUB_TOKEN", "")
-
-	if githubHeader() != nil {
-		t.Fatal("header without a token")
-	}
-
-	t.Setenv("GITHUB_TOKEN", "abc")
-
-	if githubHeader().Get("Authorization") != "Bearer abc" {
-		t.Fatal("token not sent")
 	}
 }

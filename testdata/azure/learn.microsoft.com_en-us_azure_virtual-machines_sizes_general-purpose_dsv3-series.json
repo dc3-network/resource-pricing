@@ -1,0 +1,69 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 64 vCPUs | Intel Xeon Platinum 8370C (Ice Lake) [x86-64] Intel Xeon Platinum 8272CL (Cascade Lake) [x86-64] Intel Xeon 8171M (Skylake) [x86-64] Intel Xeon E5-2673 v4 (Broadwell) [x86-64] Intel Xeon E5-2673 v3 (Haswell) [x86-64] Intel Xeon Platinum 8573C (Emerald Rapids) [x86-64] |
+| Memory | 8 - 256 GiB |  |
+| Local Storage | 1 Disks | 16 - 512 GiB 4,000 - 128,000 IOPS 32 - 1,024 MBps |
+| Remote Storage | 4 - 32 Disks | 4,000 - 80,000 IOPS 48 - 1,200 MBps Disk Types: [Standard SDD/HDD](../../disks-types#standard-ssds), [Premium SSD](../../disks-types#premium-ssds), [Premium SSD v2](../../disks-types#premium-ssd-v2), [Ultra Disk](../../disks-types#ultra-disks) |
+| Network | 2 - 8 NICs | 1,000 - 30,000 Mbps Interfaces: NetVSC, ConnectX, [MANA](https://aka.ms/ManaFAQ1) |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_D2s\_v3 | 2 | 8 |
+| Standard\_D4s\_v3 | 4 | 16 |
+| Standard\_D8s\_v3 | 8 | 32 |
+| Standard\_D16s\_v3 | 16 | 64 |
+| Standard\_D32s\_v3 | 32 | 128 |
+| Standard\_D48s\_v3 | 48 | 192 |
+| Standard\_D64s\_v3 | 64 | 256 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Disk Cache Size (GiB) | Cached Disk Random Read IOPS | Cached Disk Sequential Read Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- |
+| Standard\_D2s\_v3 | 1 | 16 | 50 | 4,000 | 32 |
+| Standard\_D4s\_v3 | 1 | 32 | 100 | 8,000 | 64 |
+| Standard\_D8s\_v3 | 1 | 64 | 200 | 16,000 | 128 |
+| Standard\_D16s\_v3 | 1 | 128 | 400 | 32,000 | 256 |
+| Standard\_D32s\_v3 | 1 | 256 | 800 | 64,000 | 512 |
+| Standard\_D48s\_v3 | 1 | 384 | 1,200 | 96,000 | 768 |
+| Standard\_D64s\_v3 | 1 | 512 | 1,600 | 128,000 | 1,024 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Premium SSD IOPS | Uncached Premium SSD Throughput (MBps) | Uncached Premium SSD Burst IOPS | Uncached Premium SSD Burst Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- |
+| Standard\_D2s\_v3 | 4 | 3,200 | 48 | 4,000 | 200 |
+| Standard\_D4s\_v3 | 8 | 6,400 | 96 | 8,000 | 200 |
+| Standard\_D8s\_v3 | 16 | 12,800 | 192 | 16,000 | 400 |
+| Standard\_D16s\_v3 | 32 | 25,600 | 384 | 32,000 | 800 |
+| Standard\_D32s\_v3 | 32 | 51,200 | 768 | 64,000 | 1,600 |
+| Standard\_D48s\_v3 | 32 | 76,800 | 1,152 | 80,000 | 2,000 |
+| Standard\_D64s\_v3 | 32 | 80,000 | 1,200 | 80,000 | 2,000 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_D2s\_v3 | 2 | 1,000 |
+| Standard\_D4s\_v3 | 2 | 2,000 |
+| Standard\_D8s\_v3 | 4 | 2,000 |
+| Standard\_D16s\_v3 | 8 | 2,000 |
+| Standard\_D32s\_v3 | 8 | 16,000 |
+| Standard\_D48s\_v3 | 8 | 24,000 |
+| Standard\_D64s\_v3 | 8 | 30,000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates#live-migration) | Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Supported |
+| [VM Generation Support](../../generation-2) | Generation 1 and 2 |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Supported |
+| [Ephemeral OS Disks](../../ephemeral-os-disks) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Supported |

@@ -1,0 +1,65 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 4 - 32 vCPUs | AMD EPYC 7V12 (Rome) [x86-64] |
+| Memory | 14 - 112 GiB |  |
+| Local Storage | 1 Disk | 88 - 704 GiB |
+| Remote Storage | 4 - 32 Disks | 6,400 - 51,200 IOPS 96 - 768 MBps |
+| Network | 2 - 8 NICs | 1,000 - 8,000 Mbps |
+| Accelerators | 1/8 - 1 GPUs | AMD Instinct MI25 GPU (16GB) |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_NV4as\_v4 | 4 | 14 |
+| Standard\_NV8as\_v4 | 8 | 28 |
+| Standard\_NV16as\_v4 | 16 | 56 |
+| Standard\_NV32as\_v4 | 32 | 112 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) |
+| --- | --- | --- |
+| Standard\_NV4as\_v4 | 1 | 88 |
+| Standard\_NV8as\_v4 | 1 | 176 |
+| Standard\_NV16as\_v4 | 1 | 352 |
+| Standard\_NV32as\_v4 | 1 | 704 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Disk IOPS | Uncached Disk Speed (MBps) |
+| --- | --- | --- | --- |
+| Standard\_NV4as\_v4 | 4 | 6,400 | 96 |
+| Standard\_NV8as\_v4 | 8 | 12,800 | 192 |
+| Standard\_NV16as\_v4 | 16 | 25,600 | 384 |
+| Standard\_NV32as\_v4 | 32 | 51,200 | 768 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_NV4as\_v4 | 2 | 1,000 |
+| Standard\_NV8as\_v4 | 4 | 2,000 |
+| Standard\_NV16as\_v4 | 8 | 4,000 |
+| Standard\_NV32as\_v4 | 8 | 8,000 |
+
+[](#tab/sizeaccelerators)
+
+| Size Name | Accelerators (Qty.) | Accelerator-Memory (GB) |
+| --- | --- | --- |
+| Standard\_NV4as\_v4 | 1/8 | 2 |
+| Standard\_NV8as\_v4 | 1/4 | 4 |
+| Standard\_NV16as\_v4 | 1/2 | 8 |
+| Standard\_NV32as\_v4 | 1 | 16 |
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |

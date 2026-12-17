@@ -20,10 +20,10 @@ package azure
 
 import (
 	"context"
+	"maps"
 	"math"
 	"net/http"
-	"os"
-	"path"
+	"net/url"
 	"regexp"
 	"slices"
 	"strings"
@@ -33,59 +33,53 @@ import (
 	"github.com/dc3-network/resource-pricing/pkg/model"
 )
 
-// Instance specs come from Microsoft's VM size documentation, whose source is the public repository
-// MicrosoftDocs/azure-compute-docs (CC BY 4.0): each series page has a per-size table of vCPUs and memory, and GPU series
-// pages a per-size accelerator table plus a specs include naming the GPU. A run reads every page at one commit, the head
-// of main when it starts, so a docs change mid-run cannot mix two versions.
+// Instance specs come from Microsoft's VM size documentation on Microsoft Learn, which serves each article as Markdown, with
+// its includes expanded, to a request that accepts text/markdown. The articles are those the Virtual Machines table of
+// contents links under sizes/: each series page has a per-size table of vCPUs and memory, and GPU series pages a per-size
+// accelerator table and a host specifications table naming the GPU. Learn serves each page as it is when requested, so a
+// docs change mid-run can mix two versions of the documentation; a run reads about 210 pages in about a minute.
 const (
-	docsRepo    = "MicrosoftDocs/azure-compute-docs"
-	docsRoot    = "articles/virtual-machines/sizes"
-	repoAPI     = "https://api.github.com/repos/" + docsRepo
-	headRef     = repoAPI + "/git/ref/heads/main"
-	rawRepo     = "https://raw.githubusercontent.com/" + docsRepo + "/"
+	learnHost = "learn.microsoft.com"
+	vmDocs    = "https://" + learnHost + "/en-us/azure/virtual-machines/"
+	// tocURL is the table of contents the size pages name in their toc_rel metadata ("../../toc.json").
+	tocURL      = vmDocs + "toc.json"
+	sizesPath   = "/en-us/azure/virtual-machines/sizes/"
 	maxDocBytes = 1 << 20
 	// memoryTolerance is the relative difference under which two GPU memory figures agree: an MI300X size lists 1,535 GB
 	// for 8 GPUs of 192 GB.
 	memoryTolerance = 0.01
+	// Sanity floors that catch a change of the table of contents or of the Markdown rendering: today the table of contents
+	// lists 212 size articles, 171 of them with a size table (the others are family overviews, HPC guides and performance
+	// pages).
+	minDocArticles = 150
+	minSizePages   = 120
 )
 
-// skippedDirs under docsRoot hold includes, images, or tables of something other than sizes (retirement and migration targets).
+// skippedDirs under sizes/ hold includes, images, or tables of something other than sizes (retirement and migration targets).
 var skippedDirs = []string{"includes", "lifecycle", "media", "retirement"}
 
+var markdownAccept = http.Header{"Accept": {"text/markdown"}}
+
 var (
-	sizeName       = regexp.MustCompile(`^(Standard|Basic)_[A-Za-z0-9_-]+$`)
-	bareSize       = regexp.MustCompile(`^[A-Z][A-Za-z0-9_-]*[0-9][A-Za-z0-9_-]*$`)
-	specInclude    = regexp.MustCompile(`\[!INCLUDE \[[^\]]*\]\((\./includes/[A-Za-z0-9._-]+-specs\.md)\)\]`)
-	summaryInclude = regexp.MustCompile(`\[!INCLUDE \[[^\]]*\]\((\./includes/[A-Za-z0-9._-]+-summary\.md)\)\]`)
-	gpuMemory      = regexp.MustCompile(`(?i)\(\s*([0-9]+(?:\.[0-9]+)?)\s*(GI?B)\s*\)`)
-	memoryHeader   = regexp.MustCompile(`^memory\s*[(:]\s*([a-z]+)\s*\)?$`)
+	sizeName     = regexp.MustCompile(`^(Standard|Basic)_[A-Za-z0-9_-]+$`)
+	bareSize     = regexp.MustCompile(`^[A-Z][A-Za-z0-9_-]*[0-9][A-Za-z0-9_-]*$`)
+	articlePath  = regexp.MustCompile(`^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$`)
+	markdownLink = regexp.MustCompile(`\]\(([^)\s]+)`)
+	gpuMemory    = regexp.MustCompile(`(?i)\(\s*([0-9]+(?:\.[0-9]+)?)\s*(GI?B)\s*\)`)
+	memoryHeader = regexp.MustCompile(`^memory\s*[(:]\s*([a-z]+)\s*\)?$`)
 	// statedGpu finds a GPU named in prose, such as "NVIDIA GB200 Tensor Core GPUs" or "NVIDIA Blackwell B300 GPUs".
 	statedGpu = regexp.MustCompile(`(?i)\bNVIDIA\s+(?:Blackwell\s+)?([A-Z]+[0-9]+[A-Z0-9]*)(?:\s+Tensor\s+Core)?\s+GPUs?\b`)
-	commitSha = regexp.MustCompile(`^[0-9a-f]{40}$`)
 )
 
-// refObject is the object a GitHub git reference points at.
-type refObject struct {
-	SHA  string `json:"sha"`
-	Type string `json:"type"`
+// tocItem is one entry of a Learn table of contents; its href is relative to the table of contents.
+type tocItem struct {
+	Href     string    `json:"href,omitempty"`
+	Children []tocItem `json:"children,omitempty"`
 }
 
-// ref is the part of a GitHub git reference the collector reads.
-type ref struct {
-	Object refObject `json:"object"`
-}
-
-// entry is one item of a GitHub git tree; its path is relative to the tree.
-type entry struct {
-	Path string `json:"path"`
-	Mode string `json:"mode"`
-	Type string `json:"type"`
-}
-
-// tree is a recursive GitHub git tree listing.
-type tree struct {
-	Truncated bool    `json:"truncated"`
-	Tree      []entry `json:"tree"`
+// toc is a Learn table of contents (toc.json).
+type toc struct {
+	Items []tocItem `json:"items"`
 }
 
 // accelerator is a size's row of an accelerator table: the quantity as written and the accelerator memory. Every
@@ -103,36 +97,52 @@ type docSizes struct {
 	accelMemory map[string]float64
 }
 
-// githubHeader authenticates GitHub API requests with GITHUB_TOKEN when it is set (the workflow token); the API is
-// public, but unauthenticated requests share a small per-IP rate limit.
-func githubHeader() http.Header {
-	if token := os.Getenv("GITHUB_TOKEN"); token != "" {
-		return http.Header{"Authorization": {"Bearer " + token}}
-	}
-
-	return nil
-}
-
-// fetchDocs reads every size page under docsRoot at the head commit of main, in path order, and the specs include of
-// every page with an accelerator table. It makes two GitHub API requests; pages come from raw.githubusercontent.com.
+// fetchDocs reads every size article the table of contents lists, in URL order, then the size articles those pages link
+// to that it does not list: Learn keeps a retired series' page, such as NCv3's, linked from its family overview after
+// dropping it from the table of contents, and its sizes may still be priced. A linked page that no longer exists (404) is
+// skipped; any other failure fails the source. It fails with format_changed when the table of contents lists implausibly
+// few size articles or implausibly few of them have a size table.
 func (c *Collector) fetchDocs(ctx context.Context) (*docSizes, error) {
-	sha, hErr := c.headCommit(ctx)
-
-	if hErr != nil {
-		return nil, hErr
-	}
-
-	pages, lErr := c.listPages(ctx, sha)
+	pages, lErr := c.listPages(ctx)
 
 	if lErr != nil {
 		return nil, lErr
 	}
 
-	base := rawRepo + sha + "/"
+	if len(pages) < minDocArticles {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
 	docs := &docSizes{base: map[string]spec{}, gpus: map[string]*model.Gpu{}, accelMemory: map[string]float64{}}
+	linked := map[string]bool{}
+	withSizes := 0
 
 	for _, p := range pages {
-		if err := c.readPage(ctx, base, p, docs); err != nil {
+		links, sized, rErr := c.readPage(ctx, p, docs)
+
+		if rErr != nil {
+			return nil, rErr
+		}
+
+		if sized {
+			withSizes++
+		}
+
+		for _, l := range links {
+			linked[l] = true
+		}
+	}
+
+	if withSizes < minSizePages {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
+	for _, l := range slices.Sorted(maps.Keys(linked)) {
+		if _, listed := slices.BinarySearch(pages, l); listed {
+			continue
+		}
+
+		if _, _, err := c.readPage(ctx, l, docs); err != nil && !gone(err) {
 			return nil, err
 		}
 	}
@@ -140,92 +150,117 @@ func (c *Collector) fetchDocs(ctx context.Context) (*docSizes, error) {
 	return docs, nil
 }
 
-// headCommit returns the commit at the head of main. The SHA goes into URLs, so anything but a commit SHA is refused.
-func (c *Collector) headCommit(ctx context.Context) (string, error) {
-	var r ref
+// gone reports whether err is a 404: the page does not exist.
+func gone(err error) bool {
+	e, ok := err.(*collector.Error)
 
-	if err := c.client.GetJSON(ctx, headRef, githubHeader(), &r); err != nil {
-		return "", err
-	}
-
-	if r.Object.Type != "commit" || !commitSha.MatchString(r.Object.SHA) {
-		return "", collector.Fail(collector.ClassParse)
-	}
-
-	return r.Object.SHA, nil
+	return ok && e.Class == collector.ClassHTTP && e.Status == http.StatusNotFound
 }
 
-// treeURL lists docsRoot at commit sha, recursively, in one request.
-func treeURL(sha string) string {
-	return repoAPI + "/git/trees/" + sha + ":" + docsRoot + "?recursive=1"
-}
+// listPages returns the sorted, distinct URLs of the size articles the table of contents links: those directly inside a
+// directory of sizes/ not in skippedDirs, without fragment or query. Links elsewhere, such as retired series under
+// /previous-versions/, are ignored.
+func (c *Collector) listPages(ctx context.Context) ([]string, error) {
+	var t toc
 
-// listPages returns the sorted paths of the size pages under docsRoot at commit sha: the Markdown files directly inside
-// each directory not in skippedDirs. It refuses a truncated listing and any path outside docsRoot.
-func (c *Collector) listPages(ctx context.Context, sha string) ([]string, error) {
-	var t tree
-
-	if err := c.client.GetJSON(ctx, treeURL(sha), githubHeader(), &t); err != nil {
+	if err := c.client.GetJSON(ctx, tocURL, nil, &t); err != nil {
 		return nil, err
 	}
 
-	if t.Truncated {
-		return nil, collector.Fail(collector.ClassFormat)
+	base, _ := url.Parse(tocURL)
+	seen := map[string]bool{}
+	queue := t.Items
+
+	for len(queue) > 0 {
+		item := queue[0]
+		queue = append(queue[1:], item.Children...)
+
+		if u := articleURL(base, item.Href); u != "" {
+			seen[u] = true
+		}
 	}
 
-	var pages []string
+	return slices.Sorted(maps.Keys(seen)), nil
+}
 
-	for _, e := range t.Tree {
-		full := docsRoot + "/" + e.Path
+// articleURL resolves a link against base, the table of contents or the page it is on, and returns the URL of the size
+// article it names, or "" when it names none.
+func articleURL(base *url.URL, href string) string {
+	ref, pErr := url.Parse(href)
 
-		if !inDocs(full) {
-			return nil, collector.Fail(collector.ClassParse)
-		}
-
-		dir, name, nested := strings.Cut(e.Path, "/")
-
-		// A file is a blob of mode 100644 or 100755; mode 120000 is a symbolic link.
-		if e.Type != "blob" || !strings.HasPrefix(e.Mode, "100") || !nested || strings.Contains(name, "/") || !strings.HasSuffix(name, ".md") || slices.Contains(skippedDirs, dir) {
-			continue
-		}
-
-		pages = append(pages, full)
+	if pErr != nil || href == "" {
+		return ""
 	}
 
-	slices.Sort(pages)
+	u := base.ResolveReference(ref)
+	rest, ok := strings.CutPrefix(u.Path, sizesPath)
 
-	return pages, nil
+	if u.Scheme != "https" || u.Host != learnHost || !ok || !articlePath.MatchString(rest) || slices.Contains(skippedDirs, strings.Split(rest, "/")[0]) {
+		return ""
+	}
+
+	return vmDocs + "sizes/" + rest
 }
 
-func inDocs(p string) bool {
-	return strings.HasPrefix(p, docsRoot+"/") && path.Clean(p) == p
-}
-
-// readPage adds the sizes of the page at pagePath, read from base, to docs. A size already documented by an earlier page
-// keeps its first values. Memory is converted from the unit its column header states, taken literally: most series head
-// it "Memory (GiB)" or "Memory: GiB", but the Ev4, Ev5, Ev6, Ev7, Dnv6 and HB/HC/HX pages "Memory (GB)", so
-// Standard_E2s_v5's 16 is 14.901161193847656 GiB. A memory column without a unit fails with format_changed.
-func (c *Collector) readPage(ctx context.Context, base string, pagePath string, docs *docSizes) error {
-	b, gErr := c.client.GetBytes(ctx, base+pagePath, nil, maxDocBytes)
+// readPage adds the sizes of the article at pageURL to docs, reports whether it has a size table, and returns the size
+// articles it links to. A size already documented by an earlier page keeps its first values. Memory is converted from the
+// unit its column header states, taken literally: most series head it "Memory (GiB)" or "Memory: GiB", but the Ev4, Ev5,
+// Ev6, Ev7, Dnv6 and HB/HC/HX pages "Memory (GB)", so Standard_E2s_v5's 16 is 14.901161193847656 GiB. A memory column
+// without a unit fails with format_changed.
+func (c *Collector) readPage(ctx context.Context, pageURL string, docs *docSizes) ([]string, bool, error) {
+	b, gErr := c.client.GetBytes(ctx, pageURL, markdownAccept, maxDocBytes)
 
 	if gErr != nil {
-		return gErr
+		return nil, false, gErr
 	}
 
 	text := string(b)
-	accel := map[string]accelerator{}
+	sized, fErr := addSizes(text, docs)
 
-	for _, t := range docTables(text) {
+	if fErr != nil {
+		return nil, false, fErr
+	}
+
+	return linkedArticles(pageURL, text), sized, nil
+}
+
+// linkedArticles returns the size articles the Markdown links of a page at pageURL name.
+func linkedArticles(pageURL string, text string) []string {
+	base, pErr := url.Parse(pageURL)
+
+	if pErr != nil {
+		return nil
+	}
+
+	var out []string
+
+	for _, m := range markdownLink.FindAllStringSubmatch(text, -1) {
+		if u := articleURL(base, m[1]); u != "" {
+			out = append(out, u)
+		}
+	}
+
+	return out
+}
+
+// addSizes adds the sizes of a page's text to docs and reports whether it has a size table.
+func addSizes(text string, docs *docSizes) (bool, error) {
+	tables := docTables(text)
+	accel := map[string]accelerator{}
+	sized := false
+
+	for _, t := range tables {
 		if t.Header[0] != "size name" && t.Header[0] != "size" {
 			continue
 		}
 
+		sized = true
 		vcpu, memory := t.Column("vcpu", "cores"), t.Column("memory")
 		count, accelMemory := t.Column("accelerators"), t.Column("accelerator-memory", "accelerator memory")
 		unit, stated := memoryUnit(collector.Cell(t.Header, memory))
 
 		if memory >= 0 && !stated {
-			return collector.Fail(collector.ClassFormat)
+			return false, collector.Fail(collector.ClassFormat)
 		}
 
 		for _, cells := range t.Rows {
@@ -254,14 +289,10 @@ func (c *Collector) readPage(ctx context.Context, base string, pagePath string, 
 	}
 
 	if len(accel) == 0 {
-		return nil
+		return sized, nil
 	}
 
-	gpuModel, perGPU, iErr := c.readInclude(ctx, base, pagePath, text)
-
-	if iErr != nil {
-		return iErr
-	}
+	gpuModel, perGPU := hostGPU(tables, text)
 
 	if !perGPUFits(accel, perGPU.amount) {
 		perGPU = memorySize{}
@@ -273,14 +304,14 @@ func (c *Collector) readPage(ctx context.Context, base string, pagePath string, 
 		}
 	}
 
-	return nil
+	return sized, nil
 }
 
-// perGPUFits reports whether the per-GPU memory of a page's specs include agrees with every whole-GPU row of its
+// perGPUFits reports whether the per-GPU memory of a page's host specifications agrees with every whole-GPU row of its
 // accelerator table, which gives either that memory or that memory times the count. A row that agrees with neither shows
-// the include describes another unit than the sizes' GPU: NVv3 counts each GPU of a two-GPU M60 board, whose include
-// gives the board's 16 GB. The figures are compared as stated, whatever their units: the GB200 include's "192 GiB" is the
-// same figure as its table's 192 GB.
+// the host specifications describe another unit than the sizes' GPU: NVv3 counts each GPU of a two-GPU M60 board, whose
+// host specifications give the board's 16 GB. The figures are compared as stated, whatever their units: the GB200 page's
+// "192 GiB" is the same figure as its table's 192 GB.
 func perGPUFits(accel map[string]accelerator, perGPU float64) bool {
 	for _, a := range accel {
 		q := collector.Quantity(a.qty)
@@ -305,17 +336,11 @@ type memorySize struct {
 	unit   collector.Unit
 }
 
-// readInclude returns the GPU model and per-GPU memory from the Accelerators row of a page's specs include, if it has one.
-// A model without a number, an architecture such as "Blackwell", gives way to the GPU the page or its summary names. The
-// memory keeps the unit the include states: "(80GB)" for most GPUs, "(192 GiB)" for the GB200.
-func (c *Collector) readInclude(ctx context.Context, base string, pagePath string, text string) (string, memorySize, error) {
-	b, found, gErr := c.readLinked(ctx, base, pagePath, specInclude, text)
-
-	if gErr != nil || !found {
-		return "", memorySize{}, gErr
-	}
-
-	for _, t := range docTables(string(b)) {
+// hostGPU returns the GPU model and per-GPU memory from the Accelerators row of a page's host specifications table, if it
+// has one. A model without a number, an architecture such as "Blackwell", gives way to the GPU the page's prose names.
+// The memory keeps the unit the row states: "(80GB)" for most GPUs, "(192 GiB)" for the GB200.
+func hostGPU(tables []markdown.Table, text string) (string, memorySize) {
+	for _, t := range tables {
 		for _, cells := range t.Rows {
 			if !strings.EqualFold(collector.Cell(cells, 0), "accelerators") {
 				continue
@@ -324,69 +349,23 @@ func (c *Collector) readInclude(ctx context.Context, base string, pagePath strin
 			desc := collector.Cell(cells, 2)
 			name := collector.GPUModel(desc)
 
-			if name != "" && !strings.ContainsAny(name, "0123456789") {
-				stated, sErr := c.statedModel(ctx, base, pagePath, text)
-
-				if sErr != nil {
-					return "", memorySize{}, sErr
-				}
-
-				if stated != "" {
-					name = collector.GPUModel(stated)
-				}
+			if stated := strings.ToUpper(collector.FirstSubmatch(statedGpu, text)); name != "" && !strings.ContainsAny(name, "0123456789") && stated != "" {
+				name = collector.GPUModel(stated)
 			}
 
 			m := gpuMemory.FindStringSubmatch(desc)
 
 			if m == nil {
-				return name, memorySize{}, nil
+				return name, memorySize{}
 			}
 
 			unit, _ := collector.ParseUnit(m[2])
 
-			return name, memorySize{amount: collector.Number(m[1]), unit: unit}, nil
+			return name, memorySize{amount: collector.Number(m[1]), unit: unit}
 		}
 	}
 
-	return "", memorySize{}, nil
-}
-
-// statedModel returns the GPU named in the prose of a page or else of its summary include, or "".
-func (c *Collector) statedModel(ctx context.Context, base string, pagePath string, text string) (string, error) {
-	if m := collector.FirstSubmatch(statedGpu, text); m != "" {
-		return strings.ToUpper(m), nil
-	}
-
-	b, found, gErr := c.readLinked(ctx, base, pagePath, summaryInclude, text)
-
-	if gErr != nil || !found {
-		return "", gErr
-	}
-
-	return strings.ToUpper(collector.FirstSubmatch(statedGpu, string(b))), nil
-}
-
-// readLinked reads the include whose relative path is the first group of re in a page's text, if re matches.
-func (c *Collector) readLinked(ctx context.Context, base string, pagePath string, re *regexp.Regexp, text string) ([]byte, bool, error) {
-	m := re.FindStringSubmatch(text)
-
-	if m == nil {
-		return nil, false, nil
-	}
-
-	include := path.Join(path.Dir(pagePath), m[1])
-
-	if !inDocs(include) {
-		return nil, false, collector.Fail(collector.ClassParse)
-	}
-
-	b, gErr := c.client.GetBytes(ctx, base+include, nil, maxDocBytes)
-
-	if gErr != nil {
-		return nil, false, gErr
-	}
-
-	return b, true, nil
+	return "", memorySize{}
 }
 
 // gpu builds the GPU of a size from its accelerator quantity ("2" or a partition such as "1/6") and accelerator memory in
@@ -430,8 +409,9 @@ func normalizeSize(s string) (string, bool) {
 	return strings.ToLower(s), sizeName.MatchString(s)
 }
 
-// docTables returns the tables of a size page or include, with cells stripped of footnotes, HTML and Markdown markup, and
-// columns matched by prefix ("vcpus (qty.)" is the vcpu column).
+// docTables returns the tables of a size page, with cells stripped of footnotes, HTML and Markdown markup, and columns
+// matched by prefix ("vcpus (qty.)" is the vcpu column). Learn writes footnote marks as superscripts ("Standard_E2_v3^1^")
+// and escapes underscores ("Standard\_D2\_v5").
 func docTables(md string) []markdown.Table {
-	return markdown.Tables(md, markdown.StripHTML(), markdown.StripMarkup(), markdown.MatchPrefix())
+	return markdown.Tables(md, markdown.StripHTML(), markdown.StripSuperscript(), markdown.StripMarkup(), markdown.MatchPrefix())
 }

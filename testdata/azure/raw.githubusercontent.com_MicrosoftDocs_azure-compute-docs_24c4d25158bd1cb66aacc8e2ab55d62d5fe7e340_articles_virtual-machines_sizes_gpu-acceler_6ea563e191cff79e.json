@@ -1,8 +1,0 @@
-| Part | Quantity <br><sup>Count Units</sup> | Specs <br><sup>SKU ID, Performance Units, etc.</sup>  |
-|---|---|---|
-| Processor      | 6 - 24 vCPUs     | Intel Xeon E5-2690 v3 (Haswell) [x86-64] |
-| Memory         | 56 - 224 GiB        |    |
-| Local Storage  | 1 Disk         | 340 - 1,440 GiB  |
-| Remote Storage | 24 - 64        |  |
-| Network        | 1 - 4 NICs        |  |
-| Accelerators   | 1/2 - 2 GPUs            | Nvidia Tesla M60 GPU (16GB)    |

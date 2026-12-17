@@ -1,0 +1,61 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 32 - 192 vCPUs | Intel Xeon Platinum 8280 (Cascade Lake) [x86-64] and Intel Xeon 4th Gen Scalable (Sapphire Rapids) [x86-64] |
+| Memory | 875 - 4096 GiB |  |
+| Local Storage | 0 - Disks |  |
+| Remote Storage | 32 - 64 Disks | 20000 - 80000 IOPS 500 - 4000 MBps |
+| Network | 8 NICs | 8000 - 30000 Mbps |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_M32ms\_v2 | 32 | 875 |
+| Standard\_M64s\_v2 | 64 | 1,024 |
+| Standard\_M64ms\_v2 | 64 | 1,792 |
+| Standard\_M128s\_v2 | 128 | 2,048 |
+| Standard\_M128ms\_v2 | 128 | 3,892 |
+| Standard\_M192is\_v2 | 192 | 2,048 |
+| Standard\_M192ims\_v2 | 192 | 4,096 |
+
+[](#tab/sizestoragelocal)
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Max Uncached Premium SSD IOPS | Max Uncached Premium SSD Throughput (MB/s) | Max Uncached Premium SSD Burst^1^IOPS | Max Uncached Premium SSD Burst^1^Throughput (MB/s) |
+| --- | --- | --- | --- | --- | --- |
+| Standard\_M32ms\_v2 | 32 | 20,000 | 500 | 40,000 | 1,000 |
+| Standard\_M64s\_v2 | 64 | 40,000 | 1,000 | 80,000 | 2,000 |
+| Standard\_M64ms\_v2 | 64 | 40,000 | 1,000 | 80,000 | 2,000 |
+| Standard\_M128s\_v2 | 64 | 80,000 | 2,000 | 80,000 | 4,000 |
+| Standard\_M128ms\_v2 | 64 | 80,000 | 2,000 | 80,000 | 4,000 |
+| Standard\_M192is\_v2 | 64 | 80,000 | 2,000 | 80,000 | 4,000 |
+| Standard\_M192ims\_v2 | 64 | 80,000 | 2,000 | 80,000 | 4,000 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mb/s) |
+| --- | --- | --- |
+| Standard\_M32ms\_v2 | 8 | 8,000 |
+| Standard\_M64s\_v2 | 8 | 16,000 |
+| Standard\_M64ms\_v2 | 8 | 16,000 |
+| Standard\_M128s\_v2 | 8 | 30,000 |
+| Standard\_M128ms\_v2 | 8 | 30,000 |
+| Standard\_M192is\_v2 | 8 | 30,000 |
+| Standard\_M192ims\_v2 | 8 | 30,000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates) | Restricted Support |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Not Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-virtual-machine-accelerated-networking) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Not Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |
+| [Hibernation](../../hibernate-resume) | Not Supported |

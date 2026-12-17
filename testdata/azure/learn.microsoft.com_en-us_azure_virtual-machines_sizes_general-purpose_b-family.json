@@ -1,0 +1,32 @@
+[](basv2-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 32 vCPUs | AMD EPYC 7763v (Milan) [x86-64] |
+| Memory | 1 - 128 GiB |  |
+| Local Storage | None |  |
+| Remote Storage | 4 - 32 Disks | 4,000 - 26,000 IOPS 85 - 600 MBps Disk Types: [Premium SSD](../../disks-types#premium-ssds) |
+| Network | 2 - 4 NICs | 6,250 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](bpsv2-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 16 vCPUs | Ampere Altra [Arm64] |
+| Memory | 1 - 64 GiB |  |
+| Local Storage | None |  |
+| Remote Storage | 4 - 32 Disks | 4,000 - 26,000 IOPS 85 - 600 MBps Disk Types: [Premium SSD](../../disks-types#premium-ssds) |
+| Network | 2 - 4 NICs | 6,250 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](bsv2-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 32 vCPUs | Intel Xeon Platinum 8473C (Sapphire Rapids) [x86-64] Intel Xeon Platinum 8370C (Ice Lake) [x86-64] Intel Xeon Platinum 8573C (Emerald Rapids) [x86-64] |
+| Memory | 1 - 128 GiB |  |
+| Local Storage | None |  |
+| Remote Storage | 4 - 32 Disks | 4,000 - 51,000 IOPS 85 - 600 MBps Disk Types: [Standard SDD/HDD](../../disks-types#standard-ssds), [Premium SSD](../../disks-types#premium-ssds) |
+| Network | 2 - 4 NICs | 6,250 Mbps Interfaces: NetVSC, ConnectX, [MANA](https://aka.ms/ManaFAQ1) |
+| Accelerators | None |  |

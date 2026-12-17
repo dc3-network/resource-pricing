@@ -1,8 +1,0 @@
-| Part | Quantity <br><sup>Count Units</sup> | Specs <br><sup>SKU ID, Performance Units, etc.</sup>  |
-|---|---|---|
-| Processor      | 6 - 72 vCPUs     | AMD EPYC 74F3v (Milan) [x86-64] |
-| Memory         | 55 - 880 GiB        |    |
-| Local Storage  | 1 Disk         | 180 - 2,880 GiB  |
-| Remote Storage | 4 - 32 Disks        | 6,400 - 80,000 IOPS <br>100 - 1,200 MBps |
-| Network        | 1 - 8 NICs        | 5,000 - 80,000 Mbps <br>Interfaces: NetVSC, ConnectX  |
-| Accelerators   | 1/6 - 2 GPUs            | Nvidia A10 GPU (24GB)    |

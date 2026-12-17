@@ -1,0 +1,116 @@
+[](#tab/dcasv6)
+
+[](dcasv6-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 96 vCPUs | AMD EPYC 9004 (Genoa) [x86-64] |
+| Memory | 8 - 384 GiB |  |
+| Local Storage | None |  |
+| Remote Storage | 8 - 64 Disks | 4,000 - 175,000 IOPS 90 - 4,320 MBps Disk Types: [Standard SDD/HDD](../../disks-types#standard-ssds), [Premium SSD](../../disks-types#premium-ssds), [Premium SSD v2](../../disks-types#premium-ssd-v2) |
+| Network | 2 - 8 NICs | 12,500 - 34,000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](#tab/dcadsv6)
+
+[](dcadsv6-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 96 vCPUs | AMD EPYC™ 9004 (Genoa) [x86-64] |
+| Memory | 8 - 384 GiB |  |
+| Local Storage |  | 75 - 3,600 GiB  9,000 - 450,000 IOPS  125 - 4,000 MBps |
+| Remote Storage | 8 - 64 Disks | 4,000 - 175,000 IOPS 90 - 4,320 MBps Disk Types: [Standard SDD/HDD](../../disks-types#standard-ssds), [Premium SSD](../../disks-types#premium-ssds), [Premium SSD v2](../../disks-types#premium-ssd-v2) |
+| Network | 2 - 8 NICs | 12,500 - 34,000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](#tab/dcasv5)
+
+[](dcasv5-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 96 vCPUs | AMD EPYC (Milan) [x86-64] |
+| Memory | 8 - 384 GiB |  |
+| Local Storage | None |  |
+| Remote Storage | 4 - 32 Disks | 4,000 - 80,000 IOPS 82 - 1,600 MBps Disk Types: [Standard SDD/HDD](../../disks-types#standard-ssds), [Premium SSD](../../disks-types#premium-ssds) |
+| Network | 2 - 8 NICs | 3,000 - 20,000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](#tab/dcadsv5)
+
+[](dcadsv5-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 96 vCPUs | AMD EPYC (Milan) [x86-64] |
+| Memory | 8 - 384 GiB |  |
+| Local Storage | 1 Disk | 75 - 3,600 GiB 9,000 - 450,000 IOPS 125 - 4,000 MBps |
+| Remote Storage | 4 - 32 Disks | 4,000 - 80,000 IOPS 82 - 1,600 MBps Disk Types: [Standard SDD/HDD](../../disks-types#standard-ssds), [Premium SSD](../../disks-types#premium-ssds) |
+| Network | 2 - 8 NICs | 3,000 - 20,000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](dcesv6-series)
+
+[](#tab/dcasccv5)
+
+[](dcasccv5-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 4 - 96 vCPUs | AMD EPYC (Milan) [x86-64] |
+| Memory | 16 - 384 GiB |  |
+| Local Storage | None |  |
+| Remote Storage | 8 - 32 Disks | 6,000 - 80,000 IOPS 144 - 1,600 MBps Disk Types: [Standard SDD/HDD](../../disks-types#standard-ssds), [Premium SSD](../../disks-types#premium-ssds) |
+| Network | 2 - 8 NICs | Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](#tab/dcadsccv5)
+
+[](dcadsccv5-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 4 - 96 vCPUs | AMD EPYC (Milan) [x86-64] |
+| Memory | 16 - 384 GiB |  |
+| Local Storage | 1 Disk | 150 - 3,600 GiB |
+| Remote Storage | 8 - 32 Disks | 6,000 - 80,000 IOPS 144 - 1,600 MBps Disk Types: [Standard SDD/HDD](../../disks-types#standard-ssds), [Premium SSD](../../disks-types#premium-ssds) |
+| Network | 2 - 8 NICs | Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](#tab/dcsv3)
+
+[](dcsv3-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 1 - 48 vCPUs | Intel Xeon (Ice Lake) [x86-64] |
+| Memory | 8 - 384 GiB |  |
+| Local Storage | None |  |
+| Remote Storage | 4 - 32 Disks |  |
+| Network | 2 - 8 NICs | Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](#tab/dcdsv3)
+
+[](dcdsv3-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 1 - 48 vCPUs | Intel Xeon (Ice Lake) [x86-64] |
+| Memory | 8 - 384 GiB |  |
+| Local Storage | 1 Disk | 75 - 2,400 GiB |
+| Remote Storage | 4 - 32 Disks |  |
+| Network | 2 - 8 NICs | Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](dcsv2-series)
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 1 - 8 vCPUs | Intel Xeon E-2288G (Coffee Lake) [x86-64] |
+| Memory | 4 - 32 GiB |  |
+| Local Storage | 1 Disk | 50 - 400 GiB |
+| Remote Storage | 1 - 8 Disks |  |
+| Network | 1 NICs | Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |

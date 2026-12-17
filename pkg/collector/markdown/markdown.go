@@ -26,6 +26,7 @@ import (
 
 var (
 	sup      = regexp.MustCompile(`(?s)<sup>.*?</sup>`)
+	caret    = regexp.MustCompile(`\^[^^]+\^`)
 	tag      = regexp.MustCompile(`<[^>]*>`)
 	link     = regexp.MustCompile(`\[([^\]]*)\]\([^)]*\)`)
 	emphasis = strings.NewReplacer("*", "", "`", "", `\`, "")
@@ -44,9 +45,10 @@ type Table struct {
 
 // options are what the Options given to Tables select.
 type options struct {
-	html   bool
-	markup bool
-	prefix bool
+	html        bool
+	superscript bool
+	markup      bool
+	prefix      bool
 }
 
 // Option selects how Tables cleans cells and how Table.Column matches a header.
@@ -61,6 +63,12 @@ func StripMarkup() Option {
 // applies before StripMarkup.
 func StripHTML() Option {
 	return func(o *options) { o.html = true }
+}
+
+// StripSuperscript removes superscripts written between carets, as Microsoft Learn's Markdown renders <sup> elements: the
+// footnote mark of "Standard_D15_v2 ^1^" and the "^Count Units^" of a header. It applies before StripMarkup.
+func StripSuperscript() Option {
+	return func(o *options) { o.superscript = true }
 }
 
 // MatchPrefix makes Table.Column match a header that starts with a name, rather than one equal to it.
@@ -125,6 +133,10 @@ func (o options) split(line string) []string {
 	for i, p := range parts {
 		if o.html {
 			p = tag.ReplaceAllString(link.ReplaceAllString(sup.ReplaceAllString(p, ""), "$1"), " ")
+		}
+
+		if o.superscript {
+			p = caret.ReplaceAllString(p, "")
 		}
 
 		if o.markup {

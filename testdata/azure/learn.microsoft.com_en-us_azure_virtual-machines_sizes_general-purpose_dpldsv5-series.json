@@ -1,0 +1,70 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 64 vCPUs | Ampere Altra [Arm64] |
+| Memory | 4 - 128 GiB |  |
+| Local Storage | 1 Disk | 75 - 2,400 GiB 9,000 - 300,000 IOPS 125 - 4,000 MBps |
+| Remote Storage | 4 - 32 Disks | 4,000 - 80,000 IOPS 85 - 1,735 MBps Disk Types: [Premium SSD](../../disks-types#premium-ssds) |
+| Network | 2 - 8 NICs | 12,500 - 40,000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_D2plds\_v5 | 2 | 4 |
+| Standard\_D4plds\_v5 | 4 | 8 |
+| Standard\_D8plds\_v5 | 8 | 16 |
+| Standard\_D16plds\_v5 | 16 | 32 |
+| Standard\_D32plds\_v5 | 32 | 64 |
+| Standard\_D48plds\_v5 | 48 | 96 |
+| Standard\_D64plds\_v5 | 64 | 128 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Temp Disk Random Read IOPS | Temp Disk Sequential Read Throughput (MBps) |
+| --- | --- | --- | --- | --- |
+| Standard\_D2plds\_v5 | 1 | 75 | 9,375 | 125 |
+| Standard\_D4plds\_v5 | 1 | 150 | 19,000 | 250 |
+| Standard\_D8plds\_v5 | 1 | 300 | 38,000 | 500 |
+| Standard\_D16plds\_v5 | 1 | 600 | 75,000 | 1,000 |
+| Standard\_D32plds\_v5 | 1 | 1,200 | 150,000 | 2,000 |
+| Standard\_D48plds\_v5 | 1 | 1,800 | 225,000 | 3,000 |
+| Standard\_D64plds\_v5 | 1 | 2,400 | 300,000 | 4,000 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Premium SSD IOPS | Uncached Premium SSD Throughput (MBps) | Uncached Premium SSD Burst IOPS | Uncached Premium SSD Burst Throughput (MBps) |
+| --- | --- | --- | --- | --- | --- |
+| Standard\_D2plds\_v5 | 4 | 3,750 | 85 | 10,000 | 1,200 |
+| Standard\_D4plds\_v5 | 8 | 6,400 | 145 | 20,000 | 1,200 |
+| Standard\_D8plds\_v5 | 16 | 12,800 | 290 | 20,000 | 1,200 |
+| Standard\_D16plds\_v5 | 32 | 25,600 | 600 | 40,000 | 1,200 |
+| Standard\_D32plds\_v5 | 32 | 51,200 | 865 | 80,000 | 2,000 |
+| Standard\_D48plds\_v5 | 32 | 76,800 | 1,315 | 80,000 | 3,000 |
+| Standard\_D64plds\_v5 | 32 | 80,000 | 1,735 | 80,000 | 3,000 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_D2plds\_v5 | 2 | 12,500 |
+| Standard\_D4plds\_v5 | 2 | 12,500 |
+| Standard\_D8plds\_v5 | 4 | 12,500 |
+| Standard\_D16plds\_v5 | 4 | 12,500 |
+| Standard\_D32plds\_v5 | 8 | 16,000 |
+| Standard\_D48plds\_v5 | 8 | 24,000 |
+| Standard\_D64plds\_v5 | 8 | 40,000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates#live-migration) | Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Supported |
+| [VM Generation Support](../../generation-2) | Generation 2 |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Required |
+| [Ephemeral OS Disks](../../ephemeral-os-disks) | Supported |
+| [Local temporary storage](../../overview#local-temporary-storage) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not supported |

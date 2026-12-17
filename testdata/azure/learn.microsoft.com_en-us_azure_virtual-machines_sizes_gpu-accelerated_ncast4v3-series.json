@@ -1,0 +1,67 @@
+The NCasT4\_v3-series virtual machines(VM) are powered by [NVIDIA Tesla T4](https://www.nvidia.com/en-us/data-center/tesla-t4/) GPUs and AMD EPYC 7V12(Rome) CPUs. The VMs feature up to 4 NVIDIA T4 GPUs with 16 GB of memory each, up to 64 non-multithreaded AMD EPYC 7V12 (Rome) processor cores(base frequency of 2.45 GHz, all-cores peak frequency of 3.1 GHz and single-core peak frequency of 3.3 GHz) and 440 GiB of system memory. These VMs are ideal for deploying AI services- such as real-time inferencing of user-generated requests, or for interactive graphics and visualization workloads using NVIDIA's GRID driver and virtual GPU technology. Standard GPU compute workloads based around CUDA, TensorRT, Caffe, ONNX and other frameworks, or GPU-accelerated graphical applications based on OpenGL and DirectX can be deployed economically, with close proximity to users, on the NCasT4\_v3 series.
+
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 4 - 64 vCPUs | AMD EPYC 7V12 (Rome) [x86-64] |
+| Memory | 28 - 440 GiB |  |
+| Local Storage | 1 Disk | 176 - 2,816 GiB  IOPS  MBps |
+| Remote Storage | 8 - 32 Disks | IOPS  MBps |
+| Network | 2 - 8 NICs | 8,000 - 32,000 Mbps |
+| Accelerators | 1 - 4 GPUs | Nvidia Tesla T4 GPU (16GB) |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_NC4as\_T4\_v3 | 4 | 28 |
+| Standard\_NC8as\_T4\_v3 | 8 | 56 |
+| Standard\_NC16as\_T4\_v3 | 16 | 110 |
+| Standard\_NC64as\_T4\_v3 | 64 | 440 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) |
+| --- | --- | --- |
+| Standard\_NC4as\_T4\_v3 | 1 | 176 |
+| Standard\_NC8as\_T4\_v3 | 1 | 352 |
+| Standard\_NC16as\_T4\_v3 | 1 | 352 |
+| Standard\_NC64as\_T4\_v3 | 1 | 2,816 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) |
+| --- | --- |
+| Standard\_NC4as\_T4\_v3 | 8 |
+| Standard\_NC8as\_T4\_v3 | 16 |
+| Standard\_NC16as\_T4\_v3 | 32 |
+| Standard\_NC64as\_T4\_v3 | 32 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_NC4as\_T4\_v3 | 2 | 8,000 |
+| Standard\_NC8as\_T4\_v3 | 4 | 8,000 |
+| Standard\_NC16as\_T4\_v3 | 8 | 8,000 |
+| Standard\_NC64as\_T4\_v3 | 8 | 32,000 |
+
+[](#tab/sizeaccelerators)
+
+| Size Name | Accelerators (Qty.) | Accelerator-Memory (GB) |
+| --- | --- | --- |
+| Standard\_NC4as\_T4\_v3 | 1 | 16 |
+| Standard\_NC8as\_T4\_v3 | 1 | 16 |
+| Standard\_NC16as\_T4\_v3 | 1 | 16 |
+| Standard\_NC64as\_T4\_v3 | 4 | 64 |
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |

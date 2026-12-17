@@ -1,0 +1,61 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 24 - 96 vCPUs | AMD EPYC 7V13 (Milan) [x86-64] |
+| Memory | 220 - 880 GiB |  |
+| Local Storage | 1 Temp Disk  1 - 4 NVMe Disks | 64 - 256 GiB Temp Disk  960 GiB NVMe Disks |
+| Remote Storage | 8 - 32 Disks | 30,000 - 120,000 IOPS 1,000 - 4,000 MBps |
+| Network | 2 - 8 NICs | 20,000 - 80,000 Mbps |
+| Accelerators | 1 - 4 GPUs | Nvidia PCIe A100 GPU (80GB) |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_NC24ads\_A100\_v4 | 24 | 220 |
+| Standard\_NC48ads\_A100\_v4 | 48 | 440 |
+| Standard\_NC96ads\_A100\_v4 | 96 | 880 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) |
+| --- | --- | --- |
+| Standard\_NC24ads\_A100\_v4 | 1 | 64 |
+| Standard\_NC48ads\_A100\_v4 | 1 | 128 |
+| Standard\_NC96ads\_A100\_v4 | 1 | 256 |
+
+[](#tab/sizestorageremote)
+
+| Size Name | Max Remote Storage Disks (Qty.) | Uncached Disk IOPS | Uncached Disk Speed (MBps) |
+| --- | --- | --- | --- |
+| Standard\_NC24ads\_A100\_v4 | 8 | 30,000 | 1,000 |
+| Standard\_NC48ads\_A100\_v4 | 16 | 60,000 | 2,000 |
+| Standard\_NC96ads\_A100\_v4 | 32 | 120,000 | 4,000 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_NC24ads\_A100\_v4 | 2 | 20,000 |
+| Standard\_NC48ads\_A100\_v4 | 4 | 40,000 |
+| Standard\_NC96ads\_A100\_v4 | 8 | 80,000 |
+
+[](#tab/sizeaccelerators)
+
+| Size Name | Accelerators (Qty.) | Accelerator-Memory (GB) |
+| --- | --- | --- |
+| Standard\_NC24ads\_A100\_v4 | 1 | 80 |
+| Standard\_NC48ads\_A100\_v4 | 2 | 160 |
+| Standard\_NC96ads\_A100\_v4 | 4 | 320 |
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Not Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |
+| [VM vCore Customization](/en-us/azure/virtual-machines/vm-customization) | Not Supported |

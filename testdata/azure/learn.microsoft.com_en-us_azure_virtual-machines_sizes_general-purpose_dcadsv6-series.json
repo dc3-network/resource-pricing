@@ -1,0 +1,62 @@
+| Part | Quantity^Count Units^ | Specs^SKU ID, Performance Units, etc.^ |
+| --- | --- | --- |
+| Processor | 2 - 96 vCPUs | AMD EPYC™ 9004 (Genoa) [x86-64] |
+| Memory | 8 - 384 GiB |  |
+| Local Storage |  | 75 - 3,600 GiB  9,000 - 450,000 IOPS  125 - 4,000 MBps |
+| Remote Storage | 8 - 64 Disks | 4,000 - 175,000 IOPS 90 - 4,320 MBps Disk Types: [Standard SDD/HDD](../../disks-types#standard-ssds), [Premium SSD](../../disks-types#premium-ssds), [Premium SSD v2](../../disks-types#premium-ssd-v2) |
+| Network | 2 - 8 NICs | 12,500 - 34,000 Mbps Interfaces: NetVSC, ConnectX |
+| Accelerators | None |  |
+
+[](#tab/sizebasic)
+
+| Size Name | vCPUs (Qty.) | Memory (GiB) |
+| --- | --- | --- |
+| Standard\_DC2ads\_v6 | 2 | 8 |
+| Standard\_DC4ads\_v6 | 4 | 16 |
+| Standard\_DC8ads\_v6 | 8 | 32 |
+| Standard\_DC16ads\_v6 | 16 | 64 |
+| Standard\_DC32ads\_v6 | 32 | 128 |
+| Standard\_DC48ads\_v6 | 48 | 192 |
+| Standard\_DC64ads\_v6 | 64 | 256 |
+| Standard\_DC96ads\_v6 | 96 | 384 |
+
+[](#tab/sizestoragelocal)
+
+| Size Name | Temp Storage Disks (Qty.) | Temp Disk Size (GiB) | Temp Disk Random Read IOPS | Temp Disk Sequential Read Throughput (MBps) |
+| --- | --- | --- | --- | --- |
+| Standard\_DC2ads\_v6 | 1 | 75 | 9,000 | 125 |
+| Standard\_DC4ads\_v6 | 1 | 150 | 19,000 | 250 |
+| Standard\_DC8ads\_v6 | 1 | 300 | 38,000 | 500 |
+| Standard\_DC16ads\_v6 | 1 | 600 | 75,000 | 1,000 |
+| Standard\_DC32ads\_v6 | 1 | 1,200 | 150,000 | 2,000 |
+| Standard\_DC48ads\_v6 | 1 | 1,800 | 225,000 | 3,000 |
+| Standard\_DC64ads\_v6 | 1 | 2,400 | 300,000 | 4,000 |
+| Standard\_DC96ads\_v6 | 1 | 3,600 | 450,000 | 4,000 |
+
+[](#tab/sizenetwork)
+
+| Size Name | Max NICs (Qty.) | Max Network Bandwidth (Mbps) |
+| --- | --- | --- |
+| Standard\_DC2ads\_v6 | 2 | 12,500 |
+| Standard\_DC4ads\_v6 | 2 | 12,500 |
+| Standard\_DC8ads\_v6 | 4 | 12,500 |
+| Standard\_DC16ads\_v6 | 8 | 12,500 |
+| Standard\_DC32ads\_v6 | 8 | 16,000 |
+| Standard\_DC48ads\_v6 | 8 | 24,000 |
+| Standard\_DC64ads\_v6 | 8 | 30,000 |
+| Standard\_DC96ads\_v6 | 8 | 34,000 |
+
+[](#tab/sizeaccelerators)
+
+| Feature name | Support status |
+| --- | --- |
+| [Premium Storage](../../premium-storage-performance) | Supported |
+| [Premium Storage caching](../../premium-storage-performance) | Supported |
+| [Live Migration](../../maintenance-and-updates) | Not Supported |
+| [Memory Preserving Updates](../../maintenance-and-updates) | Not Supported |
+| [Generation 2 VMs](../../generation-2) | Supported |
+| [Generation 1 VMs](../../generation-2) | Not Supported |
+| [Accelerated Networking](/en-us/azure/virtual-network/create-vm-accelerated-networking-cli) | Not Supported |
+| [Ephemeral OS Disk](../../ephemeral-os-disks) | Supported |
+| [Temporary local NVMe disks](../../enable-nvme-temp-faqs) | Supported |
+| [Nested Virtualization](/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization) | Not Supported |

@@ -33,7 +33,7 @@ sources:
     terms_url: https://www.microsoft.com/en-us/legal/terms-of-use
     redistribute: unknown
     enabled: true
-    notes: Linux on-demand VM meters (Windows, Cloud Services, dedicated hosts, spot and low priority excluded upstream and again per row). Specs from github.com/MicrosoftDocs/azure-compute-docs (CC BY 4.0) at the head commit of main, then the pricing calculator's public data; sizes with neither are left out.
+    notes: Linux on-demand VM meters (Windows, Cloud Services, dedicated hosts, spot and low priority excluded upstream and again per row). Specs from Microsoft Learn's VM size documentation (learn.microsoft.com/azure/virtual-machines/sizes, requested as Markdown; the size articles its table of contents lists and those they link to), then the pricing calculator's public data; sizes with neither are left out.
   - id: digitalocean
     kind: cloud
     provider: digitalocean
