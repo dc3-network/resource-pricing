@@ -1,0 +1,6668 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c6id.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.66112",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gb": 2850,
+        "vcpu": 48
+      },
+      "sku": "c6id.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c6id.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.54816",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 3800,
+        "vcpu": 64
+      },
+      "sku": "c6id.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c6id.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.32224",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 5700,
+        "vcpu": 96
+      },
+      "sku": "c6id.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c6id.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.44352",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 474,
+        "vcpu": 8
+      },
+      "sku": "c6id.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c6id.32xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.09632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 7600,
+        "vcpu": 128
+      },
+      "sku": "c6id.32xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c6id.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.88704",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 950,
+        "vcpu": 16
+      },
+      "sku": "c6id.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c6id.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.77408",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 1900,
+        "vcpu": 32
+      },
+      "sku": "c6id.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c6id.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.11088",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 118,
+        "vcpu": 2
+      },
+      "sku": "c6id.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:c6id.metal:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.09632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 7600,
+        "vcpu": 128
+      },
+      "sku": "c6id.metal",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c6id.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.22176",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 237,
+        "vcpu": 4
+      },
+      "sku": "c6id.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c7i-flex.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.23848",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "c7i-flex.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c7i-flex.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.98464",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "c7i-flex.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c7i-flex.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.37308",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "c7i-flex.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c7i-flex.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.74616",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "c7i-flex.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c7i-flex.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.49232",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "c7i-flex.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c7i-flex.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.09327",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "c7i-flex.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c7i-flex.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.18654",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "c7i-flex.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c7i.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.35608",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "c7i.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c7i.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.14144",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "c7i.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c7i.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.71216",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "c7i.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c7i.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.39268",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "c7i.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c7i.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.42432",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 192
+      },
+      "sku": "c7i.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c7i.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.78536",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "c7i.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c7i.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.57072",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "c7i.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c7i.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.09817",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "c7i.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:c7i.metal-24xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.71216",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "c7i.metal-24xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:c7i.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.42432",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 192
+      },
+      "sku": "c7i.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c7i.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.19634",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "c7i.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8g.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.10576",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "c8g.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8g.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.80768",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "c8g.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8g.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.21152",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "c8g.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8g.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.35096",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "c8g.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8g.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.42304",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 192
+      },
+      "sku": "c8g.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8g.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.70192",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "c8g.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8g.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.40384",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "c8g.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8g.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.08774",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "c8g.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8g.medium:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.04387",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 2,
+        "vcpu": 1
+      },
+      "sku": "c8g.medium",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:c8g.metal-24xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.21152",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "c8g.metal-24xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:c8g.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.42304",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 192
+      },
+      "sku": "c8g.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8g.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.17548",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "c8g.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8gn.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.1282",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "c8gn.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8gn.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.1709",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "c8gn.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8gn.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.2563",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "c8gn.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8gn.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.5214",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "c8gn.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8gn.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "12.5126",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 192
+      },
+      "sku": "c8gn.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8gn.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.0427",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "c8gn.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8gn.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.0854",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "c8gn.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8gn.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1303",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "c8gn.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8gn.medium:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0652",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 2,
+        "vcpu": 1
+      },
+      "sku": "c8gn.medium",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:c8gn.metal-24xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.2563",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "c8gn.metal-24xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:c8gn.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "12.5126",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 192
+      },
+      "sku": "c8gn.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8gn.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2607",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "c8gn.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i-flex.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.35008",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "c8i-flex.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i-flex.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.13344",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "c8i-flex.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i-flex.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.39168",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "c8i-flex.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i-flex.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.78336",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "c8i-flex.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i-flex.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.56672",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "c8i-flex.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i-flex.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.09792",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "c8i-flex.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i-flex.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.19584",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "c8i-flex.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.47392",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "c8i.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.29856",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "c8i.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.94784",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "c8i.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.41232",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "c8i.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i.32xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.59712",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 128
+      },
+      "sku": "c8i.32xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.89568",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 192
+      },
+      "sku": "c8i.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.82464",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "c8i.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.64928",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "c8i.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i.96xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "19.79136",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 384
+      },
+      "sku": "c8i.96xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.10308",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "c8i.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:c8i.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.89568",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 192
+      },
+      "sku": "c8i.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:c8i.metal-96xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "19.79136",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 384
+      },
+      "sku": "c8i.metal-96xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Compute optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:c8i.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.20616",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "c8i.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7i.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.9834",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 11250,
+        "vcpu": 48
+      },
+      "sku": "i7i.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7i.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.6445",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 512,
+        "storage_gb": 15000,
+        "vcpu": 64
+      },
+      "sku": "i7i.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7i.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.9667",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "storage_gb": 22500,
+        "vcpu": 96
+      },
+      "sku": "i7i.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7i.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.8306",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 1875,
+        "vcpu": 8
+      },
+      "sku": "i7i.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7i.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "19.9334",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "storage_gb": 45000,
+        "vcpu": 192
+      },
+      "sku": "i7i.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7i.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.6611",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 3750,
+        "vcpu": 16
+      },
+      "sku": "i7i.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7i.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.3222",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 7500,
+        "vcpu": 32
+      },
+      "sku": "i7i.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7i.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2076",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 468,
+        "vcpu": 2
+      },
+      "sku": "i7i.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:i7i.metal-24xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.9667",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "storage_gb": 22500,
+        "vcpu": 96
+      },
+      "sku": "i7i.metal-24xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:i7i.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "19.9334",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "storage_gb": 45000,
+        "vcpu": 192
+      },
+      "sku": "i7i.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7i.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.4153",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 937,
+        "vcpu": 4
+      },
+      "sku": "i7i.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7ie.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.8614",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 30000,
+        "vcpu": 48
+      },
+      "sku": "i7ie.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7ie.18xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "10.292",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 576,
+        "storage_gb": 45000,
+        "vcpu": 72
+      },
+      "sku": "i7ie.18xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7ie.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "13.7227",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "storage_gb": 60000,
+        "vcpu": 96
+      },
+      "sku": "i7ie.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7ie.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.1436",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 5000,
+        "vcpu": 8
+      },
+      "sku": "i7ie.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7ie.3xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.7153",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gb": 7500,
+        "vcpu": 12
+      },
+      "sku": "i7ie.3xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7ie.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "27.4454",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "storage_gb": 120000,
+        "vcpu": 192
+      },
+      "sku": "i7ie.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7ie.6xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.4307",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 15000,
+        "vcpu": 24
+      },
+      "sku": "i7ie.6xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7ie.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2859",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 1250,
+        "vcpu": 2
+      },
+      "sku": "i7ie.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:i7ie.metal-24xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "13.7227",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "storage_gb": 60000,
+        "vcpu": 96
+      },
+      "sku": "i7ie.metal-24xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:i7ie.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "27.4454",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "storage_gb": 120000,
+        "vcpu": 192
+      },
+      "sku": "i7ie.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i7ie.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.5718",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 2500,
+        "vcpu": 4
+      },
+      "sku": "i7ie.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i8g.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.53024",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 11250,
+        "vcpu": 48
+      },
+      "sku": "i8g.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i8g.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.04032",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 512,
+        "storage_gb": 15000,
+        "vcpu": 64
+      },
+      "sku": "i8g.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i8g.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.06048",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "storage_gb": 22500,
+        "vcpu": 96
+      },
+      "sku": "i8g.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i8g.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.755",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 1875,
+        "vcpu": 8
+      },
+      "sku": "i8g.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i8g.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "18.12096",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "storage_gb": 45000,
+        "vcpu": 192
+      },
+      "sku": "i8g.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i8g.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.5101",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 3750,
+        "vcpu": 16
+      },
+      "sku": "i8g.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i8g.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.0202",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 7500,
+        "vcpu": 32
+      },
+      "sku": "i8g.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i8g.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1888",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 468,
+        "vcpu": 2
+      },
+      "sku": "i8g.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:i8g.metal-24xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.06048",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "storage_gb": 22500,
+        "vcpu": 96
+      },
+      "sku": "i8g.metal-24xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:i8g.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "18.12096",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "storage_gb": 45000,
+        "vcpu": 192
+      },
+      "sku": "i8g.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Storage optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:i8g.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3775",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 937,
+        "vcpu": 4
+      },
+      "sku": "i8g.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m6id.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.13248",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 2850,
+        "vcpu": 48
+      },
+      "sku": "m6id.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m6id.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.17664",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 3800,
+        "vcpu": 64
+      },
+      "sku": "m6id.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m6id.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.26496",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 5700,
+        "vcpu": 96
+      },
+      "sku": "m6id.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m6id.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.52208",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 474,
+        "vcpu": 8
+      },
+      "sku": "m6id.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m6id.32xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.35328",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 512,
+        "storage_gb": 7600,
+        "vcpu": 128
+      },
+      "sku": "m6id.32xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m6id.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.04416",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 950,
+        "vcpu": 16
+      },
+      "sku": "m6id.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m6id.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.08832",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 1900,
+        "vcpu": 32
+      },
+      "sku": "m6id.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m6id.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.13052",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 118,
+        "vcpu": 2
+      },
+      "sku": "m6id.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:m6id.metal:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.35328",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 512,
+        "storage_gb": 7600,
+        "vcpu": 128
+      },
+      "sku": "m6id.metal",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m6id.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.26104",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 237,
+        "vcpu": 4
+      },
+      "sku": "m6id.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m7i-flex.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.52806",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "m7i-flex.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m7i-flex.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.37075",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "m7i-flex.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m7i-flex.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.42134",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "m7i-flex.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m7i-flex.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.84269",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "m7i-flex.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m7i-flex.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.68538",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "m7i-flex.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m7i-flex.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.10534",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "m7i-flex.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m7i-flex.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.21067",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "m7i-flex.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m7i.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.66112",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "m7i.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m7i.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.54816",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "m7i.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m7i.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.32224",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "m7i.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m7i.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.44352",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "m7i.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m7i.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "10.64448",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 192
+      },
+      "sku": "m7i.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m7i.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.88704",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "m7i.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m7i.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.77408",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "m7i.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m7i.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.11088",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "m7i.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:m7i.metal-24xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.32224",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "m7i.metal-24xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:m7i.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "10.64448",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 192
+      },
+      "sku": "m7i.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m7i.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.22176",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "m7i.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8g.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.36976",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "m8g.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8g.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.15968",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "m8g.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8g.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.73952",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "m8g.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8g.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.39496",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "m8g.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8g.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.47904",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 192
+      },
+      "sku": "m8g.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8g.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.78992",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "m8g.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8g.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.57984",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "m8g.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8g.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.09874",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "m8g.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8g.medium:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.04937",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 1
+      },
+      "sku": "m8g.medium",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:m8g.metal-24xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.73952",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "m8g.metal-24xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:m8g.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.47904",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 192
+      },
+      "sku": "m8g.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8g.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.19748",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "m8g.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8gd.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.04464",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 2850,
+        "vcpu": 48
+      },
+      "sku": "m8gd.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8gd.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.05952",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 3800,
+        "vcpu": 64
+      },
+      "sku": "m8gd.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8gd.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.08928",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 5700,
+        "vcpu": 96
+      },
+      "sku": "m8gd.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8gd.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.50744",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 475,
+        "vcpu": 8
+      },
+      "sku": "m8gd.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8gd.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "12.17856",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "storage_gb": 11400,
+        "vcpu": 192
+      },
+      "sku": "m8gd.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8gd.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.01488",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 950,
+        "vcpu": 16
+      },
+      "sku": "m8gd.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8gd.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.02976",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 1900,
+        "vcpu": 32
+      },
+      "sku": "m8gd.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8gd.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.12686",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 118,
+        "vcpu": 2
+      },
+      "sku": "m8gd.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8gd.medium:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.06343",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 59,
+        "vcpu": 1
+      },
+      "sku": "m8gd.medium",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:m8gd.metal-24xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.08928",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 5700,
+        "vcpu": 96
+      },
+      "sku": "m8gd.metal-24xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:m8gd.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "12.17856",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "storage_gb": 11400,
+        "vcpu": 192
+      },
+      "sku": "m8gd.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8gd.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.25372",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 237,
+        "vcpu": 4
+      },
+      "sku": "m8gd.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i-flex.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.65464",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "m8i-flex.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i-flex.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.53952",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "m8i-flex.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i-flex.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.44244",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "m8i-flex.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i-flex.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.88488",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "m8i-flex.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i-flex.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.76976",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "m8i-flex.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i-flex.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.11061",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "m8i-flex.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i-flex.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.22122",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "m8i-flex.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.79408",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "m8i.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.72544",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "m8i.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.58816",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "m8i.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.46568",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "m8i.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i.32xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.45088",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 128
+      },
+      "sku": "m8i.32xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.17632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 192
+      },
+      "sku": "m8i.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.93136",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "m8i.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.86272",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "m8i.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i.96xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "22.35264",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "vcpu": 384
+      },
+      "sku": "m8i.96xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.11642",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "m8i.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:m8i.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.17632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 192
+      },
+      "sku": "m8i.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:m8i.metal-96xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "22.35264",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "vcpu": 384
+      },
+      "sku": "m8i.metal-96xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:m8i.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.23284",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "m8i.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r6id.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.99168",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 2850,
+        "vcpu": 48
+      },
+      "sku": "r6id.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r6id.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.32224",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 512,
+        "storage_gb": 3800,
+        "vcpu": 64
+      },
+      "sku": "r6id.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r6id.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.98336",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "storage_gb": 5700,
+        "vcpu": 96
+      },
+      "sku": "r6id.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r6id.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.66528",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 474,
+        "vcpu": 8
+      },
+      "sku": "r6id.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r6id.32xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "10.64448",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1024,
+        "storage_gb": 7600,
+        "vcpu": 128
+      },
+      "sku": "r6id.32xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r6id.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.33056",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 950,
+        "vcpu": 16
+      },
+      "sku": "r6id.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r6id.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.66112",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 1900,
+        "vcpu": 32
+      },
+      "sku": "r6id.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r6id.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.16632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 118,
+        "vcpu": 2
+      },
+      "sku": "r6id.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:r6id.metal:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "10.64448",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1024,
+        "storage_gb": 7600,
+        "vcpu": 128
+      },
+      "sku": "r6id.metal",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r6id.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.33264",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 237,
+        "vcpu": 4
+      },
+      "sku": "r6id.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r7i.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.49272",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "r7i.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r7i.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.65696",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "r7i.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r7i.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.98544",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 96
+      },
+      "sku": "r7i.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r7i.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.58212",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "r7i.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r7i.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "13.97088",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "vcpu": 192
+      },
+      "sku": "r7i.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r7i.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.16424",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "r7i.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r7i.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.32848",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "r7i.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r7i.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.14553",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "r7i.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:r7i.metal-24xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.98544",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 96
+      },
+      "sku": "r7i.metal-24xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:r7i.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "13.97088",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "vcpu": 192
+      },
+      "sku": "r7i.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r7i.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.29106",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "r7i.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8g.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.1104",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "r8g.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8g.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.1472",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "r8g.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8g.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.2208",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 96
+      },
+      "sku": "r8g.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8g.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.5184",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "r8g.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8g.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "12.4416",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "vcpu": 192
+      },
+      "sku": "r8g.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8g.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.0368",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "r8g.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8g.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.0736",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "r8g.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8g.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1296",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "r8g.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8g.medium:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0648",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 1
+      },
+      "sku": "r8g.medium",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:r8g.metal-24xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.2208",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 96
+      },
+      "sku": "r8g.metal-24xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:r8g.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "12.4416",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "vcpu": 192
+      },
+      "sku": "r8g.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8g.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2592",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "r8g.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8gd.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.87984",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 2850,
+        "vcpu": 48
+      },
+      "sku": "r8gd.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8gd.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.17312",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 512,
+        "storage_gb": 3800,
+        "vcpu": 64
+      },
+      "sku": "r8gd.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8gd.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.75968",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "storage_gb": 5700,
+        "vcpu": 96
+      },
+      "sku": "r8gd.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8gd.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.64664",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 475,
+        "vcpu": 8
+      },
+      "sku": "r8gd.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8gd.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "15.51936",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "storage_gb": 11400,
+        "vcpu": 192
+      },
+      "sku": "r8gd.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8gd.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.29328",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 950,
+        "vcpu": 16
+      },
+      "sku": "r8gd.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8gd.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.58656",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 1900,
+        "vcpu": 32
+      },
+      "sku": "r8gd.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8gd.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.16166",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 118,
+        "vcpu": 2
+      },
+      "sku": "r8gd.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8gd.medium:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.08083",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 59,
+        "vcpu": 1
+      },
+      "sku": "r8gd.medium",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:r8gd.metal-24xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.75968",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "storage_gb": 5700,
+        "vcpu": 96
+      },
+      "sku": "r8gd.metal-24xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:r8gd.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "15.51936",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "storage_gb": 11400,
+        "vcpu": 192
+      },
+      "sku": "r8gd.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8gd.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.32332",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 237,
+        "vcpu": 4
+      },
+      "sku": "r8gd.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i-flex.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.48408",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "r8i-flex.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i-flex.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.64544",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "r8i-flex.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i-flex.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.58068",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "r8i-flex.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i-flex.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.16136",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "r8i-flex.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i-flex.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.32272",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "r8i-flex.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i-flex.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.14517",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "r8i-flex.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i-flex.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.29034",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "r8i-flex.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.66744",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "r8i.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.88992",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "r8i.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.33488",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 96
+      },
+      "sku": "r8i.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.61124",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "r8i.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i.32xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.77984",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1024,
+        "vcpu": 128
+      },
+      "sku": "r8i.32xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "14.66976",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "vcpu": 192
+      },
+      "sku": "r8i.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.22248",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "r8i.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.44496",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "r8i.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i.96xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "29.33952",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 3072,
+        "vcpu": 384
+      },
+      "sku": "r8i.96xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.15281",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "r8i.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:r8i.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "14.66976",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "vcpu": 192
+      },
+      "sku": "r8i.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:r8i.metal-96xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "29.33952",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 3072,
+        "vcpu": 384
+      },
+      "sku": "r8i.metal-96xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:r8i.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.30562",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "r8i.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t3.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3661",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "t3.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t3.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0915",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "t3.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t3.medium:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0458",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "t3.medium",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t3.micro:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0114",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1,
+        "vcpu": 2
+      },
+      "sku": "t3.micro",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t3.nano:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0057",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 0.5,
+        "vcpu": 2
+      },
+      "sku": "t3.nano",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t3.small:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0229",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 2,
+        "vcpu": 2
+      },
+      "sku": "t3.small",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t3.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.183",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "t3.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t4g.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2957",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "t4g.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t4g.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0739",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "t4g.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t4g.medium:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.037",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "t4g.medium",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t4g.micro:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0092",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1,
+        "vcpu": 2
+      },
+      "sku": "t4g.micro",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t4g.nano:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0046",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 0.5,
+        "vcpu": 2
+      },
+      "sku": "t4g.nano",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t4g.small:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0185",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 2,
+        "vcpu": 2
+      },
+      "sku": "t4g.small",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t4g.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1478",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "t4g.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t8i.medium:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.05491",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "t8i.medium",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t8i.micro:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.01373",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1,
+        "vcpu": 2
+      },
+      "sku": "t8i.micro",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t8i.nano:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.00686",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 0.5,
+        "vcpu": 2
+      },
+      "sku": "t8i.nano",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:t8i.small:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.02746",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 2,
+        "vcpu": 2
+      },
+      "sku": "t8i.small",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:x8i.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.66984",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 48
+      },
+      "sku": "x8i.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:x8i.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.89312",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1024,
+        "vcpu": 64
+      },
+      "sku": "x8i.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:x8i.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "13.33968",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 1536,
+        "vcpu": 96
+      },
+      "sku": "x8i.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:x8i.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.11164",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 8
+      },
+      "sku": "x8i.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:x8i.32xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "17.78624",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 2048,
+        "vcpu": 128
+      },
+      "sku": "x8i.32xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:x8i.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "26.67936",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 3072,
+        "vcpu": 192
+      },
+      "sku": "x8i.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:x8i.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.22328",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 16
+      },
+      "sku": "x8i.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:x8i.64xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "35.57248",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 4096,
+        "vcpu": 256
+      },
+      "sku": "x8i.64xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:x8i.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.44656",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 32
+      },
+      "sku": "x8i.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:x8i.96xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "53.35872",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 6144,
+        "vcpu": 384
+      },
+      "sku": "x8i.96xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:x8i.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.27791",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 2
+      },
+      "sku": "x8i.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:x8i.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "26.67936",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 3072,
+        "vcpu": 192
+      },
+      "sku": "x8i.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:sa-west-1:x8i.metal-96xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "53.35872",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 6144,
+        "vcpu": 384
+      },
+      "sku": "x8i.metal-96xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "Memory optimized",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:sa-west-1:x8i.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.55582",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "sa-west-1",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 4
+      },
+      "sku": "x8i.xlarge",
+      "source": "aws"
+    }
+  ],
+  "provider": "aws"
+}

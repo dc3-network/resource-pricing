@@ -18,8 +18,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 24,
-        "storage_gib": 300,
+        "memory_gib": 22.88818359375,
+        "storage_gb": 307.2,
         "vcpu": 12
       },
       "sku": "g1-accelerated-netint-vpu-t1u1-m",
@@ -43,8 +43,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 16,
-        "storage_gib": 200,
+        "memory_gib": 15.2587890625,
+        "storage_gb": 204.8,
         "vcpu": 8
       },
       "sku": "g1-accelerated-netint-vpu-t1u1-s",
@@ -68,8 +68,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 24,
-        "storage_gib": 300,
+        "memory_gib": 22.88818359375,
+        "storage_gb": 307.2,
         "vcpu": 12
       },
       "sku": "g1-accelerated-netint-vpu-t1u2-s",
@@ -93,8 +93,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 192,
-        "storage_gib": 300,
+        "memory_gib": 183.10546875,
+        "storage_gb": 307.2,
         "vcpu": 96
       },
       "sku": "g1-accelerated-netint-vpu-t1u8-l",
@@ -118,8 +118,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 128,
-        "storage_gib": 300,
+        "memory_gib": 122.0703125,
+        "storage_gb": 307.2,
         "vcpu": 64
       },
       "sku": "g1-accelerated-netint-vpu-t1u8-m",
@@ -143,8 +143,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 96,
-        "storage_gib": 300,
+        "memory_gib": 91.552734375,
+        "storage_gb": 307.2,
         "vcpu": 48
       },
       "sku": "g1-accelerated-netint-vpu-t1u8-s",
@@ -168,10 +168,11 @@
       "resources": {
         "gpu": {
           "count": 1,
-          "model": "RTX4000 Ada"
+          "model": "RTX 4000 Ada",
+          "vram_gb": 20
         },
-        "memory_gib": 64,
-        "storage_gib": 512,
+        "memory_gib": 61.03515625,
+        "storage_gb": 524.288,
         "vcpu": 16
       },
       "sku": "g2-gpu-rtx4000a1-l",
@@ -195,10 +196,11 @@
       "resources": {
         "gpu": {
           "count": 1,
-          "model": "RTX4000 Ada"
+          "model": "RTX 4000 Ada",
+          "vram_gb": 20
         },
-        "memory_gib": 32,
-        "storage_gib": 512,
+        "memory_gib": 30.517578125,
+        "storage_gb": 524.288,
         "vcpu": 8
       },
       "sku": "g2-gpu-rtx4000a1-m",
@@ -222,10 +224,11 @@
       "resources": {
         "gpu": {
           "count": 1,
-          "model": "RTX4000 Ada"
+          "model": "RTX 4000 Ada",
+          "vram_gb": 20
         },
-        "memory_gib": 16,
-        "storage_gib": 512,
+        "memory_gib": 15.2587890625,
+        "storage_gb": 524.288,
         "vcpu": 4
       },
       "sku": "g2-gpu-rtx4000a1-s",
@@ -249,10 +252,11 @@
       "resources": {
         "gpu": {
           "count": 1,
-          "model": "RTX4000 Ada"
+          "model": "RTX 4000 Ada",
+          "vram_gb": 20
         },
-        "memory_gib": 128,
-        "storage_gib": 512,
+        "memory_gib": 122.0703125,
+        "storage_gb": 524.288,
         "vcpu": 32
       },
       "sku": "g2-gpu-rtx4000a1-xl",
@@ -275,8 +279,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 32,
-        "storage_gib": 640,
+        "memory_gib": 30.517578125,
+        "storage_gb": 655.36,
         "vcpu": 16
       },
       "sku": "g6-dedicated-16",
@@ -299,8 +303,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 4,
-        "storage_gib": 80,
+        "memory_gib": 3.814697265625,
+        "storage_gb": 81.92,
         "vcpu": 2
       },
       "sku": "g6-dedicated-2",
@@ -323,8 +327,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 64,
-        "storage_gib": 1280,
+        "memory_gib": 61.03515625,
+        "storage_gb": 1310.72,
         "vcpu": 32
       },
       "sku": "g6-dedicated-32",
@@ -347,8 +351,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 96,
-        "storage_gib": 1920,
+        "memory_gib": 91.552734375,
+        "storage_gb": 1966.08,
         "vcpu": 48
       },
       "sku": "g6-dedicated-48",
@@ -371,8 +375,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 8,
-        "storage_gib": 160,
+        "memory_gib": 7.62939453125,
+        "storage_gb": 163.84,
         "vcpu": 4
       },
       "sku": "g6-dedicated-4",
@@ -395,8 +399,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 128,
-        "storage_gib": 2500,
+        "memory_gib": 122.0703125,
+        "storage_gb": 2560,
         "vcpu": 50
       },
       "sku": "g6-dedicated-50",
@@ -419,8 +423,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 256,
-        "storage_gib": 5000,
+        "memory_gib": 244.140625,
+        "storage_gb": 5120,
         "vcpu": 56
       },
       "sku": "g6-dedicated-56",
@@ -443,8 +447,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 16,
-        "storage_gib": 320,
+        "memory_gib": 15.2587890625,
+        "storage_gb": 327.68,
         "vcpu": 8
       },
       "sku": "g6-dedicated-8",
@@ -467,8 +471,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 1,
-        "storage_gib": 25,
+        "memory_gib": 0.95367431640625,
+        "storage_gb": 25.6,
         "vcpu": 1
       },
       "sku": "g6-nanode-1",
@@ -491,8 +495,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 64,
-        "storage_gib": 1280,
+        "memory_gib": 61.03515625,
+        "storage_gb": 1310.72,
         "vcpu": 16
       },
       "sku": "g6-standard-16",
@@ -515,8 +519,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 2,
-        "storage_gib": 50,
+        "memory_gib": 1.9073486328125,
+        "storage_gb": 51.2,
         "vcpu": 1
       },
       "sku": "g6-standard-1",
@@ -539,8 +543,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 96,
-        "storage_gib": 1920,
+        "memory_gib": 91.552734375,
+        "storage_gb": 1966.08,
         "vcpu": 20
       },
       "sku": "g6-standard-20",
@@ -563,8 +567,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 128,
-        "storage_gib": 2560,
+        "memory_gib": 122.0703125,
+        "storage_gb": 2621.44,
         "vcpu": 24
       },
       "sku": "g6-standard-24",
@@ -587,8 +591,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 4,
-        "storage_gib": 80,
+        "memory_gib": 3.814697265625,
+        "storage_gb": 81.92,
         "vcpu": 2
       },
       "sku": "g6-standard-2",
@@ -611,8 +615,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 192,
-        "storage_gib": 3840,
+        "memory_gib": 183.10546875,
+        "storage_gb": 3932.16,
         "vcpu": 32
       },
       "sku": "g6-standard-32",
@@ -635,8 +639,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 8,
-        "storage_gib": 160,
+        "memory_gib": 7.62939453125,
+        "storage_gb": 163.84,
         "vcpu": 4
       },
       "sku": "g6-standard-4",
@@ -659,8 +663,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 16,
-        "storage_gib": 320,
+        "memory_gib": 15.2587890625,
+        "storage_gb": 327.68,
         "vcpu": 6
       },
       "sku": "g6-standard-6",
@@ -683,8 +687,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 32,
-        "storage_gib": 640,
+        "memory_gib": 30.517578125,
+        "storage_gb": 655.36,
         "vcpu": 8
       },
       "sku": "g6-standard-8",
@@ -707,8 +711,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 128,
-        "storage_gib": 2500,
+        "memory_gib": 122.0703125,
+        "storage_gb": 2560,
         "vcpu": 50
       },
       "sku": "g7-dedicated-128-50",
@@ -731,8 +735,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 16,
-        "storage_gib": 320,
+        "memory_gib": 15.2587890625,
+        "storage_gb": 327.68,
         "vcpu": 8
       },
       "sku": "g7-dedicated-16-8",
@@ -755,8 +759,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 256,
-        "storage_gib": 5000,
+        "memory_gib": 244.140625,
+        "storage_gb": 5120,
         "vcpu": 56
       },
       "sku": "g7-dedicated-256-56",
@@ -779,8 +783,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 32,
-        "storage_gib": 640,
+        "memory_gib": 30.517578125,
+        "storage_gb": 655.36,
         "vcpu": 16
       },
       "sku": "g7-dedicated-32-16",
@@ -803,8 +807,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 4,
-        "storage_gib": 80,
+        "memory_gib": 3.814697265625,
+        "storage_gb": 81.92,
         "vcpu": 2
       },
       "sku": "g7-dedicated-4-2",
@@ -827,8 +831,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 64,
-        "storage_gib": 1280,
+        "memory_gib": 61.03515625,
+        "storage_gb": 1310.72,
         "vcpu": 32
       },
       "sku": "g7-dedicated-64-32",
@@ -851,8 +855,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 8,
-        "storage_gib": 160,
+        "memory_gib": 7.62939453125,
+        "storage_gb": 163.84,
         "vcpu": 4
       },
       "sku": "g7-dedicated-8-4",
@@ -875,8 +879,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 96,
-        "storage_gib": 1920,
+        "memory_gib": 91.552734375,
+        "storage_gb": 1966.08,
         "vcpu": 48
       },
       "sku": "g7-dedicated-96-48",
@@ -899,8 +903,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 300,
-        "storage_gib": 340,
+        "memory_gib": 286.102294921875,
+        "storage_gb": 348.16,
         "vcpu": 16
       },
       "sku": "g7-highmem-16",
@@ -923,8 +927,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 24,
-        "storage_gib": 20,
+        "memory_gib": 22.88818359375,
+        "storage_gb": 20.48,
         "vcpu": 2
       },
       "sku": "g7-highmem-1",
@@ -947,8 +951,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 48,
-        "storage_gib": 40,
+        "memory_gib": 45.7763671875,
+        "storage_gb": 40.96,
         "vcpu": 2
       },
       "sku": "g7-highmem-2",
@@ -971,8 +975,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 90,
-        "storage_gib": 90,
+        "memory_gib": 85.8306884765625,
+        "storage_gb": 92.16,
         "vcpu": 4
       },
       "sku": "g7-highmem-4",
@@ -995,8 +999,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 150,
-        "storage_gib": 200,
+        "memory_gib": 143.0511474609375,
+        "storage_gb": 204.8,
         "vcpu": 8
       },
       "sku": "g7-highmem-8",
@@ -1019,8 +1023,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 32,
-        "storage_gib": 640,
+        "memory_gib": 30.517578125,
+        "storage_gb": 655.36,
         "vcpu": 16
       },
       "sku": "g7-premium-16",
@@ -1043,8 +1047,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 4,
-        "storage_gib": 80,
+        "memory_gib": 3.814697265625,
+        "storage_gb": 81.92,
         "vcpu": 2
       },
       "sku": "g7-premium-2",
@@ -1067,8 +1071,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 64,
-        "storage_gib": 1280,
+        "memory_gib": 61.03515625,
+        "storage_gb": 1310.72,
         "vcpu": 32
       },
       "sku": "g7-premium-32",
@@ -1091,8 +1095,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 96,
-        "storage_gib": 1920,
+        "memory_gib": 91.552734375,
+        "storage_gb": 1966.08,
         "vcpu": 48
       },
       "sku": "g7-premium-48",
@@ -1115,8 +1119,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 8,
-        "storage_gib": 160,
+        "memory_gib": 7.62939453125,
+        "storage_gb": 163.84,
         "vcpu": 4
       },
       "sku": "g7-premium-4",
@@ -1139,8 +1143,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 128,
-        "storage_gib": 2500,
+        "memory_gib": 122.0703125,
+        "storage_gb": 2560,
         "vcpu": 50
       },
       "sku": "g7-premium-50",
@@ -1163,8 +1167,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 256,
-        "storage_gib": 5000,
+        "memory_gib": 244.140625,
+        "storage_gb": 5120,
         "vcpu": 56
       },
       "sku": "g7-premium-56",
@@ -1187,8 +1191,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 16,
-        "storage_gib": 320,
+        "memory_gib": 15.2587890625,
+        "storage_gb": 327.68,
         "vcpu": 8
       },
       "sku": "g7-premium-8",
@@ -1210,8 +1214,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 128,
-        "storage_gib": 1311,
+        "memory_gib": 122.0703125,
+        "storage_gb": 1342.464,
         "vcpu": 32
       },
       "sku": "g8-dedicated-128-32",
@@ -1233,8 +1237,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 128,
-        "storage_gib": 1311,
+        "memory_gib": 122.0703125,
+        "storage_gb": 1342.464,
         "vcpu": 64
       },
       "sku": "g8-dedicated-128-64",
@@ -1256,8 +1260,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 16,
-        "storage_gib": 164,
+        "memory_gib": 15.2587890625,
+        "storage_gb": 167.936,
         "vcpu": 4
       },
       "sku": "g8-dedicated-16-4",
@@ -1279,8 +1283,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 16,
-        "storage_gib": 164,
+        "memory_gib": 15.2587890625,
+        "storage_gb": 167.936,
         "vcpu": 8
       },
       "sku": "g8-dedicated-16-8",
@@ -1302,8 +1306,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 256,
-        "storage_gib": 2621,
+        "memory_gib": 244.140625,
+        "storage_gb": 2683.904,
         "vcpu": 128
       },
       "sku": "g8-dedicated-256-128",
@@ -1325,8 +1329,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 256,
-        "storage_gib": 2621,
+        "memory_gib": 244.140625,
+        "storage_gb": 2683.904,
         "vcpu": 64
       },
       "sku": "g8-dedicated-256-64",
@@ -1348,8 +1352,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 32,
-        "storage_gib": 328,
+        "memory_gib": 30.517578125,
+        "storage_gb": 335.872,
         "vcpu": 16
       },
       "sku": "g8-dedicated-32-16",
@@ -1371,8 +1375,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 32,
-        "storage_gib": 328,
+        "memory_gib": 30.517578125,
+        "storage_gb": 335.872,
         "vcpu": 8
       },
       "sku": "g8-dedicated-32-8",
@@ -1394,8 +1398,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 4,
-        "storage_gib": 41,
+        "memory_gib": 3.814697265625,
+        "storage_gb": 41.984,
         "vcpu": 2
       },
       "sku": "g8-dedicated-4-2",
@@ -1417,8 +1421,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 512,
-        "storage_gib": 5243,
+        "memory_gib": 488.28125,
+        "storage_gb": 5368.832,
         "vcpu": 128
       },
       "sku": "g8-dedicated-512-128",
@@ -1440,8 +1444,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 512,
-        "storage_gib": 5243,
+        "memory_gib": 488.28125,
+        "storage_gb": 5368.832,
         "vcpu": 256
       },
       "sku": "g8-dedicated-512-256",
@@ -1463,8 +1467,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 64,
-        "storage_gib": 655,
+        "memory_gib": 61.03515625,
+        "storage_gb": 670.72,
         "vcpu": 16
       },
       "sku": "g8-dedicated-64-16",
@@ -1486,8 +1490,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 64,
-        "storage_gib": 655,
+        "memory_gib": 61.03515625,
+        "storage_gb": 670.72,
         "vcpu": 32
       },
       "sku": "g8-dedicated-64-32",
@@ -1509,8 +1513,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 8,
-        "storage_gib": 82,
+        "memory_gib": 7.62939453125,
+        "storage_gb": 83.968,
         "vcpu": 2
       },
       "sku": "g8-dedicated-8-2",
@@ -1532,8 +1536,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 8,
-        "storage_gib": 82,
+        "memory_gib": 7.62939453125,
+        "storage_gb": 83.968,
         "vcpu": 4
       },
       "sku": "g8-dedicated-8-4",
@@ -1555,8 +1559,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 96,
-        "storage_gib": 983,
+        "memory_gib": 91.552734375,
+        "storage_gb": 1006.592,
         "vcpu": 24
       },
       "sku": "g8-dedicated-96-24",
@@ -1578,8 +1582,8 @@
       "provider": "linode",
       "region": "de-fra-2",
       "resources": {
-        "memory_gib": 96,
-        "storage_gib": 983,
+        "memory_gib": 91.552734375,
+        "storage_gb": 1006.592,
         "vcpu": 48
       },
       "sku": "g8-dedicated-96-48",

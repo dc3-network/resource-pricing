@@ -1622,7 +1622,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 128
       },
       "sku": "Standard_D128nds_v6",
@@ -1644,7 +1644,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 128
       },
       "sku": "Standard_D128nlds_v6",
@@ -1666,7 +1666,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 128
       },
       "sku": "Standard_D128nls_v6",
@@ -1688,7 +1688,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 128
       },
       "sku": "Standard_D128ns_v6",
@@ -2700,7 +2700,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 16
       },
       "sku": "Standard_D16nds_v6",
@@ -2722,7 +2722,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 16
       },
       "sku": "Standard_D16nlds_v6",
@@ -2744,7 +2744,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 16
       },
       "sku": "Standard_D16nls_v6",
@@ -2766,7 +2766,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 16
       },
       "sku": "Standard_D16ns_v6",
@@ -4152,7 +4152,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 8,
+        "memory_gib": 7.450580596923828,
         "vcpu": 2
       },
       "sku": "Standard_D2nds_v6",
@@ -4174,7 +4174,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 4,
+        "memory_gib": 3.725290298461914,
         "vcpu": 2
       },
       "sku": "Standard_D2nlds_v6",
@@ -4196,7 +4196,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 4,
+        "memory_gib": 3.725290298461914,
         "vcpu": 2
       },
       "sku": "Standard_D2nls_v6",
@@ -4218,7 +4218,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 8,
+        "memory_gib": 7.450580596923828,
         "vcpu": 2
       },
       "sku": "Standard_D2ns_v6",
@@ -5252,7 +5252,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 32
       },
       "sku": "Standard_D32nds_v6",
@@ -5274,7 +5274,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 32
       },
       "sku": "Standard_D32nlds_v6",
@@ -5296,7 +5296,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 32
       },
       "sku": "Standard_D32nls_v6",
@@ -5318,7 +5318,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 32
       },
       "sku": "Standard_D32ns_v6",
@@ -6396,7 +6396,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 192,
+        "memory_gib": 178.81393432617188,
         "vcpu": 48
       },
       "sku": "Standard_D48nds_v6",
@@ -6418,7 +6418,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 96,
+        "memory_gib": 89.40696716308594,
         "vcpu": 48
       },
       "sku": "Standard_D48nlds_v6",
@@ -6440,7 +6440,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 96,
+        "memory_gib": 89.40696716308594,
         "vcpu": 48
       },
       "sku": "Standard_D48nls_v6",
@@ -6462,7 +6462,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 192,
+        "memory_gib": 178.81393432617188,
         "vcpu": 48
       },
       "sku": "Standard_D48ns_v6",
@@ -7496,7 +7496,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 4
       },
       "sku": "Standard_D4nds_v6",
@@ -7518,7 +7518,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 8,
+        "memory_gib": 7.450580596923828,
         "vcpu": 4
       },
       "sku": "Standard_D4nlds_v6",
@@ -7540,7 +7540,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 8,
+        "memory_gib": 7.450580596923828,
         "vcpu": 4
       },
       "sku": "Standard_D4nls_v6",
@@ -7562,7 +7562,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 4
       },
       "sku": "Standard_D4ns_v6",
@@ -8618,7 +8618,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 64
       },
       "sku": "Standard_D64nds_v6",
@@ -8640,7 +8640,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 64
       },
       "sku": "Standard_D64nlds_v6",
@@ -8662,7 +8662,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 64
       },
       "sku": "Standard_D64nls_v6",
@@ -8684,7 +8684,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 64
       },
       "sku": "Standard_D64ns_v6",
@@ -9674,7 +9674,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 8
       },
       "sku": "Standard_D8nds_v6",
@@ -9696,7 +9696,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 8
       },
       "sku": "Standard_D8nlds_v6",
@@ -9718,7 +9718,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 8
       },
       "sku": "Standard_D8nls_v6",
@@ -9740,7 +9740,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 8
       },
       "sku": "Standard_D8ns_v6",
@@ -10642,7 +10642,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 96
       },
       "sku": "Standard_D96nds_v6",
@@ -10664,7 +10664,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 192,
+        "memory_gib": 178.81393432617188,
         "vcpu": 96
       },
       "sku": "Standard_D96nlds_v6",
@@ -10686,7 +10686,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 192,
+        "memory_gib": 178.81393432617188,
         "vcpu": 96
       },
       "sku": "Standard_D96nls_v6",
@@ -10708,7 +10708,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 96
       },
       "sku": "Standard_D96ns_v6",
@@ -12820,7 +12820,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 104
       },
       "sku": "Standard_E104i_v5",
@@ -12864,7 +12864,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 104
       },
       "sku": "Standard_E104ids_v5",
@@ -12886,7 +12886,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 104
       },
       "sku": "Standard_E104is_v5",
@@ -12908,7 +12908,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 112
       },
       "sku": "Standard_E112iads_v5",
@@ -12930,7 +12930,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 112
       },
       "sku": "Standard_E112ias_v5",
@@ -12996,7 +12996,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 32
       },
       "sku": "Standard_E128-32ads_v7",
@@ -13018,7 +13018,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 32
       },
       "sku": "Standard_E128-32as_v7",
@@ -13040,7 +13040,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 32
       },
       "sku": "Standard_E128-32ds_v6",
@@ -13062,7 +13062,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 32
       },
       "sku": "Standard_E128-32s_v6",
@@ -13084,7 +13084,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 64
       },
       "sku": "Standard_E128-64ads_v7",
@@ -13106,7 +13106,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 64
       },
       "sku": "Standard_E128-64as_v7",
@@ -13128,7 +13128,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 64
       },
       "sku": "Standard_E128-64ds_v6",
@@ -13150,7 +13150,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 64
       },
       "sku": "Standard_E128-64s_v6",
@@ -13172,7 +13172,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 128
       },
       "sku": "Standard_E128ads_v7",
@@ -13194,7 +13194,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 128
       },
       "sku": "Standard_E128as_v7",
@@ -13216,7 +13216,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 128
       },
       "sku": "Standard_E128bds_v6",
@@ -13238,7 +13238,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 128
       },
       "sku": "Standard_E128bs_v6",
@@ -13260,7 +13260,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 128
       },
       "sku": "Standard_E128ds_v6",
@@ -13304,7 +13304,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 128
       },
       "sku": "Standard_E128nds_v6",
@@ -13326,7 +13326,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 128
       },
       "sku": "Standard_E128ns_v6",
@@ -13392,7 +13392,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 128
       },
       "sku": "Standard_E128s_v6",
@@ -13414,7 +13414,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1024,
+        "memory_gib": 953.67431640625,
         "vcpu": 128
       },
       "sku": "Standard_E128s_v7",
@@ -13436,7 +13436,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 4
       },
       "sku": "Standard_E16-4ads_v5",
@@ -13458,7 +13458,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 4
       },
       "sku": "Standard_E16-4ads_v6",
@@ -13480,7 +13480,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 4
       },
       "sku": "Standard_E16-4ads_v7",
@@ -13502,7 +13502,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 4
       },
       "sku": "Standard_E16-4as_v4",
@@ -13524,7 +13524,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 4
       },
       "sku": "Standard_E16-4as_v5",
@@ -13546,7 +13546,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 4
       },
       "sku": "Standard_E16-4as_v6",
@@ -13568,7 +13568,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 4
       },
       "sku": "Standard_E16-4as_v7",
@@ -13590,7 +13590,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 4
       },
       "sku": "Standard_E16-4ds_v4",
@@ -13612,7 +13612,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 4
       },
       "sku": "Standard_E16-4ds_v5",
@@ -13634,7 +13634,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 4
       },
       "sku": "Standard_E16-4ds_v6",
@@ -13678,7 +13678,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 4
       },
       "sku": "Standard_E16-4s_v4",
@@ -13700,7 +13700,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 4
       },
       "sku": "Standard_E16-4s_v5",
@@ -13722,7 +13722,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 4
       },
       "sku": "Standard_E16-4s_v6",
@@ -13744,7 +13744,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 8
       },
       "sku": "Standard_E16-8ads_v5",
@@ -13766,7 +13766,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 8
       },
       "sku": "Standard_E16-8ads_v6",
@@ -13788,7 +13788,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 8
       },
       "sku": "Standard_E16-8ads_v7",
@@ -13810,7 +13810,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 8
       },
       "sku": "Standard_E16-8as_v4",
@@ -13832,7 +13832,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 8
       },
       "sku": "Standard_E16-8as_v5",
@@ -13854,7 +13854,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 8
       },
       "sku": "Standard_E16-8as_v6",
@@ -13876,7 +13876,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 8
       },
       "sku": "Standard_E16-8as_v7",
@@ -13898,7 +13898,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 8
       },
       "sku": "Standard_E16-8ds_v4",
@@ -13920,7 +13920,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 8
       },
       "sku": "Standard_E16-8ds_v5",
@@ -13942,7 +13942,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 8
       },
       "sku": "Standard_E16-8ds_v6",
@@ -13986,7 +13986,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 8
       },
       "sku": "Standard_E16-8s_v4",
@@ -14008,7 +14008,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 8
       },
       "sku": "Standard_E16-8s_v5",
@@ -14030,7 +14030,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 8
       },
       "sku": "Standard_E16-8s_v6",
@@ -14052,7 +14052,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1280,
+        "memory_gib": 1192.0928955078125,
         "vcpu": 160
       },
       "sku": "Standard_E160ads_v7",
@@ -14074,7 +14074,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1280,
+        "memory_gib": 1192.0928955078125,
         "vcpu": 160
       },
       "sku": "Standard_E160as_v7",
@@ -14118,7 +14118,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16_v4",
@@ -14140,7 +14140,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16_v5",
@@ -14162,7 +14162,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16a_v4",
@@ -14184,7 +14184,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16ads_v5",
@@ -14206,7 +14206,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16ads_v6",
@@ -14228,7 +14228,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16ads_v7",
@@ -14250,7 +14250,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16as_v4",
@@ -14272,7 +14272,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16as_v5",
@@ -14294,7 +14294,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16as_v6",
@@ -14316,7 +14316,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16as_v7",
@@ -14360,7 +14360,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16bds_v6",
@@ -14404,7 +14404,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16bs_v6",
@@ -14426,7 +14426,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16d_v4",
@@ -14448,7 +14448,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16d_v5",
@@ -14470,7 +14470,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16ds_v4",
@@ -14492,7 +14492,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16ds_v5",
@@ -14514,7 +14514,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16ds_v6",
@@ -14558,7 +14558,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16nds_v6",
@@ -14580,7 +14580,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16ns_v6",
@@ -14602,7 +14602,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16pds_v5",
@@ -14668,7 +14668,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16ps_v5",
@@ -14756,7 +14756,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16s_v4",
@@ -14778,7 +14778,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16s_v5",
@@ -14800,7 +14800,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16s_v6",
@@ -14822,7 +14822,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_E16s_v7",
@@ -14866,7 +14866,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1832,
+        "memory_gib": 1706.1829566955566,
         "vcpu": 192
       },
       "sku": "Standard_E192ibds_v6",
@@ -14888,7 +14888,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1832,
+        "memory_gib": 1706.1829566955566,
         "vcpu": 192
       },
       "sku": "Standard_E192ibs_v6",
@@ -14910,7 +14910,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1832,
+        "memory_gib": 1706.1829566955566,
         "vcpu": 192
       },
       "sku": "Standard_E192ids_v6",
@@ -14932,7 +14932,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1832,
+        "memory_gib": 1706.1829566955566,
         "vcpu": 192
       },
       "sku": "Standard_E192is_v6",
@@ -14954,7 +14954,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1536,
+        "memory_gib": 1430.511474609375,
         "vcpu": 192
       },
       "sku": "Standard_E192s_v7",
@@ -15042,7 +15042,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20_v4",
@@ -15064,7 +15064,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20_v5",
@@ -15086,7 +15086,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20a_v4",
@@ -15108,7 +15108,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20ads_v5",
@@ -15130,7 +15130,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20ads_v6",
@@ -15152,7 +15152,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20as_v4",
@@ -15174,7 +15174,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20as_v5",
@@ -15196,7 +15196,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20as_v6",
@@ -15218,7 +15218,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20d_v4",
@@ -15240,7 +15240,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20d_v5",
@@ -15262,7 +15262,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20ds_v4",
@@ -15284,7 +15284,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20ds_v5",
@@ -15306,7 +15306,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20ds_v6",
@@ -15350,7 +15350,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20pds_v5",
@@ -15372,7 +15372,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20ps_v5",
@@ -15416,7 +15416,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20s_v4",
@@ -15438,7 +15438,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20s_v5",
@@ -15460,7 +15460,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20s_v6",
@@ -15482,7 +15482,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 160,
+        "memory_gib": 149.01161193847656,
         "vcpu": 20
       },
       "sku": "Standard_E20s_v7",
@@ -15526,7 +15526,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 1888,
+        "memory_gib": 1758.3370208740234,
         "vcpu": 248
       },
       "sku": "Standard_E248s_v7",
@@ -15570,7 +15570,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2_v4",
@@ -15592,7 +15592,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2_v5",
@@ -15614,7 +15614,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2a_v4",
@@ -15636,7 +15636,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2ads_v5",
@@ -15658,7 +15658,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2ads_v6",
@@ -15680,7 +15680,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2ads_v7",
@@ -15702,7 +15702,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2as_v4",
@@ -15724,7 +15724,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2as_v5",
@@ -15746,7 +15746,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2as_v6",
@@ -15768,7 +15768,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2as_v7",
@@ -15812,7 +15812,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2bds_v6",
@@ -15856,7 +15856,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2bs_v6",
@@ -15878,7 +15878,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2d_v4",
@@ -15900,7 +15900,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2d_v5",
@@ -15922,7 +15922,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2ds_v4",
@@ -15944,7 +15944,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2ds_v5",
@@ -15966,7 +15966,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2ds_v6",
@@ -16010,7 +16010,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2nds_v6",
@@ -16032,7 +16032,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2ns_v6",
@@ -16054,7 +16054,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2pds_v5",
@@ -16120,7 +16120,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2ps_v5",
@@ -16208,7 +16208,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2s_v4",
@@ -16230,7 +16230,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2s_v5",
@@ -16252,7 +16252,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2s_v6",
@@ -16274,7 +16274,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_E2s_v7",
@@ -16296,7 +16296,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 16
       },
       "sku": "Standard_E32-16ads_v5",
@@ -16318,7 +16318,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 16
       },
       "sku": "Standard_E32-16ads_v6",
@@ -16340,7 +16340,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 16
       },
       "sku": "Standard_E32-16ads_v7",
@@ -16362,7 +16362,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 16
       },
       "sku": "Standard_E32-16as_v4",
@@ -16384,7 +16384,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 16
       },
       "sku": "Standard_E32-16as_v5",
@@ -16406,7 +16406,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 16
       },
       "sku": "Standard_E32-16as_v6",
@@ -16428,7 +16428,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 16
       },
       "sku": "Standard_E32-16as_v7",
@@ -16450,7 +16450,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 16
       },
       "sku": "Standard_E32-16ds_v4",
@@ -16472,7 +16472,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 16
       },
       "sku": "Standard_E32-16ds_v5",
@@ -16494,7 +16494,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 16
       },
       "sku": "Standard_E32-16ds_v6",
@@ -16538,7 +16538,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 16
       },
       "sku": "Standard_E32-16s_v4",
@@ -16560,7 +16560,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 16
       },
       "sku": "Standard_E32-16s_v5",
@@ -16582,7 +16582,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 16
       },
       "sku": "Standard_E32-16s_v6",
@@ -16604,7 +16604,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 8
       },
       "sku": "Standard_E32-8ads_v5",
@@ -16626,7 +16626,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 8
       },
       "sku": "Standard_E32-8ads_v6",
@@ -16648,7 +16648,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 8
       },
       "sku": "Standard_E32-8ads_v7",
@@ -16670,7 +16670,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 8
       },
       "sku": "Standard_E32-8as_v4",
@@ -16692,7 +16692,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 8
       },
       "sku": "Standard_E32-8as_v5",
@@ -16714,7 +16714,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 8
       },
       "sku": "Standard_E32-8as_v6",
@@ -16736,7 +16736,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 8
       },
       "sku": "Standard_E32-8as_v7",
@@ -16758,7 +16758,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 8
       },
       "sku": "Standard_E32-8ds_v4",
@@ -16780,7 +16780,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 8
       },
       "sku": "Standard_E32-8ds_v5",
@@ -16802,7 +16802,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 8
       },
       "sku": "Standard_E32-8ds_v6",
@@ -16846,7 +16846,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 8
       },
       "sku": "Standard_E32-8s_v4",
@@ -16868,7 +16868,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 8
       },
       "sku": "Standard_E32-8s_v5",
@@ -16890,7 +16890,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 8
       },
       "sku": "Standard_E32-8s_v6",
@@ -16934,7 +16934,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32_v4",
@@ -16956,7 +16956,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32_v5",
@@ -16978,7 +16978,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32a_v4",
@@ -17000,7 +17000,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32ads_v5",
@@ -17022,7 +17022,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32ads_v6",
@@ -17044,7 +17044,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32ads_v7",
@@ -17066,7 +17066,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32as_v4",
@@ -17088,7 +17088,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32as_v5",
@@ -17110,7 +17110,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32as_v6",
@@ -17132,7 +17132,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32as_v7",
@@ -17176,7 +17176,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32bds_v6",
@@ -17220,7 +17220,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32bs_v6",
@@ -17242,7 +17242,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32d_v4",
@@ -17264,7 +17264,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32d_v5",
@@ -17286,7 +17286,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32ds_v4",
@@ -17308,7 +17308,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32ds_v5",
@@ -17330,7 +17330,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32ds_v6",
@@ -17374,7 +17374,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32nds_v6",
@@ -17396,7 +17396,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32ns_v6",
@@ -17418,7 +17418,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 208,
+        "memory_gib": 193.71509552001953,
         "vcpu": 32
       },
       "sku": "Standard_E32pds_v5",
@@ -17484,7 +17484,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 208,
+        "memory_gib": 193.71509552001953,
         "vcpu": 32
       },
       "sku": "Standard_E32ps_v5",
@@ -17572,7 +17572,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32s_v4",
@@ -17594,7 +17594,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32s_v5",
@@ -17616,7 +17616,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32s_v6",
@@ -17638,7 +17638,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_E32s_v7",
@@ -17682,7 +17682,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 2832,
+        "memory_gib": 2637.505531311035,
         "vcpu": 372
       },
       "sku": "Standard_E372is_v7",
@@ -17704,7 +17704,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 2
       },
       "sku": "Standard_E4-2ads_v5",
@@ -17726,7 +17726,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 2
       },
       "sku": "Standard_E4-2ads_v6",
@@ -17748,7 +17748,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 2
       },
       "sku": "Standard_E4-2ads_v7",
@@ -17770,7 +17770,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 2
       },
       "sku": "Standard_E4-2as_v4",
@@ -17792,7 +17792,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 2
       },
       "sku": "Standard_E4-2as_v5",
@@ -17814,7 +17814,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 2
       },
       "sku": "Standard_E4-2as_v6",
@@ -17836,7 +17836,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 2
       },
       "sku": "Standard_E4-2as_v7",
@@ -17858,7 +17858,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 2
       },
       "sku": "Standard_E4-2ds_v4",
@@ -17880,7 +17880,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 2
       },
       "sku": "Standard_E4-2ds_v5",
@@ -17902,7 +17902,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 2
       },
       "sku": "Standard_E4-2ds_v6",
@@ -17946,7 +17946,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 2
       },
       "sku": "Standard_E4-2s_v4",
@@ -17968,7 +17968,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 2
       },
       "sku": "Standard_E4-2s_v5",
@@ -17990,7 +17990,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 2
       },
       "sku": "Standard_E4-2s_v6",
@@ -18034,7 +18034,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48_v4",
@@ -18056,7 +18056,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48_v5",
@@ -18078,7 +18078,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48a_v4",
@@ -18100,7 +18100,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48ads_v5",
@@ -18122,7 +18122,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48ads_v6",
@@ -18144,7 +18144,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48ads_v7",
@@ -18166,7 +18166,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48as_v4",
@@ -18188,7 +18188,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48as_v5",
@@ -18210,7 +18210,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48as_v6",
@@ -18232,7 +18232,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48as_v7",
@@ -18276,7 +18276,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48bds_v6",
@@ -18320,7 +18320,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48bs_v6",
@@ -18342,7 +18342,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48d_v4",
@@ -18364,7 +18364,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48d_v5",
@@ -18386,7 +18386,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48ds_v4",
@@ -18408,7 +18408,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48ds_v5",
@@ -18430,7 +18430,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48ds_v6",
@@ -18474,7 +18474,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48nds_v6",
@@ -18496,7 +18496,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48ns_v6",
@@ -18628,7 +18628,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48s_v4",
@@ -18650,7 +18650,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48s_v5",
@@ -18672,7 +18672,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48s_v6",
@@ -18694,7 +18694,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_E48s_v7",
@@ -18738,7 +18738,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4_v4",
@@ -18760,7 +18760,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4_v5",
@@ -18782,7 +18782,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4a_v4",
@@ -18804,7 +18804,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4ads_v5",
@@ -18826,7 +18826,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4ads_v6",
@@ -18848,7 +18848,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4ads_v7",
@@ -18870,7 +18870,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4as_v4",
@@ -18892,7 +18892,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4as_v5",
@@ -18914,7 +18914,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4as_v6",
@@ -18936,7 +18936,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4as_v7",
@@ -18980,7 +18980,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4bds_v6",
@@ -19024,7 +19024,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4bs_v6",
@@ -19046,7 +19046,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4d_v4",
@@ -19068,7 +19068,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4d_v5",
@@ -19090,7 +19090,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4ds_v4",
@@ -19112,7 +19112,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4ds_v5",
@@ -19134,7 +19134,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4ds_v6",
@@ -19178,7 +19178,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4nds_v6",
@@ -19200,7 +19200,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4ns_v6",
@@ -19222,7 +19222,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4pds_v5",
@@ -19288,7 +19288,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4ps_v5",
@@ -19376,7 +19376,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4s_v4",
@@ -19398,7 +19398,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4s_v5",
@@ -19420,7 +19420,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4s_v6",
@@ -19442,7 +19442,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_E4s_v7",
@@ -19464,7 +19464,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 16
       },
       "sku": "Standard_E64-16ads_v5",
@@ -19486,7 +19486,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 16
       },
       "sku": "Standard_E64-16ads_v6",
@@ -19508,7 +19508,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 16
       },
       "sku": "Standard_E64-16ads_v7",
@@ -19530,7 +19530,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 16
       },
       "sku": "Standard_E64-16as_v4",
@@ -19552,7 +19552,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 16
       },
       "sku": "Standard_E64-16as_v5",
@@ -19574,7 +19574,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 16
       },
       "sku": "Standard_E64-16as_v6",
@@ -19596,7 +19596,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 16
       },
       "sku": "Standard_E64-16as_v7",
@@ -19618,7 +19618,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 504,
+        "memory_gib": 469.3865776062012,
         "vcpu": 16
       },
       "sku": "Standard_E64-16ds_v4",
@@ -19640,7 +19640,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 16
       },
       "sku": "Standard_E64-16ds_v5",
@@ -19662,7 +19662,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 16
       },
       "sku": "Standard_E64-16ds_v6",
@@ -19706,7 +19706,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 504,
+        "memory_gib": 469.3865776062012,
         "vcpu": 16
       },
       "sku": "Standard_E64-16s_v4",
@@ -19728,7 +19728,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 16
       },
       "sku": "Standard_E64-16s_v5",
@@ -19750,7 +19750,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 16
       },
       "sku": "Standard_E64-16s_v6",
@@ -19772,7 +19772,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 32
       },
       "sku": "Standard_E64-32ads_v5",
@@ -19794,7 +19794,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 32
       },
       "sku": "Standard_E64-32ads_v6",
@@ -19816,7 +19816,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 32
       },
       "sku": "Standard_E64-32ads_v7",
@@ -19838,7 +19838,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 32
       },
       "sku": "Standard_E64-32as_v4",
@@ -19860,7 +19860,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 32
       },
       "sku": "Standard_E64-32as_v5",
@@ -19882,7 +19882,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 32
       },
       "sku": "Standard_E64-32as_v6",
@@ -19904,7 +19904,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 32
       },
       "sku": "Standard_E64-32as_v7",
@@ -19926,7 +19926,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 504,
+        "memory_gib": 469.3865776062012,
         "vcpu": 32
       },
       "sku": "Standard_E64-32ds_v4",
@@ -19948,7 +19948,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 32
       },
       "sku": "Standard_E64-32ds_v5",
@@ -19970,7 +19970,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 32
       },
       "sku": "Standard_E64-32ds_v6",
@@ -20014,7 +20014,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 504,
+        "memory_gib": 469.3865776062012,
         "vcpu": 32
       },
       "sku": "Standard_E64-32s_v4",
@@ -20036,7 +20036,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 32
       },
       "sku": "Standard_E64-32s_v5",
@@ -20058,7 +20058,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 32
       },
       "sku": "Standard_E64-32s_v6",
@@ -20102,7 +20102,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 504,
+        "memory_gib": 469.3865776062012,
         "vcpu": 64
       },
       "sku": "Standard_E64_v4",
@@ -20124,7 +20124,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64_v5",
@@ -20146,7 +20146,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64a_v4",
@@ -20168,7 +20168,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64ads_v5",
@@ -20190,7 +20190,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64ads_v6",
@@ -20212,7 +20212,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64ads_v7",
@@ -20234,7 +20234,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64as_v4",
@@ -20256,7 +20256,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64as_v5",
@@ -20278,7 +20278,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64as_v6",
@@ -20300,7 +20300,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64as_v7",
@@ -20344,7 +20344,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64bds_v6",
@@ -20388,7 +20388,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64bs_v6",
@@ -20410,7 +20410,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 504,
+        "memory_gib": 469.3865776062012,
         "vcpu": 64
       },
       "sku": "Standard_E64d_v4",
@@ -20432,7 +20432,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64d_v5",
@@ -20454,7 +20454,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 504,
+        "memory_gib": 469.3865776062012,
         "vcpu": 64
       },
       "sku": "Standard_E64ds_v4",
@@ -20476,7 +20476,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64ds_v5",
@@ -20498,7 +20498,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64ds_v6",
@@ -20586,7 +20586,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64nds_v6",
@@ -20608,7 +20608,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64ns_v6",
@@ -20740,7 +20740,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 504,
+        "memory_gib": 469.3865776062012,
         "vcpu": 64
       },
       "sku": "Standard_E64s_v4",
@@ -20762,7 +20762,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64s_v5",
@@ -20784,7 +20784,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64s_v6",
@@ -20806,7 +20806,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_E64s_v7",
@@ -20828,7 +20828,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 2
       },
       "sku": "Standard_E8-2ads_v5",
@@ -20850,7 +20850,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 2
       },
       "sku": "Standard_E8-2ads_v6",
@@ -20872,7 +20872,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 2
       },
       "sku": "Standard_E8-2ads_v7",
@@ -20894,7 +20894,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 2
       },
       "sku": "Standard_E8-2as_v4",
@@ -20916,7 +20916,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 2
       },
       "sku": "Standard_E8-2as_v5",
@@ -20938,7 +20938,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 2
       },
       "sku": "Standard_E8-2as_v6",
@@ -20960,7 +20960,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 2
       },
       "sku": "Standard_E8-2as_v7",
@@ -20982,7 +20982,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 2
       },
       "sku": "Standard_E8-2ds_v4",
@@ -21004,7 +21004,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 2
       },
       "sku": "Standard_E8-2ds_v5",
@@ -21026,7 +21026,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 2
       },
       "sku": "Standard_E8-2ds_v6",
@@ -21070,7 +21070,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 2
       },
       "sku": "Standard_E8-2s_v4",
@@ -21092,7 +21092,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 2
       },
       "sku": "Standard_E8-2s_v5",
@@ -21114,7 +21114,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 2
       },
       "sku": "Standard_E8-2s_v6",
@@ -21136,7 +21136,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 4
       },
       "sku": "Standard_E8-4ads_v5",
@@ -21158,7 +21158,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 4
       },
       "sku": "Standard_E8-4ads_v6",
@@ -21180,7 +21180,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 4
       },
       "sku": "Standard_E8-4ads_v7",
@@ -21202,7 +21202,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 4
       },
       "sku": "Standard_E8-4as_v4",
@@ -21224,7 +21224,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 4
       },
       "sku": "Standard_E8-4as_v5",
@@ -21246,7 +21246,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 4
       },
       "sku": "Standard_E8-4as_v6",
@@ -21268,7 +21268,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 4
       },
       "sku": "Standard_E8-4as_v7",
@@ -21290,7 +21290,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 4
       },
       "sku": "Standard_E8-4ds_v4",
@@ -21312,7 +21312,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 4
       },
       "sku": "Standard_E8-4ds_v5",
@@ -21334,7 +21334,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 4
       },
       "sku": "Standard_E8-4ds_v6",
@@ -21378,7 +21378,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 4
       },
       "sku": "Standard_E8-4s_v4",
@@ -21400,7 +21400,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 4
       },
       "sku": "Standard_E8-4s_v5",
@@ -21422,7 +21422,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 4
       },
       "sku": "Standard_E8-4s_v6",
@@ -21444,7 +21444,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 504,
+        "memory_gib": 469.3865776062012,
         "vcpu": 80
       },
       "sku": "Standard_E80ids_v4",
@@ -21466,7 +21466,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 504,
+        "memory_gib": 469.3865776062012,
         "vcpu": 80
       },
       "sku": "Standard_E80is_v4",
@@ -21510,7 +21510,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8_v4",
@@ -21532,7 +21532,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8_v5",
@@ -21554,7 +21554,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8a_v4",
@@ -21576,7 +21576,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8ads_v5",
@@ -21598,7 +21598,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8ads_v6",
@@ -21620,7 +21620,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8ads_v7",
@@ -21642,7 +21642,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8as_v4",
@@ -21664,7 +21664,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8as_v5",
@@ -21686,7 +21686,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8as_v6",
@@ -21708,7 +21708,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8as_v7",
@@ -21752,7 +21752,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8bds_v6",
@@ -21796,7 +21796,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8bs_v6",
@@ -21818,7 +21818,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8d_v4",
@@ -21840,7 +21840,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8d_v5",
@@ -21862,7 +21862,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8ds_v4",
@@ -21884,7 +21884,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8ds_v5",
@@ -21906,7 +21906,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8ds_v6",
@@ -21950,7 +21950,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8nds_v6",
@@ -21972,7 +21972,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8ns_v6",
@@ -21994,7 +21994,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8pds_v5",
@@ -22060,7 +22060,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8ps_v5",
@@ -22148,7 +22148,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8s_v4",
@@ -22170,7 +22170,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8s_v5",
@@ -22192,7 +22192,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8s_v6",
@@ -22214,7 +22214,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_E8s_v7",
@@ -22236,7 +22236,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 24
       },
       "sku": "Standard_E96-24ads_v5",
@@ -22258,7 +22258,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 24
       },
       "sku": "Standard_E96-24ads_v6",
@@ -22280,7 +22280,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 24
       },
       "sku": "Standard_E96-24ads_v7",
@@ -22302,7 +22302,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 24
       },
       "sku": "Standard_E96-24as_v4",
@@ -22324,7 +22324,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 24
       },
       "sku": "Standard_E96-24as_v5",
@@ -22346,7 +22346,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 24
       },
       "sku": "Standard_E96-24as_v6",
@@ -22368,7 +22368,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 24
       },
       "sku": "Standard_E96-24as_v7",
@@ -22390,7 +22390,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 24
       },
       "sku": "Standard_E96-24ds_v5",
@@ -22412,7 +22412,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 24
       },
       "sku": "Standard_E96-24ds_v6",
@@ -22434,7 +22434,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 24
       },
       "sku": "Standard_E96-24s_v5",
@@ -22456,7 +22456,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 24
       },
       "sku": "Standard_E96-24s_v6",
@@ -22478,7 +22478,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 48
       },
       "sku": "Standard_E96-48ads_v5",
@@ -22500,7 +22500,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 48
       },
       "sku": "Standard_E96-48ads_v6",
@@ -22522,7 +22522,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 48
       },
       "sku": "Standard_E96-48ads_v7",
@@ -22544,7 +22544,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 48
       },
       "sku": "Standard_E96-48as_v4",
@@ -22566,7 +22566,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 48
       },
       "sku": "Standard_E96-48as_v5",
@@ -22588,7 +22588,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 48
       },
       "sku": "Standard_E96-48as_v6",
@@ -22610,7 +22610,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 48
       },
       "sku": "Standard_E96-48as_v7",
@@ -22632,7 +22632,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 48
       },
       "sku": "Standard_E96-48ds_v5",
@@ -22654,7 +22654,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 48
       },
       "sku": "Standard_E96-48ds_v6",
@@ -22676,7 +22676,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 48
       },
       "sku": "Standard_E96-48s_v5",
@@ -22698,7 +22698,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 48
       },
       "sku": "Standard_E96-48s_v6",
@@ -22720,7 +22720,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 96
       },
       "sku": "Standard_E96_v5",
@@ -22742,7 +22742,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 96
       },
       "sku": "Standard_E96a_v4",
@@ -22764,7 +22764,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 96
       },
       "sku": "Standard_E96ads_v5",
@@ -22786,7 +22786,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 96
       },
       "sku": "Standard_E96ads_v6",
@@ -22808,7 +22808,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 96
       },
       "sku": "Standard_E96ads_v7",
@@ -22830,7 +22830,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 96
       },
       "sku": "Standard_E96as_v4",
@@ -22852,7 +22852,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 96
       },
       "sku": "Standard_E96as_v5",
@@ -22874,7 +22874,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 96
       },
       "sku": "Standard_E96as_v6",
@@ -22896,7 +22896,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 96
       },
       "sku": "Standard_E96as_v7",
@@ -22940,7 +22940,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 96
       },
       "sku": "Standard_E96bds_v6",
@@ -22984,7 +22984,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 96
       },
       "sku": "Standard_E96bs_v6",
@@ -23006,7 +23006,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 96
       },
       "sku": "Standard_E96d_v5",
@@ -23028,7 +23028,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 96
       },
       "sku": "Standard_E96ds_v5",
@@ -23050,7 +23050,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 96
       },
       "sku": "Standard_E96ds_v6",
@@ -23094,7 +23094,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 96
       },
       "sku": "Standard_E96nds_v6",
@@ -23116,7 +23116,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 96
       },
       "sku": "Standard_E96ns_v6",
@@ -23226,7 +23226,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 96
       },
       "sku": "Standard_E96s_v5",
@@ -23248,7 +23248,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 96
       },
       "sku": "Standard_E96s_v6",
@@ -23270,7 +23270,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 768,
+        "memory_gib": 715.2557373046875,
         "vcpu": 96
       },
       "sku": "Standard_E96s_v7",
@@ -23336,7 +23336,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_EC16ads_v6",
@@ -23402,7 +23402,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 128,
+        "memory_gib": 119.20928955078125,
         "vcpu": 16
       },
       "sku": "Standard_EC16as_v6",
@@ -23534,7 +23534,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_EC2ads_v6",
@@ -23578,7 +23578,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 16,
+        "memory_gib": 14.901161193847656,
         "vcpu": 2
       },
       "sku": "Standard_EC2as_v6",
@@ -23644,7 +23644,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_EC32ads_v6",
@@ -23710,7 +23710,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 256,
+        "memory_gib": 238.4185791015625,
         "vcpu": 32
       },
       "sku": "Standard_EC32as_v6",
@@ -23776,7 +23776,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_EC48ads_v6",
@@ -23842,7 +23842,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 384,
+        "memory_gib": 357.62786865234375,
         "vcpu": 48
       },
       "sku": "Standard_EC48as_v6",
@@ -23908,7 +23908,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_EC4ads_v6",
@@ -23974,7 +23974,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 32,
+        "memory_gib": 29.802322387695312,
         "vcpu": 4
       },
       "sku": "Standard_EC4as_v6",
@@ -24040,7 +24040,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_EC64ads_v6",
@@ -24106,7 +24106,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 512,
+        "memory_gib": 476.837158203125,
         "vcpu": 64
       },
       "sku": "Standard_EC64as_v6",
@@ -24172,7 +24172,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_EC8ads_v6",
@@ -24238,7 +24238,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 64,
+        "memory_gib": 59.604644775390625,
         "vcpu": 8
       },
       "sku": "Standard_EC8as_v6",
@@ -24304,7 +24304,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 96
       },
       "sku": "Standard_EC96ads_v6",
@@ -24370,7 +24370,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 672,
+        "memory_gib": 625.8487701416016,
         "vcpu": 96
       },
       "sku": "Standard_EC96as_v6",
@@ -28792,7 +28792,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 448,
+        "memory_gib": 417.2325134277344,
         "vcpu": 16
       },
       "sku": "Standard_HB120-16rs_v3",
@@ -28814,7 +28814,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 448,
+        "memory_gib": 417.2325134277344,
         "vcpu": 32
       },
       "sku": "Standard_HB120-32rs_v3",
@@ -28836,7 +28836,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 448,
+        "memory_gib": 417.2325134277344,
         "vcpu": 64
       },
       "sku": "Standard_HB120-64rs_v3",
@@ -28858,7 +28858,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 448,
+        "memory_gib": 417.2325134277344,
         "vcpu": 96
       },
       "sku": "Standard_HB120-96rs_v3",
@@ -28880,7 +28880,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 448,
+        "memory_gib": 417.2325134277344,
         "vcpu": 120
       },
       "sku": "Standard_HB120rs_v3",
@@ -28902,7 +28902,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 352,
+        "memory_gib": 327.82554626464844,
         "vcpu": 16
       },
       "sku": "Standard_HC44-16rs",
@@ -28924,7 +28924,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 352,
+        "memory_gib": 327.82554626464844,
         "vcpu": 32
       },
       "sku": "Standard_HC44-32rs",
@@ -28946,7 +28946,7 @@
       "provider": "azure",
       "region": "uksouth",
       "resources": {
-        "memory_gib": 352,
+        "memory_gib": 327.82554626464844,
         "vcpu": 44
       },
       "sku": "Standard_HC44rs",
@@ -33243,7 +33243,7 @@
         "gpu": {
           "count": 2,
           "model": "V100",
-          "vram_gib": 16
+          "vram_gb": 16
         },
         "memory_gib": 224,
         "vcpu": 12
@@ -33269,8 +33269,8 @@
       "resources": {
         "gpu": {
           "count": 1,
-          "model": "RTX PRO 6000 Blackwell Server Edition",
-          "vram_gib": 96
+          "model": "RTX PRO 6000",
+          "vram_gb": 96
         },
         "memory_gib": 516,
         "vcpu": 144
@@ -33296,8 +33296,8 @@
       "resources": {
         "gpu": {
           "count": 1,
-          "model": "RTX PRO 6000 Blackwell Server Edition",
-          "vram_gib": 96
+          "model": "RTX PRO 6000",
+          "vram_gb": 96
         },
         "memory_gib": 264,
         "vcpu": 144
@@ -33324,7 +33324,7 @@
         "gpu": {
           "count": 1,
           "model": "T4",
-          "vram_gib": 16
+          "vram_gb": 16
         },
         "memory_gib": 110,
         "vcpu": 16
@@ -33377,7 +33377,7 @@
         "gpu": {
           "count": 1,
           "model": "A100",
-          "vram_gib": 80
+          "vram_gb": 80
         },
         "memory_gib": 220,
         "vcpu": 24
@@ -33403,8 +33403,8 @@
       "resources": {
         "gpu": {
           "fraction": 0.25,
-          "model": "RTX PRO 6000 Blackwell Server Edition",
-          "vram_gib": 24
+          "model": "RTX PRO 6000",
+          "vram_gb": 24
         },
         "memory_gib": 72,
         "vcpu": 24
@@ -33457,7 +33457,7 @@
         "gpu": {
           "count": 4,
           "model": "V100",
-          "vram_gib": 16
+          "vram_gb": 16
         },
         "memory_gib": 448,
         "vcpu": 24
@@ -33484,7 +33484,7 @@
         "gpu": {
           "count": 4,
           "model": "V100",
-          "vram_gib": 16
+          "vram_gb": 16
         },
         "memory_gib": 448,
         "vcpu": 24
@@ -33510,8 +33510,8 @@
       "resources": {
         "gpu": {
           "count": 2,
-          "model": "RTX PRO 6000 Blackwell Server Edition",
-          "vram_gib": 96
+          "model": "RTX PRO 6000",
+          "vram_gb": 96
         },
         "memory_gib": 1032,
         "vcpu": 288
@@ -33537,8 +33537,8 @@
       "resources": {
         "gpu": {
           "count": 2,
-          "model": "RTX PRO 6000 Blackwell Server Edition",
-          "vram_gib": 96
+          "model": "RTX PRO 6000",
+          "vram_gb": 96
         },
         "memory_gib": 516,
         "vcpu": 288
@@ -33564,8 +33564,8 @@
       "resources": {
         "gpu": {
           "fraction": 0.25,
-          "model": "RTX PRO 6000 Blackwell Server Edition",
-          "vram_gib": 24
+          "model": "RTX PRO 6000",
+          "vram_gb": 24
         },
         "memory_gib": 132,
         "vcpu": 36
@@ -33591,8 +33591,8 @@
       "resources": {
         "gpu": {
           "fraction": 0.25,
-          "model": "RTX PRO 6000 Blackwell Server Edition",
-          "vram_gib": 24
+          "model": "RTX PRO 6000",
+          "vram_gb": 24
         },
         "memory_gib": 72,
         "vcpu": 36
@@ -33619,7 +33619,7 @@
         "gpu": {
           "count": 1,
           "model": "H100",
-          "vram_gib": 94
+          "vram_gb": 94
         },
         "memory_gib": 320,
         "vcpu": 40
@@ -33646,7 +33646,7 @@
         "gpu": {
           "count": 2,
           "model": "A100",
-          "vram_gib": 80
+          "vram_gb": 80
         },
         "memory_gib": 440,
         "vcpu": 48
@@ -33673,7 +33673,7 @@
         "gpu": {
           "count": 1,
           "model": "T4",
-          "vram_gib": 16
+          "vram_gb": 16
         },
         "memory_gib": 28,
         "vcpu": 4
@@ -33700,7 +33700,7 @@
         "gpu": {
           "count": 4,
           "model": "T4",
-          "vram_gib": 16
+          "vram_gb": 16
         },
         "memory_gib": 440,
         "vcpu": 64
@@ -33753,7 +33753,7 @@
         "gpu": {
           "count": 1,
           "model": "V100",
-          "vram_gib": 16
+          "vram_gb": 16
         },
         "memory_gib": 112,
         "vcpu": 6
@@ -33779,8 +33779,8 @@
       "resources": {
         "gpu": {
           "fraction": 0.5,
-          "model": "RTX PRO 6000 Blackwell Server Edition",
-          "vram_gib": 48
+          "model": "RTX PRO 6000",
+          "vram_gb": 48
         },
         "memory_gib": 264,
         "vcpu": 72
@@ -33806,8 +33806,8 @@
       "resources": {
         "gpu": {
           "fraction": 0.5,
-          "model": "RTX PRO 6000 Blackwell Server Edition",
-          "vram_gib": 48
+          "model": "RTX PRO 6000",
+          "vram_gb": 48
         },
         "memory_gib": 132,
         "vcpu": 72
@@ -33834,7 +33834,7 @@
         "gpu": {
           "count": 2,
           "model": "H100",
-          "vram_gib": 94
+          "vram_gb": 94
         },
         "memory_gib": 640,
         "vcpu": 80
@@ -33861,7 +33861,7 @@
         "gpu": {
           "count": 1,
           "model": "T4",
-          "vram_gib": 16
+          "vram_gb": 16
         },
         "memory_gib": 56,
         "vcpu": 8
@@ -33888,7 +33888,7 @@
         "gpu": {
           "count": 4,
           "model": "A100",
-          "vram_gib": 80
+          "vram_gb": 80
         },
         "memory_gib": 880,
         "vcpu": 96
@@ -33914,8 +33914,8 @@
       "resources": {
         "gpu": {
           "count": 4,
-          "model": "Blackwell",
-          "vram_gib": 192
+          "model": "GB200",
+          "vram_gb": 206.158430208
         },
         "memory_gib": 900,
         "vcpu": 128
@@ -33942,7 +33942,7 @@
         "gpu": {
           "count": 8,
           "model": "A100",
-          "vram_gib": 80
+          "vram_gb": 80
         },
         "memory_gib": 1900,
         "vcpu": 96
@@ -33969,7 +33969,7 @@
         "gpu": {
           "count": 8,
           "model": "H100",
-          "vram_gib": 80
+          "vram_gb": 80
         },
         "memory_gib": 1900,
         "vcpu": 96
@@ -33996,7 +33996,7 @@
         "gpu": {
           "count": 8,
           "model": "H200",
-          "vram_gib": 141
+          "vram_gb": 141
         },
         "memory_gib": 1850,
         "vcpu": 96
@@ -34022,8 +34022,8 @@
       "resources": {
         "gpu": {
           "count": 8,
-          "model": "Instinct MI300X",
-          "vram_gib": 192
+          "model": "MI300X",
+          "vram_gb": 192
         },
         "memory_gib": 1850,
         "vcpu": 96
@@ -34049,8 +34049,8 @@
       "resources": {
         "gpu": {
           "fraction": 0.5,
-          "model": "Radeon PRO V620",
-          "vram_gib": 16
+          "model": "V620",
+          "vram_gb": 16
         },
         "memory_gib": 32,
         "vcpu": 16
@@ -34076,8 +34076,8 @@
       "resources": {
         "gpu": {
           "count": 1,
-          "model": "Radeon PRO V620",
-          "vram_gib": 32
+          "model": "V620",
+          "vram_gb": 32
         },
         "memory_gib": 64,
         "vcpu": 32
@@ -34103,8 +34103,8 @@
       "resources": {
         "gpu": {
           "fraction": 0.25,
-          "model": "Radeon PRO V620",
-          "vram_gib": 8
+          "model": "V620",
+          "vram_gb": 8
         },
         "memory_gib": 16,
         "vcpu": 8
@@ -34153,7 +34153,7 @@
         "gpu": {
           "count": 1,
           "model": "M60",
-          "vram_gib": 16
+          "vram_gb": 16
         },
         "memory_gib": 112,
         "vcpu": 12
@@ -34180,7 +34180,7 @@
         "gpu": {
           "fraction": 0.3333333333333333,
           "model": "A10",
-          "vram_gib": 8
+          "vram_gb": 8
         },
         "memory_gib": 110,
         "vcpu": 12
@@ -34207,7 +34207,7 @@
         "gpu": {
           "count": 1,
           "model": "M60",
-          "vram_gib": 16
+          "vram_gb": 8
         },
         "memory_gib": 112,
         "vcpu": 12
@@ -34233,8 +34233,8 @@
       "resources": {
         "gpu": {
           "fraction": 0.5,
-          "model": "Instinct MI25",
-          "vram_gib": 8
+          "model": "MI25",
+          "vram_gb": 8
         },
         "memory_gib": 56,
         "vcpu": 16
@@ -34261,7 +34261,7 @@
         "gpu": {
           "fraction": 0.5,
           "model": "A10",
-          "vram_gib": 12
+          "vram_gb": 12
         },
         "memory_gib": 220,
         "vcpu": 18
@@ -34288,7 +34288,7 @@
         "gpu": {
           "count": 2,
           "model": "M60",
-          "vram_gib": 16
+          "vram_gb": 16
         },
         "memory_gib": 224,
         "vcpu": 24
@@ -34315,7 +34315,7 @@
         "gpu": {
           "count": 2,
           "model": "M60",
-          "vram_gib": 16
+          "vram_gb": 8
         },
         "memory_gib": 224,
         "vcpu": 24
@@ -34341,8 +34341,8 @@
       "resources": {
         "gpu": {
           "count": 1,
-          "model": "Instinct MI25",
-          "vram_gib": 16
+          "model": "MI25",
+          "vram_gb": 16
         },
         "memory_gib": 112,
         "vcpu": 32
@@ -34369,7 +34369,7 @@
         "gpu": {
           "count": 1,
           "model": "A10",
-          "vram_gib": 24
+          "vram_gb": 24
         },
         "memory_gib": 880,
         "vcpu": 36
@@ -34396,7 +34396,7 @@
         "gpu": {
           "count": 1,
           "model": "A10",
-          "vram_gib": 24
+          "vram_gb": 24
         },
         "memory_gib": 440,
         "vcpu": 36
@@ -34423,7 +34423,7 @@
         "gpu": {
           "count": 4,
           "model": "M60",
-          "vram_gib": 16
+          "vram_gb": 8
         },
         "memory_gib": 448,
         "vcpu": 48
@@ -34449,8 +34449,8 @@
       "resources": {
         "gpu": {
           "fraction": 0.125,
-          "model": "Instinct MI25",
-          "vram_gib": 2
+          "model": "MI25",
+          "vram_gb": 2
         },
         "memory_gib": 14,
         "vcpu": 4
@@ -34477,7 +34477,7 @@
         "gpu": {
           "fraction": 0.5,
           "model": "M60",
-          "vram_gib": 8
+          "vram_gb": 8
         },
         "memory_gib": 56,
         "vcpu": 6
@@ -34504,7 +34504,7 @@
         "gpu": {
           "fraction": 0.16666666666666666,
           "model": "A10",
-          "vram_gib": 4
+          "vram_gb": 4
         },
         "memory_gib": 55,
         "vcpu": 6
@@ -34531,7 +34531,7 @@
         "gpu": {
           "count": 2,
           "model": "A10",
-          "vram_gib": 24
+          "vram_gb": 24
         },
         "memory_gib": 880,
         "vcpu": 72
@@ -34557,8 +34557,8 @@
       "resources": {
         "gpu": {
           "fraction": 0.25,
-          "model": "Instinct MI25",
-          "vram_gib": 4
+          "model": "MI25",
+          "vram_gb": 4
         },
         "memory_gib": 28,
         "vcpu": 8

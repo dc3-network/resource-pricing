@@ -19,7 +19,7 @@
         "gpu": {
           "count": 8,
           "model": "H200",
-          "vram_gib": 141
+          "vram_gb": 141
         },
         "memory_gib": 1850,
         "vcpu": 96

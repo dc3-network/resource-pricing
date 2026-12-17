@@ -1,0 +1,4606 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00218",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c-16-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.65029761904752",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "437",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 214.7483648,
+        "vcpu": 16
+      },
+      "sku": "c-16-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00079",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.50000000000004",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "336",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 214.7483648,
+        "vcpu": 16
+      },
+      "sku": "c-16",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0625",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "42",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 26.8435456,
+        "vcpu": 2
+      },
+      "sku": "c-2",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00220",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c-32-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.3005952380954",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "874",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 429.4967296,
+        "vcpu": 32
+      },
+      "sku": "c-32-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00083",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.00000000000008",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "672",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 429.4967296,
+        "vcpu": 32
+      },
+      "sku": "c-32",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00214",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c-4-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.16220238095232",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "109",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 53.6870912,
+        "vcpu": 4
+      },
+      "sku": "c-4-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00222",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "11000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c-48-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.94940476190468",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1310",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gb": 644.2450944,
+        "vcpu": 48
+      },
+      "sku": "c-48-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00212",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "11000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c-48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.50000000000012",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1008",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gb": 644.2450944,
+        "vcpu": 48
+      },
+      "sku": "c-48",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00085",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.12499999999992",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "84",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 53.6870912,
+        "vcpu": 4
+      },
+      "sku": "c-4",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00297",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "12000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c-60-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.43898809523812",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1639",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 120,
+        "storage_gb": 805.306368,
+        "vcpu": 60
+      },
+      "sku": "c-60-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00216",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c-8-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.32440476190464",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "218",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 107.3741824,
+        "vcpu": 8
+      },
+      "sku": "c-8-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00086",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.24999999999984",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "168",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 107.3741824,
+        "vcpu": 8
+      },
+      "sku": "c-8",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00219",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c2-16vcpu-32gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.72767857142844",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "489",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 429.4967296,
+        "vcpu": 16
+      },
+      "sku": "c2-16vcpu-32gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00177",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c2-16vcpu-32gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.55952380952388",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "376",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 429.4967296,
+        "vcpu": 16
+      },
+      "sku": "c2-16vcpu-32gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00175",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c2-2vcpu-4gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.06994047619044",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "47",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 53.6870912,
+        "vcpu": 2
+      },
+      "sku": "c2-2vcpu-4gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00221",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c2-32vcpu-64gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.45535714285724",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "978",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 858.9934592,
+        "vcpu": 32
+      },
+      "sku": "c2-32vcpu-64gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00178",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c2-32vcpu-64gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.11904761904776",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "752",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 858.9934592,
+        "vcpu": 32
+      },
+      "sku": "c2-32vcpu-64gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00223",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "11000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c2-48vcpu-96gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.18154761904744",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1466",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gb": 1288.4901888,
+        "vcpu": 48
+      },
+      "sku": "c2-48vcpu-96gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00213",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "11000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c2-48vcpu-96gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.67857142857128",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1128",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gb": 1288.4901888,
+        "vcpu": 48
+      },
+      "sku": "c2-48vcpu-96gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00215",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c2-4vcpu-8gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.18154761904764",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "122",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 107.3741824,
+        "vcpu": 4
+      },
+      "sku": "c2-4vcpu-8gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00174",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c2-4vcpu-8gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.13988095238088",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "94",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 107.3741824,
+        "vcpu": 4
+      },
+      "sku": "c2-4vcpu-8gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00298",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "12000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c2-60vcpu-120gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.72916666666684",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1834",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 120,
+        "storage_gb": 1610.612736,
+        "vcpu": 60
+      },
+      "sku": "c2-60vcpu-120gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00217",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c2-8vcpu-16gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.36309523809528",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "244",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 214.7483648,
+        "vcpu": 8
+      },
+      "sku": "c2-8vcpu-16gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00176",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c2-8vcpu-16gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.27976190476176",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "188",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 214.7483648,
+        "vcpu": 8
+      },
+      "sku": "c2-8vcpu-16gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00381",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c5-16vcpu-32gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.95982142857156",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "645",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 1073.741824,
+        "vcpu": 16
+      },
+      "sku": "c5-16vcpu-32gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00376",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c5-16vcpu-32gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.7380952380954",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "496",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 1073.741824,
+        "vcpu": 16
+      },
+      "sku": "c5-16vcpu-32gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00373",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c5-2vcpu-4gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.09226190476188",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "62",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 134.217728,
+        "vcpu": 2
+      },
+      "sku": "c5-2vcpu-4gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00382",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c5-32vcpu-64gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.91964285714276",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1290",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 2147.483648,
+        "vcpu": 32
+      },
+      "sku": "c5-32vcpu-64gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00377",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c5-32vcpu-64gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.47619047619044",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "992",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 2147.483648,
+        "vcpu": 32
+      },
+      "sku": "c5-32vcpu-64gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00383",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "11000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c5-48vcpu-96gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.87797619047608",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1934",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gb": 3221.225472,
+        "vcpu": 48
+      },
+      "sku": "c5-48vcpu-96gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00378",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "11000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c5-48vcpu-96gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.21428571428584",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1488",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gb": 3221.225472,
+        "vcpu": 48
+      },
+      "sku": "c5-48vcpu-96gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00379",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c5-4vcpu-8gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.23958333333324",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "161",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 268.435456,
+        "vcpu": 4
+      },
+      "sku": "c5-4vcpu-8gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00374",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c5-4vcpu-8gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.18452380952376",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "124",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 268.435456,
+        "vcpu": 4
+      },
+      "sku": "c5-4vcpu-8gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00384",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "12000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c5-60vcpu-120gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.59970238095228",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "2419",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 120,
+        "storage_gb": 4026.53184,
+        "vcpu": 60
+      },
+      "sku": "c5-60vcpu-120gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00380",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c5-8vcpu-16gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.47916666666684",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "322",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 536.870912,
+        "vcpu": 8
+      },
+      "sku": "c5-8vcpu-16gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00375",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "cpuOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:c5-8vcpu-16gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.36904761904752",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "248",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 536.870912,
+        "vcpu": 8
+      },
+      "sku": "c5-8vcpu-16gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00247",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g-16vcpu-64gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.90029761904772",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "605",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 257.69803776,
+        "vcpu": 16
+      },
+      "sku": "g-16vcpu-64gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00127",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g-16vcpu-64gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.74999999999988",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "504",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 214.7483648,
+        "vcpu": 16
+      },
+      "sku": "g-16vcpu-64gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00241",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g-2vcpu-8gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.11309523809508",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "76",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 32.21225472,
+        "vcpu": 2
+      },
+      "sku": "g-2vcpu-8gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00124",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g-2vcpu-8gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.09375000000012",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "63",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 26.8435456,
+        "vcpu": 2
+      },
+      "sku": "g-2vcpu-8gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00249",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g-32vcpu-128gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.80059523809508",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1210",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 515.39607552,
+        "vcpu": 32
+      },
+      "sku": "g-32vcpu-128gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00128",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g-32vcpu-128gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.50000000000012",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1008",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 429.4967296,
+        "vcpu": 32
+      },
+      "sku": "g-32vcpu-128gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00136",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g-40vcpu-160gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.87499999999988",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1260",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 160,
+        "storage_gb": 536.870912,
+        "vcpu": 40
+      },
+      "sku": "g-40vcpu-160gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00251",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g-48vcpu-192gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.69940476190492",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1814",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 773.09411328,
+        "vcpu": 48
+      },
+      "sku": "g-48vcpu-192gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00243",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g-4vcpu-16gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.22470238095228",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "151",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 64.42450944,
+        "vcpu": 4
+      },
+      "sku": "g-4vcpu-16gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00125",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g-4vcpu-16gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.18749999999988",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "126",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 53.6870912,
+        "vcpu": 4
+      },
+      "sku": "g-4vcpu-16gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00295",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g-60vcpu-240gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.37648809523824",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "2269",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 240,
+        "storage_gb": 966.3676416,
+        "vcpu": 60
+      },
+      "sku": "g-60vcpu-240gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00245",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g-8vcpu-32gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.44940476190492",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "302",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 128.84901888,
+        "vcpu": 8
+      },
+      "sku": "g-8vcpu-32gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00126",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g-8vcpu-32gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.37500000000012",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "252",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 107.3741824,
+        "vcpu": 8
+      },
+      "sku": "g-8vcpu-32gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00394",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g5_5-16vcpu-64gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.09315476190476",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "734.6",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 1417.33920768,
+        "vcpu": 16
+      },
+      "sku": "g5_5-16vcpu-64gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00391",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g5_5-2vcpu-8gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.13720238095248",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "92.2",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 177.16740096,
+        "vcpu": 2
+      },
+      "sku": "g5_5-2vcpu-8gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00395",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g5_5-32vcpu-128gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.18630952380952",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1469.2",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 2834.67841536,
+        "vcpu": 32
+      },
+      "sku": "g5_5-32vcpu-128gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00396",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g5_5-48vcpu-192gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.27797619047604",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "2202.8",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 4252.01762304,
+        "vcpu": 48
+      },
+      "sku": "g5_5-48vcpu-192gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00392",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g5_5-4vcpu-16gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.27291666666672",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "183.4",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 354.33480192,
+        "vcpu": 4
+      },
+      "sku": "g5_5-4vcpu-16gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00397",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g5_5-60vcpu-240gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.09970238095232",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "2755",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 240,
+        "storage_gb": 5315.0220288,
+        "vcpu": 60
+      },
+      "sku": "g5_5-60vcpu-240gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00393",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g5_5-8vcpu-32gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.54583333333344",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "366.8",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 708.66960384,
+        "vcpu": 8
+      },
+      "sku": "g5_5-8vcpu-32gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00388",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g6_5-16vcpu-64gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.077380952381",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "724",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 1395.8643712,
+        "vcpu": 16
+      },
+      "sku": "g6_5-16vcpu-64gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00385",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g6_5-2vcpu-8gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.13482142857144",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "90.6",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 175.019917312,
+        "vcpu": 2
+      },
+      "sku": "g6_5-2vcpu-8gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00389",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g6_5-32vcpu-128gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.154761904762",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1448",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 2791.7287424,
+        "vcpu": 32
+      },
+      "sku": "g6_5-32vcpu-128gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00390",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g6_5-40vcpu-160gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.69345238095232",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1810",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 160,
+        "storage_gb": 3489.660928,
+        "vcpu": 40
+      },
+      "sku": "g6_5-40vcpu-160gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00386",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g6_5-4vcpu-16gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.26934523809516",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "181",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 348.9660928,
+        "vcpu": 4
+      },
+      "sku": "g6_5-4vcpu-16gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00387",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:g6_5-8vcpu-32gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.53869047619032",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "362",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 697.9321856,
+        "vcpu": 8
+      },
+      "sku": "g6_5-8vcpu-32gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00248",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:gd-16vcpu-64gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.94345238095236",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "634",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 515.39607552,
+        "vcpu": 16
+      },
+      "sku": "gd-16vcpu-64gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00133",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:gd-16vcpu-64gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.80952380952372",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "544",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 429.4967296,
+        "vcpu": 16
+      },
+      "sku": "gd-16vcpu-64gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00242",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:gd-2vcpu-8gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.11755952380944",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "79",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 64.42450944,
+        "vcpu": 2
+      },
+      "sku": "gd-2vcpu-8gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00130",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:gd-2vcpu-8gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1011904761906",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "68",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 53.6870912,
+        "vcpu": 2
+      },
+      "sku": "gd-2vcpu-8gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00250",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:gd-32vcpu-128gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.88690476190472",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1268",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 1030.79215104,
+        "vcpu": 32
+      },
+      "sku": "gd-32vcpu-128gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00134",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:gd-32vcpu-128gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.61904761904744",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1088",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 858.9934592,
+        "vcpu": 32
+      },
+      "sku": "gd-32vcpu-128gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00137",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:gd-40vcpu-160gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.02380952380948",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1360",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 160,
+        "storage_gb": 1073.741824,
+        "vcpu": 40
+      },
+      "sku": "gd-40vcpu-160gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00252",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "11000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:gd-48vcpu-192gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.8288690476192",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1901",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 1546.18822656,
+        "vcpu": 48
+      },
+      "sku": "gd-48vcpu-192gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00244",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:gd-4vcpu-16gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.23511904761888",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "158",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 128.84901888,
+        "vcpu": 4
+      },
+      "sku": "gd-4vcpu-16gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00131",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:gd-4vcpu-16gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.20238095238084",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "136",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 107.3741824,
+        "vcpu": 4
+      },
+      "sku": "gd-4vcpu-16gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00296",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:gd-60vcpu-240gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.53869047619056",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "2378",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 240,
+        "storage_gb": 1932.7352832,
+        "vcpu": 60
+      },
+      "sku": "gd-60vcpu-240gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00246",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:gd-8vcpu-32gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.47172619047636",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "317",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 257.69803776,
+        "vcpu": 8
+      },
+      "sku": "gd-8vcpu-32gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00132",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "generalPurpose",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:gd-8vcpu-32gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.40476190476204",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "272",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 214.7483648,
+        "vcpu": 8
+      },
+      "sku": "gd-8vcpu-32gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m-16vcpu-128gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.17857",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "792",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 429.4967296,
+        "vcpu": 16
+      },
+      "sku": "m-16vcpu-128gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00141",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m-16vcpu-128gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.00000000000008",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "672",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 429.4967296,
+        "vcpu": 16
+      },
+      "sku": "m-16vcpu-128gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m-24vcpu-192gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.76786",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1188",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 644.2450944,
+        "vcpu": 24
+      },
+      "sku": "m-24vcpu-192gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00142",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m-24vcpu-192gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.50000000000012",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1008",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 644.2450944,
+        "vcpu": 24
+      },
+      "sku": "m-24vcpu-192gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m-2vcpu-16gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.14732",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "99",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 53.6870912,
+        "vcpu": 2
+      },
+      "sku": "m-2vcpu-16gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00138",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m-2vcpu-16gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.12499999999992",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "84",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 53.6870912,
+        "vcpu": 2
+      },
+      "sku": "m-2vcpu-16gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m-32vcpu-256gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.35714",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1584",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 858.9934592,
+        "vcpu": 32
+      },
+      "sku": "m-32vcpu-256gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00143",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m-32vcpu-256gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.00000000000016",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1344",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 858.9934592,
+        "vcpu": 32
+      },
+      "sku": "m-32vcpu-256gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00299",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "11000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m-48vcpu-384gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.53571428571444",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "2376",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 1288.4901888,
+        "vcpu": 48
+      },
+      "sku": "m-48vcpu-384gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m-4vcpu-32gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.29464",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "198",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 107.3741824,
+        "vcpu": 4
+      },
+      "sku": "m-4vcpu-32gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00139",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m-4vcpu-32gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.24999999999984",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "168",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 107.3741824,
+        "vcpu": 4
+      },
+      "sku": "m-4vcpu-32gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m-8vcpu-64gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.58929",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "396",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 214.7483648,
+        "vcpu": 8
+      },
+      "sku": "m-8vcpu-64gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00140",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m-8vcpu-64gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.50000000000004",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "336",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 214.7483648,
+        "vcpu": 8
+      },
+      "sku": "m-8vcpu-64gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m3-16vcpu-128gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.30952",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "880",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 1288.4901888,
+        "vcpu": 16
+      },
+      "sku": "m3-16vcpu-128gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00147",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m3-16vcpu-128gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.23809523809508",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "832",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 1288.4901888,
+        "vcpu": 16
+      },
+      "sku": "m3-16vcpu-128gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m3-24vcpu-192gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.96429",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1320",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 1932.7352832,
+        "vcpu": 24
+      },
+      "sku": "m3-24vcpu-192gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00148",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m3-24vcpu-192gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.8571428571428",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1248",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 1932.7352832,
+        "vcpu": 24
+      },
+      "sku": "m3-24vcpu-192gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m3-2vcpu-16gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.16369",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "110",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 161.0612736,
+        "vcpu": 2
+      },
+      "sku": "m3-2vcpu-16gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00144",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m3-2vcpu-16gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.15476190476184",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "104",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 161.0612736,
+        "vcpu": 2
+      },
+      "sku": "m3-2vcpu-16gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m3-32vcpu-256gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.61905",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1760",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 2576.9803776,
+        "vcpu": 32
+      },
+      "sku": "m3-32vcpu-256gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00149",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m3-32vcpu-256gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.47619047619052",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1664",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 2576.9803776,
+        "vcpu": 32
+      },
+      "sku": "m3-32vcpu-256gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00300",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "11000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m3-48vcpu-384gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.92857142857128",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "2640",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 3865.4705664,
+        "vcpu": 48
+      },
+      "sku": "m3-48vcpu-384gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m3-4vcpu-32gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.32738",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "220",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 322.1225472,
+        "vcpu": 4
+      },
+      "sku": "m3-4vcpu-32gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00145",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m3-4vcpu-32gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.30952380952368",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "208",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 322.1225472,
+        "vcpu": 4
+      },
+      "sku": "m3-4vcpu-32gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m3-8vcpu-64gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.65476",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "440",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 644.2450944,
+        "vcpu": 8
+      },
+      "sku": "m3-8vcpu-64gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00146",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m3-8vcpu-64gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.61904761904772",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "416",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 644.2450944,
+        "vcpu": 8
+      },
+      "sku": "m3-8vcpu-64gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00153",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m6-16vcpu-128gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.55952380952396",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1048",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 2576.9803776,
+        "vcpu": 16
+      },
+      "sku": "m6-16vcpu-128gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00154",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m6-24vcpu-192gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.33928571428576",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1572",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 3865.4705664,
+        "vcpu": 24
+      },
+      "sku": "m6-24vcpu-192gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00150",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m6-2vcpu-16gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.19494047619036",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "131",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 322.1225472,
+        "vcpu": 2
+      },
+      "sku": "m6-2vcpu-16gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00155",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m6-32vcpu-256gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.11904761904756",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "2096",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 5153.9607552,
+        "vcpu": 32
+      },
+      "sku": "m6-32vcpu-256gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00151",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m6-4vcpu-32gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.38988095238108",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "262",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 644.2450944,
+        "vcpu": 4
+      },
+      "sku": "m6-4vcpu-32gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00152",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "memoryOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:m6-8vcpu-64gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.7797619047618",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "524",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 1288.4901888,
+        "vcpu": 8
+      },
+      "sku": "m6-8vcpu-64gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00230",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "1000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-1vcpu-1gb-35gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.01190476190484",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "8",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 1,
+        "storage_gb": 37.58096384,
+        "vcpu": 1
+      },
+      "sku": "s-1vcpu-1gb-35gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "api_only": "true",
+        "catalog_sku": "1-DR-DROPL-00185",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "1000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-1vcpu-1gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0104166666666",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "7",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 1,
+        "storage_gb": 26.8435456,
+        "vcpu": 1
+      },
+      "sku": "s-1vcpu-1gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00105",
+        "cpu_option": "regular",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "1000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-1vcpu-1gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.00892857142872",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "6",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 1,
+        "storage_gb": 26.8435456,
+        "vcpu": 1
+      },
+      "sku": "s-1vcpu-1gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00231",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "2000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-1vcpu-2gb-70gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.02380952380968",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "16",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 2,
+        "storage_gb": 75.16192768,
+        "vcpu": 1
+      },
+      "sku": "s-1vcpu-2gb-70gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "api_only": "true",
+        "catalog_sku": "1-DR-DROPL-00186",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "2000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-1vcpu-2gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0208333333332",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "14",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 2,
+        "storage_gb": 53.6870912,
+        "vcpu": 1
+      },
+      "sku": "s-1vcpu-2gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00106",
+        "cpu_option": "regular",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "2000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-1vcpu-2gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.01785714285708",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "12",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 2,
+        "storage_gb": 53.6870912,
+        "vcpu": 1
+      },
+      "sku": "s-1vcpu-2gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00209",
+        "cpu_option": "regular",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "500"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-1vcpu-512mb-10gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.00595238095224",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "4",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 0.5,
+        "storage_gb": 10.73741824,
+        "vcpu": 1
+      },
+      "sku": "s-1vcpu-512mb-10gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00232",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "3000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-2vcpu-2gb-90gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.03571428571416",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "24",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 2,
+        "storage_gb": 96.63676416,
+        "vcpu": 2
+      },
+      "sku": "s-2vcpu-2gb-90gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "api_only": "true",
+        "catalog_sku": "1-DR-DROPL-00187",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "3000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-2vcpu-2gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.03125000000016",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "21",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 2,
+        "storage_gb": 64.42450944,
+        "vcpu": 2
+      },
+      "sku": "s-2vcpu-2gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00107",
+        "cpu_option": "regular",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "3000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-2vcpu-2gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0267857142858",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "18",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 2,
+        "storage_gb": 64.42450944,
+        "vcpu": 2
+      },
+      "sku": "s-2vcpu-2gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00233",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-2vcpu-4gb-120gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.047619047619",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "32",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 128.84901888,
+        "vcpu": 2
+      },
+      "sku": "s-2vcpu-4gb-120gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "api_only": "true",
+        "catalog_sku": "1-DR-DROPL-00188",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-2vcpu-4gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.04166666666676",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "28",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 85.89934592,
+        "vcpu": 2
+      },
+      "sku": "s-2vcpu-4gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00109",
+        "cpu_option": "regular",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-2vcpu-4gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.03571428571416",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "24",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 85.89934592,
+        "vcpu": 2
+      },
+      "sku": "s-2vcpu-4gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00234",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-2vcpu-8gb-160gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.07142857142868",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "48",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 171.79869184,
+        "vcpu": 2
+      },
+      "sku": "s-2vcpu-8gb-160gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00236",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-4vcpu-16gb-320gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.142857142857",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "96",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 343.59738368,
+        "vcpu": 4
+      },
+      "sku": "s-4vcpu-16gb-320gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00235",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-4vcpu-8gb-240gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.095238095238",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "64",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 257.69803776,
+        "vcpu": 4
+      },
+      "sku": "s-4vcpu-8gb-240gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "api_only": "true",
+        "catalog_sku": "1-DR-DROPL-00189",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-4vcpu-8gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.08333333333316",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "56",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 171.79869184,
+        "vcpu": 4
+      },
+      "sku": "s-4vcpu-8gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00110",
+        "cpu_option": "regular",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-4vcpu-8gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.07142857142868",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "48",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 171.79869184,
+        "vcpu": 4
+      },
+      "sku": "s-4vcpu-8gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00237",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-8vcpu-16gb-480gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.19047619047636",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "128",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 515.39607552,
+        "vcpu": 8
+      },
+      "sku": "s-8vcpu-16gb-480gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "api_only": "true",
+        "catalog_sku": "1-DR-DROPL-00190",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-8vcpu-16gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.16666666666668",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "112",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 343.59738368,
+        "vcpu": 8
+      },
+      "sku": "s-8vcpu-16gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00172",
+        "cpu_option": "regular",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-8vcpu-16gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.142857142857",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "96",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 343.59738368,
+        "vcpu": 8
+      },
+      "sku": "s-8vcpu-16gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00238",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "shared",
+        "plan_category": "basic",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:s-8vcpu-32gb-640gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.28571428571436",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "192",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 687.19476736,
+        "vcpu": 8
+      },
+      "sku": "s-8vcpu-32gb-640gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so-16vcpu-128gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.55952",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1048",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 2512.55586816,
+        "vcpu": 16
+      },
+      "sku": "so-16vcpu-128gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00182",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so-16vcpu-128gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.55952380952396",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1048",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 2576.9803776,
+        "vcpu": 16
+      },
+      "sku": "so-16vcpu-128gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so-24vcpu-192gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.33929",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1572",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 3779.57122048,
+        "vcpu": 24
+      },
+      "sku": "so-24vcpu-192gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00183",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so-24vcpu-192gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.33928571428576",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1572",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 3865.4705664,
+        "vcpu": 24
+      },
+      "sku": "so-24vcpu-192gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so-2vcpu-16gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.19494",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "131",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 322.1225472,
+        "vcpu": 2
+      },
+      "sku": "so-2vcpu-16gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00179",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so-2vcpu-16gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.19494047619036",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "131",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 322.1225472,
+        "vcpu": 2
+      },
+      "sku": "so-2vcpu-16gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so-32vcpu-256gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.11905",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "2096",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 5035.84915456,
+        "vcpu": 32
+      },
+      "sku": "so-32vcpu-256gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00184",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so-32vcpu-256gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.11904761904756",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "2096",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 5153.9607552,
+        "vcpu": 32
+      },
+      "sku": "so-32vcpu-256gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00301",
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "11000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so-48vcpu-384gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.67857142857152",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "3144",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 7516.192768,
+        "vcpu": 48
+      },
+      "sku": "so-48vcpu-384gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so-4vcpu-32gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.38988",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "262",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 644.2450944,
+        "vcpu": 4
+      },
+      "sku": "so-4vcpu-32gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00180",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so-4vcpu-32gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.38988095238108",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "262",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 644.2450944,
+        "vcpu": 4
+      },
+      "sku": "so-4vcpu-32gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so-8vcpu-64gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.77976",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "524",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 1256.27793408,
+        "vcpu": 8
+      },
+      "sku": "so-8vcpu-64gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00181",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so-8vcpu-64gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.7797619047618",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "524",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 1288.4901888,
+        "vcpu": 8
+      },
+      "sku": "so-8vcpu-64gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so1_5-16vcpu-128gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.65476",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1112",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 3779.57122048,
+        "vcpu": 16
+      },
+      "sku": "so1_5-16vcpu-128gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00201",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so1_5-16vcpu-128gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.94047619047632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1304",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 3865.4705664,
+        "vcpu": 16
+      },
+      "sku": "so1_5-16vcpu-128gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so1_5-24vcpu-192gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.48214",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1668",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 5658.61941248,
+        "vcpu": 24
+      },
+      "sku": "so1_5-24vcpu-192gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00202",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so1_5-24vcpu-192gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.91071428571412",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1956",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 5798.2058496,
+        "vcpu": 24
+      },
+      "sku": "so1_5-24vcpu-192gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so1_5-2vcpu-16gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.20685",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "139",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 483.1838208,
+        "vcpu": 2
+      },
+      "sku": "so1_5-2vcpu-16gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00198",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so1_5-2vcpu-16gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.24255952380936",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "163",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 483.1838208,
+        "vcpu": 2
+      },
+      "sku": "so1_5-2vcpu-16gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so1_5-32vcpu-256gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.30952",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "2224",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 7548.40502272,
+        "vcpu": 32
+      },
+      "sku": "so1_5-32vcpu-256gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00203",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so1_5-32vcpu-256gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.88095238095228",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "2608",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 7730.9411328,
+        "vcpu": 32
+      },
+      "sku": "so1_5-32vcpu-256gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so1_5-4vcpu-32gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.41369",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "278",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 966.3676416,
+        "vcpu": 4
+      },
+      "sku": "so1_5-4vcpu-32gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00199",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so1_5-4vcpu-32gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.48511904761908",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "326",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 966.3676416,
+        "vcpu": 4
+      },
+      "sku": "so1_5-4vcpu-32gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_option": "premiumIntel",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so1_5-8vcpu-64gb-intel:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.82738",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "556",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 1889.78561024,
+        "vcpu": 8
+      },
+      "sku": "so1_5-8vcpu-64gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-DR-DROPL-00200",
+        "cpu_option": "regular",
+        "cpu_type": "dedicated",
+        "plan_category": "storageOptimized",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:sfo2:so1_5-8vcpu-64gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.97023809523816",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "652",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "sfo2",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 1932.7352832,
+        "vcpu": 8
+      },
+      "sku": "so1_5-8vcpu-64gb",
+      "source": "digitalocean"
+    }
+  ],
+  "provider": "digitalocean"
+}

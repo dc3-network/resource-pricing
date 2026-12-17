@@ -1,0 +1,3488 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-16vcpu-128gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.96937",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 32.21225472,
+        "vcpu": 16
+      },
+      "sku": "g5-16vcpu-128gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-16vcpu-128gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.97211",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 53.6870912,
+        "vcpu": 16
+      },
+      "sku": "g5-16vcpu-128gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-16vcpu-128gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.97622",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 85.89934592,
+        "vcpu": 16
+      },
+      "sku": "g5-16vcpu-128gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-16vcpu-32gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.58142",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 32.21225472,
+        "vcpu": 16
+      },
+      "sku": "g5-16vcpu-32gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-16vcpu-32gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.58417",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 53.6870912,
+        "vcpu": 16
+      },
+      "sku": "g5-16vcpu-32gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-16vcpu-32gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.58828",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 85.89934592,
+        "vcpu": 16
+      },
+      "sku": "g5-16vcpu-32gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-16vcpu-64gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.71074",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 32.21225472,
+        "vcpu": 16
+      },
+      "sku": "g5-16vcpu-64gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-16vcpu-64gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.71348",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 53.6870912,
+        "vcpu": 16
+      },
+      "sku": "g5-16vcpu-64gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-16vcpu-64gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.71759",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 85.89934592,
+        "vcpu": 16
+      },
+      "sku": "g5-16vcpu-64gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-16vcpu-96gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.84005",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gb": 32.21225472,
+        "vcpu": 16
+      },
+      "sku": "g5-16vcpu-96gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-16vcpu-96gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.8428",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gb": 53.6870912,
+        "vcpu": 16
+      },
+      "sku": "g5-16vcpu-96gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "8000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-16vcpu-96gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.84691",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gb": 85.89934592,
+        "vcpu": 16
+      },
+      "sku": "g5-16vcpu-96gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-2vcpu-12gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1086",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 12,
+        "storage_gb": 32.21225472,
+        "vcpu": 2
+      },
+      "sku": "g5-2vcpu-12gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-2vcpu-12gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.11134",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 12,
+        "storage_gb": 53.6870912,
+        "vcpu": 2
+      },
+      "sku": "g5-2vcpu-12gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-2vcpu-12gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.11546",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 12,
+        "storage_gb": 85.89934592,
+        "vcpu": 2
+      },
+      "sku": "g5-2vcpu-12gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-2vcpu-16gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.12477",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 32.21225472,
+        "vcpu": 2
+      },
+      "sku": "g5-2vcpu-16gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-2vcpu-16gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.12751",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 53.6870912,
+        "vcpu": 2
+      },
+      "sku": "g5-2vcpu-16gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-2vcpu-16gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.13161",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 85.89934592,
+        "vcpu": 2
+      },
+      "sku": "g5-2vcpu-16gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-2vcpu-4gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.07628",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 32.21225472,
+        "vcpu": 2
+      },
+      "sku": "g5-2vcpu-4gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-2vcpu-4gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.07902",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 53.6870912,
+        "vcpu": 2
+      },
+      "sku": "g5-2vcpu-4gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-2vcpu-4gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.08312",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 85.89934592,
+        "vcpu": 2
+      },
+      "sku": "g5-2vcpu-4gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-2vcpu-8gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.09243",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 32.21225472,
+        "vcpu": 2
+      },
+      "sku": "g5-2vcpu-8gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-2vcpu-8gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.09517",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 53.6870912,
+        "vcpu": 2
+      },
+      "sku": "g5-2vcpu-8gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-2vcpu-8gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.09929",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 85.89934592,
+        "vcpu": 2
+      },
+      "sku": "g5-2vcpu-8gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-32vcpu-128gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.41737",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 32.21225472,
+        "vcpu": 32
+      },
+      "sku": "g5-32vcpu-128gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-32vcpu-128gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.42011",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 53.6870912,
+        "vcpu": 32
+      },
+      "sku": "g5-32vcpu-128gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-32vcpu-128gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.42422",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 85.89934592,
+        "vcpu": 32
+      },
+      "sku": "g5-32vcpu-128gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-32vcpu-192gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.67599",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 32.21225472,
+        "vcpu": 32
+      },
+      "sku": "g5-32vcpu-192gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-32vcpu-192gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.67874",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 53.6870912,
+        "vcpu": 32
+      },
+      "sku": "g5-32vcpu-192gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-32vcpu-192gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.68285",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 85.89934592,
+        "vcpu": 32
+      },
+      "sku": "g5-32vcpu-192gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-32vcpu-256gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.93464",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 32.21225472,
+        "vcpu": 32
+      },
+      "sku": "g5-32vcpu-256gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-32vcpu-256gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.93737",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 53.6870912,
+        "vcpu": 32
+      },
+      "sku": "g5-32vcpu-256gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-32vcpu-256gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.94148",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 85.89934592,
+        "vcpu": 32
+      },
+      "sku": "g5-32vcpu-256gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-32vcpu-64gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.15874",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 32.21225472,
+        "vcpu": 32
+      },
+      "sku": "g5-32vcpu-64gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-32vcpu-64gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.16148",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 53.6870912,
+        "vcpu": 32
+      },
+      "sku": "g5-32vcpu-64gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "9000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-32vcpu-64gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.16559",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 85.89934592,
+        "vcpu": 32
+      },
+      "sku": "g5-32vcpu-64gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-48vcpu-192gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.12401",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 32.21225472,
+        "vcpu": 48
+      },
+      "sku": "g5-48vcpu-192gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-48vcpu-192gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.12675",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 53.6870912,
+        "vcpu": 48
+      },
+      "sku": "g5-48vcpu-192gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-48vcpu-192gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.13085",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 192,
+        "storage_gb": 85.89934592,
+        "vcpu": 48
+      },
+      "sku": "g5-48vcpu-192gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "11000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-48vcpu-288gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.51195",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 288,
+        "storage_gb": 32.21225472,
+        "vcpu": 48
+      },
+      "sku": "g5-48vcpu-288gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "11000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-48vcpu-288gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.51469",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 288,
+        "storage_gb": 53.6870912,
+        "vcpu": 48
+      },
+      "sku": "g5-48vcpu-288gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "11000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-48vcpu-288gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.51879",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 288,
+        "storage_gb": 85.89934592,
+        "vcpu": 48
+      },
+      "sku": "g5-48vcpu-288gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "11000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-48vcpu-384gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.89989",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 32.21225472,
+        "vcpu": 48
+      },
+      "sku": "g5-48vcpu-384gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "11000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-48vcpu-384gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.90263",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 53.6870912,
+        "vcpu": 48
+      },
+      "sku": "g5-48vcpu-384gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "11000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-48vcpu-384gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.90675",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 85.89934592,
+        "vcpu": 48
+      },
+      "sku": "g5-48vcpu-384gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-48vcpu-96gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.73606",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gb": 32.21225472,
+        "vcpu": 48
+      },
+      "sku": "g5-48vcpu-96gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-48vcpu-96gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.73879",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gb": 53.6870912,
+        "vcpu": 48
+      },
+      "sku": "g5-48vcpu-96gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "10000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-48vcpu-96gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.7429",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 96,
+        "storage_gb": 85.89934592,
+        "vcpu": 48
+      },
+      "sku": "g5-48vcpu-96gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-4vcpu-16gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.18077",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 32.21225472,
+        "vcpu": 4
+      },
+      "sku": "g5-4vcpu-16gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-4vcpu-16gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.18351",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 53.6870912,
+        "vcpu": 4
+      },
+      "sku": "g5-4vcpu-16gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-4vcpu-16gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.18762",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 85.89934592,
+        "vcpu": 4
+      },
+      "sku": "g5-4vcpu-16gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-4vcpu-24gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.21309",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 24,
+        "storage_gb": 32.21225472,
+        "vcpu": 4
+      },
+      "sku": "g5-4vcpu-24gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-4vcpu-24gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.21583",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 24,
+        "storage_gb": 53.6870912,
+        "vcpu": 4
+      },
+      "sku": "g5-4vcpu-24gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-4vcpu-24gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.21995",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 24,
+        "storage_gb": 85.89934592,
+        "vcpu": 4
+      },
+      "sku": "g5-4vcpu-24gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-4vcpu-32gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.24543",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 32.21225472,
+        "vcpu": 4
+      },
+      "sku": "g5-4vcpu-32gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-4vcpu-32gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.24816",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 53.6870912,
+        "vcpu": 4
+      },
+      "sku": "g5-4vcpu-32gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-4vcpu-32gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.25227",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 85.89934592,
+        "vcpu": 4
+      },
+      "sku": "g5-4vcpu-32gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-4vcpu-8gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.14844",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 32.21225472,
+        "vcpu": 4
+      },
+      "sku": "g5-4vcpu-8gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-4vcpu-8gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.15118",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 53.6870912,
+        "vcpu": 4
+      },
+      "sku": "g5-4vcpu-8gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-4vcpu-8gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.15528",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 85.89934592,
+        "vcpu": 4
+      },
+      "sku": "g5-4vcpu-8gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "12000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-64vcpu-128gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.31337",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 32.21225472,
+        "vcpu": 64
+      },
+      "sku": "g5-64vcpu-128gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "12000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-64vcpu-128gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.31612",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 53.6870912,
+        "vcpu": 64
+      },
+      "sku": "g5-64vcpu-128gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "12000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-64vcpu-128gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.32022",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 128,
+        "storage_gb": 85.89934592,
+        "vcpu": 64
+      },
+      "sku": "g5-64vcpu-128gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "12000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-64vcpu-256gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.83063",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 32.21225472,
+        "vcpu": 64
+      },
+      "sku": "g5-64vcpu-256gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "12000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-64vcpu-256gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.83337",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 53.6870912,
+        "vcpu": 64
+      },
+      "sku": "g5-64vcpu-256gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "12000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-64vcpu-256gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.83749",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 256,
+        "storage_gb": 85.89934592,
+        "vcpu": 64
+      },
+      "sku": "g5-64vcpu-256gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "12000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-64vcpu-384gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.34789",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 32.21225472,
+        "vcpu": 64
+      },
+      "sku": "g5-64vcpu-384gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "12000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-64vcpu-384gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.35063",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 53.6870912,
+        "vcpu": 64
+      },
+      "sku": "g5-64vcpu-384gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "12000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-64vcpu-384gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.35474",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 384,
+        "storage_gb": 85.89934592,
+        "vcpu": 64
+      },
+      "sku": "g5-64vcpu-384gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "12000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-64vcpu-512gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.86515",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 512,
+        "storage_gb": 32.21225472,
+        "vcpu": 64
+      },
+      "sku": "g5-64vcpu-512gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "12000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-64vcpu-512gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.86789",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 512,
+        "storage_gb": 53.6870912,
+        "vcpu": 64
+      },
+      "sku": "g5-64vcpu-512gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "12000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-64vcpu-512gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.872",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 512,
+        "storage_gb": 85.89934592,
+        "vcpu": 64
+      },
+      "sku": "g5-64vcpu-512gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-8vcpu-16gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.29277",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 32.21225472,
+        "vcpu": 8
+      },
+      "sku": "g5-8vcpu-16gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-8vcpu-16gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.29551",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 53.6870912,
+        "vcpu": 8
+      },
+      "sku": "g5-8vcpu-16gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-8vcpu-16gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.29962",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 85.89934592,
+        "vcpu": 8
+      },
+      "sku": "g5-8vcpu-16gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-8vcpu-32gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.35742",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 32.21225472,
+        "vcpu": 8
+      },
+      "sku": "g5-8vcpu-32gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-8vcpu-32gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.36016",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 53.6870912,
+        "vcpu": 8
+      },
+      "sku": "g5-8vcpu-32gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-8vcpu-32gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.36427",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 32,
+        "storage_gb": 85.89934592,
+        "vcpu": 8
+      },
+      "sku": "g5-8vcpu-32gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-8vcpu-48gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.42208",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 48,
+        "storage_gb": 32.21225472,
+        "vcpu": 8
+      },
+      "sku": "g5-8vcpu-48gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-8vcpu-48gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.42483",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 48,
+        "storage_gb": 53.6870912,
+        "vcpu": 8
+      },
+      "sku": "g5-8vcpu-48gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-8vcpu-48gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.42894",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 48,
+        "storage_gb": 85.89934592,
+        "vcpu": 8
+      },
+      "sku": "g5-8vcpu-48gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-8vcpu-64gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.48673",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 32.21225472,
+        "vcpu": 8
+      },
+      "sku": "g5-8vcpu-64gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-8vcpu-64gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.48948",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 53.6870912,
+        "vcpu": 8
+      },
+      "sku": "g5-8vcpu-64gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "dedicated",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:g5-8vcpu-64gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.49359",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 64,
+        "storage_gb": 85.89934592,
+        "vcpu": 8
+      },
+      "sku": "g5-8vcpu-64gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "1000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-1vcpu-1gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.02398",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 1,
+        "storage_gb": 32.21225472,
+        "vcpu": 1
+      },
+      "sku": "s5-1vcpu-1gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "1000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-1vcpu-1gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.02671",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 1,
+        "storage_gb": 53.6870912,
+        "vcpu": 1
+      },
+      "sku": "s5-1vcpu-1gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "1000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-1vcpu-1gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.03082",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 1,
+        "storage_gb": 85.89934592,
+        "vcpu": 1
+      },
+      "sku": "s5-1vcpu-1gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "2000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-1vcpu-2gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.02801",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 2,
+        "storage_gb": 32.21225472,
+        "vcpu": 1
+      },
+      "sku": "s5-1vcpu-2gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "2000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-1vcpu-2gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.03075",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 2,
+        "storage_gb": 53.6870912,
+        "vcpu": 1
+      },
+      "sku": "s5-1vcpu-2gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "2000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-1vcpu-2gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.03487",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 2,
+        "storage_gb": 85.89934592,
+        "vcpu": 1
+      },
+      "sku": "s5-1vcpu-2gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "2000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-1vcpu-3gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.03206",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 3,
+        "storage_gb": 32.21225472,
+        "vcpu": 1
+      },
+      "sku": "s5-1vcpu-3gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "2000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-1vcpu-3gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0348",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 3,
+        "storage_gb": 53.6870912,
+        "vcpu": 1
+      },
+      "sku": "s5-1vcpu-3gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "2000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-1vcpu-3gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.03891",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 3,
+        "storage_gb": 85.89934592,
+        "vcpu": 1
+      },
+      "sku": "s5-1vcpu-3gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "3000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-2vcpu-2gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.04383",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 2,
+        "storage_gb": 32.21225472,
+        "vcpu": 2
+      },
+      "sku": "s5-2vcpu-2gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "3000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-2vcpu-2gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.04657",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 2,
+        "storage_gb": 53.6870912,
+        "vcpu": 2
+      },
+      "sku": "s5-2vcpu-2gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "3000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-2vcpu-2gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.05069",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 2,
+        "storage_gb": 85.89934592,
+        "vcpu": 2
+      },
+      "sku": "s5-2vcpu-2gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-2vcpu-4gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.05192",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 32.21225472,
+        "vcpu": 2
+      },
+      "sku": "s5-2vcpu-4gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-2vcpu-4gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.05466",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 53.6870912,
+        "vcpu": 2
+      },
+      "sku": "s5-2vcpu-4gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-2vcpu-4gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.05876",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 85.89934592,
+        "vcpu": 2
+      },
+      "sku": "s5-2vcpu-4gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-2vcpu-6gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.06",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 6,
+        "storage_gb": 32.21225472,
+        "vcpu": 2
+      },
+      "sku": "s5-2vcpu-6gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-2vcpu-6gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.06274",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 6,
+        "storage_gb": 53.6870912,
+        "vcpu": 2
+      },
+      "sku": "s5-2vcpu-6gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-2vcpu-6gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.06685",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 6,
+        "storage_gb": 85.89934592,
+        "vcpu": 2
+      },
+      "sku": "s5-2vcpu-6gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-4vcpu-12gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.11589",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 12,
+        "storage_gb": 32.21225472,
+        "vcpu": 4
+      },
+      "sku": "s5-4vcpu-12gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-4vcpu-12gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.11863",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 12,
+        "storage_gb": 53.6870912,
+        "vcpu": 4
+      },
+      "sku": "s5-4vcpu-12gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-4vcpu-12gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.12274",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 12,
+        "storage_gb": 85.89934592,
+        "vcpu": 4
+      },
+      "sku": "s5-4vcpu-12gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-4vcpu-4gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.08356",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 32.21225472,
+        "vcpu": 4
+      },
+      "sku": "s5-4vcpu-4gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-4vcpu-4gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0863",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 53.6870912,
+        "vcpu": 4
+      },
+      "sku": "s5-4vcpu-4gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "4000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-4vcpu-4gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.09042",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 4,
+        "storage_gb": 85.89934592,
+        "vcpu": 4
+      },
+      "sku": "s5-4vcpu-4gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-4vcpu-8gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.09973",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 32.21225472,
+        "vcpu": 4
+      },
+      "sku": "s5-4vcpu-8gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-4vcpu-8gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.10247",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 53.6870912,
+        "vcpu": 4
+      },
+      "sku": "s5-4vcpu-8gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-4vcpu-8gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.10657",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 85.89934592,
+        "vcpu": 4
+      },
+      "sku": "s5-4vcpu-8gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-6vcpu-12gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.14754",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 12,
+        "storage_gb": 32.21225472,
+        "vcpu": 6
+      },
+      "sku": "s5-6vcpu-12gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-6vcpu-12gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.15027",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 12,
+        "storage_gb": 53.6870912,
+        "vcpu": 6
+      },
+      "sku": "s5-6vcpu-12gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-6vcpu-12gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.15438",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 12,
+        "storage_gb": 85.89934592,
+        "vcpu": 6
+      },
+      "sku": "s5-6vcpu-12gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-6vcpu-18gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.17179",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 18,
+        "storage_gb": 32.21225472,
+        "vcpu": 6
+      },
+      "sku": "s5-6vcpu-18gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-6vcpu-18gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.17452",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 18,
+        "storage_gb": 53.6870912,
+        "vcpu": 6
+      },
+      "sku": "s5-6vcpu-18gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-6vcpu-18gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.17863",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 18,
+        "storage_gb": 85.89934592,
+        "vcpu": 6
+      },
+      "sku": "s5-6vcpu-18gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-6vcpu-6gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.12329",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 6,
+        "storage_gb": 32.21225472,
+        "vcpu": 6
+      },
+      "sku": "s5-6vcpu-6gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-6vcpu-6gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.12602",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 6,
+        "storage_gb": 53.6870912,
+        "vcpu": 6
+      },
+      "sku": "s5-6vcpu-6gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-6vcpu-6gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.13013",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 6,
+        "storage_gb": 85.89934592,
+        "vcpu": 6
+      },
+      "sku": "s5-6vcpu-6gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-8vcpu-16gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.19535",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 32.21225472,
+        "vcpu": 8
+      },
+      "sku": "s5-8vcpu-16gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-8vcpu-16gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.19808",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 53.6870912,
+        "vcpu": 8
+      },
+      "sku": "s5-8vcpu-16gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "6000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-8vcpu-16gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.20219",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 16,
+        "storage_gb": 85.89934592,
+        "vcpu": 8
+      },
+      "sku": "s5-8vcpu-16gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-8vcpu-24gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.22767",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 24,
+        "storage_gb": 32.21225472,
+        "vcpu": 8
+      },
+      "sku": "s5-8vcpu-24gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-8vcpu-24gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.23042",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 24,
+        "storage_gb": 53.6870912,
+        "vcpu": 8
+      },
+      "sku": "s5-8vcpu-24gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "7000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-8vcpu-24gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.23452",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 24,
+        "storage_gb": 85.89934592,
+        "vcpu": 8
+      },
+      "sku": "s5-8vcpu-24gb-80gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-8vcpu-8gb-30gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.16301",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 32.21225472,
+        "vcpu": 8
+      },
+      "sku": "s5-8vcpu-8gb-30gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-8vcpu-8gb-50gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.16575",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 53.6870912,
+        "vcpu": 8
+      },
+      "sku": "s5-8vcpu-8gb-50gb",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "cpu_type": "shared",
+        "plan_category": "v5",
+        "price_scope": "global",
+        "price_source": "pricing_page",
+        "transfer_gib": "5000"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "digitalocean:mem1:s5-8vcpu-8gb-80gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.16987",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "mem1",
+      "resources": {
+        "memory_gib": 8,
+        "storage_gb": 85.89934592,
+        "vcpu": 8
+      },
+      "sku": "s5-8vcpu-8gb-80gb",
+      "source": "digitalocean"
+    }
+  ],
+  "provider": "digitalocean"
+}

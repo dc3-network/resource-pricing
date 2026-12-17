@@ -1,0 +1,3601 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-highcpu-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.62968",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "c3d-highcpu-16",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-highcpu-180:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.0839",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 360,
+        "vcpu": 180
+      },
+      "sku": "c3d-highcpu-180",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-highcpu-30:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.18065",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 60,
+        "vcpu": 30
+      },
+      "sku": "c3d-highcpu-30",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-highcpu-360:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "14.1678",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 720,
+        "vcpu": 360
+      },
+      "sku": "c3d-highcpu-360",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-highcpu-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.15742",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "c3d-highcpu-4",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-highcpu-60:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.3613",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 120,
+        "vcpu": 60
+      },
+      "sku": "c3d-highcpu-60",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-highcpu-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.31484",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "c3d-highcpu-8",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-highcpu-90:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.54195",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 180,
+        "vcpu": 90
+      },
+      "sku": "c3d-highcpu-90",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-highmem-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.028752",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "c3d-highmem-16",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-highmem-180:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.57346",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1440,
+        "vcpu": 180
+      },
+      "sku": "c3d-highmem-180",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-highmem-30:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.92891",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 240,
+        "vcpu": 30
+      },
+      "sku": "c3d-highmem-30",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-highmem-360:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "23.14692",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 2880,
+        "vcpu": 360
+      },
+      "sku": "c3d-highmem-360",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-highmem-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.257188",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "c3d-highmem-4",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-highmem-60:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.85782",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 480,
+        "vcpu": 60
+      },
+      "sku": "c3d-highmem-60",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-highmem-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.514376",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "c3d-highmem-8",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-highmem-90:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.78673",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 720,
+        "vcpu": 90
+      },
+      "sku": "c3d-highmem-90",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-standard-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.762704",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "c3d-standard-16",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-standard-180:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.58042",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 720,
+        "vcpu": 180
+      },
+      "sku": "c3d-standard-180",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-standard-30:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.43007",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 120,
+        "vcpu": 30
+      },
+      "sku": "c3d-standard-30",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-standard-360:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "17.16084",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1440,
+        "vcpu": 360
+      },
+      "sku": "c3d-standard-360",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-standard-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.190676",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "c3d-standard-4",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-standard-60:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.86014",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 240,
+        "vcpu": 60
+      },
+      "sku": "c3d-standard-60",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-standard-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.381352",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "c3d-standard-8",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c3d-standard-90:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.29021",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 360,
+        "vcpu": 90
+      },
+      "sku": "c3d-standard-90",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highcpu-144:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.4296",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 288,
+        "vcpu": 144
+      },
+      "sku": "c4-highcpu-144",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highcpu-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.7144",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "c4-highcpu-16",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highcpu-192:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.5728",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 192
+      },
+      "sku": "c4-highcpu-192",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highcpu-24:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.0716",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 48,
+        "vcpu": 24
+      },
+      "sku": "c4-highcpu-24",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highcpu-288-metal:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "12.8592",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 576,
+        "vcpu": 288
+      },
+      "sku": "c4-highcpu-288-metal",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highcpu-288:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "12.8592",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 576,
+        "vcpu": 288
+      },
+      "sku": "c4-highcpu-288",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highcpu-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0893",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "c4-highcpu-2",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highcpu-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.4288",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "c4-highcpu-32",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highcpu-48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.1432",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "c4-highcpu-48",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highcpu-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1786",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "c4-highcpu-4",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highcpu-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3572",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "c4-highcpu-8",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highcpu-96:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.2864",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "c4-highcpu-96",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highmem-144:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.85338",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1116,
+        "vcpu": 144
+      },
+      "sku": "c4-highmem-144",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highmem-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.09482",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 124,
+        "vcpu": 16
+      },
+      "sku": "c4-highmem-16",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highmem-192:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "13.13784",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1488,
+        "vcpu": 192
+      },
+      "sku": "c4-highmem-192",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highmem-24:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.64223",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 186,
+        "vcpu": 24
+      },
+      "sku": "c4-highmem-24",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highmem-288-metal:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "19.70676",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 2232,
+        "vcpu": 288
+      },
+      "sku": "c4-highmem-288-metal",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highmem-288:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "19.70676",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 2232,
+        "vcpu": 288
+      },
+      "sku": "c4-highmem-288",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highmem-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.134785",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 15,
+        "vcpu": 2
+      },
+      "sku": "c4-highmem-2",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highmem-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.18964",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 248,
+        "vcpu": 32
+      },
+      "sku": "c4-highmem-32",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highmem-48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.28446",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 372,
+        "vcpu": 48
+      },
+      "sku": "c4-highmem-48",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highmem-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.273705",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 31,
+        "vcpu": 4
+      },
+      "sku": "c4-highmem-4",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highmem-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.54741",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 62,
+        "vcpu": 8
+      },
+      "sku": "c4-highmem-8",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-highmem-96:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.56892",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 744,
+        "vcpu": 96
+      },
+      "sku": "c4-highmem-96",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-standard-144:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.47162",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 540,
+        "vcpu": 144
+      },
+      "sku": "c4-standard-144",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-standard-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.83018",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 60,
+        "vcpu": 16
+      },
+      "sku": "c4-standard-16",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-standard-192:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.96216",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 720,
+        "vcpu": 192
+      },
+      "sku": "c4-standard-192",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-standard-24:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.24527",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 90,
+        "vcpu": 24
+      },
+      "sku": "c4-standard-24",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-standard-288-metal:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "14.94324",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1080,
+        "vcpu": 288
+      },
+      "sku": "c4-standard-288-metal",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-standard-288:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "14.94324",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1080,
+        "vcpu": 288
+      },
+      "sku": "c4-standard-288",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-standard-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.101705",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 7,
+        "vcpu": 2
+      },
+      "sku": "c4-standard-2",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-standard-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.66036",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 120,
+        "vcpu": 32
+      },
+      "sku": "c4-standard-32",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-standard-48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.49054",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 180,
+        "vcpu": 48
+      },
+      "sku": "c4-standard-48",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-standard-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.207545",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 15,
+        "vcpu": 4
+      },
+      "sku": "c4-standard-4",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-standard-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.41509",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 30,
+        "vcpu": 8
+      },
+      "sku": "c4-standard-8",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4-standard-96:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.98108",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 360,
+        "vcpu": 96
+      },
+      "sku": "c4-standard-96",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highcpu-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.667649675",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 30,
+        "vcpu": 16
+      },
+      "sku": "c4d-highcpu-16",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highcpu-192:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.011796095",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 360,
+        "vcpu": 192
+      },
+      "sku": "c4d-highcpu-192",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highcpu-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.080500447",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 3,
+        "vcpu": 2
+      },
+      "sku": "c4d-highcpu-2",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highcpu-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.335299349",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 60,
+        "vcpu": 32
+      },
+      "sku": "c4d-highcpu-32",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highcpu-384-metal:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "16.21276095",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 384
+      },
+      "sku": "c4d-highcpu-384-metal",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highcpu-384:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "16.02359219",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 720,
+        "vcpu": 384
+      },
+      "sku": "c4d-highcpu-384",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highcpu-48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.002949024",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 90,
+        "vcpu": 48
+      },
+      "sku": "c4d-highcpu-48",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highcpu-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.164941911",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 7,
+        "vcpu": 4
+      },
+      "sku": "c4d-highcpu-4",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highcpu-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.670598698",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 120,
+        "vcpu": 64
+      },
+      "sku": "c4d-highcpu-64",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highcpu-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.333824837",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 15,
+        "vcpu": 8
+      },
+      "sku": "c4d-highcpu-8",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highcpu-96:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.005898048",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 180,
+        "vcpu": 96
+      },
+      "sku": "c4d-highcpu-96",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-16-lssd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.132288563",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 126,
+        "storage_gb": 402.653184,
+        "vcpu": 16
+      },
+      "sku": "c4d-highmem-16-lssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.045987193",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 126,
+        "vcpu": 16
+      },
+      "sku": "c4d-highmem-16",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-192-lssd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "13.932668238",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1512,
+        "storage_gb": 6442.450944,
+        "vcpu": 192
+      },
+      "sku": "c4d-highmem-192-lssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-192:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "12.55184632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1512,
+        "vcpu": 192
+      },
+      "sku": "c4d-highmem-192",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.127792637",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 15,
+        "vcpu": 2
+      },
+      "sku": "c4d-highmem-2",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-32-lssd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.264577127",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 252,
+        "storage_gb": 805.306368,
+        "vcpu": 32
+      },
+      "sku": "c4d-highmem-32-lssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.091974387",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 252,
+        "vcpu": 32
+      },
+      "sku": "c4d-highmem-32",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-384-lssd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "27.865336475",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 3024,
+        "storage_gb": 12884.901888,
+        "vcpu": 384
+      },
+      "sku": "c4d-highmem-384-lssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-384-metal:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "25.292861399",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 3072,
+        "vcpu": 384
+      },
+      "sku": "c4d-highmem-384-metal",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-384:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "25.103692639",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 3024,
+        "vcpu": 384
+      },
+      "sku": "c4d-highmem-384",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-48-lssd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.483167059",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 378,
+        "storage_gb": 1610.612736,
+        "vcpu": 48
+      },
+      "sku": "c4d-highmem-48-lssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.13796158",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 378,
+        "vcpu": 48
+      },
+      "sku": "c4d-highmem-48",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.25952629",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 31,
+        "vcpu": 4
+      },
+      "sku": "c4d-highmem-4",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-64-lssd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.701756992",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 504,
+        "storage_gb": 2415.919104,
+        "vcpu": 64
+      },
+      "sku": "c4d-highmem-64-lssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.183948773",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 504,
+        "vcpu": 64
+      },
+      "sku": "c4d-highmem-64",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-8-lssd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.609294967",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 63,
+        "storage_gb": 402.653184,
+        "vcpu": 8
+      },
+      "sku": "c4d-highmem-8-lssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.522993597",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 63,
+        "vcpu": 8
+      },
+      "sku": "c4d-highmem-8",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-96-lssd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.966334119",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 756,
+        "storage_gb": 3221.225472,
+        "vcpu": 96
+      },
+      "sku": "c4d-highmem-96-lssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-highmem-96:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.27592316",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 756,
+        "vcpu": 96
+      },
+      "sku": "c4d-highmem-96",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-16-lssd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.880063551",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 62,
+        "storage_gb": 402.653184,
+        "vcpu": 16
+      },
+      "sku": "c4d-standard-16-lssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.793762181",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 62,
+        "vcpu": 16
+      },
+      "sku": "c4d-standard-16",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-192-lssd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "10.905968088",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 744,
+        "storage_gb": 6442.450944,
+        "vcpu": 192
+      },
+      "sku": "c4d-standard-192-lssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-192:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.52514617",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 744,
+        "vcpu": 192
+      },
+      "sku": "c4d-standard-192",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.096264511",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 7,
+        "vcpu": 2
+      },
+      "sku": "c4d-standard-2",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-32-lssd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.760127102",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 124,
+        "storage_gb": 805.306368,
+        "vcpu": 32
+      },
+      "sku": "c4d-standard-32-lssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.587524362",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 124,
+        "vcpu": 32
+      },
+      "sku": "c4d-standard-32",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-384-lssd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "21.811936176",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1488,
+        "storage_gb": 12884.901888,
+        "vcpu": 384
+      },
+      "sku": "c4d-standard-384-lssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-384-metal:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "19.239461099",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1536,
+        "vcpu": 384
+      },
+      "sku": "c4d-standard-384-metal",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-384:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "19.05029234",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1488,
+        "vcpu": 384
+      },
+      "sku": "c4d-standard-384",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-48-lssd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.726492022",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 186,
+        "storage_gb": 1610.612736,
+        "vcpu": 48
+      },
+      "sku": "c4d-standard-48-lssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.381286543",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 186,
+        "vcpu": 48
+      },
+      "sku": "c4d-standard-48",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.196470037",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 15,
+        "vcpu": 4
+      },
+      "sku": "c4d-standard-4",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-64-lssd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.692856942",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 248,
+        "storage_gb": 2415.919104,
+        "vcpu": 64
+      },
+      "sku": "c4d-standard-64-lssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.175048723",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 248,
+        "vcpu": 64
+      },
+      "sku": "c4d-standard-64",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-8-lssd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.48318246",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 31,
+        "storage_gb": 402.653184,
+        "vcpu": 8
+      },
+      "sku": "c4d-standard-8-lssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.39688109",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 31,
+        "vcpu": 8
+      },
+      "sku": "c4d-standard-8",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-96-lssd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.452984044",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 372,
+        "storage_gb": 3221.225472,
+        "vcpu": 96
+      },
+      "sku": "c4d-standard-96-lssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:c4d-standard-96:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.762573085",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 372,
+        "vcpu": 96
+      },
+      "sku": "c4d-standard-96",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "memory-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m3-megamem-128:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "15.13984",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1952,
+        "vcpu": 128
+      },
+      "sku": "m3-megamem-128",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "memory-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m3-megamem-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.56992",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 976,
+        "vcpu": 64
+      },
+      "sku": "m3-megamem-64",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "memory-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m3-ultramem-128:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "25.60256",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 3904,
+        "vcpu": 128
+      },
+      "sku": "m3-ultramem-128",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "memory-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m3-ultramem-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.40064",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 976,
+        "vcpu": 32
+      },
+      "sku": "m3-ultramem-32",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "memory-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m3-ultramem-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "12.80128",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1952,
+        "vcpu": 64
+      },
+      "sku": "m3-ultramem-64",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "memory-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4-hypermem-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.4974768",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 248,
+        "vcpu": 16
+      },
+      "sku": "m4-hypermem-16",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "memory-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4-hypermem-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.9949536",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 496,
+        "vcpu": 32
+      },
+      "sku": "m4-hypermem-32",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "memory-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4-hypermem-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.9899072",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 992,
+        "vcpu": 64
+      },
+      "sku": "m4-hypermem-64",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "memory-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4-megamem-112:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.2919376",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1488,
+        "vcpu": 112
+      },
+      "sku": "m4-megamem-112",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "memory-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4-megamem-224:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "18.5838752",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 2976,
+        "vcpu": 224
+      },
+      "sku": "m4-megamem-224",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "memory-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4-megamem-28:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.3229844",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 372,
+        "vcpu": 28
+      },
+      "sku": "m4-megamem-28",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "memory-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4-megamem-56:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.6459688",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 744,
+        "vcpu": 56
+      },
+      "sku": "m4-megamem-56",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "memory-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4-ultramem-112:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "16.4343376",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 2976,
+        "vcpu": 112
+      },
+      "sku": "m4-ultramem-112",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "memory-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4-ultramem-224:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "43.537642564",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 5952,
+        "vcpu": 224
+      },
+      "sku": "m4-ultramem-224",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "memory-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4-ultramem-56:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.2171688",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1488,
+        "vcpu": 56
+      },
+      "sku": "m4-ultramem-56",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "network-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4n-hypermem-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.6947152",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 248,
+        "vcpu": 16
+      },
+      "sku": "m4n-hypermem-16",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "network-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4n-hypermem-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3368394",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 31,
+        "vcpu": 2
+      },
+      "sku": "m4n-hypermem-2",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "network-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4n-hypermem-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.3894304",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 496,
+        "vcpu": 32
+      },
+      "sku": "m4n-hypermem-32",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "network-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4n-hypermem-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.6736788",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 62,
+        "vcpu": 4
+      },
+      "sku": "m4n-hypermem-4",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "network-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4n-hypermem-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "10.7788608",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 992,
+        "vcpu": 64
+      },
+      "sku": "m4n-hypermem-64",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "network-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4n-hypermem-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.3473576",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 124,
+        "vcpu": 8
+      },
+      "sku": "m4n-hypermem-8",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "network-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4n-megamem-112:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "16.7210304",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1488,
+        "vcpu": 112
+      },
+      "sku": "m4n-megamem-112",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "network-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4n-megamem-224:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "33.4420608",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 2976,
+        "vcpu": 224
+      },
+      "sku": "m4n-megamem-224",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "network-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4n-megamem-28:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.1802576",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 372,
+        "vcpu": 28
+      },
+      "sku": "m4n-megamem-28",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "network-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4n-megamem-56:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.3605152",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 744,
+        "vcpu": 56
+      },
+      "sku": "m4n-megamem-56",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "network-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4n-ultramem-112:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "29.5728864",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 2976,
+        "vcpu": 112
+      },
+      "sku": "m4n-ultramem-112",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "network-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4n-ultramem-224:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "73.6586688",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 5952,
+        "vcpu": 224
+      },
+      "sku": "m4n-ultramem-224",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "network-optimized"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:m4n-ultramem-56:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "14.7864432",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 1488,
+        "vcpu": 56
+      },
+      "sku": "m4n-ultramem-56",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "gcp:asia-southeast3:n4-custom:on_demand:memory_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0039029",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "n4-custom",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_VCPU",
+      "id": "gcp:asia-southeast3:n4-custom:on_demand:vcpu",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0343875",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "n4-custom",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-highcpu-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.642944",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "n4-highcpu-16",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-highcpu-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.080368",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "n4-highcpu-2",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-highcpu-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.285888",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "n4-highcpu-32",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-highcpu-48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.928832",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "n4-highcpu-48",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-highcpu-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.160736",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "n4-highcpu-4",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-highcpu-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.571776",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "n4-highcpu-64",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-highcpu-80:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.21472",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 160,
+        "vcpu": 80
+      },
+      "sku": "n4-highcpu-80",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-highcpu-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.321472",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "n4-highcpu-8",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-highmem-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.999776",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "n4-highmem-16",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-highmem-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.124972",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "n4-highmem-2",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-highmem-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.999552",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "n4-highmem-32",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-highmem-48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.999328",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "n4-highmem-48",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-highmem-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.249944",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "n4-highmem-4",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-highmem-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.999104",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "n4-highmem-64",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-highmem-80:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.99888",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 640,
+        "vcpu": 80
+      },
+      "sku": "n4-highmem-80",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-highmem-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.499888",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "n4-highmem-8",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-standard-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.761888",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "n4-standard-16",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-standard-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.095236",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "n4-standard-2",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-standard-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.523776",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "n4-standard-32",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-standard-48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.285664",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "n4-standard-48",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-standard-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.190472",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "n4-standard-4",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-standard-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.047552",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "n4-standard-64",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-standard-80:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.80944",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 320,
+        "vcpu": 80
+      },
+      "sku": "n4-standard-80",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "gcp:asia-southeast3:n4-standard-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.380944",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "n4-standard-8",
+      "source": "gcp"
+    }
+  ],
+  "provider": "gcp"
+}

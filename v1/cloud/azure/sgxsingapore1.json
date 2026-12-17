@@ -129,7 +129,7 @@
         "gpu": {
           "count": 1,
           "model": "T4",
-          "vram_gib": 16
+          "vram_gb": 16
         },
         "memory_gib": 28,
         "vcpu": 4
@@ -156,7 +156,7 @@
         "gpu": {
           "count": 1,
           "model": "T4",
-          "vram_gib": 16
+          "vram_gb": 16
         },
         "memory_gib": 56,
         "vcpu": 8

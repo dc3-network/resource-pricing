@@ -1,0 +1,346 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "region_multiplier": "1.192"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "fly:sjc:additional-ram:on_demand",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0099384192",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "sjc",
+      "sku": "additional-ram",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "cpu_kind": "performance",
+        "region_multiplier": "1.192"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "fly:sjc:performance-10x-20480mb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.5464128",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "sjc",
+      "resources": {
+        "memory_gib": 18.62645149230957,
+        "vcpu": 10
+      },
+      "sku": "performance-10x-20480mb",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "cpu_kind": "performance",
+        "region_multiplier": "1.192"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "fly:sjc:performance-12x-24576mb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.6556",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "sjc",
+      "resources": {
+        "memory_gib": 22.351741790771484,
+        "vcpu": 12
+      },
+      "sku": "performance-12x-24576mb",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "cpu_kind": "performance",
+        "region_multiplier": "1.192"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "fly:sjc:performance-14x-28672mb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.7649064",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "sjc",
+      "resources": {
+        "memory_gib": 26.0770320892334,
+        "vcpu": 14
+      },
+      "sku": "performance-14x-28672mb",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "cpu_kind": "performance",
+        "region_multiplier": "1.192"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "fly:sjc:performance-16x-32768mb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.8742128",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "sjc",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "vcpu": 16
+      },
+      "sku": "performance-16x-32768mb",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "cpu_kind": "performance",
+        "region_multiplier": "1.192"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "fly:sjc:performance-1x-2048mb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0545936",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "sjc",
+      "resources": {
+        "memory_gib": 1.862645149230957,
+        "vcpu": 1
+      },
+      "sku": "performance-1x-2048mb",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "cpu_kind": "performance",
+        "region_multiplier": "1.192"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "fly:sjc:performance-2x-4096mb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1093064",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "sjc",
+      "resources": {
+        "memory_gib": 3.725290298461914,
+        "vcpu": 2
+      },
+      "sku": "performance-2x-4096mb",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "cpu_kind": "performance",
+        "region_multiplier": "1.192"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "fly:sjc:performance-4x-8192mb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2184936",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "sjc",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "vcpu": 4
+      },
+      "sku": "performance-4x-8192mb",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "cpu_kind": "performance",
+        "region_multiplier": "1.192"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "fly:sjc:performance-6x-12288mb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3278",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "sjc",
+      "resources": {
+        "memory_gib": 11.175870895385742,
+        "vcpu": 6
+      },
+      "sku": "performance-6x-12288mb",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "cpu_kind": "performance",
+        "region_multiplier": "1.192"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "fly:sjc:performance-8x-16384mb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.4371064",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "sjc",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "vcpu": 8
+      },
+      "sku": "performance-8x-16384mb",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "cpu_kind": "shared",
+        "region_multiplier": "1.192"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "fly:sjc:shared-cpu-1x-256mb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.003576",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "sjc",
+      "resources": {
+        "memory_gib": 0.2384185791015625,
+        "vcpu": 1
+      },
+      "sku": "shared-cpu-1x-256mb",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "cpu_kind": "shared",
+        "region_multiplier": "1.192"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "fly:sjc:shared-cpu-2x-512mb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0072712",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "sjc",
+      "resources": {
+        "memory_gib": 0.476837158203125,
+        "vcpu": 2
+      },
+      "sku": "shared-cpu-2x-512mb",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "cpu_kind": "shared",
+        "region_multiplier": "1.192"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "fly:sjc:shared-cpu-4x-1024mb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0145424",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "sjc",
+      "resources": {
+        "memory_gib": 0.9313225746154785,
+        "vcpu": 4
+      },
+      "sku": "shared-cpu-4x-1024mb",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "cpu_kind": "shared",
+        "region_multiplier": "1.192"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "fly:sjc:shared-cpu-6x-1536mb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0218136",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "sjc",
+      "resources": {
+        "memory_gib": 1.3969838619232178,
+        "vcpu": 6
+      },
+      "sku": "shared-cpu-6x-1536mb",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "cpu_kind": "shared",
+        "region_multiplier": "1.192"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "fly:sjc:shared-cpu-8x-2048mb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0290848",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "sjc",
+      "resources": {
+        "memory_gib": 1.862645149230957,
+        "vcpu": 8
+      },
+      "sku": "shared-cpu-8x-2048mb",
+      "source": "fly"
+    }
+  ],
+  "provider": "fly"
+}
