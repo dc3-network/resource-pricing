@@ -34,6 +34,7 @@ const (
 	ClassRecord    = "invalid_record"
 	ClassCountDrop = "record_count_drop"
 	ClassTooLarge  = "file_too_large"
+	ClassUnowned   = "unowned_file"
 )
 
 const (
@@ -146,10 +147,10 @@ func price(p *model.Price, idModel string) string {
 		return "price.unit is unspecified"
 	case !currencyPattern.MatchString(p.GetCurrency()):
 		return "price.currency is not an ISO 4217 code"
-	case !decimal.Positive(p.GetAmount()):
-		return "price.amount is not a positive decimal"
-	case p.GetMonthlyCap() != "" && !decimal.Positive(p.GetMonthlyCap()):
-		return "price.monthly_cap is not a positive decimal"
+	case !amount(p.GetAmount()):
+		return "price.amount is not a positive canonical decimal"
+	case p.GetMonthlyCap() != "" && !amount(p.GetMonthlyCap()):
+		return "price.monthly_cap is not a positive canonical decimal"
 	}
 
 	return ""
@@ -163,8 +164,8 @@ func market(a *model.MarketAggregate, idModel string) string {
 		return "market.unit is unspecified"
 	case !currencyPattern.MatchString(a.GetCurrency()):
 		return "market.currency is not an ISO 4217 code"
-	case !decimal.Positive(a.GetMin()) || !decimal.Positive(a.GetP25()) || !decimal.Positive(a.GetMedian()):
-		return "market amounts are not positive decimals"
+	case !amount(a.GetMin()) || !amount(a.GetP25()) || !amount(a.GetMedian()):
+		return "market amounts are not positive canonical decimals"
 	case a.GetOffers() <= 0:
 		return "market.offers is not positive"
 	}
@@ -173,6 +174,12 @@ func market(a *model.MarketAggregate, idModel string) string {
 }
 
 // HardwareFile checks the structural rules of a hardware file that the JSON Schema cannot express.
+// amount reports whether s is a publishable amount: a positive decimal in the canonical form decimal.Normalize returns
+// (no exponent, no leading '+', no leading or trailing zeros), so equal prices are always published as equal strings.
+func amount(s string) bool {
+	return decimal.Positive(s) && decimal.Canonical(s)
+}
+
 func HardwareFile(f *model.HardwarePriceFile) error {
 	if len(f.GetPrices()) == 0 {
 		return guard(ClassNoRecords, f.GetVendor())
@@ -196,10 +203,10 @@ func HardwareFile(f *model.HardwarePriceFile) error {
 			return guard(ClassRecord, p.GetId()+": price.type is unspecified")
 		case !currencyPattern.MatchString(lp.GetCurrency()):
 			return guard(ClassRecord, p.GetId()+": price.currency is not an ISO 4217 code")
-		case !decimal.Positive(lp.GetAmount()):
-			return guard(ClassRecord, p.GetId()+": price.amount is not a positive decimal")
-		case lp.GetAmountMax() != "" && !decimal.Positive(lp.GetAmountMax()):
-			return guard(ClassRecord, p.GetId()+": price.amount_max is not a positive decimal")
+		case !amount(lp.GetAmount()):
+			return guard(ClassRecord, p.GetId()+": price.amount is not a positive canonical decimal")
+		case lp.GetAmountMax() != "" && !amount(lp.GetAmountMax()):
+			return guard(ClassRecord, p.GetId()+": price.amount_max is not a positive canonical decimal")
 		}
 
 		seen[p.GetId()] = true
@@ -210,7 +217,12 @@ func HardwareFile(f *model.HardwarePriceFile) error {
 
 // FileSize rejects a data file over MaxFileBytes.
 func FileSize(rel string, n int) error {
-	if n > MaxFileBytes {
+	return FileSizeWithin(rel, n, MaxFileBytes)
+}
+
+// FileSizeWithin rejects a data file over limit bytes.
+func FileSizeWithin(rel string, n int, limit int) error {
+	if n > limit {
 		return guard(ClassTooLarge, rel+" is "+strconv.Itoa(n)+" bytes")
 	}
 

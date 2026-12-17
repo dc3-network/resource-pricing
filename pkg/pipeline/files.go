@@ -83,6 +83,32 @@ func load(dataDir string, src collector.Source) published {
 	return p
 }
 
+// removeUnpublished removes the files of every provider and vendor that no source in the registry may publish: a source
+// removed from sources.yaml or marked redistribute: no. A disabled source keeps its files. It runs on every run, whatever
+// sources the run collects.
+func removeUnpublished(cfg Config) error {
+	owners := collector.Owners(cfg.Sources)
+	present, oErr := store.Owners(cfg.DataDir)
+
+	if oErr != nil {
+		return oErr
+	}
+
+	for _, o := range present {
+		if owners[o] {
+			continue
+		}
+
+		if err := store.RemoveOwner(cfg.DataDir, o); err != nil {
+			return err
+		}
+
+		cfg.Log.Info("removed files no source publishes", "owner", o)
+	}
+
+	return nil
+}
+
 // encode sorts the collected records by id and encodes them as the data files of src: its vendor file, or one file per
 // region of its cloud provider. Offers keep their id order within each region.
 func encode(src collector.Source, res *collector.Result) ([]dataFile, []*model.Record, error) {

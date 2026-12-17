@@ -47,6 +47,12 @@ func TestBuild(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	cs := &model.ChangeSet{Date: "2026-12-14", Changes: []*model.Change{{Id: zeta.GetId(), Change: model.ChangeType_CHANGE_TYPE_ADDED, New: &model.Record{Record: &model.Record_Offer{Offer: zeta}}}}}
+
+	if _, err := store.Write(data, store.ChangesPath(now), cs); err != nil {
+		t.Fatal(err)
+	}
+
 	status := &model.Status{Sources: []*model.SourceStatus{{Id: "acme", State: model.SourceState_SOURCE_STATE_OK, LastAttempt: timestamppb.New(now), LastSuccess: timestamppb.New(now), Records: 1}, {Id: "broken", State: model.SourceState_SOURCE_STATE_FAILED, LastAttempt: timestamppb.New(now), Message: "http_status 503"}}}
 
 	if _, err := store.Write(data, "status.json", status); err != nil {
@@ -71,7 +77,14 @@ func TestBuild(t *testing.T) {
 		t.Fatalf("index.json: %v", err)
 	}
 
-	f := index.GetFiles()
+	// The day's changes file is listed first (index entries are sorted by path), as kind CHANGES with its change count.
+	changes := index.GetFiles()[0]
+
+	if changes.GetPath() != "changes/2026/2026-12-14.json" || changes.GetKind() != model.FileKind_FILE_KIND_CHANGES || changes.GetRecords() != 1 || changes.GetProvider() != "" || changes.GetSchema() != "schema/dc3.pricing.v1.ChangeSet.schema.json" {
+		t.Fatalf("changes entry: %v", changes)
+	}
+
+	f := index.GetFiles()[1:]
 
 	if len(f) != 2 || f[0].GetPath() != "cloud/acme/r1.json" || f[0].GetRecords() != 1 || f[0].GetProvider() != "acme" || f[0].GetRegion() != "r1" || len(f[0].GetSha256()) != 64 || f[0].GetSchema() != "schema/dc3.pricing.v1.CloudOfferFile.schema.json" {
 		t.Fatalf("index files: %v", f)

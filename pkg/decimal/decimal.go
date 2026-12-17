@@ -21,7 +21,7 @@ package decimal
 
 import (
 	"math/big"
-	"strings"
+	"regexp"
 
 	"github.com/smoxy-io/goSDK/util/errors"
 )
@@ -29,14 +29,19 @@ import (
 // maxScale bounds the fractional digits of a normalized amount.
 const maxScale = 18
 
+// syntax is the accepted decimal grammar: optional minus, digits, optional fraction with digits, optional exponent of at most two
+// digits. It rejects what big.Rat.SetString would also take (hex, underscores, '+', '.5', fractions, "Inf") and bounds the
+// exponent, so a hostile literal such as "1e100000" never builds a huge number.
+var syntax = regexp.MustCompile(`^-?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]{1,2})?$`)
+
 var (
 	ErrInvalid = errors.New("invalid decimal: %q")
 	ErrScale   = errors.New("decimal has more than %d fractional digits: %q")
 )
 
-// Parse parses a JSON number literal or plain decimal string exactly.
+// Parse parses a plain decimal or a JSON number literal (exponent of at most two digits) exactly.
 func Parse(s string) (*big.Rat, error) {
-	if s == "" || strings.ContainsAny(s, "/ \t\n") {
+	if !syntax.MatchString(s) {
 		return nil, ErrInvalid.WithVars(s)
 	}
 
@@ -49,7 +54,7 @@ func Parse(s string) (*big.Rat, error) {
 	return r, nil
 }
 
-// Normalize returns the shortest plain decimal form of s: no exponent, no trailing fractional zeros, no leading '+'.
+// Normalize returns the shortest plain decimal form of s: no exponent, no leading zeros, no trailing fractional zeros.
 func Normalize(s string) (string, error) {
 	r, pErr := Parse(s)
 
@@ -74,6 +79,13 @@ func Format(r *big.Rat, src string) (string, error) {
 	}
 
 	return "", ErrScale.WithVars(maxScale, src)
+}
+
+// Canonical reports whether s is already in the form Normalize returns, the only form published amounts take.
+func Canonical(s string) bool {
+	n, nErr := Normalize(s)
+
+	return nErr == nil && n == s
 }
 
 // Positive reports whether s is a valid decimal greater than zero.

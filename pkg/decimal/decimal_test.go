@@ -34,9 +34,23 @@ func TestNormalize(t *testing.T) {
 		}
 	}
 
-	for _, bad := range []string{"", "abc", "1/3", "1 ", "NaN", "1e-30"} {
+	for _, bad := range []string{"", "abc", "1/3", "1 ", "NaN", "1e-30", "0x10", "0b1", "1_000", "+5", ".5", "5.", "1e100000", "1e", "Inf", "--1", "1.2.3"} {
 		if _, err := Normalize(bad); err == nil {
 			t.Errorf("Normalize(%q) succeeded; want error", bad)
+		}
+	}
+}
+
+func TestCanonical(t *testing.T) {
+	for _, s := range []string{"0", "5", "0.0075", "12460", "-0.1", "1.25"} {
+		if !Canonical(s) {
+			t.Errorf("Canonical(%q) = false", s)
+		}
+	}
+
+	for _, s := range []string{"5.0", "05", "1e-3", "0.10", "", "x", "-0", "+1"} {
+		if Canonical(s) {
+			t.Errorf("Canonical(%q) = true", s)
 		}
 	}
 }

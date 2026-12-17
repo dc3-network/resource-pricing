@@ -40,6 +40,10 @@ func TestCloudFileGuards(t *testing.T) {
 		"zero amount":     func(o *model.CloudOffer) { o.GetPrice().Amount = "0" },
 		"negative cap":    func(o *model.CloudOffer) { o.GetPrice().MonthlyCap = "-1" },
 		"float amount":    func(o *model.CloudOffer) { o.GetPrice().Amount = "NaN" },
+		"padded amount":   func(o *model.CloudOffer) { o.GetPrice().Amount = "0.50" },
+		"exponent amount": func(o *model.CloudOffer) { o.GetPrice().Amount = "5e-1" },
+		"hex amount":      func(o *model.CloudOffer) { o.GetPrice().Amount = "0x10" },
+		"padded cap":      func(o *model.CloudOffer) { o.GetPrice().MonthlyCap = "360.0" },
 		"bad id":          func(o *model.CloudOffer) { o.Id = "acme:R1:Big.Box:on_demand" },
 		"global region":   func(o *model.CloudOffer) { o.Id, o.Region = "acme:global:Big.Box:on_demand", "global" },
 		"no resources":    func(o *model.CloudOffer) { o.Resources = nil },
@@ -127,6 +131,7 @@ func TestMarketGuards(t *testing.T) {
 	for name, brk := range map[string]func(o *model.CloudOffer){
 		"zero offers":  func(o *model.CloudOffer) { o.GetMarket().Offers = 0 },
 		"zero median":  func(o *model.CloudOffer) { o.GetMarket().Median = "0" },
+		"padded min":   func(o *model.CloudOffer) { o.GetMarket().Min = "01" },
 		"wrong model":  func(o *model.CloudOffer) { o.Id = "vast:us:H100:on_demand" },
 		"no unit":      func(o *model.CloudOffer) { o.GetMarket().Unit = model.PriceUnit_PRICE_UNIT_UNSPECIFIED },
 		"bad currency": func(o *model.CloudOffer) { o.GetMarket().Currency = "" },
@@ -152,6 +157,7 @@ func TestHardwareGuards(t *testing.T) {
 	for name, brk := range map[string]func(p *model.HardwarePrice){
 		"zero amount":   func(p *model.HardwarePrice) { p.Price.Amount = "0" },
 		"bad max":       func(p *model.HardwarePrice) { p.Price.AmountMax = "x" },
+		"padded amount": func(p *model.HardwarePrice) { p.Price.Amount = "12460.00" },
 		"no type":       func(p *model.HardwarePrice) { p.Price.Type = model.ListPriceType_LIST_PRICE_TYPE_UNSPECIFIED },
 		"no category":   func(p *model.HardwarePrice) { p.Category = model.HardwareCategory_HARDWARE_CATEGORY_UNSPECIFIED },
 		"wrong vendor":  func(p *model.HardwarePrice) { p.Vendor = "amd" },
@@ -217,7 +223,7 @@ func TestDataTreeAndFile(t *testing.T) {
 
 	var bad []string
 
-	if n := DataTree(root, schemas, func(rel string, _ error) { bad = append(bad, rel) }); n != 3 {
+	if n := DataTree(root, schemas, nil, func(rel string, _ error) { bad = append(bad, rel) }); n != 3 {
 		t.Fatalf("invalid = %d (%v); want empty/r1.json, bad.json and odd/x.json", n, bad)
 	}
 
@@ -246,5 +252,34 @@ func TestLoadSchemasErrors(t *testing.T) {
 
 	if err := schemas.Validate(SchemaFile(&model.Status{}), []byte(`{`)); err == nil {
 		t.Fatal("malformed JSON accepted")
+	}
+}
+
+func TestOwned(t *testing.T) {
+	owners := map[string]bool{"cloud/acme": true, "hardware/intel": true}
+
+	for _, rel := range []string{"cloud/acme/r1.json", "hardware/intel.json", "changes/2026/2026-01-01.json"} {
+		if err := Owned(rel, owners); err != nil {
+			t.Errorf("%s: %v", rel, err)
+		}
+	}
+
+	for _, rel := range []string{"cloud/gone/r1.json", "hardware/amd.json"} {
+		if err := Owned(rel, owners); err == nil || err.(*GuardError).Class != ClassUnowned {
+			t.Errorf("%s: %v", rel, err)
+		}
+	}
+
+	if err := Owned("cloud/gone/r1.json", nil); err != nil {
+		t.Errorf("nil owners: %v", err)
+	}
+
+	root := t.TempDir()
+	schemas, _ := LoadSchemas("../../schema")
+	good, _ := store.Marshal(&model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{valid()}})
+	_ = store.WriteBytes(root, "v1/cloud/acme/r1.json", good)
+
+	if n := DataTree(root, schemas, map[string]bool{"cloud/other": true}, func(string, error) {}); n != 1 {
+		t.Fatalf("an unowned file passed DataTree: %d", n)
 	}
 }

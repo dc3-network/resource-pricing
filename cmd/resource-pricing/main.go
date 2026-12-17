@@ -22,7 +22,6 @@ package main
 import (
 	"context"
 	"flag"
-	"io"
 	"log/slog"
 	"net/http"
 	"os"
@@ -41,6 +40,9 @@ import (
 	"github.com/dc3-network/resource-pricing/pkg/validate"
 	"github.com/smoxy-io/goSDK/util/errors"
 )
+
+// maxStatusBytes bounds the previous status.json; it is 388 bytes for seven sources (measured 2026-12-17).
+const maxStatusBytes = 16 << 20
 
 const usage = "usage: resource-pricing <collect|validate-data|site|record-fixtures|heartbeat> [flags]"
 
@@ -86,7 +88,7 @@ func collect(ctx context.Context, args []string) error {
 	manualDir := fs.String("manual", "manual", "hand-curated source files")
 	license := fs.String("license", "licenses/ODbL-1.0.txt", "data licence text")
 	statusOut := fs.String("status-out", "", "where to write the new status.json")
-	previous := fs.String("previous-status", "", "previous status.json: a URL or a file; a missing or unreadable URL means no history")
+	previous := fs.String("previous-status", "", "previous status.json: a URL or a file; a missing file or a 404 means no history, any other failure stops the run")
 	only := fs.String("source", "", "collect only this source id")
 	cadence := fs.String("cadence", string(collector.Daily), "collect sources of this cadence")
 	replay := fs.String("replay", "", "serve upstream responses from the fixtures under this directory (testdata) instead of the network")
@@ -164,48 +166,33 @@ func previousStatus(ctx context.Context, client *collector.HTTPClient, src strin
 		return status, nil
 	}
 
-	// Only status history (last_success) depends on the published status, so an unreachable or unreadable one never stops collection.
-	b, fErr := fetch(ctx, client, src)
+	// The client retries network errors, 429 and 5xx. Any other failure stops the run: starting without the published status
+	// would reset every source's last_success (so a failing source never turns STALE) and, under --source, drop the other
+	// sources from status.json. Only a 404, a site that was never deployed, means there is no history.
+	b, fErr := client.GetBytes(ctx, src, nil, maxStatusBytes)
+
+	if e, ok := fErr.(*collector.Error); ok && e.Status == http.StatusNotFound {
+		log.Warn("no previous status published; starting without status history")
+
+		return status, nil
+	}
 
 	if fErr != nil {
-		if e, ok := fErr.(*collector.Error); !ok || e.Status != http.StatusNotFound {
-			log.Warn("previous status unavailable; starting without status history", "class", fErr.Error())
-		}
-
-		return &model.Status{}, nil
+		return nil, ErrPrevious.WithVars(fErr.Error())
 	}
 
 	if err := store.Unmarshal(b, status); err != nil {
-		log.Warn("previous status unreadable; starting without status history", "error", err.Error())
-
-		return &model.Status{}, nil
+		return nil, ErrPrevious.WithVars(err.Error())
 	}
 
 	return status, nil
-}
-
-func fetch(ctx context.Context, client *collector.HTTPClient, src string) ([]byte, error) {
-	resp, gErr := client.Get(ctx, src, nil)
-
-	if gErr != nil {
-		return nil, gErr
-	}
-
-	defer resp.Body.Close()
-
-	b, rErr := io.ReadAll(resp.Body)
-
-	if rErr != nil {
-		return nil, collector.Fail(collector.ClassNetwork)
-	}
-
-	return b, nil
 }
 
 func validateData(_ context.Context, args []string) error {
 	fs := flag.NewFlagSet("validate-data", flag.ContinueOnError)
 	dataDir := fs.String("data", "build/data", "data tree directory")
 	schemaDir := fs.String("schema", "schema", "generated JSON Schema directory")
+	sourcesFile := fs.String("sources", "sources/sources.yaml", "source registry; a provider or vendor file no source publishes is invalid")
 
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -217,7 +204,13 @@ func validateData(_ context.Context, args []string) error {
 		return sErr
 	}
 
-	invalid := validate.DataTree(*dataDir, schemas, func(rel string, problem error) {
+	sources, lErr := collector.LoadSources(*sourcesFile)
+
+	if lErr != nil {
+		return lErr
+	}
+
+	invalid := validate.DataTree(*dataDir, schemas, collector.Owners(sources), func(rel string, problem error) {
 		log.Error("invalid data file", "path", rel, "error", problem.Error())
 	})
 
@@ -233,6 +226,7 @@ func buildSite(_ context.Context, args []string) error {
 	dataDir := fs.String("data", "build/data", "data tree directory")
 	schemaDir := fs.String("schema", "schema", "generated JSON Schema directory")
 	statusFile := fs.String("status", "build/status.json", "status.json of this run")
+	sourcesFile := fs.String("sources", "sources/sources.yaml", "source registry; a provider or vendor file no source publishes fails the build")
 	license := fs.String("license", "licenses/ODbL-1.0.txt", "data licence text")
 	out := fs.String("out", "build/site", "site output directory")
 	now := fs.String("now", "", "build time (RFC 3339); defaults to the current time")
@@ -253,7 +247,13 @@ func buildSite(_ context.Context, args []string) error {
 		return sErr
 	}
 
-	return site.Build(site.Config{DataDir: *dataDir, SchemaDir: *schemaDir, StatusFile: *statusFile, LicenseFile: *license, OutDir: *out, Schemas: schemas, Now: runAt})
+	sources, lErr := collector.LoadSources(*sourcesFile)
+
+	if lErr != nil {
+		return lErr
+	}
+
+	return site.Build(site.Config{DataDir: *dataDir, SchemaDir: *schemaDir, StatusFile: *statusFile, LicenseFile: *license, OutDir: *out, Schemas: schemas, Owners: collector.Owners(sources), Now: runAt})
 }
 
 func recordFixtures(ctx context.Context, args []string) error {

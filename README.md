@@ -29,7 +29,7 @@ Base URL: `https://dc3-network.github.io/resource-pricing/`
 
 | Path | Content |
 |---|---|
-| `/v1/index.json` | Manifest: every data file with its record count, size, SHA-256 and schema |
+| `/v1/index.json` | Manifest: every data file, changes files included, with its record (or change) count, size, SHA-256 and schema |
 | `/v1/status.json` | Health of every source |
 | `/v1/cloud/<provider>/<region>.json` | One `CloudOfferFile` per provider and region |
 | `/v1/hardware/<vendor>.json` | One `HardwarePriceFile` per vendor |
@@ -68,11 +68,13 @@ Every DigitalOcean, fly.io and Linode region matches. The Atlas lists fly.io `bo
 
 Pages serves every file with `Access-Control-Allow-Origin: *`, so browsers can fetch the data directly.
 
+A changes file lists each record added, removed or changed that day with its old and new record. Like every data file it stays under 20 MB: a source whose changes would push it over is listed without the records (id, change type and `large_price_move` only), or, if even that does not fit, left out, and its `status.json` message says `changes_abridged` or `changes_omitted`.
+
 Data files are byte-identical between runs when prices have not changed, so the history of the [`data` branch](https://github.com/dc3-network/resource-pricing/tree/data) is the price history.
 
 ## JSON Schema
 
-Every published file is one top-level protobuf message of package `dc3.pricing.v1`, defined in [`proto/dc3/pricing/v1`](proto/dc3/pricing/v1). The Go types and the JSON Schema (draft 2020-12) are generated from those definitions and published at `/v1/schema/dc3.pricing.v1.<Message>.schema.json`; each entry of `index.json` names its schema in `schema`. Schemas reference each other by relative `$ref`, so load the whole `schema/` directory into any draft 2020-12 validator. The validator this repo runs after every deploy is independent of the Go code that writes the data and reads the published schema directly:
+Every published file is one top-level protobuf message of package `dc3.pricing.v1`, defined in [`proto/dc3/pricing/v1`](proto/dc3/pricing/v1). The Go types and the JSON Schema (draft 2020-12) are generated from those definitions and published at `/v1/schema/dc3.pricing.v1.<Message>.schema.json`; each entry of `index.json` names its schema in `schema`. Schemas reference each other by relative `$ref`, so load the whole `schema/` directory into any draft 2020-12 validator. The validator this repo runs after every deploy is independent of the Go code that writes the data and reads the published schema directly; it also checks each file against the size and SHA-256 in `index.json` and, given a directory, that every data file is listed there:
 
 ```sh
 npm ci --prefix scripts/validate-schema
@@ -83,7 +85,7 @@ node scripts/validate-schema/validate.mjs --url https://dc3-network.github.io/re
 
 ## Freshness
 
-`index.json` carries `generated_at`. **Treat the data as stale when `generated_at` is more than 48 hours old.** Per-source health, including the last successful collection, is in `status.json`: a source that fails keeps its previous file and is marked `FAILED`, then `STALE` after three days.
+`index.json` carries `generated_at`. **Treat the data as stale when `generated_at` is more than 48 hours old.** Per-source health, including the last successful collection, is in `status.json`: a source that fails keeps its previous file and is marked `FAILED`, then `STALE` after three days. Each run carries this history forward from the published `status.json`; a run that cannot read it (anything but a 404, after retries) fails without publishing rather than reset it.
 
 ## Sources
 
@@ -98,6 +100,8 @@ The source registry is [`sources/sources.yaml`](sources/sources.yaml); current h
 | `gcp` | Google Compute Engine | Scrape | The [Compute Engine pricing pages](https://cloud.google.com/products/compute/pricing), which embed every region's on-demand prices (the A series GPU table, a2/a3/a4, only us-central1); GPU memory from the [GPU machine types documentation](https://docs.cloud.google.com/compute/docs/gpus.md.txt) |
 | `linode` | Linode (Akamai Cloud) | API | `GET /v4/linode/types`, `GET /v4/regions/availability` |
 | `vultr` | Vultr | API | `GET /v2/plans`, `GET /v2/plans-metal` (unauthenticated) |
+
+A source with `enabled: false` is not collected: like a failing source it keeps its last files, and `status.json` marks it `DISABLED`. The files of a source marked `redistribute: no`, or removed from `sources.yaml`, are deleted by the next run, and `validate:data` and `site:build` reject any provider or vendor file that no source in `sources.yaml` publishes.
 
 No source needs credentials. The scraped sources read data their providers' own pricing pages load, which is undocumented: each collector checks the page against floors measured from today's data (sizes, regions, coverage, and cross-checks where the page repeats a figure) and fails with `format_changed`, keeping the previous files, rather than publish a partial dataset.
 
@@ -116,7 +120,7 @@ Every instance record carries `resources` (vCPUs, memory and, for GPU instances,
 
 1. Add the source to [`sources/sources.yaml`](sources/sources.yaml).
 2. Create `pkg/collector/<source>/`: implement `collector.Collector`, call `collector.Register` in `init`, and import the package from [`pkg/collector/all`](pkg/collector/all/all.go). Keep provider response structs private to the package; emit only `dc3.pricing.v1` messages, with amounts as decimal strings and ids that never depend on response order or fetch time. A record in region `global` is rejected: for a provider that publishes global prices, fetch its region (or availability) list and pass both to `collector.ExpandGlobal`.
-3. Make every request through the shared `collector.HTTPClient`. Never put a URL, header or upstream body into an error. Up to four collectors run at once and share the client's per-host rate limits, so keep per-run state inside `Collect`.
+3. Make every request through the shared `collector.HTTPClient`. Never put a URL, header or upstream body into an error. Up to eight collectors run at once, each for at most 10 minutes, and share the client's per-host rate limits, so keep per-run state inside `Collect`.
 4. Record fixtures with `go tool mage fixtures:record <source>` (each file must stay under 1 MB) and add a fixture test in the package that builds its client with `collector.NewReplayClient`. Tests never touch the network. Recording and replay stop after `collector.FixturePages` pages of each listing, so a paginating collector must end its loop when `client.PageCapReached(page)` is true.
 5. Run `go tool mage all`.
 

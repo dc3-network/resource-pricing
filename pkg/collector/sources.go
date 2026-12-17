@@ -84,6 +84,30 @@ func (s Source) Built() bool {
 	return s.Enabled && s.Redistribute != RedistributeNo
 }
 
+// Publishes reports whether the source's files may be published at all: every source except redistribute: no. A disabled source
+// keeps its last files, marked DISABLED in status.json, like a failing one; the files of a redistribute: no source are removed.
+func (s Source) Publishes() bool {
+	return s.Redistribute != RedistributeNo
+}
+
+// Owner is the data-tree owner (store.Owner) of the source's files: cloud/<provider> or hardware/<vendor>.
+func (s Source) Owner() string {
+	return s.Kind + "/" + s.Provider
+}
+
+// Owners returns the owners of the files that sources may publish. Any other provider or vendor file is no source's.
+func Owners(sources []Source) map[string]bool {
+	out := map[string]bool{}
+
+	for _, s := range sources {
+		if s.Publishes() {
+			out[s.Owner()] = true
+		}
+	}
+
+	return out
+}
+
 // LoadSources reads and checks the source registry, returning sources sorted by id.
 func LoadSources(path string) ([]Source, error) {
 	b, rErr := os.ReadFile(path)

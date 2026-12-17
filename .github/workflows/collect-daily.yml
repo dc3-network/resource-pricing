@@ -79,10 +79,11 @@ jobs:
           path: build
       - run: go tool mage data:publish
 
-  # Runs on every successful collect so status.json stays current.
+  # Runs on every run whose collect and publish succeeded, so status.json stays current: publish succeeds when it pushed a data
+  # commit and when no data file changed. A failed publish never deploys data the data branch does not hold.
   deploy:
     needs: [collect, publish]
-    if: ${{ !cancelled() && needs.collect.result == 'success' }}
+    if: ${{ !cancelled() && needs.collect.result == 'success' && needs.publish.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment:

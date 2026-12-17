@@ -19,6 +19,7 @@
 package collector
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"io"
@@ -40,6 +41,12 @@ const (
 	defaultBackoff     = time.Second
 	maxBackoff         = 60 * time.Second
 	defaultRatePerHost = rate.Limit(4)
+	// maxJSONBytes bounds a GetJSON body. The largest JSON response read whole is an Azure retail prices page, 0.6 MB (measured
+	// 2026-12-17), so this is generous.
+	maxJSONBytes = 64 << 20
+	// maxStreamBytes bounds a body streamed through Get. The largest is the Azure pricing calculator's data, 65 MB (measured
+	// 2026-12-17).
+	maxStreamBytes = 512 << 20
 )
 
 // HTTPClient is the shared client: per-request timeout, retry with exponential backoff on 429 and 5xx, a per-host rate limit and a fixed User-Agent.
@@ -51,6 +58,9 @@ type HTTPClient struct {
 	maxPages int
 	mu       sync.Mutex
 	limiters map[string]*rate.Limiter
+	// jsonLimit and streamLimit bound GetJSON and Get bodies.
+	jsonLimit   int64
+	streamLimit int64
 }
 
 // Option configures an HTTPClient.
@@ -78,7 +88,7 @@ func WithMaxPages(n int) Option {
 
 // NewHTTPClient returns a client with the default policy.
 func NewHTTPClient(opts ...Option) *HTTPClient {
-	c := &HTTPClient{client: &http.Client{Timeout: defaultTimeout}, attempts: defaultAttempts, backoff: defaultBackoff, perHost: defaultRatePerHost, limiters: map[string]*rate.Limiter{}}
+	c := &HTTPClient{client: &http.Client{Timeout: defaultTimeout}, attempts: defaultAttempts, backoff: defaultBackoff, perHost: defaultRatePerHost, limiters: map[string]*rate.Limiter{}, jsonLimit: maxJSONBytes, streamLimit: maxStreamBytes}
 
 	for _, o := range opts {
 		o(c)
@@ -93,72 +103,102 @@ func (c *HTTPClient) PageCapReached(page int) bool {
 	return c.maxPages > 0 && page >= c.maxPages
 }
 
-// GetJSON fetches rawURL and stream-decodes the JSON body into v. Failures are classified *Error values that never include the URL or body.
+// GetJSON fetches rawURL and decodes its JSON body, at most maxJSONBytes, into v. It asks for application/json unless header
+// sets Accept. Failures are classified *Error values that never include the URL or body.
 func (c *HTTPClient) GetJSON(ctx context.Context, rawURL string, header http.Header, v any) error {
-	resp, dErr := c.Get(ctx, rawURL, header)
+	b, gErr := c.GetBytes(ctx, rawURL, withAccept(header, "application/json"), c.jsonLimit)
 
-	if dErr != nil {
-		return dErr
+	if gErr != nil {
+		return gErr
 	}
 
-	defer resp.Body.Close()
-
-	if err := json.NewDecoder(resp.Body).Decode(v); err != nil {
+	if err := json.NewDecoder(bytes.NewReader(b)).Decode(v); err != nil {
 		return Fail(ClassDecode)
 	}
 
 	return nil
 }
 
-// GetBytes fetches rawURL and returns its body, failing with decode_error when it exceeds limit bytes.
+// GetBytes fetches rawURL and returns its body, failing with decode_error when it exceeds limit bytes. The body is read inside
+// each attempt, so a connection lost mid-body is retried like any other network error.
 func (c *HTTPClient) GetBytes(ctx context.Context, rawURL string, header http.Header, limit int64) ([]byte, error) {
-	resp, dErr := c.Get(ctx, rawURL, header)
+	var body []byte
 
-	if dErr != nil {
-		return nil, dErr
+	fail := c.do(ctx, rawURL, header, func(resp *http.Response) *Error {
+		defer resp.Body.Close()
+
+		b, rErr := io.ReadAll(io.LimitReader(resp.Body, limit+1))
+
+		if rErr != nil {
+			return transportFailure(ctx)
+		}
+
+		if int64(len(b)) > limit {
+			return Fail(ClassDecode)
+		}
+
+		body = b
+
+		return nil
+	})
+
+	if fail != nil {
+		return nil, fail
 	}
 
-	defer resp.Body.Close()
-
-	b, rErr := io.ReadAll(io.LimitReader(resp.Body, limit+1))
-
-	if rErr != nil {
-		return nil, Fail(ClassNetwork)
-	}
-
-	if int64(len(b)) > limit {
-		return nil, Fail(ClassDecode)
-	}
-
-	return b, nil
+	return body, nil
 }
 
-// Get performs a GET with retries. On success the caller owns the response body.
+// Get performs a GET with retries and returns the response for stream parsing; the caller owns its body, which fails to read
+// past maxStreamBytes. Only the request is retried: a failure while the caller reads the body is the caller's.
 func (c *HTTPClient) Get(ctx context.Context, rawURL string, header http.Header) (*http.Response, error) {
+	var out *http.Response
+
+	fail := c.do(ctx, rawURL, header, func(resp *http.Response) *Error {
+		resp.Body = http.MaxBytesReader(nil, resp.Body, c.streamLimit)
+		out = resp
+
+		return nil
+	})
+
+	if fail != nil {
+		return nil, fail
+	}
+
+	return out, nil
+}
+
+// do performs a GET with retries on 429, 5xx and network errors. read handles each 2xx response and closes its body unless it
+// hands the body on; a retryable failure it returns retries the request.
+func (c *HTTPClient) do(ctx context.Context, rawURL string, header http.Header, read func(resp *http.Response) *Error) *Error {
 	var last *Error
 
 	for attempt := 0; attempt < c.attempts; attempt++ {
 		if attempt > 0 {
 			if err := sleep(ctx, c.delay(attempt, last)); err != nil {
-				return nil, Fail(ClassTimeout)
+				return Fail(ClassTimeout)
 			}
 		}
 
-		resp, retryAfter, fail := c.try(ctx, rawURL, header)
+		resp, wait, fail := c.try(ctx, rawURL, header)
 
 		if fail == nil {
-			return resp, nil
+			fail = read(resp)
+		}
+
+		if fail == nil {
+			return nil
 		}
 
 		if !retryable(fail) || ctx.Err() != nil {
-			return nil, fail
+			return fail
 		}
 
 		last = fail
-		last.retryAfter = retryAfter
+		last.retryAfter = wait
 	}
 
-	return nil, last
+	return last
 }
 
 func (c *HTTPClient) try(ctx context.Context, rawURL string, header http.Header) (*http.Response, time.Duration, *Error) {
@@ -173,7 +213,6 @@ func (c *HTTPClient) try(ctx context.Context, rawURL string, header http.Header)
 	}
 
 	req.Header.Set("User-Agent", UserAgent)
-	req.Header.Set("Accept", "application/json")
 
 	if err := c.limiter(req.URL.Hostname()).Wait(ctx); err != nil {
 		return nil, 0, Fail(ClassTimeout)
@@ -182,11 +221,7 @@ func (c *HTTPClient) try(ctx context.Context, rawURL string, header http.Header)
 	resp, dErr := c.client.Do(req)
 
 	if dErr != nil {
-		if ctx.Err() != nil {
-			return nil, 0, Fail(ClassTimeout)
-		}
-
-		return nil, 0, Fail(ClassNetwork)
+		return nil, 0, transportFailure(ctx)
 	}
 
 	if resp.StatusCode >= 200 && resp.StatusCode < 300 {
@@ -197,9 +232,46 @@ func (c *HTTPClient) try(ctx context.Context, rawURL string, header http.Header)
 	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 1<<20))
 	resp.Body.Close()
 
-	retryAfter, _ := strconv.Atoi(resp.Header.Get("Retry-After"))
+	return nil, retryAfter(resp.Header.Get("Retry-After"), time.Now()), &Error{Class: ClassHTTP, Status: resp.StatusCode}
+}
 
-	return nil, time.Duration(retryAfter) * time.Second, &Error{Class: ClassHTTP, Status: resp.StatusCode}
+// transportFailure classifies a failed request or body read: a timeout once ctx is done, else a (retryable) network error.
+func transportFailure(ctx context.Context) *Error {
+	if ctx.Err() != nil {
+		return Fail(ClassTimeout)
+	}
+
+	return Fail(ClassNetwork)
+}
+
+// retryAfter parses a Retry-After value, delay-seconds or an HTTP-date, into a wait from now; 0 when absent or invalid.
+func retryAfter(v string, now time.Time) time.Duration {
+	if secs, err := strconv.Atoi(v); err == nil {
+		return max(time.Duration(secs)*time.Second, 0)
+	}
+
+	if at, err := http.ParseTime(v); err == nil {
+		return max(at.Sub(now), 0)
+	}
+
+	return 0
+}
+
+// withAccept returns header with Accept set to accept, unless the caller already set one. header is never modified.
+func withAccept(header http.Header, accept string) http.Header {
+	if header.Get("Accept") != "" {
+		return header
+	}
+
+	out := header.Clone()
+
+	if out == nil {
+		out = http.Header{}
+	}
+
+	out.Set("Accept", accept)
+
+	return out
 }
 
 func (c *HTTPClient) limiter(host string) *rate.Limiter {
