@@ -12,6 +12,17 @@
 # enabled       false disables the source
 # notes         optional; e.g. why a source was switched to manual
 sources:
+  - id: aws
+    kind: cloud
+    provider: aws
+    method: scrape
+    cadence: daily
+    required_env: []
+    docs_url: https://aws.amazon.com/ec2/pricing/on-demand/
+    terms_url: https://aws.amazon.com/terms/
+    redistribute: unknown
+    enabled: true
+    notes: The public per-location JSON the EC2 On-Demand pricing page loads (b0.p.awsstatic.com, plan ec2-ondemand-without-sec-sel), mapped to region codes by the page's locations index. Linux, shared tenancy, no pre-installed software; regions and Local Zones (Wavelength Zones left out). GPUs from the EC2 instance type documentation (docs.aws.amazon.com/ec2/latest/instancetypes); GPU instances it does not document are left out.
   - id: azure
     kind: cloud
     provider: azure
