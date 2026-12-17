@@ -21,11 +21,15 @@ package digitalocean
 import (
 	"encoding/json"
 	"maps"
+	"math/big"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
+	"github.com/dc3-network/resource-pricing/pkg/decimal"
+	"github.com/dc3-network/resource-pricing/pkg/model"
 )
 
 // The pricing pages are Next.js pages whose data is a React Server Components payload, pushed in string chunks by inline
@@ -35,19 +39,15 @@ import (
 const (
 	dataProp = `{"data":`
 	gpuPlans = "plans"
-	gpuClass = "gpu"
 	// rscChunk is the type of a payload string chunk; other pushes bootstrap the page.
 	rscChunk = 1
+	// capHours separates a monthly cap from a monthly estimate. Classic droplets bill by the hour up to 672 hours (four
+	// weeks), so their monthly price caps the month; v5 and GPU droplets bill every hour, and their monthly price is 744
+	// hours (31 days). A monthly price below capHours hourly charges is a cap.
+	capHours = 700
 )
 
-// categories maps the droplets page's categories to their row of the availability page's Droplets table.
-var categories = map[string]string{"basic": "Basic", "generalPurpose": "General Purpose", "cpuOptimized": "CPU-Optimized", "memoryOptimized": "Memory-Optimized", "storageOptimized": "Storage-Optimized", "v5": "v5"}
-
-var (
-	push     = regexp.MustCompile(`(?s)self\.__next_f\.push\((\[.*?\])\)\s*</script>`)
-	gpuCount = regexp.MustCompile(`\s*×\s*[0-9]+\s*$`)
-	gpuNoise = regexp.MustCompile(`(?i)\b(nvidia|amd|hgx|instinct|generation)\b|™|,.*$`)
-)
+var push = regexp.MustCompile(`(?s)self\.__next_f\.push\((\[.*?\])\)\s*</script>`)
 
 // size is one droplet size as the pricing pages list it. Memory, disk and GPU memory are GiB.
 type size struct {
@@ -58,8 +58,8 @@ type size struct {
 	GPU         *gpuSpec    `json:"gpu"`
 	Description string      `json:"description"`
 	// API marks a size the page leaves out of its tables: it is sold through the API only.
-	API   bool  `json:"api"`
-	Price price `json:"price"`
+	API   bool      `json:"api"`
+	Price pagePrice `json:"price"`
 }
 
 type disk struct {
@@ -72,7 +72,7 @@ type gpuSpec struct {
 	Memory  json.Number `json:"memory"`
 }
 
-type price struct {
+type pagePrice struct {
 	Hourly        json.Number `json:"hourly"`
 	Monthly       json.Number `json:"monthly"`
 	TransferQuota json.Number `json:"transferQuota"`
@@ -213,12 +213,6 @@ func appendPlans(out []plan, sizes []size, category string, option string) []pla
 	return out
 }
 
-// gpuModel reduces a GPU description such as "NVIDIA HGX H100×8" or "AMD Instinct™ MI300X" to the model, "H100" or
-// "MI300X". The availability page names models the same way, with a qualifier after a comma ("NVIDIA B300, air-cooled").
-func gpuModel(s string) string {
-	return strings.Join(strings.Fields(gpuNoise.ReplaceAllString(gpuCount.ReplaceAllString(s, ""), " ")), " ")
-}
-
 // trimPage keeps a pricing page's payload scripts, in the shape payload reads.
 func trimPage(page []byte) []byte {
 	var b strings.Builder
@@ -232,4 +226,132 @@ func trimPage(page []byte) []byte {
 	b.WriteString("</body></html>\n")
 
 	return []byte(b.String())
+}
+
+// pageOffer converts a plan into an offer without a region, in the shape the pricing pages state it: the hourly price, with
+// the monthly price as its cap when it is one (see capHours). It returns nil for a size outside the dataset: no usable slug,
+// vCPUs, memory or hourly price, or a GPU size without a GPU model and count.
+func pageOffer(p plan) (*model.CloudOffer, error) {
+	vcpu, memory, storage := number(p.CPUs.String()), number(p.Memory.String()), number(p.Disk.Boot.String())
+
+	if !slugPattern.MatchString(p.Slug) || vcpu <= 0 || memory <= 0 || p.Price.Hourly == "" {
+		return nil, nil
+	}
+
+	pr, pErr := toPrice(p.Price)
+
+	if pErr != nil || pr == nil {
+		return nil, pErr
+	}
+
+	o := &model.CloudOffer{
+		Provider:  provider,
+		Sku:       p.Slug,
+		Kind:      model.OfferKind_OFFER_KIND_INSTANCE,
+		Class:     model.ResourceClass_RESOURCE_CLASS_VM,
+		Resources: &model.Resources{Vcpu: vcpu, MemoryGib: memory, StorageGib: storage},
+		Pricing:   &model.CloudOffer_Price{Price: pr},
+		Attrs:     map[string]string{"plan_category": p.category, attrPriceSource: fromPage, collector.AttrPriceScope: collector.Global},
+		Source:    ID,
+	}
+
+	if p.cpuOption != "" {
+		o.Attrs["cpu_option"] = p.cpuOption
+	}
+
+	if p.API {
+		o.Attrs["api_only"] = "true"
+	}
+
+	if q := number(p.Price.TransferQuota.String()); q > 0 {
+		o.Attrs["transfer_gib"] = strconv.FormatFloat(q, 'f', -1, 64)
+	}
+
+	if p.category != gpuClass {
+		return o, nil
+	}
+
+	g := pageGPU(p)
+
+	if g == nil {
+		return nil, nil
+	}
+
+	o.Class = model.ResourceClass_RESOURCE_CLASS_GPU
+	o.Resources.Gpu = g
+
+	return o, nil
+}
+
+// pageGPU returns the GPUs of a GPU size, or nil when the model or a whole count is unknown. The model is spelled as the
+// description has it; build renames it as the availability table spells it.
+func pageGPU(p plan) *model.Gpu {
+	name := gpuModel(p.Description)
+
+	if p.GPU == nil || name == "" {
+		return nil
+	}
+
+	count := 1.0
+
+	if p.GPU.Variant != "" {
+		count = number(p.GPU.Variant.String())
+	}
+
+	if count < 1 || count != float64(int32(count)) {
+		return nil
+	}
+
+	return &model.Gpu{Model: name, Count: int32(count), VramGib: number(p.GPU.Memory.String()) / count}
+}
+
+// toPrice returns the hourly price with the monthly price as its cap when the monthly price is one (see capHours), or nil
+// for a size without a positive hourly price.
+func toPrice(p pagePrice) (*model.Price, error) {
+	hourly, hErr := decimal.Normalize(p.Hourly.String())
+
+	if hErr != nil {
+		return nil, collector.Fail(collector.ClassParse)
+	}
+
+	if !decimal.Positive(hourly) {
+		return nil, nil
+	}
+
+	pr := &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: currency, Amount: hourly}
+
+	if p.Monthly == "" {
+		return pr, nil
+	}
+
+	monthly, mErr := decimal.Normalize(p.Monthly.String())
+
+	if mErr != nil {
+		return nil, collector.Fail(collector.ClassParse)
+	}
+
+	if isCap(hourly, monthly) {
+		pr.MonthlyCap = monthly
+	}
+
+	return pr, nil
+}
+
+// isCap reports whether monthly is below capHours charges of hourly. Both are normalized decimals.
+func isCap(hourly string, monthly string) bool {
+	h, _ := decimal.Parse(hourly)
+	m, _ := decimal.Parse(monthly)
+
+	return m.Sign() > 0 && m.Cmp(new(big.Rat).Mul(h, big.NewRat(capHours, 1))) < 0
+}
+
+// number parses a page number such as "0.5" or "25"; anything else is 0.
+func number(s string) float64 {
+	f, pErr := strconv.ParseFloat(s, 64)
+
+	if pErr != nil || f < 0 {
+		return 0
+	}
+
+	return f
 }
