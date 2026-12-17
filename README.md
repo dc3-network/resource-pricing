@@ -49,7 +49,7 @@ Every cloud record has a concrete region: a provider that prices an offer once f
 | `azure` | 82 | 81,653 | 45 MB |
 | `digitalocean` | 16 | 2,995 | 2.1 MB |
 | `fly` | 17 | 255 | 0.2 MB |
-| `gcp` | 46 | 19,713 | 11 MB |
+| `gcp` | 46 | 19,727 | 11 MB |
 | `linode` | 33 | 1,434 | 0.9 MB |
 | `vultr` | 36 | 3,149 | 2.1 MB |
 

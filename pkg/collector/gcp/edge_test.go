@@ -57,6 +57,14 @@ func jspbView(label string, header []string, rows ...[]string) any {
 	return []any{[]any{jspbRow(header...)}, body, label, []any{3}}
 }
 
+// jspbMonthly is a monthly view ([2]).
+func jspbMonthly(label string, header []string, rows ...[]string) any {
+	view := jspbView(label, header, rows...).([]any)
+	view[3] = []any{2}
+
+	return view
+}
+
 func jspbTable(title string, views ...any) any {
 	return []any{[]any{1, 2, 3}, []any{"Iowa (us-central1)"}, []any{}, views, []any{3, 2}, nil, nil, title}
 }
@@ -84,8 +92,9 @@ func TestParsePageReadsTables(t *testing.T) {
 		jspbTable("e2-standard-machine-types",
 			jspbView("Iowa (us-central1)", standard, []string{"<p>e2-standard-2</p>", "<p>2</p>", "<p>8 GiB</p>", "$0.06701142 / 1 hour"}, []string{"<p>e2-standard-4</p>", "4", "5,952 GiB", "N/A"}),
 			jspbView("Belgium (europe-west1)", standard, []string{"<p>e2-standard-2</p>", "2", "8 GiB", "$0.07371546 / 1 hour"}),
-			// the monthly view and an unknown region are not read
+			// monthly prices, a monthly view ([2]) whatever its cells, and an unknown region are not read
 			jspbView("Belgium (europe-west1)", standard, []string{"e2-standard-2", "2", "8 GiB", "$53.85 / 1 month"}),
+			jspbMonthly("Oregon (us-west1)", standard, []string{"e2-standard-2", "2", "8 GiB", "$0.07 / 1 hour"}),
 			jspbView("Worldwide (global)", standard, []string{"e2-standard-2", "2", "8 GiB", "$1 / 1 hour"}),
 		),
 		jspbTable("n1-shared-core-machine-types", jspbView("Iowa (us-central1)", []string{"Machine type", "vCPUs", "Memory (GiB)", "Price (USD) *"}, []string{"f1-micro", "0.2", "0.60 GiB", "$0.0076 / 1 hour"}, []string{"c4n-standard-2", "2", "7", "$1,234.5 / 1 hour"}, []string{"m9-megamem-2", "2", "1 TB", "$1 / 1 hour"}, []string{"m9-megamem-4", "-", "8 GiB", "$1 / 1 hour"})),
@@ -97,6 +106,8 @@ func TestParsePageReadsTables(t *testing.T) {
 			[]string{"a3-highgpu-8g", "<p>Nvidia H100</p>", "<p>GPUs: 8</p><p>vCPUs: 208</p><p>Memory: 1,871GB</p><p>SSD: 6,000 GiB</p>", "<p>$88.490000119 / 1 hour</p>", "N/A"},
 			[]string{"a4-highgpu-8g", "Nvidia B200", "GPUs: 8 vCPUs: 224 Memory: 3,968GB", "<p>N/A</p>", "$64.44 / 1 hour"},
 			[]string{"x9-gpu-1g", "", "GPUs: 1 vCPUs: 8 Memory: 8GiB", "$1 / 1 hour", ""},
+			// a count is whole or a partition of one GPU
+			[]string{"x9-gpu-3h", "Nvidia L4", "GPUs: 3/2 vCPUs: 12 Memory: 48GiB", "$1 / 1 hour", ""},
 		)),
 		jspbTable("n2-custom-vcpus-and-memory", jspbView("Iowa (us-central1)", []string{"Item", "Default* (USD)"}, []string{"Custom vCPUs", "$0.03319155 / 1 hour"}, []string{"Custom Memory", "$0.00444885 / 1 gibibyte hour"}, []string{"Extended memory", "$0.00955 / 1 gibibyte hour"}, []string{"Sole-tenant premium", "$0.01 / 1 hour"})),
 		jspbTable("n4-custom-vcpus-and-memory", jspbView("Iowa (us-central1)", []string{"Item", "Default* (USD)"}, []string{"Custom vCPUse", "$0.03275 / 1 gibibyte hour"}, []string{"Custom Memory", "$0.003717 / 1 hour"})),
@@ -163,12 +174,15 @@ func TestParsePageFormatChecks(t *testing.T) {
 	marker := func(label string) []byte {
 		return []byte(`<div role="option" aria-selected="true" data-value="` + label + `"></div>`)
 	}
+	// a table that lists machine types with hourly prices but whose columns are not read, beside one that is
+	unread := jspbTable("n2-standard-machine-types", jspbView("Iowa (us-central1)", []string{"Machine type", "Threads", "Memory", "Default* (USD)"}, []string{"n2-standard-2", "2", "8 GiB", "$0.097118 / 1 hour"}))
 	pages := map[string][]byte{
-		"no embedded data":        bytes.ReplaceAll(good, []byte("AF_initDataCallback"), []byte("Other")),
 		"truncated data":          good[:bytes.Index(good, []byte("sideChannel"))-40],
+		"invalid data":            bytes.Replace(good, []byte(`"Iowa (us-central1)",[`), []byte(`"Iowa (us-central1)",[,`), 1),
 		"no region selected":      pageHTML("", nil, prices),
 		"unknown region selected": pageHTML("Iowa", nil, prices),
 		"two regions selected":    append(marker("Belgium (europe-west1)"), good...),
+		"table not read":          pageHTML("Iowa (us-central1)", nil, prices, unread),
 	}
 
 	for name, b := range pages {
@@ -179,6 +193,16 @@ func TestParsePageFormatChecks(t *testing.T) {
 
 	if _, pErr := parsePage(append(marker("Iowa (us-central1)"), good...), nil); pErr != nil {
 		t.Errorf("one region selected twice: %v", pErr)
+	}
+
+	// Pages without machine types, such as other prices the overview links, have no records and need no region.
+	gpus := jspbTable("", jspbView("Iowa (us-central1)", []string{"Model", "GPUs", "GPU memory", "GPU price (USD)"}, []string{"NVIDIA T4", "1 GPU", "16 GB GDDR6", "$0.35 / 1 hour"}))
+	soleTenant := jspbTable("", jspbView("Iowa (us-central1)", []string{"Machine type", "Default* (USD)"}, []string{"c3-node-176-352", "$8.2330336 / 1 hour"}))
+
+	for name, b := range map[string][]byte{"no embedded data": bytes.ReplaceAll(good, []byte("AF_initDataCallback"), []byte("Other")), "other prices": pageHTML("", nil, gpus, soleTenant)} {
+		if p, pErr := parsePage(b, nil); pErr != nil || len(p.instances) != 0 || p.region != "" {
+			t.Errorf("%s: got %v, %v", name, p, pErr)
+		}
 	}
 }
 
@@ -282,7 +306,12 @@ func TestOffers(t *testing.T) {
 		t.Fatalf("documented count differs: %v", err)
 	}
 
-	offers, rErr := ds.result(map[string]gpuDoc{"a3-highgpu-8g": {count: 8, vram: 80}, "g2-standard-4": {count: 1, vram: 24}})
+	// the price tables give no memory for H100, so an undocumented machine type would have none
+	if _, err := ds.result(map[string]gpuDoc{"a3-highgpu-8g": {count: 8, vram: 80}}); err == nil || err.Error() != collector.ClassFormat {
+		t.Fatalf("GPU without memory: %v", err)
+	}
+
+	offers, rErr := ds.result(map[string]gpuDoc{"a3-highgpu-8g": {count: 8, vram: 80}, "a3-megagpu-8g": {count: 8, vram: 80}, "g2-standard-4": {count: 1, vram: 24}})
 
 	if rErr != nil {
 		t.Fatal(rErr)
@@ -301,8 +330,8 @@ func TestOffers(t *testing.T) {
 				t.Errorf("documented memory: %v", o)
 			}
 		case "a3-megagpu-8g":
-			if g.GetCount() != 8 || g.GetVramGib() != 0 {
-				t.Errorf("unknown memory: %v", o)
+			if g.GetCount() != 8 || g.GetVramGib() != 80 {
+				t.Errorf("documented memory: %v", o)
 			}
 		default:
 			if o.GetId() != "gcp:us-central1:n2-custom:on_demand:memory_gib" || o.GetComponent() != model.Component_COMPONENT_MEMORY_GIB || o.GetKind() != model.OfferKind_OFFER_KIND_COMPONENT {
@@ -312,9 +341,9 @@ func TestOffers(t *testing.T) {
 	}
 }
 
-// TestCategories reads category links from an overview alone: under the floor, no category page is requested.
+// TestCategories reads category links from an overview alone: without a known category, no category page is requested.
 func TestCategories(t *testing.T) {
-	links := []string{"general-purpose#e2", "general-purpose", "compute-optimized", "memory-optimized", "storage-optimized", "accelerator-optimized#a3"}
+	links := []string{"general-purpose#e2", "general-purpose", "compute-optimized", "memory-optimized", "storage-optimized", "network-optimized", "accelerator-optimized#a3", "sole-tenant"}
 	overview := func(n int) *collector.HTTPClient {
 		dir := t.TempDir()
 		req, _ := http.NewRequest(http.MethodGet, overviewURL, nil)
@@ -331,19 +360,26 @@ func TestCategories(t *testing.T) {
 		return collector.NewReplayClient(dir)
 	}
 
-	if _, cErr := New(overview(5)).Collect(context.Background()); cErr == nil || cErr.Error() != collector.ClassFormat {
-		t.Errorf("4 categories: got %v", cErr)
+	if _, cErr := New(overview(6)).Collect(context.Background()); cErr == nil || cErr.Error() != collector.ClassFormat {
+		t.Errorf("accelerator-optimized not linked: got %v", cErr)
 	}
 
-	got, cErr := New(overview(6)).(*Collector).categories(context.Background())
+	got, cErr := New(overview(8)).(*Collector).categories(context.Background())
 
-	if cErr != nil || strings.Join(got, ",") != "accelerator-optimized,compute-optimized,general-purpose,memory-optimized,storage-optimized" {
+	if cErr != nil || strings.Join(got, ",") != "accelerator-optimized,compute-optimized,general-purpose,memory-optimized,network-optimized,sole-tenant,storage-optimized" {
 		t.Errorf("got %v, %v", got, cErr)
 	}
 }
 
 // mutated copies the recorded fixtures into a directory, replacing old with new in the fixture of rawURL.
 func mutated(t *testing.T, rawURL string, old string, replacement string) *collector.HTTPClient {
+	t.Helper()
+
+	return collector.NewReplayClient(mutatedDir(t, rawURL, old, replacement))
+}
+
+// mutatedDir is the directory of mutated.
+func mutatedDir(t *testing.T, rawURL string, old string, replacement string) string {
 	t.Helper()
 
 	dir := t.TempDir()
@@ -371,7 +407,7 @@ func mutated(t *testing.T, rawURL string, old string, replacement string) *colle
 		}
 	}
 
-	return collector.NewReplayClient(dir)
+	return dir
 }
 
 // TestCollectFormatChecks changes one recorded page at a time so that a sanity check fails; TestCountsFloors covers each floor.
@@ -386,11 +422,34 @@ func TestCollectFormatChecks(t *testing.T) {
 		"too few machine types":   mutated(t, overviewURL+"/general-purpose", "Virtual CPUs", "Threads"),
 		"no GPU memory column":    mutated(t, gpuDocsURL, "| GPU memory (GB", "| Memory per GPU (GB"),
 		"GPU counts differ":       mutated(t, gpuDocsURL, "| 1,000 | 8 | 640 |", "| 1,000 | 4 | 640 |"),
+		// the h3 table alone is lost: every floor and the rendered prices still pass
+		"one table not read": mutated(t, overviewURL+"/compute-optimized", `\u003cp\u003eCores\u003c/p\u003e`, `\u003cp\u003eThreads\u003c/p\u003e`),
+		// the price tables give no memory for H100
+		"GPU memory undocumented":   mutated(t, gpuDocsURL, "`a3-highgpu-8g` |", "`a3-highgpu-9g` |"),
+		"known category not linked": mutated(t, overviewURL, "/storage-optimized", "/storage"),
 	}
 
 	for name, client := range cases {
 		if _, cErr := New(client).Collect(context.Background()); cErr == nil || cErr.Error() != collector.ClassFormat {
 			t.Errorf("%s: got %v", name, cErr)
 		}
+	}
+}
+
+// TestCollectSkipsOtherPages links a page without machine types from the overview: it is read and skipped.
+func TestCollectSkipsOtherPages(t *testing.T) {
+	extra := overviewURL + "/sole-tenant"
+	dir := mutatedDir(t, overviewURL, `href="`+overviewURL+`/storage-optimized"`, `href="`+overviewURL+`/storage-optimized" href="`+extra+`"`)
+	req, _ := http.NewRequest(http.MethodGet, extra, nil)
+	soleTenant := jspbTable("", jspbView("Iowa (us-central1)", []string{"Machine type", "Default* (USD)"}, []string{"c3-node-176-352", "$8.2330336 / 1 hour"}))
+
+	if err := os.WriteFile(filepath.Join(dir, collector.FixtureName(req)), pageHTML("", nil, soleTenant), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	res, cErr := New(collector.NewReplayClient(dir)).Collect(context.Background())
+
+	if cErr != nil || len(res.Offers) != 2074 {
+		t.Fatalf("got %v", cErr)
 	}
 }

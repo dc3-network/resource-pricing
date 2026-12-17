@@ -22,9 +22,13 @@ import (
 	"bytes"
 	"encoding/json"
 	"html"
+	"maps"
+	"math"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
 	"github.com/dc3-network/resource-pricing/pkg/decimal"
@@ -41,8 +45,8 @@ import (
 //	cell:  [1, 1, null, [null, [null, "<p>e2-standard-2</p>"]], 1]
 //
 // A table has four entries per region: hourly ([3]) and monthly ([2]) prices, each without and with (trailing 1) the
-// commitment columns. The views repeat the on-demand price, which is read wherever it is given per hour; some tables show
-// it only in the view with commitment columns.
+// commitment columns. The hourly views repeat the on-demand price, which is read wherever it is given per hour; some tables
+// show it only in the view with commitment columns. The monthly views are not read.
 //
 // The accelerator-optimized page's A series table (a2, a3 and a4 machine types) is the exception: its drop-down and its
 // four entries hold us-central1 alone, and the rendered table has no region drop-down, so those machine types are priced
@@ -136,7 +140,7 @@ type page struct {
 	components []component
 	// vram is the memory of one GPU, by model, from the GPU price tables.
 	vram map[string]float64
-	// region is the region the rendered tables show.
+	// region is the region the rendered tables show, read when the page has machine types.
 	region   string
 	rendered []byte
 }
@@ -155,16 +159,50 @@ type entry struct {
 	rows   [][]string
 }
 
-// parsePage reads a category page: the region of its rendered tables, and every table of its embedded data, which is also
-// passed to visit when it is set. Tables are read one at a time and not kept, so the page is never held decoded.
+// parsePage reads a page: every table of its embedded data, which is also passed to visit when it is set, and, when the
+// tables price machine types, the region of its rendered tables. Tables are read one at a time and not kept, so the page is
+// never held decoded. A page without embedded data has no records. A table that lists machine types with hourly prices but
+// yields none (its columns are no longer read as intended) fails with format_changed, so no table is lost silently.
 func parsePage(b []byte, visit func(table)) (*page, error) {
 	starts := dataStart.FindAllIndex(b, -1)
+	p := &page{vram: map[string]float64{}, rendered: b}
 
-	if len(starts) == 0 {
-		return nil, collector.Fail(collector.ClassFormat)
+	if len(starts) > 0 {
+		p.rendered = b[:starts[0][0]]
 	}
 
-	p := &page{vram: map[string]float64{}, rendered: b[:starts[0][0]]}
+	for _, s := range starts {
+		sErr := scanTables(b[s[1]:], func(t table) error {
+			before, listed := len(p.instances), false
+
+			for _, raw := range t.entries {
+				if e, ok := decodeEntry(raw); ok {
+					p.add(t.title, e)
+					listed = listed || listsMachineTypes(e)
+				}
+			}
+
+			if listed && len(p.instances) == before {
+				return collector.Fail(collector.ClassFormat)
+			}
+
+			if visit != nil {
+				visit(t)
+			}
+
+			return nil
+		})
+
+		if sErr != nil {
+			return nil, sErr
+		}
+	}
+
+	// A page without machine types, such as a linked page of other prices, needs no rendered region.
+	if len(p.instances) == 0 {
+		return p, nil
+	}
+
 	region, rErr := renderedRegion(p.rendered)
 
 	if rErr != nil {
@@ -173,25 +211,31 @@ func parsePage(b []byte, visit func(table)) (*page, error) {
 
 	p.region = region
 
-	for _, s := range starts {
-		sErr := scanTables(b[s[1]:], func(t table) {
-			for _, raw := range t.entries {
-				if e, ok := decodeEntry(raw); ok {
-					p.add(t.title, e)
-				}
-			}
+	return p, nil
+}
 
-			if visit != nil {
-				visit(t)
-			}
-		})
+// listsMachineTypes reports whether an entry has a row with a machine type in its first column, other than a sole-tenant
+// node type such as c3-node-176-352 (priced per node, and not read), and an hourly price in another.
+func listsMachineTypes(e entry) bool {
+	for _, row := range e.rows {
+		sku := ""
 
-		if sErr != nil {
-			return nil, sErr
+		if len(row) > 0 {
+			sku = plain(row[0])
+		}
+
+		if !machineType.MatchString(sku) || strings.Contains(sku, "-node-") {
+			continue
+		}
+
+		for _, cell := range row[1:] {
+			if _, ok := price(hourly, cell); ok {
+				return true
+			}
 		}
 	}
 
-	return p, nil
+	return false
 }
 
 // renderedRegion returns the one region code the rendered region drop-downs select.
@@ -218,26 +262,75 @@ func renderedRegion(rendered []byte) (string, error) {
 // crossCheck fails with format_changed unless the rendered tables show the price read from the embedded data for at least
 // minRenderedMatch of the machine types in the rendered region, which proves the data is read for the right regions.
 func (p *page) crossCheck() error {
-	shown, total := 0, 0
+	var cells []string
 
 	for _, in := range p.instances {
-		if in.region != p.region {
-			continue
-		}
-
-		total++
-
-		if bytes.Contains(p.rendered, []byte(">"+in.cell+"<")) {
-			shown++
+		if in.region == p.region {
+			cells = append(cells, in.cell)
 		}
 	}
 
-	if total == 0 || float64(shown) < minRenderedMatch*float64(total) {
+	visible := p.shown(cells)
+	count := 0
+
+	for _, cell := range cells {
+		if visible[cell] {
+			count++
+		}
+	}
+
+	if len(cells) == 0 || float64(count) < minRenderedMatch*float64(len(cells)) {
 		return collector.Fail(collector.ClassFormat)
 	}
 
 	return nil
 }
+
+// shown returns, for each of cells, whether the rendered tables show it, as ">"+cell+"<". The rendered part is read once:
+// at each ">", the text of each cell length is looked up.
+func (p *page) shown(cells []string) map[string]bool {
+	found := map[string]bool{}
+	sizes := map[int]bool{}
+
+	for _, cell := range cells {
+		found[cell] = false
+		sizes[len(cell)] = true
+	}
+
+	lengths := slices.Sorted(maps.Keys(sizes))
+	r := p.rendered
+
+	for start := bytes.IndexByte(r, '>') + 1; start > 0; start = nextText(r, start) {
+		for _, n := range lengths {
+			end := start + n
+
+			if end >= len(r) || r[end] != '<' {
+				continue
+			}
+
+			if seen, ok := found[string(r[start:end])]; ok && !seen {
+				found[string(r[start:end])] = true
+			}
+		}
+	}
+
+	return found
+}
+
+// nextText returns the index after the next ">" in r from start, or 0 when there is none.
+func nextText(r []byte, start int) int {
+	i := bytes.IndexByte(r[start:], '>')
+
+	if i < 0 {
+		return 0
+	}
+
+	return start + i + 1
+}
+
+// The embedded data is validated as JSON whole, once, and then read in place: values are byte ranges of the page, found by
+// skipping over the valid JSON, and only the strings the parser reads are decoded. Each byte is scanned a fixed number of
+// times, and nothing is decoded that is not read.
 
 // node summarizes one value of the embedded data for table detection.
 type node struct {
@@ -246,158 +339,360 @@ type node struct {
 	numbers bool
 }
 
-// frame is an array or object being read.
+// frame summarizes the elements of an array being read: the first four, how many, and whether all are strings or numbers.
 type frame struct {
-	start  int64
-	object bool
-	kids   []node
+	first   [4]node
+	count   int
+	strings bool
+	numbers bool
 }
 
-// scanTables stream-reads the JSON value at the start of data, without holding it decoded, and passes each pricing table to
-// visit: arrays whose first element is an array of numbers, second a non-empty array of strings (the region drop-down) and
-// fourth an array (the entries). Arrays that look like tables but do not decode as one are skipped.
-func scanTables(data []byte, visit func(table)) error {
-	dec := json.NewDecoder(bytes.NewReader(data))
-	var stack []*frame
+func (f *frame) add(n node) {
+	if f.count < len(f.first) {
+		f.first[f.count] = n
+	}
 
-	for {
-		tok, tErr := dec.Token()
+	f.count++
+	f.strings = f.strings && n.strings && !n.array
+	f.numbers = f.numbers && n.numbers && !n.array
+}
 
-		if tErr != nil {
-			return collector.Fail(collector.ClassFormat)
+// node returns the summary of the array.
+func (f *frame) node() node {
+	return node{array: true, strings: f.count > 0 && f.strings, numbers: f.count > 0 && f.numbers}
+}
+
+// isTable reports whether the array is a pricing table: its first element is an array of numbers, its second a non-empty
+// array of strings (the region drop-down) and its fourth an array (the entries).
+func (f *frame) isTable() bool {
+	k := f.first
+
+	return f.count >= 4 && k[0].array && k[0].numbers && k[1].array && k[1].strings && k[3].array
+}
+
+// scanTables validates the JSON value at the start of data and passes each pricing table within it to visit, without
+// holding it decoded. Arrays that look like tables but do not decode as one are skipped; an error of visit stops the scan.
+func scanTables(data []byte, visit func(table) error) error {
+	start := skipSpace(data, 0)
+	end := valueEnd(data, start)
+
+	if end < 0 || !json.Valid(data[start:end]) {
+		return collector.Fail(collector.ClassFormat)
+	}
+
+	_, _, wErr := walk(data[:end], start, visit)
+
+	return wErr
+}
+
+// walk reads the valid JSON value at b[i], passing each table within it to visit, and returns its summary and end.
+func walk(b []byte, i int, visit func(table) error) (node, int, error) {
+	switch c := b[i]; {
+	case c == '[':
+		return walkArray(b, i, visit)
+	case c == '{':
+		return walkObject(b, i, visit)
+	case c == '"':
+		return node{strings: true}, valueEnd(b, i), nil
+	case c == '-' || (c >= '0' && c <= '9'):
+		return node{numbers: true}, valueEnd(b, i), nil
+	}
+
+	return node{}, valueEnd(b, i), nil
+}
+
+func walkArray(b []byte, i int, visit func(table) error) (node, int, error) {
+	f := frame{strings: true, numbers: true}
+	j := skipSpace(b, i+1)
+
+	for b[j] != ']' {
+		n, end, wErr := walk(b, j, visit)
+
+		if wErr != nil {
+			return node{}, 0, wErr
 		}
 
-		var n node
+		f.add(n)
+		j = skipSeparator(b, end)
+	}
 
-		switch v := tok.(type) {
-		case json.Delim:
-			if v == '[' || v == '{' {
-				stack = append(stack, &frame{start: dec.InputOffset() - 1, object: v == '{'})
-
-				continue
+	if f.isTable() {
+		if t, ok := decodeTable(b[i : j+1]); ok {
+			if err := visit(t); err != nil {
+				return node{}, 0, err
 			}
+		}
+	}
 
-			f := stack[len(stack)-1]
-			stack = stack[:len(stack)-1]
-			n = summarize(f)
+	return f.node(), j + 1, nil
+}
 
-			if isTable(f) {
-				if t, ok := decodeTable(data[f.start:dec.InputOffset()]); ok {
-					visit(t)
-				}
-			}
-		case string:
-			n = node{strings: true}
-		case float64:
-			n = node{numbers: true}
+func walkObject(b []byte, i int, visit func(table) error) (node, int, error) {
+	j := skipSpace(b, i+1)
+
+	for b[j] != '}' {
+		// past the key and the colon
+		_, end, wErr := walk(b, skipSpace(b, skipSpace(b, valueEnd(b, j))+1), visit)
+
+		if wErr != nil {
+			return node{}, 0, wErr
 		}
 
-		if len(stack) == 0 {
-			return nil
+		j = skipSeparator(b, end)
+	}
+
+	return node{}, j + 1, nil
+}
+
+// skipSpace returns the index of the first byte of b at or after i that is not whitespace.
+func skipSpace(b []byte, i int) int {
+	for i < len(b) && (b[i] == ' ' || b[i] == '\t' || b[i] == '\n' || b[i] == '\r') {
+		i++
+	}
+
+	return i
+}
+
+// skipSeparator returns the index of the next element or member of a valid JSON array or object after a value ending at i,
+// or of its closing bracket.
+func skipSeparator(b []byte, i int) int {
+	i = skipSpace(b, i)
+
+	if i < len(b) && b[i] == ',' {
+		i = skipSpace(b, i+1)
+	}
+
+	return i
+}
+
+// valueEnd returns the index just past the JSON value that starts at b[i], or -1 when b ends first. Only the extent of the
+// value is found; json.Valid checks it.
+func valueEnd(b []byte, i int) int {
+	if i >= len(b) {
+		return -1
+	}
+
+	switch b[i] {
+	case '"':
+		return stringEnd(b, i)
+	case '[', '{':
+		return nestedEnd(b, i)
+	}
+
+	for j := i; j < len(b); j++ {
+		switch b[j] {
+		case ',', ']', '}', ' ', '\t', '\n', '\r':
+			return j
+		}
+	}
+
+	return len(b)
+}
+
+// stringEnd returns the index just past the JSON string that starts at b[i], or -1.
+func stringEnd(b []byte, i int) int {
+	for j := i + 1; ; {
+		k := bytes.IndexByte(b[j:], '"')
+
+		if k < 0 {
+			return -1
 		}
 
-		if top := stack[len(stack)-1]; !top.object {
-			top.kids = append(top.kids, n)
+		j += k
+		escapes := 0
+
+		for p := j - 1; p > i && b[p] == '\\'; p-- {
+			escapes++
+		}
+
+		j++
+
+		if escapes%2 == 0 {
+			return j
 		}
 	}
 }
 
-func summarize(f *frame) node {
-	n := node{array: !f.object, strings: !f.object && len(f.kids) > 0, numbers: !f.object && len(f.kids) > 0}
+// nestedEnd returns the index just past the JSON array or object that starts at b[i], or -1.
+func nestedEnd(b []byte, i int) int {
+	depth := 0
 
-	for _, k := range f.kids {
-		n.strings = n.strings && k.strings && !k.array
-		n.numbers = n.numbers && k.numbers && !k.array
+	for j := i; j < len(b); j++ {
+		switch b[j] {
+		case '"':
+			end := stringEnd(b, j)
+
+			if end < 0 {
+				return -1
+			}
+
+			j = end - 1
+		case '[', '{':
+			depth++
+		case ']', '}':
+			depth--
+
+			if depth == 0 {
+				return j + 1
+			}
+		}
 	}
 
-	return n
+	return -1
 }
 
-func isTable(f *frame) bool {
-	k := f.kids
+// element returns the element of the valid JSON array b that starts at or after i (inside its "[" or at the end of the
+// previous element) and the index past it; nil at the end of the array.
+func element(b []byte, i int) (json.RawMessage, int) {
+	i = skipSeparator(b, i)
 
-	return !f.object && len(k) >= 4 && k[0].array && k[0].numbers && k[1].array && k[1].strings && k[3].array
+	if i >= len(b) || b[i] == ']' {
+		return nil, i
+	}
+
+	end := valueEnd(b, i)
+
+	return b[i:end], end
 }
 
+// items returns the elements of b, a valid JSON value; a value other than an array has none.
+func items(b []byte) []json.RawMessage {
+	var out []json.RawMessage
+
+	if !isArray(b) {
+		return nil
+	}
+
+	for e, i := element(b, 1); e != nil; e, i = element(b, i) {
+		out = append(out, e)
+	}
+
+	return out
+}
+
+// nth returns the element at index n of b, a valid JSON value, or nil when b is not an array that long.
+func nth(b []byte, n int) json.RawMessage {
+	if !isArray(b) {
+		return nil
+	}
+
+	e, i := element(b, 1)
+
+	for k := 0; k < n && e != nil; k++ {
+		e, i = element(b, i)
+	}
+
+	return e
+}
+
+func isArray(b []byte) bool {
+	return len(b) > 0 && b[0] == '['
+}
+
+// textAt returns the string at path within b, a valid JSON value, such as "text" at 3, 1, 1 of
+// [_, _, _, [_, [_, "text"]], ...], or "".
+func textAt(b []byte, path ...int) string {
+	for _, n := range path {
+		b = nth(b, n)
+	}
+
+	return unquote(b)
+}
+
+// unquote returns the value of b, a valid JSON string, or "" for another value. A string without escapes is its bytes, as
+// encoding/json decodes it.
+func unquote(b []byte) string {
+	if len(b) < 2 || b[0] != '"' {
+		return ""
+	}
+
+	if inner := b[1 : len(b)-1]; bytes.IndexByte(inner, '\\') < 0 && utf8.Valid(inner) {
+		return string(inner)
+	}
+
+	var s string
+
+	if err := json.Unmarshal(b, &s); err != nil {
+		return ""
+	}
+
+	return s
+}
+
+// decodeTable reads a table in place: its elements, the entries and the title (the anchor, such as
+// "e2-standard-machine-types"; tables without one have null).
 func decodeTable(raw []byte) (table, bool) {
-	var t table
+	t := table{fields: items(raw)}
 
-	if err := json.Unmarshal(raw, &t.fields); err != nil || len(t.fields) < 4 {
+	if len(t.fields) < 4 || !isArray(t.fields[3]) {
 		return table{}, false
 	}
 
-	if err := json.Unmarshal(t.fields[3], &t.entries); err != nil {
-		return table{}, false
-	}
+	t.entries = items(t.fields[3])
 
-	// The title is the table's anchor, such as "e2-standard-machine-types"; tables without one have null.
 	if len(t.fields) > 7 {
-		_ = json.Unmarshal(t.fields[7], &t.title)
+		t.title = unquote(t.fields[7])
 	}
 
 	return t, true
 }
 
-// decodeEntry decodes an entry; a malformed one is skipped.
+// decodeEntry decodes an entry; a malformed one is skipped, and so is a monthly view, before its rows are decoded.
 func decodeEntry(raw []byte) (entry, bool) {
-	var fields []json.RawMessage
+	fields := items(raw)
 
-	if err := json.Unmarshal(raw, &fields); err != nil || len(fields) < 3 {
+	if len(fields) < 3 || monthly(fields) {
 		return entry{}, false
 	}
 
-	var e entry
-	var header [][]string
+	header, hOK := decodeRows(fields[0])
+	rows, rOK := decodeRows(fields[1])
 
-	if json.Unmarshal(fields[2], &e.label) != nil || decodeRows(fields[0], &header) != nil || decodeRows(fields[1], &e.rows) != nil || len(header) == 0 {
+	if !hOK || !rOK || len(header) == 0 {
 		return entry{}, false
 	}
 
-	e.header = header[0]
-
-	return e, true
+	return entry{label: unquote(fields[2]), header: header[0], rows: rows}, true
 }
 
-// decodeRows decodes [[[cell, ...]], ...] into the text of each cell. A cell without text, such as a merged one, is "".
-func decodeRows(raw []byte, out *[][]string) error {
-	var rows [][][]json.RawMessage
+// monthly reports whether an entry's view is [2], monthly prices, which are not read.
+func monthly(fields []json.RawMessage) bool {
+	var view []int
 
-	if err := json.Unmarshal(raw, &rows); err != nil {
-		return err
+	return len(fields) > 3 && json.Unmarshal(fields[3], &view) == nil && slices.Equal(view, []int{2})
+}
+
+// decodeRows decodes [[[cell, ...], ...], ...] into the text of each row's cells. A cell without text, such as a merged
+// one, is ""; a row without cells is left out.
+func decodeRows(raw []byte) ([][]string, bool) {
+	var rows [][]string
+
+	if !isArray(raw) {
+		return nil, false
 	}
 
-	for _, r := range rows {
-		if len(r) == 0 {
+	for _, row := range items(raw) {
+		cells := nth(row, 0)
+
+		if !isArray(row) || (cells != nil && !isArray(cells)) {
+			return nil, false
+		}
+
+		if cells == nil {
 			continue
 		}
 
-		cells := make([]string, len(r[0]))
+		texts := []string{}
 
-		for i, c := range r[0] {
-			cells[i] = cellText(c)
+		for _, cell := range items(cells) {
+			// A cell is [_, _, _, [_, [_, "text"]], ...].
+			texts = append(texts, textAt(cell, 3, 1, 1))
 		}
 
-		*out = append(*out, cells)
+		rows = append(rows, texts)
 	}
 
-	return nil
-}
-
-// cellText returns the text of [_, _, _, [_, [_, "text"]], ...], or "".
-func cellText(raw []byte) string {
-	var cell []json.RawMessage
-	var content, text []json.RawMessage
-	var s string
-
-	if json.Unmarshal(raw, &cell) != nil || len(cell) < 4 || json.Unmarshal(cell[3], &content) != nil || len(content) < 2 {
-		return ""
-	}
-
-	if json.Unmarshal(content[1], &text) != nil || len(text) < 2 || json.Unmarshal(text[1], &s) != nil {
-		return ""
-	}
-
-	return s
+	return rows, true
 }
 
 // add reads one entry and returns how many records it yields: machine type prices, custom machine type component prices or
@@ -455,7 +750,7 @@ func readInstance(region string, cols map[string]int, row []string) (instance, b
 
 	in.amount = amount
 
-	if _, ok := cols[colComponents]; ok {
+	if _, hasComponents := cols[colComponents]; hasComponents {
 		comp := plain(at(row, cols, colComponents))
 		in.vcpu = number(firstSubmatch(componentVCPUs, comp))
 		in.memoryGiB = number(firstSubmatch(componentMemory, comp))
@@ -463,8 +758,10 @@ func readInstance(region string, cols map[string]int, row []string) (instance, b
 		in.gpuModel = gpuName(plain(at(row, cols, colGPU)))
 		in.gpuCount = quantity(firstSubmatch(componentGPUs, comp))
 		in.gpu = true
+		// A GPU count is whole or a partition of one GPU; another fraction, such as 3/2, has no GPU record.
+		whole := in.gpuCount <= 1 || in.gpuCount == math.Trunc(in.gpuCount)
 
-		return in, in.vcpu > 0 && in.memoryGiB > 0 && in.gpuModel != "" && in.gpuCount > 0
+		return in, in.vcpu > 0 && in.memoryGiB > 0 && in.gpuModel != "" && in.gpuCount > 0 && whole
 	}
 
 	in.vcpu = number(plain(at(row, cols, colVCPU)))
