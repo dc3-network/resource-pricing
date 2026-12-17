@@ -22,7 +22,7 @@ sources:
     terms_url: https://aws.amazon.com/terms/
     redistribute: unknown
     enabled: true
-    notes: The public per-location JSON the EC2 On-Demand pricing page loads (b0.p.awsstatic.com, plan ec2-ondemand-without-sec-sel), mapped to region codes by the page's locations index. Linux, shared tenancy, no pre-installed software; regions and Local Zones (Wavelength Zones left out). GPUs from the EC2 instance type documentation (docs.aws.amazon.com/ec2/latest/instancetypes), and for types it lacks (p3) from the AWS Batch GPU jobs table and the Deep Learning AMI GPU list; p2, g3s and g7.metal from AWS's instance type product pages (retired P2 and G3 pages via the Internet Archive), applied only while their vCPU counts match.
+    notes: The public per-location JSON the EC2 On-Demand pricing page loads (b0.p.awsstatic.com, plan ec2-ondemand-without-sec-sel), mapped to region codes by the page's locations index. Linux, shared tenancy, no pre-installed software; regions and Local Zones (Wavelength Zones left out). Local instance storage is disk count times disk size, in GB as AWS states it (EBS-only types 0). GPUs and other accelerators (with accelerator memory) from the EC2 instance type documentation (docs.aws.amazon.com/ec2/latest/instancetypes); for GPU types it lacks (p3, p2, g3s), counts and memory from the AWS Batch GPU jobs table, named by the Deep Learning AMI GPU list or, for p2 and g3s, AWS's retired P2 and G3 product pages (via the Internet Archive); g7.metal from the G7 product page, applied only while its vCPU count matches. The previous generation page and the fallback guides are skipped when unreadable.
   - id: azure
     kind: cloud
     provider: azure

@@ -58,7 +58,7 @@ func TestCollectFixtures(t *testing.T) {
 		return map[string]string{"os": "linux", "tenancy": "shared", "instance_family": family}
 	}
 	inferentia := linux("Machine Learning ASIC Instances")
-	inferentia["accelerator"], inferentia["accelerator_count"] = "AWS Inferentia2 inference accelerator", "1"
+	inferentia["accelerator"], inferentia["accelerator_count"], inferentia["accelerator_memory_gib"] = "AWS Inferentia2 inference accelerator", "1", "32"
 	localZone := linux("GPU instance")
 	localZone["location_type"] = "local_zone"
 	cases := []struct {
@@ -70,20 +70,22 @@ func TestCollectFixtures(t *testing.T) {
 		// a general-purpose type priced differently in two regions
 		{"aws:ap-northeast-1:m5.large:on_demand:linux", "0.124", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 2, MemoryGib: 8}, linux("General purpose")},
 		{"aws:ap-east-1:m5.large:on_demand:linux", "0.132", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 2, MemoryGib: 8}, linux("General purpose")},
-		{"aws:ap-northeast-1:p5.48xlarge:on_demand:linux", "68.8", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 192, MemoryGib: 2048, Gpu: &model.Gpu{Model: "H100", Count: 8, VramGib: 80}}, linux("GPU instance")},
+		{"aws:ap-northeast-1:p5.48xlarge:on_demand:linux", "68.8", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 192, MemoryGib: 2048, StorageGib: 30720, Gpu: &model.Gpu{Model: "H100", Count: 8, VramGib: 80}}, linux("GPU instance")},
 		// a partition of a GPU
-		{"aws:ap-northeast-1:g6f.large:on_demand:linux", "0.29296", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 2, MemoryGib: 8, Gpu: &model.Gpu{Model: "L4", Fraction: 0.125, VramGib: 2.79}}, linux("GPU instance")},
+		{"aws:ap-northeast-1:g6f.large:on_demand:linux", "0.29296", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 2, MemoryGib: 8, StorageGib: 100, Gpu: &model.Gpu{Model: "L4", Fraction: 0.125, VramGib: 2.79}}, linux("GPU instance")},
 		{"aws:ap-northeast-1:m5.metal:on_demand:linux", "5.952", model.ResourceClass_RESOURCE_CLASS_BAREMETAL, &model.Resources{Vcpu: 96, MemoryGib: 384}, linux("General purpose")},
 		// a metal GPU instance is a GPU offer
-		{"aws:af-south-1:g4dn.metal:on_demand:linux", "10.381", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 96, MemoryGib: 384, Gpu: &model.Gpu{Model: "T4", Count: 8, VramGib: 16}}, linux("GPU instance")},
+		{"aws:af-south-1:g4dn.metal:on_demand:linux", "10.381", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 96, MemoryGib: 384, StorageGib: 1800, Gpu: &model.Gpu{Model: "T4", Count: 8, VramGib: 16}}, linux("GPU instance")},
 		// a Local Zone (Lagos) under its zone group code
-		{"aws:af-south-1-los-1:g4dn.2xlarge:on_demand:linux", "1.247", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 8, MemoryGib: 32, Gpu: &model.Gpu{Model: "T4", Count: 1, VramGib: 16}}, localZone},
+		{"aws:af-south-1-los-1:g4dn.2xlarge:on_demand:linux", "1.247", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 8, MemoryGib: 32, StorageGib: 225, Gpu: &model.Gpu{Model: "T4", Count: 1, VramGib: 16}}, localZone},
 		// an accelerator that is not a GPU
 		{"aws:ap-northeast-1:inf2.xlarge:on_demand:linux", "1.1373", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 4, MemoryGib: 16}, inferentia},
 		{"aws:ap-northeast-1:t3.micro:on_demand:linux", "0.0136", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 2, MemoryGib: 1}, linux("General purpose")},
+		// local instance storage, disk count times disk size ("2 x 300 NVMe SSD")
+		{"aws:ap-northeast-1:m5d.4xlarge:on_demand:linux", "1.168", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 16, MemoryGib: 64, StorageGib: 600}, linux("General purpose")},
 		// a GPU instance only the Batch and Deep Learning AMI guides describe
 		{"aws:ap-northeast-1:p3.2xlarge:on_demand:linux", "4.194", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 8, MemoryGib: 61, Gpu: &model.Gpu{Model: "V100", Count: 1, VramGib: 16}}, linux("GPU instance")},
-		// GPU instances only AWS's product pages describe
+		// GPU instances only the Batch table and AWS's product pages describe
 		{"aws:ap-northeast-1:p2.xlarge:on_demand:linux", "1.542", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 4, MemoryGib: 61, Gpu: &model.Gpu{Model: "K80", Count: 1, VramGib: 12}}, linux("GPU instance")},
 		{"aws:ap-northeast-1:g3s.xlarge:on_demand:linux", "1.04", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 4, MemoryGib: 30.5, Gpu: &model.Gpu{Model: "M60", Count: 1, VramGib: 8}}, linux("GPU instance")},
 	}

@@ -37,7 +37,7 @@ import (
 var paris = location{Name: "EU (Paris)", Code: "eu-west-3", Type: "AWS Region"}
 
 func sample(instance string, price string) row {
-	return row{RateCode: "9VM7UK989AFPG8BX.JRTCKXETXF.6YS6EN2CT7", Price: price, Location: paris.Name, InstanceFamily: "General purpose", InstanceType: instance, VCPU: "2", Memory: "8 GiB", OperatingSystem: "Linux", PreInstalledSW: "NA", LicenseModel: "No License required"}
+	return row{RateCode: "9VM7UK989AFPG8BX.JRTCKXETXF.6YS6EN2CT7", Price: price, Location: paris.Name, InstanceFamily: "General purpose", InstanceType: instance, VCPU: "2", Memory: "8 GiB", Storage: ebsOnly, OperatingSystem: "Linux", PreInstalledSW: "NA", LicenseModel: "No License required"}
 }
 
 func TestParseVCPUAndMemory(t *testing.T) {
@@ -113,8 +113,63 @@ func TestOfferClasses(t *testing.T) {
 	r.InstanceFamily = "FPGA Instances"
 	o, _ := offer(r, location{Name: paris.Name, Code: "eu-west-3-lz-1", Type: "AWS Local Zone"}, accels)
 
-	if o.GetId() != "aws:eu-west-3-lz-1:f2.6xlarge:on_demand:linux" || o.GetPrice().GetAmount() != "1.985" || o.GetAttrs()["location_type"] != "local_zone" || o.GetAttrs()["accelerator_count"] != "1" || o.GetAttrs()["accelerator"] != "Xilinx Virtex UltraScale+ (VU47P) FPGA" {
+	if o.GetId() != "aws:eu-west-3-lz-1:f2.6xlarge:on_demand:linux" || o.GetPrice().GetAmount() != "1.985" || o.GetAttrs()["location_type"] != "local_zone" || o.GetAttrs()["accelerator_count"] != "1" || o.GetAttrs()["accelerator"] != "Xilinx Virtex UltraScale+ (VU47P) FPGA" || o.GetAttrs()["accelerator_memory_gib"] != "80" {
 		t.Fatalf("got %v", o)
+	}
+
+	// an accelerator without stated memory publishes none
+	r = sample("inf1.xlarge", "1")
+	r.InstanceFamily = "Machine Learning ASIC Instances"
+	o, _ = offer(r, paris, map[string]accelerator{"inf1.xlarge": {name: "AWS Inferentia inference accelerator", count: 1}})
+
+	if _, set := o.GetAttrs()["accelerator_memory_gib"]; set || o.GetAttrs()["accelerator_count"] != "1" {
+		t.Fatalf("got %v", o)
+	}
+}
+
+func TestParseStorage(t *testing.T) {
+	cases := []struct {
+		in   string
+		want float64
+		ok   bool
+	}{
+		{"EBS only", 0, true},
+		{"1 x 1900 NVMe SSD", 1900, true},
+		{"12 x 3750 NVMe SSD", 45000, true},
+		{"1 x 1875GB", 1875, true},
+		{"6 x 3750GB", 22500, true},
+		{"2 X 900 GB NVMe SSD", 1800, true},
+		{"2x3800 GB NVMe SSD", 7600, true},
+		{"1 x 2000 HDD", 2000, true},
+		{"8 x 5625 GB NVMe", 45000, true},
+		{"900 GB NVMe SSD", 900, true},
+		{" 1 x 937 SSD ", 937, true},
+		{"", 0, false},
+		{"EBS", 0, false},
+		{"0 x 900 NVMe SSD", 0, false},
+		{"1 x 0 SSD", 0, false},
+		{"2 x 900 TB NVMe SSD", 0, false},
+		{"2 x 900 GB Optane", 0, false},
+	}
+
+	for _, c := range cases {
+		if got, ok := parseStorage(c.in); got != c.want || ok != c.ok {
+			t.Errorf("parseStorage(%q) = %v, %v", c.in, got, ok)
+		}
+	}
+
+	r := sample("i4i.large", "1")
+	r.Storage = "1 x 468 NVMe SSD"
+
+	if o, _ := offer(r, paris, nil); o.GetResources().GetStorageGib() != 468 {
+		t.Errorf("storage: got %v", o)
+	}
+
+	// a Storage value that does not parse keeps the offer without storage
+	r.Storage = "1 x 468 Optane"
+
+	if o, _ := offer(r, paris, nil); o == nil || o.GetResources().GetStorageGib() != 0 {
+		t.Errorf("odd storage: got %v", o)
 	}
 }
 
@@ -124,10 +179,11 @@ func TestProductGPUs(t *testing.T) {
 		vcpu     string
 		gpu      *model.Gpu
 	}{
-		{"p2.16xlarge", "64", &model.Gpu{Model: "K80", Count: 16, VramGib: 12}},
 		{"g7.metal", "192", &model.Gpu{Model: "RTX PRO 4500", Count: 8, VramGib: 32}},
 		// a type whose vCPUs no longer match the product page is dropped rather than mislabelled
-		{"g3s.xlarge", "8", nil},
+		{"g7.metal", "96", nil},
+		// p2 and g3s come from the Batch table, not productGPUs
+		{"p2.16xlarge", "64", nil},
 		// a type in neither the guides nor productGPUs is dropped
 		{"p9.xlarge", "4", nil},
 	}
@@ -143,11 +199,11 @@ func TestProductGPUs(t *testing.T) {
 	}
 
 	// the guides take precedence over productGPUs
-	r := sample("p2.xlarge", "1")
-	r.InstanceFamily, r.VCPU = gpuFamily, "4"
-	o, _ := offer(r, paris, map[string]accelerator{"p2.xlarge": {name: "NVIDIA K80 GPU", count: 1, memoryGiB: 11}})
+	r := sample("g7.metal", "1")
+	r.InstanceFamily, r.VCPU = gpuFamily, "192"
+	o, _ := offer(r, paris, map[string]accelerator{"g7.metal": {name: "NVIDIA RTX PRO 4500 GPU", count: 8, memoryGiB: 31}})
 
-	if o.GetResources().GetGpu().GetVramGib() != 11 {
+	if o.GetResources().GetGpu().GetVramGib() != 31 {
 		t.Errorf("guides: got %v", o)
 	}
 }
@@ -164,21 +220,25 @@ func TestLocationURL(t *testing.T) {
 
 func TestCheckTotals(t *testing.T) {
 	cases := []struct {
-		offers, types, rows int
-		capped, ok          bool
+		offers, types, rows, odd int
+		capped, ok               bool
 	}{
-		{minOffers, minInstanceTypes, minOffers, false, true},
-		{minOffers - 1, minInstanceTypes, minOffers - 1, false, false},
-		{minOffers, minInstanceTypes - 1, minOffers, false, false},
+		{minOffers, minInstanceTypes, minOffers, 0, false, true},
+		{minOffers - 1, minInstanceTypes, minOffers - 1, 0, false, false},
+		{minOffers, minInstanceTypes - 1, minOffers, 0, false, false},
 		// a capped replay reads a few locations
-		{10, 5, 10, true, true},
-		{94, 5, 100, true, false},
-		{95, 5, 100, true, true},
-		{minOffers, minInstanceTypes, 2 * minOffers, false, false},
+		{10, 5, 10, 0, true, true},
+		{94, 5, 100, 0, true, false},
+		{95, 5, 100, 0, true, true},
+		{minOffers, minInstanceTypes, 2 * minOffers, 0, false, false},
+		// a few Storage values that do not parse drop only their storage; more mean the field changed format
+		{minOffers, minInstanceTypes, minOffers, minOffers / 100, false, true},
+		{minOffers, minInstanceTypes, minOffers, minOffers/100 + 1, false, false},
+		{100, 5, 100, 2, true, false},
 	}
 
 	for _, c := range cases {
-		if err := checkTotals(c.offers, c.types, c.rows, c.capped); (err == nil) != c.ok || (err != nil && err.Error() != collector.ClassFormat) {
+		if err := checkTotals(c.offers, c.types, tally{rows: c.rows, oddStorage: c.odd}, c.capped); (err == nil) != c.ok || (err != nil && err.Error() != collector.ClassFormat) {
 			t.Errorf("%+v: %v", c, err)
 		}
 	}
@@ -190,6 +250,7 @@ type site struct {
 	index   map[string]location
 	files   map[string]priceFile
 	missing string
+	noIndex bool
 }
 
 // newSite builds n locations of type typ with rows instance types each, all priced and valid.
@@ -234,7 +295,10 @@ func (s *site) client(t *testing.T, capped bool) *collector.HTTPClient {
 
 	dir := t.TempDir()
 	write(t, dir, metadataURL, s.md)
-	write(t, dir, locationsURL, s.index)
+
+	if !s.noIndex {
+		write(t, dir, locationsURL, s.index)
+	}
 
 	for name, f := range s.files {
 		if name != s.missing {
@@ -302,6 +366,14 @@ func TestLocationsFormatChecks(t *testing.T) {
 			t.Errorf("%s: got %v", name, lErr)
 		}
 	}
+
+	// The manifest is checked before the locations index is fetched: a wrong plan fails without reading it.
+	s := newSite(minLocations, "AWS Region", 1)
+	s.md["manifest"], s.noIndex = manifest{CurrencyCode: currency, Source: "ec2-other"}, true
+
+	if _, lErr := New(s.client(t, false)).(*Collector).locations(context.Background()); lErr == nil || lErr.Error() != collector.ClassFormat {
+		t.Errorf("manifest before index: got %v", lErr)
+	}
 }
 
 func TestLocationOffersChecks(t *testing.T) {
@@ -310,12 +382,19 @@ func TestLocationOffersChecks(t *testing.T) {
 		rows int
 		edit func(f *priceFile)
 		ok   bool
+		odd  int
 	}{
-		"region at floor":     {"AWS Region", minRegionOffers, nil, true},
-		"region below floor":  {"AWS Region", minRegionOffers - 1, nil, false},
-		"small local zone":    {"AWS Local Zone", 1, nil, true},
-		"currency":            {"AWS Local Zone", 1, func(f *priceFile) { f.Manifest.CurrencyCode = "EUR" }, false},
-		"missing region rows": {"AWS Local Zone", 1, func(f *priceFile) { f.Regions = map[string]map[string]row{"Other": {}} }, false},
+		"region at floor":     {"AWS Region", minRegionOffers, nil, true, 0},
+		"region below floor":  {"AWS Region", minRegionOffers - 1, nil, false, 0},
+		"small local zone":    {"AWS Local Zone", 1, nil, true, 0},
+		"currency":            {"AWS Local Zone", 1, func(f *priceFile) { f.Manifest.CurrencyCode = "EUR" }, false, 0},
+		"plan":                {"AWS Local Zone", 1, func(f *priceFile) { f.Manifest.Source = "ec2-other" }, false, 0},
+		"missing region rows": {"AWS Local Zone", 1, func(f *priceFile) { f.Regions = map[string]map[string]row{"Other": {}} }, false, 0},
+		"odd storage counted": {"AWS Local Zone", 2, func(f *priceFile) {
+			r := f.Regions["Test (000)"]["key 0"]
+			r.Storage = "2 x 900 GB Optane"
+			f.Regions["Test (000)"]["key 0"] = r
+		}, true, 1},
 	}
 
 	for name, c := range cases {
@@ -330,7 +409,7 @@ func TestLocationOffersChecks(t *testing.T) {
 
 		offers, n, oErr := New(s.client(t, false)).(*Collector).locationOffers(context.Background(), loc, nil)
 
-		if (oErr == nil) != c.ok || (oErr != nil && oErr.Error() != collector.ClassFormat) || (c.ok && (len(offers) != c.rows || n != c.rows)) {
+		if (oErr == nil) != c.ok || (oErr != nil && oErr.Error() != collector.ClassFormat) || (c.ok && (len(offers) != c.rows || n != tally{rows: c.rows, oddStorage: c.odd})) {
 			t.Errorf("%s: %d offers of %d rows, %v", name, len(offers), n, oErr)
 		}
 	}
@@ -380,8 +459,12 @@ func TestTrimFixtureKeepsReadFields(t *testing.T) {
 
 	var back map[string]any
 
-	if err := json.Unmarshal(trimmed, &back); err != nil || back["sets"] != nil || len(back["regions"].(map[string]any)["Test (000)"].(map[string]any)) != 2 {
+	if err := json.Unmarshal(trimmed, &back); err != nil || back["sets"] != nil || len(back["regions"].(map[string]any)["Test (000)"].(map[string]any)) != 2 || back["regions"].(map[string]any)["Test (000)"].(map[string]any)["key 0"].(map[string]any)["Storage"] != ebsOnly {
 		t.Fatalf("got %s (%v)", trimmed, err)
+	}
+
+	if _, dErr := New(nil).(*Collector).TrimFixture(req, []byte("{")); dErr == nil || dErr.Error() != collector.ClassDecode {
+		t.Fatalf("bad body: %v", dErr)
 	}
 
 	other, _ := http.NewRequest(http.MethodGet, locationsURL, nil)

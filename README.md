@@ -91,7 +91,7 @@ The source registry is [`sources/sources.yaml`](sources/sources.yaml); current h
 
 | Source | Provider | Method | Endpoint |
 |---|---|---|---|
-| `aws` | Amazon EC2 | Scrape | The [on-demand pricing page](https://aws.amazon.com/ec2/pricing/on-demand/)'s per-location JSON (Linux, shared tenancy), regions and Local Zones; GPUs from the EC2 instance-type documentation, the AWS Batch and Deep Learning AMI guides |
+| `aws` | Amazon EC2 | Scrape | The [on-demand pricing page](https://aws.amazon.com/ec2/pricing/on-demand/)'s per-location JSON (Linux, shared tenancy, local instance storage), regions and Local Zones; GPUs from the EC2 instance-type documentation, the AWS Batch and Deep Learning AMI guides |
 | `azure` | Microsoft Azure | API | `GET https://prices.azure.com/api/retail/prices`, Linux on-demand virtual machine meters |
 | `digitalocean` | DigitalOcean | API, Scrape | The [Product Catalog API](https://docs.digitalocean.com/reference/api/reference/product-catalog-public-preview/) (public preview, unauthenticated), `GET /v2/catalog/product-groups/droplets/skus` and `.../gpu-droplet-standard/skus`, priced per second; for sizes the catalog lacks (v5 configurations, which it gives no size slug, and a few others) the [Droplet](https://www.digitalocean.com/pricing/droplets) and [GPU Droplet](https://www.digitalocean.com/pricing/gpu-droplets) pricing pages, priced per hour. `attrs.price_source` names each record's source. Regions from the [regional availability](https://docs.digitalocean.com/platform/regional-availability/) docs |
 | `fly` | fly.io | Scrape | [`fly.io/pricing.md`](https://fly.io/pricing.md) (Ashburn prices times region multipliers), [`docs.fly.io/reference/regions.md`](https://docs.fly.io/reference/regions.md) |

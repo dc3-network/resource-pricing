@@ -25,6 +25,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -73,7 +74,11 @@ func TestAcceleratorGpu(t *testing.T) {
 	}{
 		{accelerator{name: "NVIDIA H100 GPU", count: 8, memoryGiB: 80}, &model.Gpu{Model: "H100", Count: 8, VramGib: 80}},
 		{accelerator{name: "AMD Radeon Pro V520 GPU", count: 2, memoryGiB: 8}, &model.Gpu{Model: "Radeon Pro V520", Count: 2, VramGib: 8}},
-		{accelerator{name: "NVIDIA RTX PRO Server 6000 GPU", count: 1, memoryGiB: 96}, &model.Gpu{Model: "RTX PRO Server 6000", Count: 1, VramGib: 96}},
+		// form factor, architecture and product line are not part of the model, as the other collectors publish it
+		{accelerator{name: "NVIDIA RTX PRO Server 6000 GPU", count: 1, memoryGiB: 96}, &model.Gpu{Model: "RTX PRO 6000", Count: 1, VramGib: 96}},
+		{accelerator{name: "NVIDIA RTX PRO 6000 Blackwell Server Edition", count: 1, memoryGiB: 96}, &model.Gpu{Model: "RTX PRO 6000", Count: 1, VramGib: 96}},
+		{accelerator{name: "NVIDIA L40S Tensor Core", count: 1, memoryGiB: 48}, &model.Gpu{Model: "L40S", Count: 1, VramGib: 48}},
+		{accelerator{name: "NVIDIA Blackwell GB200", count: 4, memoryGiB: 185}, &model.Gpu{Model: "GB200", Count: 4, VramGib: 185}},
 		{accelerator{name: "NVIDIA L4 GPU", count: 0.5, memoryGiB: 11.18}, &model.Gpu{Model: "L4", Fraction: 0.5, VramGib: 11.18}},
 		{accelerator{name: "AMD Radeon™ Pro V520 GPU", count: 1, memoryGiB: 8}, &model.Gpu{Model: "Radeon Pro V520", Count: 1, VramGib: 8}},
 		{accelerator{name: "NVIDIA Tesla V100", count: 1, memoryGiB: 16}, &model.Gpu{Model: "V100", Count: 1, VramGib: 16}},
@@ -156,7 +161,7 @@ func TestParseAccelerators(t *testing.T) {
 	}
 }
 
-// docsSite is the four documentation pages fetchDocs reads, served from a temporary directory.
+// docsSite is the four documentation pages fetchDocs reads, served from a temporary directory; an empty page is missing.
 type docsSite struct {
 	ac, pg, batch, families string
 }
@@ -166,8 +171,12 @@ func (d docsSite) fetch(t *testing.T) (map[string]accelerator, error) {
 
 	dir := t.TempDir()
 
-	for rawURL, body := range map[string]string{docsBase + "ac.md": d.ac, docsBase + "pg.md": d.pg, batchGPUsURL: d.batch, familyGPUsURL: d.families} {
+	for rawURL, body := range map[string]string{docsBase + acceleratedPage: d.ac, docsBase + previousPage: d.pg, batchGPUsURL: d.batch, familyGPUsURL: d.families} {
 		req, _ := http.NewRequest(http.MethodGet, rawURL, nil)
+
+		if body == "" {
+			continue
+		}
 
 		if err := os.WriteFile(filepath.Join(dir, collector.FixtureName(req)), []byte(body), 0o644); err != nil {
 			t.Fatal(err)
@@ -177,77 +186,107 @@ func (d docsSite) fetch(t *testing.T) (map[string]accelerator, error) {
 	return New(collector.NewReplayClient(dir)).(*Collector).fetchDocs(context.Background())
 }
 
-func TestFetchDocsFormatChecks(t *testing.T) {
-	var many, batch, families strings.Builder
+// fallbackSite is a site at every floor: the accelerated computing page documents minDocAccelerators p9 types, the previous
+// generation page p8.xlarge, the Batch table p9 types (already documented), p3.8xlarge and p2.xlarge, and the family list
+// names P3 (p2 is named by productFamilies).
+func fallbackSite() docsSite {
+	var ac, batch, families strings.Builder
 
-	many.WriteString(perfTable)
+	ac.WriteString(perfTable)
 	batch.WriteString(batchTable)
 
 	for i := range minDocAccelerators {
-		fmt.Fprintf(&many, "  <tr><td>p9.x%d</td><td>8.00</td><td>2</td><td>1 x NVIDIA T4 GPU</td><td>16 GiB (1 x 16 GiB)</td></tr>\n", i)
+		fmt.Fprintf(&ac, "  <tr><td>p9.x%d</td><td>8.00</td><td>2</td><td>1 x NVIDIA T4 GPU</td><td>16 GiB (1 x 16 GiB)</td></tr>\n", i)
 	}
 
-	for i := range minBatchGPUs {
+	for i := range minBatchGPUs - 2 {
 		fmt.Fprintf(&batch, "| p9.x%d | 2 | 32 GiB | 8 | 61 GiB | 10 Gbps |\n", i)
 	}
 
-	for i := range minFamilyGPUs {
+	for i := range minFamilyGPUs - 1 {
 		fmt.Fprintf(&families, familyLine, fmt.Sprintf("Q%d", i), fmt.Sprintf("q%d", i))
 	}
 
-	many.WriteString("</tbody>\n</table>\n")
-	ok := docsSite{many.String(), perfTable + "</tbody></table>", batch.String(), families.String()}
-	cases := map[string]func(d *docsSite){
-		"page has no table":    func(d *docsSite) { d.pg = "# Previous generation\n" },
-		"docs below floor":     func(d *docsSite) { d.ac = strings.Replace(d.ac, "p9.x0<", "p9.x1<", 1) },
-		"batch below floor":    func(d *docsSite) { d.batch = strings.Replace(d.batch, "| p9.x0 |", "| p9.x1 |", 1) },
-		"batch header changed": func(d *docsSite) { d.batch = strings.Replace(d.batch, "GPU memory", "GPU memory (GB)", 1) },
-		"families below floor": func(d *docsSite) { d.families = strings.Replace(d.families, "EC2 Q0 ", "EC2 Q1 ", 1) },
-		"family list reworded": func(d *docsSite) { d.families = strings.ReplaceAll(d.families, "have up to", "feature up to") },
+	ac.WriteString("</tbody>\n</table>\n")
+	batch.WriteString("| p3.8xlarge | 4 | 64 GiB | 32 | 244 GiB | 10 Gbps |\n| p2.xlarge | 1 | 12 GiB | 4 | 61 GiB | High |\n")
+	fmt.Fprintf(&families, familyLine, "P3", "p3")
+	pg := perfTable + "  <tr><td>p8.xlarge</td><td>8.00</td><td>2</td><td>1 x NVIDIA T4 GPU</td><td>16 GiB (1 x 16 GiB)</td></tr>\n</tbody></table>"
+
+	return docsSite{ac.String(), pg, batch.String(), families.String()}
+}
+
+// TestFetchDocsFormatChecks fails the source on any problem with the accelerated computing page, and skips the previous
+// generation page and the fallback guides when they cannot be read or parsed.
+func TestFetchDocsFormatChecks(t *testing.T) {
+	failures := map[string]struct {
+		edit func(d *docsSite)
+		want string
+	}{
+		"ac has no table": {func(d *docsSite) { d.ac = "# Accelerated computing\n" }, collector.ClassFormat},
+		"ac below floor":  {func(d *docsSite) { d.ac = strings.Replace(d.ac, "p9.x0<", "p9.x1<", 1) }, collector.ClassFormat},
+		"ac missing":      {func(d *docsSite) { d.ac = "" }, "http_status 404"},
+	}
+	all := []string{"p9.x0", "p8.xlarge", "p3.8xlarge", "p2.xlarge"}
+	optional := map[string]struct {
+		edit    func(d *docsSite)
+		without []string
+	}{
+		"pg has no table":      {func(d *docsSite) { d.pg = "# Previous generation\n" }, []string{"p8.xlarge"}},
+		"pg missing":           {func(d *docsSite) { d.pg = "" }, []string{"p8.xlarge"}},
+		"batch below floor":    {func(d *docsSite) { d.batch = strings.Replace(d.batch, "| p9.x0 |", "| p9.x1 |", 1) }, []string{"p3.8xlarge", "p2.xlarge"}},
+		"batch header changed": {func(d *docsSite) { d.batch = strings.Replace(d.batch, "GPU memory", "GPU memory (GB)", 1) }, []string{"p3.8xlarge", "p2.xlarge"}},
+		"batch missing":        {func(d *docsSite) { d.batch = "" }, []string{"p3.8xlarge", "p2.xlarge"}},
+		// productFamilies still name p2 without the family list
+		"families below floor": {func(d *docsSite) { d.families = strings.Replace(d.families, "EC2 Q0 ", "EC2 Q1 ", 1) }, []string{"p3.8xlarge"}},
+		"family list reworded": {func(d *docsSite) { d.families = strings.ReplaceAll(d.families, "have up to", "feature up to") }, []string{"p3.8xlarge"}},
+		"families missing":     {func(d *docsSite) { d.families = "" }, []string{"p3.8xlarge"}},
 	}
 
-	if accels, dErr := ok.fetch(t); dErr != nil || len(accels) != minDocAccelerators {
+	if accels, dErr := fallbackSite().fetch(t); dErr != nil || len(accels) != minDocAccelerators+3 {
 		t.Fatalf("at floors: %d accelerators, %v", len(accels), dErr)
 	}
 
-	for name, edit := range cases {
-		d := ok
-		edit(&d)
+	for name, c := range failures {
+		d := fallbackSite()
+		c.edit(&d)
 
-		if accels, dErr := d.fetch(t); dErr == nil || dErr.Error() != collector.ClassFormat {
+		if accels, dErr := d.fetch(t); dErr == nil || dErr.Error() != c.want {
 			t.Errorf("%s: %d accelerators, %v", name, len(accels), dErr)
+		}
+	}
+
+	for name, c := range optional {
+		d := fallbackSite()
+		c.edit(&d)
+		accels, dErr := d.fetch(t)
+
+		if dErr != nil || len(accels) != minDocAccelerators+3-len(c.without) {
+			t.Errorf("%s: %d accelerators, %v", name, len(accels), dErr)
+
+			continue
+		}
+
+		for _, instance := range all {
+			if _, got := accels[instance]; got == slices.Contains(c.without, instance) {
+				t.Errorf("%s: %s documented %v", name, instance, got)
+			}
 		}
 	}
 }
 
-// TestFetchDocsFallback fills a GPU instance type the instance type pages lack from the Batch table and the family list, only
-// for a family the list names exactly and a count within its maximum, and never overrides the instance type pages.
+// TestFetchDocsFallback fills a GPU instance type the instance type pages lack from the Batch table and the family list or
+// productFamilies, only for a family named exactly and a count within its maximum, and never overrides the instance type
+// pages.
 func TestFetchDocsFallback(t *testing.T) {
-	var many, batch, families strings.Builder
-
-	many.WriteString(perfTable)
-	batch.WriteString(batchTable)
-
-	for i := range minDocAccelerators {
-		fmt.Fprintf(&many, "  <tr><td>p9.x%d</td><td>8.00</td><td>2</td><td>1 x NVIDIA T4 GPU</td><td>16 GiB (1 x 16 GiB)</td></tr>\n", i)
-		fmt.Fprintf(&batch, "| p9.x%d | 2 | 32 GiB | 8 | 61 GiB | 10 Gbps |\n", i)
-	}
-
-	for i := range minFamilyGPUs {
-		fmt.Fprintf(&families, familyLine, fmt.Sprintf("Q%d", i), fmt.Sprintf("q%d", i))
-	}
-
-	many.WriteString("</tbody>\n</table>\n")
-	batch.WriteString("| p3.8xlarge | 4 | 64 GiB | 32 | 244 GiB | 10 Gbps |\n| p3.32xlarge | 16 | 256 GiB | 128 | 976 GiB | 50 Gbps |\n| p3dn.24xlarge | 8 | 256 GiB | 96 | 768 GiB | 100 Gbps |\n| p2.xlarge | 1 | 12 GiB | 4 | 61 GiB | High |\n")
-	fmt.Fprintf(&families, familyLine, "P3", "p3")
-	fmt.Fprintf(&families, familyLine, "P9", "p9")
-	accels, dErr := docsSite{many.String(), perfTable + "</tbody></table>", batch.String(), families.String()}.fetch(t)
+	d := fallbackSite()
+	d.batch += "| p3.32xlarge | 16 | 256 GiB | 128 | 976 GiB | 50 Gbps |\n| p3dn.24xlarge | 8 | 256 GiB | 96 | 768 GiB | 100 Gbps |\n| p9.x0 | 2 | 32 GiB | 8 | 61 GiB | 10 Gbps |\n| g3s.xlarge | 2 | 16 GiB | 8 | 61 GiB | 10 Gbps |\n| p2.16xlarge | 16 | 192 GiB | 64 | 732 GiB | 20 Gbps |\n"
+	accels, dErr := d.fetch(t)
 
 	if dErr != nil {
 		t.Fatal(dErr)
 	}
 
-	want := map[string]*model.Gpu{"p3.8xlarge": {Model: "V100", Count: 4, VramGib: 16}, "p9.x0": {Model: "T4", Count: 1, VramGib: 16}, "p3.32xlarge": nil, "p3dn.24xlarge": nil, "p2.xlarge": nil}
+	want := map[string]*model.Gpu{"p3.8xlarge": {Model: "V100", Count: 4, VramGib: 16}, "p9.x0": {Model: "T4", Count: 1, VramGib: 16}, "p2.xlarge": {Model: "K80", Count: 1, VramGib: 12}, "p2.16xlarge": {Model: "K80", Count: 16, VramGib: 12}, "p3.32xlarge": nil, "p3dn.24xlarge": nil, "g3s.xlarge": nil}
 
 	for instance, g := range want {
 		if got := accels[instance].gpu(); !proto.Equal(got, g) {
@@ -276,10 +315,13 @@ func TestRecordedDocs(t *testing.T) {
 		"p3.2xlarge":        {Model: "V100", Count: 1, VramGib: 16},
 		"p3.8xlarge":        {Model: "V100", Count: 4, VramGib: 16},
 		"p3.16xlarge":       {Model: "V100", Count: 8, VramGib: 16},
-		// the guides name no P2, G3s or G7 metal GPU; productGPUs covers them
-		"p2.xlarge":  nil,
-		"g3s.xlarge": nil,
-		"g7.metal":   nil,
+		"g7e.2xlarge":       {Model: "RTX PRO 6000", Count: 1, VramGib: 96},
+		// the Batch table and productFamilies
+		"p2.xlarge":   {Model: "K80", Count: 1, VramGib: 12},
+		"p2.16xlarge": {Model: "K80", Count: 16, VramGib: 12},
+		"g3s.xlarge":  {Model: "M60", Count: 1, VramGib: 8},
+		// no guide describes g7.metal; productGPUs covers it
+		"g7.metal": nil,
 	}
 
 	for instance, g := range want {
