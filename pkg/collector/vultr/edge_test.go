@@ -67,6 +67,17 @@ func TestResources(t *testing.T) {
 		t.Fatalf("GPU plan without a count: %v", r)
 	}
 
+	// pricingPageGPUs fills a vdm plan while its vCPU count matches the pricing page, and only then.
+	a16, a16Class := resources(plan{ID: "vcg-a16-12c-120g-32vram", VCPUCount: 12, RAM: 122880, GPUBrand: "NVIDIA"})
+
+	if g := a16.GetGpu(); a16Class != model.ResourceClass_RESOURCE_CLASS_GPU || g.GetModel() != "A16" || g.GetCount() != 2 || g.GetVramGib() != 16 {
+		t.Fatalf("a16: %v %v", a16, a16Class)
+	}
+
+	if r, _ := resources(plan{ID: "vcg-a16-12c-120g-32vram", VCPUCount: 16, RAM: 122880, GPUBrand: "NVIDIA"}); r != nil {
+		t.Fatalf("vdm plan whose vCPUs changed: %v", r)
+	}
+
 	if r, _ := resources(plan{VCPUCount: 6, RAM: 61440, GPUBrand: "NVIDIA", GPUCount: &count}); r != nil {
 		t.Fatalf("GPU plan without a type: %v", r)
 	}

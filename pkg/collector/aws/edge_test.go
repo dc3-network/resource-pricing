@@ -31,6 +31,7 @@ import (
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
 	"github.com/dc3-network/resource-pricing/pkg/model"
+	"google.golang.org/protobuf/proto"
 )
 
 var paris = location{Name: "EU (Paris)", Code: "eu-west-3", Type: "AWS Region"}
@@ -114,6 +115,40 @@ func TestOfferClasses(t *testing.T) {
 
 	if o.GetId() != "aws:eu-west-3-lz-1:f2.6xlarge:on_demand:linux" || o.GetPrice().GetAmount() != "1.985" || o.GetAttrs()["location_type"] != "local_zone" || o.GetAttrs()["accelerator_count"] != "1" || o.GetAttrs()["accelerator"] != "Xilinx Virtex UltraScale+ (VU47P) FPGA" {
 		t.Fatalf("got %v", o)
+	}
+}
+
+func TestProductGPUs(t *testing.T) {
+	cases := []struct {
+		instance string
+		vcpu     string
+		gpu      *model.Gpu
+	}{
+		{"p2.16xlarge", "64", &model.Gpu{Model: "K80", Count: 16, VramGib: 12}},
+		{"g7.metal", "192", &model.Gpu{Model: "RTX PRO 4500", Count: 8, VramGib: 32}},
+		// a type whose vCPUs no longer match the product page is dropped rather than mislabelled
+		{"g3s.xlarge", "8", nil},
+		// a type in neither the guides nor productGPUs is dropped
+		{"p9.xlarge", "4", nil},
+	}
+
+	for _, c := range cases {
+		r := sample(c.instance, "1")
+		r.InstanceFamily, r.VCPU = gpuFamily, c.vcpu
+		o, oErr := offer(r, paris, map[string]accelerator{})
+
+		if oErr != nil || !proto.Equal(o.GetResources().GetGpu(), c.gpu) || (c.gpu == nil) != (o == nil) {
+			t.Errorf("%s: got %v, %v", c.instance, o, oErr)
+		}
+	}
+
+	// the guides take precedence over productGPUs
+	r := sample("p2.xlarge", "1")
+	r.InstanceFamily, r.VCPU = gpuFamily, "4"
+	o, _ := offer(r, paris, map[string]accelerator{"p2.xlarge": {name: "NVIDIA K80 GPU", count: 1, memoryGiB: 11}})
+
+	if o.GetResources().GetGpu().GetVramGib() != 11 {
+		t.Errorf("guides: got %v", o)
 	}
 }
 

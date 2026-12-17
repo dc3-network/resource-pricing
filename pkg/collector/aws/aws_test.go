@@ -45,8 +45,8 @@ func TestCollectFixtures(t *testing.T) {
 		regions[o.GetRegion()] = true
 	}
 
-	// Replay reads the first five locations by code: 2,355 rows, of which 4 are GPU instances no guide describes (p2, g3s).
-	if len(byID) != 2351 || len(res.Offers) != len(byID) {
+	// Replay reads the first five locations by code: 2,355 rows, all of which become offers.
+	if len(byID) != 2355 || len(res.Offers) != len(byID) {
 		t.Fatalf("%d offers, %d distinct", len(res.Offers), len(byID))
 	}
 
@@ -83,8 +83,9 @@ func TestCollectFixtures(t *testing.T) {
 		{"aws:ap-northeast-1:t3.micro:on_demand:linux", "0.0136", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 2, MemoryGib: 1}, linux("General purpose")},
 		// a GPU instance only the Batch and Deep Learning AMI guides describe
 		{"aws:ap-northeast-1:p3.2xlarge:on_demand:linux", "4.194", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 8, MemoryGib: 61, Gpu: &model.Gpu{Model: "V100", Count: 1, VramGib: 16}}, linux("GPU instance")},
-		// a GPU instance no guide describes is dropped
-		{"aws:ap-northeast-1:p2.xlarge:on_demand:linux", "", model.ResourceClass_RESOURCE_CLASS_GPU, nil, nil},
+		// GPU instances only AWS's product pages describe
+		{"aws:ap-northeast-1:p2.xlarge:on_demand:linux", "1.542", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 4, MemoryGib: 61, Gpu: &model.Gpu{Model: "K80", Count: 1, VramGib: 12}}, linux("GPU instance")},
+		{"aws:ap-northeast-1:g3s.xlarge:on_demand:linux", "1.04", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 4, MemoryGib: 30.5, Gpu: &model.Gpu{Model: "M60", Count: 1, VramGib: 8}}, linux("GPU instance")},
 	}
 
 	for _, c := range cases {

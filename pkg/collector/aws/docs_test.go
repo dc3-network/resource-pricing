@@ -276,7 +276,7 @@ func TestRecordedDocs(t *testing.T) {
 		"p3.2xlarge":        {Model: "V100", Count: 1, VramGib: 16},
 		"p3.8xlarge":        {Model: "V100", Count: 4, VramGib: 16},
 		"p3.16xlarge":       {Model: "V100", Count: 8, VramGib: 16},
-		// the family list names no P2, G3s or G7 metal GPU
+		// the guides name no P2, G3s or G7 metal GPU; productGPUs covers them
 		"p2.xlarge":  nil,
 		"g3s.xlarge": nil,
 		"g7.metal":   nil,

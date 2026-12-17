@@ -45,14 +45,37 @@ const (
 )
 
 // Sanity floors that catch a change of upstream format: today the API lists 158 cloud plans and 23 bare metal plans,
-// which yield 3,120 offers; 145 of the 150 plans sold somewhere on demand resolve to a record (the free plan and four GPU
-// plans without a GPU count do not).
+// which yield 3,120 offers; 149 of the 150 plans sold somewhere on demand resolve to a record (the free plan does not).
 const (
 	minPlans      = 100
 	minMetalPlans = 10
 	minOffers     = 2000
 	minCoverage   = 0.9
 )
+
+// pricingPageGPUs are the GPUs of the vdm plans whose gpu_count and gpu_type the API leaves null, as Vultr's Cloud GPU
+// pricing tables state them (https://web.archive.org/web/20250530221159/https://www.vultr.com/pricing/; www.vultr.com
+// itself answers automated clients with a challenge page). Each row there gives the GPU count, GPU RAM, vCPUs and hourly
+// price, and the plans below match their rows' vCPUs and hourly prices. An entry applies only while the plan's vCPU count
+// still matches, so a changed plan is dropped rather than mislabelled.
+var pricingPageGPUs = map[string]pricingPageGPU{
+	"vcg-a16-6c-60g-16vram":     {"A16", 1, 16, 6},
+	"vcg-a16-12c-120g-32vram":   {"A16", 2, 16, 12},
+	"vcg-a16-96c-960g-256vram":  {"A16", 16, 16, 96},
+	"vcg-a40-24c-120g-48vram":   {"A40", 1, 48, 24},
+	"vcg-a40-96c-480g-192vram":  {"A40", 4, 48, 96},
+	"vcg-a100-12c-120g-80vram":  {"A100", 1, 80, 12},
+	"vcg-a100-96c-960g-640vram": {"A100", 8, 80, 96},
+}
+
+// pricingPageGPU is a pricingPageGPUs entry: a plan's GPU model, count and memory per GPU, and the vCPU count they were
+// stated for.
+type pricingPageGPU struct {
+	model string
+	count int32
+	vram  float64
+	vcpu  float64
+}
 
 func init() {
 	collector.Register(ID, New)
@@ -255,8 +278,9 @@ func offer(p plan, region string) (*model.CloudOffer, error) {
 	return o, nil
 }
 
-// resources returns nil when the plan lacks vCPUs or memory, or is a GPU plan whose GPU count or model is unset.
-// A bare metal plan's vCPUs are its hardware threads; gpu_vram_gb is the plan's total GPU memory.
+// resources returns nil when the plan lacks vCPUs or memory, or is a GPU plan whose GPU count or model is unset and that
+// pricingPageGPUs does not describe. A bare metal plan's vCPUs are its hardware threads; gpu_vram_gb is the plan's total
+// GPU memory.
 func resources(p plan) (*model.Resources, model.ResourceClass) {
 	class := model.ResourceClass_RESOURCE_CLASS_VM
 	res := &model.Resources{Vcpu: p.VCPUCount, MemoryGib: p.RAM / mib}
@@ -279,7 +303,15 @@ func resources(p plan) (*model.Resources, model.ResourceClass) {
 	}
 
 	if p.GPUCount == nil || *p.GPUCount <= 0 || p.GPUType == nil || *p.GPUType == "" {
-		return nil, class
+		g, ok := pricingPageGPUs[p.ID]
+
+		if !ok || g.vcpu != res.Vcpu {
+			return nil, class
+		}
+
+		res.Gpu = &model.Gpu{Model: g.model, Count: g.count, VramGib: g.vram}
+
+		return res, model.ResourceClass_RESOURCE_CLASS_GPU
 	}
 
 	res.Gpu = &model.Gpu{Model: gpuModel(p.GPUBrand, *p.GPUType), Count: *p.GPUCount}

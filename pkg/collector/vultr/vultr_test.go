@@ -148,18 +148,20 @@ func TestCollectFixtures(t *testing.T) {
 		}
 	}
 
-	gpus := map[string]*model.Gpu{"vbm-72c-480gb-gh200-gpu": {Model: "GH200", Count: 1, VramGib: 96}, "vbm-112c-2048gb-8-h100-gpu": {Model: "H100", Count: 8, VramGib: 80}}
+	// The vdm plans' GPUs come from pricingPageGPUs; the others from the API.
+	gpus := map[string]*model.Gpu{"vbm-72c-480gb-gh200-gpu": {Model: "GH200", Count: 1, VramGib: 96}, "vbm-112c-2048gb-8-h100-gpu": {Model: "H100", Count: 8, VramGib: 80}, "vcg-a16-6c-60g-16vram": {Model: "A16", Count: 1, VramGib: 16}, "vcg-a100-12c-120g-80vram": {Model: "A100", Count: 1, VramGib: 80}}
 
 	for sku, want := range gpus {
-		g := byID["vultr:ewr:"+sku+":on_demand"].GetResources().GetGpu()
+		o := byID["vultr:ewr:"+sku+":on_demand"]
+		g := o.GetResources().GetGpu()
 
-		if g.GetModel() != want.GetModel() || g.GetCount() != want.GetCount() || g.GetVramGib() != want.GetVramGib() || g.GetFraction() != 0 {
+		if o.GetClass() != model.ResourceClass_RESOURCE_CLASS_GPU || g.GetModel() != want.GetModel() || g.GetCount() != want.GetCount() || g.GetVramGib() != want.GetVramGib() || g.GetFraction() != 0 {
 			t.Errorf("%s gpu: got %v", sku, g)
 		}
 	}
 
-	// The free plan, GPU plans without a GPU count, and plans not deployed on demand produce no records.
-	dropped := map[string]bool{"vc2-1c-0.5gb-free": true, "vcg-a16-6c-60g-16vram": true, "vcg-a100-12c-120g-80vram": true, "vbm-112c-2048gb-8-a100-gpu": true}
+	// The free plan and plans not deployed on demand produce no records.
+	dropped := map[string]bool{"vc2-1c-0.5gb-free": true, "vbm-112c-2048gb-8-a100-gpu": true}
 
 	for _, o := range byID {
 		if dropped[o.GetSku()] {

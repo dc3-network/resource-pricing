@@ -22,7 +22,7 @@ sources:
     terms_url: https://aws.amazon.com/terms/
     redistribute: unknown
     enabled: true
-    notes: The public per-location JSON the EC2 On-Demand pricing page loads (b0.p.awsstatic.com, plan ec2-ondemand-without-sec-sel), mapped to region codes by the page's locations index. Linux, shared tenancy, no pre-installed software; regions and Local Zones (Wavelength Zones left out). GPUs from the EC2 instance type documentation (docs.aws.amazon.com/ec2/latest/instancetypes), and for types it lacks (p3) from the AWS Batch GPU jobs table and the Deep Learning AMI GPU list; GPU instances none of them describe (p2, g3s, g7.metal) are left out.
+    notes: The public per-location JSON the EC2 On-Demand pricing page loads (b0.p.awsstatic.com, plan ec2-ondemand-without-sec-sel), mapped to region codes by the page's locations index. Linux, shared tenancy, no pre-installed software; regions and Local Zones (Wavelength Zones left out). GPUs from the EC2 instance type documentation (docs.aws.amazon.com/ec2/latest/instancetypes), and for types it lacks (p3) from the AWS Batch GPU jobs table and the Deep Learning AMI GPU list; p2, g3s and g7.metal from AWS's instance type product pages (retired P2 and G3 pages via the Internet Archive), applied only while their vCPU counts match.
   - id: azure
     kind: cloud
     provider: azure
@@ -88,4 +88,4 @@ sources:
     terms_url: https://www.vultr.com/legal/tos/
     redistribute: unknown
     enabled: true
-    notes: Cloud and bare metal plans per listed location from GET /v2/plans and /v2/plans-metal (unauthenticated); location_cost overrides applied. GPU plans that leave gpu_count or gpu_type null are left out.
+    notes: Cloud and bare metal plans per listed location from GET /v2/plans and /v2/plans-metal (unauthenticated); location_cost overrides applied. GPU plans that leave gpu_count or gpu_type null (vdm) take their GPU from Vultr's Cloud GPU pricing tables (via the Internet Archive) while their vCPU counts match; others are left out.

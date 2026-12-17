@@ -53,6 +53,23 @@ const (
 // docPages are the accelerated computing and previous generation pages; a type documented by both keeps the first.
 var docPages = []string{"ac.md", "pg.md"}
 
+// productGPUs are GPU instance types that none of the guides above describe, as AWS's own instance type pages state them. P2
+// and G3 are retired pages (they now redirect), read from the Internet Archive; G7 states g7.metal only on its product page.
+// An entry applies only while the type's vCPU count still matches it, so a changed type is dropped rather than mislabelled.
+//   - P2, https://web.archive.org/web/20221206121306/https://aws.amazon.com/ec2/instance-types/p2/: "up to 16 NVIDIA K80
+//     GPUs … with a combined 192 GB of GPU memory"; p2.xlarge 1 GPU and 4 vCPUs, p2.8xlarge 8 and 32, p2.16xlarge 16 and 64.
+//   - G3, https://web.archive.org/web/20230204190756/https://aws.amazon.com/ec2/instance-types/g3/: "NVIDIA Tesla M60 GPUs,
+//     each with … 8 GiB of GPU memory"; g3s.xlarge 1 GPU and 4 vCPUs.
+//   - G7, https://aws.amazon.com/ec2/instance-types/g7/ (read 2026-12-17): "NVIDIA RTX PRO 4500 Blackwell Server Edition
+//     GPUs … with 32 GB memory per GPU"; g7.metal 8 GPUs and 192 vCPUs.
+var productGPUs = map[string]productGPU{
+	"p2.xlarge":   {accelerator{name: "K80", count: 1, memoryGiB: 12}, 4},
+	"p2.8xlarge":  {accelerator{name: "K80", count: 8, memoryGiB: 12}, 32},
+	"p2.16xlarge": {accelerator{name: "K80", count: 16, memoryGiB: 12}, 64},
+	"g3s.xlarge":  {accelerator{name: "M60", count: 1, memoryGiB: 8}, 4},
+	"g7.metal":    {accelerator{name: "RTX PRO 4500", count: 8, memoryGiB: 32}, 192},
+}
+
 // size matches a size and its unit as the guides label GPU memory: "80 GiB", "2,016 GB", "1.5 TiB".
 const size = `([0-9][0-9,]*(?:\.[0-9]+)?)\s*(GiB|GB|TiB)`
 
@@ -77,6 +94,21 @@ type accelerator struct {
 	name      string
 	count     float64
 	memoryGiB float64
+}
+
+// productGPU is a productGPUs entry: the accelerators of an instance type and the vCPU count they were stated for.
+type productGPU struct {
+	accelerator
+	vcpu float64
+}
+
+// productAccelerator returns the productGPUs entry of an instance type the guides do not document, when its vCPU count matches.
+func productAccelerator(instance string, vcpu float64) (accelerator, bool) {
+	if p, ok := productGPUs[instance]; ok && p.vcpu == vcpu {
+		return p.accelerator, true
+	}
+
+	return accelerator{}, false
 }
 
 // familyGPU is the GPU of an instance family and the largest GPU count of its types, as the Deep Learning AMI list says.

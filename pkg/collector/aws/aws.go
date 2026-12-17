@@ -340,6 +340,10 @@ func offer(r row, loc location, accels map[string]accelerator) (*model.CloudOffe
 
 	a, documented := accels[r.InstanceType]
 
+	if !documented && r.InstanceFamily == gpuFamily {
+		a, documented = productAccelerator(r.InstanceType, vcpu)
+	}
+
 	switch {
 	case r.InstanceFamily == gpuFamily:
 		g := a.gpu()

@@ -45,13 +45,13 @@ Every cloud record has a concrete region: a provider that prices an offer once f
 
 | Provider | Region files | Records | Size |
 |---|---|---|---|
-| `aws` | 75 | 25,549 | 15 MB |
+| `aws` | 75 | 25,593 | 15 MB |
 | `azure` | 82 | 81,653 | 45 MB |
 | `digitalocean` | 16 | 2,995 | 2.1 MB |
 | `fly` | 17 | 255 | 0.2 MB |
 | `gcp` | 46 | 19,713 | 11 MB |
 | `linode` | 33 | 1,434 | 0.9 MB |
-| `vultr` | 36 | 3,111 | 2.1 MB |
+| `vultr` | 36 | 3,149 | 2.1 MB |
 
 Measured 2026-12-17. A full daily collection takes about two minutes.
 
