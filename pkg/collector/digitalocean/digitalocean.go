@@ -24,11 +24,11 @@
 // The catalog is the primary source: a size it lists comes from it alone, priced or not, with its specs where the page
 // disagrees; it takes from the page only the api_only flag the catalog lacks. A pricing page size is a fallback, emitted
 // only when the catalog has no size of the same slug and, for a GPU size, no size of the same GPU model and count (the
-// catalog renamed three GPU slugs: the page's gpu-rtx4000x1-20gb is the catalog's gpu-4000adax1-20gb). Each record keeps
-// its source's stated figures, per second from the catalog for CPU sizes and per hour from the pages, and names its source
-// in the price_source attribute. GPU sizes are priced per hour from either source: the catalog's GPU rates are rounded, so
-// their exact hourly price is derived from the monthly cap (see hourlyPrice). Both sources are required: if either fails or
-// changes format, the whole source fails rather than publish a partial dataset.
+// catalog renamed three GPU slugs: the page's gpu-rtx4000x1-20gb is the catalog's gpu-4000adax1-20gb). Every record is
+// priced per hour and names its source in the price_source attribute: a catalog CPU size at its rate per second times 3600
+// exactly (see listPrice), a page size as the page states it. The catalog's GPU rates are rounded, so their exact hourly
+// price is derived from the monthly cap (see hourlyPrice). Both sources are required: if either fails or changes format,
+// the whole source fails rather than publish a partial dataset.
 package digitalocean
 
 import (

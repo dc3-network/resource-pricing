@@ -286,9 +286,12 @@ func classify(s sku, a map[string]attribute) (string, string, string, error) {
 	return category, options[m[2]], kind, nil
 }
 
-// listPrice returns a size's only price per second at its list rate (list_rate, else rate), with its monthly cap only when
-// the cap limits the bill (collector.IsMonthlyCap, the hourly rate being the rate times 3600 exactly): droplets keep their
-// 672-hour caps, while the 744-hour monthly_cap of a size billed every hour is no cap. It returns nil for a rate that is not
+// listPrice returns a size's only price per hour: its list rate per second (list_rate, else rate) times 3600, exactly (a
+// finite decimal times a whole number is a finite decimal with no more fractional digits), with its monthly cap only when
+// the cap limits the bill (collector.IsMonthlyCap): droplets keep their 672-hour caps, while the 744-hour monthly_cap of a
+// size billed every hour is no cap. The hourly figure keeps the catalog's precision, so it can differ in the last places
+// from the pricing page's hourly price, which is rounded (s-1vcpu-512mb-10gb: 0.0000024801587302 * 3600 = 0.00892857142872
+// against the page's 0.00893); the catalog is the primary source and is published. It returns nil for a rate that is not
 // positive. A SKU charged more than one way, per another unit or in another currency fails with format_changed, an amount
 // that is not a decimal with parse_error.
 func listPrice(s sku) (*model.Price, error) {
@@ -308,47 +311,28 @@ func listPrice(s sku) (*model.Price, error) {
 		listed = p.Rate
 	}
 
-	amount, aErr := decimal.Normalize(listed)
+	rate, rErr := decimal.Parse(listed)
 
-	if aErr != nil {
+	if rErr != nil {
 		return nil, collector.Fail(collector.ClassParse)
 	}
 
-	monthlyCap := ""
+	hourly, hErr := decimal.Format(rate.Mul(rate, big.NewRat(secondsPerHour, 1)), listed)
 
-	if p.MonthlyCap != "" {
-		m, mErr := decimal.Normalize(p.MonthlyCap)
-
-		if mErr != nil {
-			return nil, collector.Fail(collector.ClassParse)
-		}
-
-		monthlyCap = m
+	if hErr != nil {
+		return nil, collector.Fail(collector.ClassParse)
 	}
 
-	if !decimal.Positive(amount) {
-		return nil, nil
-	}
-
-	pr := &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_SECOND, Currency: currency, Amount: amount}
-	// amount is a normalized decimal, so it parses, and the hourly rate, a whole multiple, terminates.
-	rate, _ := decimal.Parse(amount)
-	hourly, hErr := decimal.Format(rate.Mul(rate, big.NewRat(secondsPerHour, 1)), amount)
-
-	if hErr == nil && monthlyCap != "" && collector.IsMonthlyCap(hourly, monthlyCap) {
-		pr.MonthlyCap = monthlyCap
-	}
-
-	return pr, nil
+	return collector.OnDemandPrice(hourly, p.MonthlyCap, currency)
 }
 
-// hourlyPrice returns the exact price per hour of a size whose catalog rate is rounded, or nil to keep the rate per second
-// listPrice returns. A size without list_rate (every GPU size) has a rate rounded to 12 places: 0.000211111111 a second is
-// $0.7599999996 an hour, where the pricing page lists $0.76. Its exact rate per second, monthly_cap / (744 * 3600), seldom
-// terminates as a decimal (0.76 / 3600 = 0.000211111...), so it cannot be stated per second; the exact hourly price,
+// hourlyPrice returns the exact price per hour of a size whose catalog rate is rounded, or nil to keep the hourly price
+// listPrice derives from that rate. A size without list_rate (every GPU size) has a rate rounded to 12 places:
+// 0.000211111111 a second is $0.7599999996 an hour, where the pricing page lists $0.76. Its exact rate per second,
+// monthly_cap / (744 * 3600), seldom terminates as a decimal (0.76 / 3600 = 0.000211111...); the exact hourly price,
 // monthly_cap / 744, can. hourlyPrice returns that price per hour when it terminates, rounds half up to rate at the places
-// rate is stated to, and equals page, the pricing page's hourly price of the size ("" when the page does not list it), so
-// that every GPU record, from the catalog or a pricing page, is priced per hour. 744 hourly charges are no monthly cap.
+// rate is stated to, and equals page, the pricing page's hourly price of the size ("" when the page does not list it).
+// 744 hourly charges are no monthly cap.
 func hourlyPrice(s sku, page string) *model.Price {
 	if len(s.Prices) != 1 || s.Prices[0].ListRate != "" || s.Prices[0].MonthlyCap == "" {
 		return nil
