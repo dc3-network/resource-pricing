@@ -266,7 +266,8 @@ func (PricingModel) EnumDescriptor() ([]byte, []int) {
 	return file_dc3_pricing_v1_cloud_proto_rawDescGZIP(), []int{3}
 }
 
-// The unit a price amount is charged per.
+// The unit a price amount is charged per. Every published cloud price and market aggregate is PRICE_UNIT_HOUR; the other
+// values are kept because /v1 only changes additively, and are never published.
 type PriceUnit int32
 
 const (
@@ -697,10 +698,12 @@ func (x *Gpu) GetFraction() float64 {
 type Price struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Model PricingModel           `protobuf:"varint,1,opt,name=model,proto3,enum=dc3.pricing.v1.PricingModel" json:"model,omitempty"`
-	Unit  PriceUnit              `protobuf:"varint,2,opt,name=unit,proto3,enum=dc3.pricing.v1.PriceUnit" json:"unit,omitempty"`
+	// Always PRICE_UNIT_HOUR: every cloud price is per hour.
+	Unit PriceUnit `protobuf:"varint,2,opt,name=unit,proto3,enum=dc3.pricing.v1.PriceUnit" json:"unit,omitempty"`
 	// ISO 4217 code, in the source currency.
 	Currency string `protobuf:"bytes,3,opt,name=currency,proto3" json:"currency,omitempty"`
-	Amount   string `protobuf:"bytes,4,opt,name=amount,proto3" json:"amount,omitempty"`
+	// Price per hour of the offer; for a component offer, per unit of the component per hour (e.g. per GiB of memory per hour).
+	Amount string `protobuf:"bytes,4,opt,name=amount,proto3" json:"amount,omitempty"`
 	// Monthly ceiling on usage-based billing, in the same currency; unset when there is none.
 	MonthlyCap    string `protobuf:"bytes,5,opt,name=monthly_cap,json=monthlyCap,proto3" json:"monthly_cap,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -774,12 +777,13 @@ func (x *Price) GetMonthlyCap() string {
 
 // Aggregate statistics over a volatile market. Amounts are decimal strings.
 type MarketAggregate struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Unit     PriceUnit              `protobuf:"varint,1,opt,name=unit,proto3,enum=dc3.pricing.v1.PriceUnit" json:"unit,omitempty"`
-	Currency string                 `protobuf:"bytes,2,opt,name=currency,proto3" json:"currency,omitempty"`
-	Min      string                 `protobuf:"bytes,3,opt,name=min,proto3" json:"min,omitempty"`
-	P25      string                 `protobuf:"bytes,4,opt,name=p25,proto3" json:"p25,omitempty"`
-	Median   string                 `protobuf:"bytes,5,opt,name=median,proto3" json:"median,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Always PRICE_UNIT_HOUR: every cloud price is per hour.
+	Unit     PriceUnit `protobuf:"varint,1,opt,name=unit,proto3,enum=dc3.pricing.v1.PriceUnit" json:"unit,omitempty"`
+	Currency string    `protobuf:"bytes,2,opt,name=currency,proto3" json:"currency,omitempty"`
+	Min      string    `protobuf:"bytes,3,opt,name=min,proto3" json:"min,omitempty"`
+	P25      string    `protobuf:"bytes,4,opt,name=p25,proto3" json:"p25,omitempty"`
+	Median   string    `protobuf:"bytes,5,opt,name=median,proto3" json:"median,omitempty"`
 	// Number of market offers aggregated.
 	Offers        int32 `protobuf:"varint,6,opt,name=offers,proto3" json:"offers,omitempty"`
 	unknownFields protoimpl.UnknownFields

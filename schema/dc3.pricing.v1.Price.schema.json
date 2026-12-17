@@ -13,6 +13,7 @@
   "properties": {
     "amount": {
       "default": "",
+      "description": "Price per hour of the offer; for a component offer, per unit of the component per hour (e.g. per GiB of memory per hour).",
       "type": "string"
     },
     "currency": {
@@ -71,6 +72,7 @@
         }
       ],
       "default": 0,
+      "description": "Always PRICE_UNIT_HOUR: every cloud price is per hour.",
       "title": "Price Unit"
     }
   },

@@ -19,6 +19,7 @@
 package validate
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/dc3-network/resource-pricing/pkg/model"
@@ -79,6 +80,39 @@ func TestCloudFileGuards(t *testing.T) {
 
 	if err := CloudFile(&model.CloudOfferFile{Provider: "acme"}); err == nil || err.(*GuardError).Class != ClassNoRecords {
 		t.Error("empty file accepted")
+	}
+}
+
+// TestPerHourGuard rejects a cloud price or market aggregate in any unit but PRICE_UNIT_HOUR.
+func TestPerHourGuard(t *testing.T) {
+	market := func(unit model.PriceUnit) *model.CloudOffer {
+		agg := &model.MarketAggregate{Unit: unit, Currency: "USD", Min: "1", P25: "1.5", Median: "2", Offers: 40}
+
+		return &model.CloudOffer{Id: "vast:us:H100:market", Provider: "vast", Region: "us", Sku: "H100", Kind: model.OfferKind_OFFER_KIND_MARKET_AGGREGATE, Class: model.ResourceClass_RESOURCE_CLASS_GPU, Pricing: &model.CloudOffer_Market{Market: agg}, Source: "vast"}
+	}
+
+	for value := range model.PriceUnit_name {
+		unit := model.PriceUnit(value)
+		priced := valid()
+		priced.GetPrice().Unit = unit
+		priceErr := CloudFile(&model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{priced}})
+		marketErr := CloudFile(&model.CloudOfferFile{Provider: "vast", Offers: []*model.CloudOffer{market(unit)}})
+
+		if unit == model.PriceUnit_PRICE_UNIT_HOUR {
+			if priceErr != nil || marketErr != nil {
+				t.Errorf("%s rejected: %v %v", unit, priceErr, marketErr)
+			}
+
+			continue
+		}
+
+		for name, gErr := range map[string]error{"price": priceErr, "market": marketErr} {
+			g, ok := gErr.(*GuardError)
+
+			if !ok || g.Class != ClassRecord || !strings.Contains(g.Detail, name+".unit is not PRICE_UNIT_HOUR") {
+				t.Errorf("%s %s: got %v", name, unit, gErr)
+			}
+		}
 	}
 }
 

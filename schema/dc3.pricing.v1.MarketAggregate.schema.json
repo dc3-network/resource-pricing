@@ -58,6 +58,7 @@
         }
       ],
       "default": 0,
+      "description": "Always PRICE_UNIT_HOUR: every cloud price is per hour.",
       "title": "Price Unit"
     }
   },

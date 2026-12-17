@@ -149,8 +149,8 @@ func price(p *model.Price, idModel string) string {
 		return "price.model is unspecified"
 	case idModel != strings.ToLower(strings.TrimPrefix(p.GetModel().String(), "PRICING_MODEL_")):
 		return "id model segment differs from price.model"
-	case p.GetUnit() == model.PriceUnit_PRICE_UNIT_UNSPECIFIED:
-		return "price.unit is unspecified"
+	case p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR:
+		return "price.unit is not PRICE_UNIT_HOUR; every cloud price is per hour"
 	case !currencyPattern.MatchString(p.GetCurrency()):
 		return "price.currency is not an ISO 4217 code"
 	case !amount(p.GetAmount()):
@@ -166,8 +166,8 @@ func market(a *model.MarketAggregate, idModel string) string {
 	switch {
 	case idModel != "market":
 		return "id model segment of a market aggregate must be market"
-	case a.GetUnit() == model.PriceUnit_PRICE_UNIT_UNSPECIFIED:
-		return "market.unit is unspecified"
+	case a.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR:
+		return "market.unit is not PRICE_UNIT_HOUR; every cloud price is per hour"
 	case !currencyPattern.MatchString(a.GetCurrency()):
 		return "market.currency is not an ISO 4217 code"
 	case !amount(a.GetMin()) || !amount(a.GetP25()) || !amount(a.GetMedian()):

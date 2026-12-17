@@ -229,23 +229,26 @@ func TestListPrice(t *testing.T) {
 		p                  price
 		amount, monthlyCap string
 	}{
-		// list_rate is the unrounded list rate; rate is rounded to 12 places. 6 is 672 hourly charges: a cap.
-		{price{Currency: "USD", Unit: perSecond, Rate: "0.000002480159", ListRate: "0.0000024801587302", MonthlyCap: "6.00"}, "0.0000024801587302", "6"},
+		// list_rate is the unrounded list rate; rate is rounded to 12 places. Times 3600 exactly, not the page's 0.00893. 6 is
+		// 672 hourly charges: a cap.
+		{price{Currency: "USD", Unit: perSecond, Rate: "0.000002480159", ListRate: "0.0000024801587302", MonthlyCap: "6.00"}, "0.00892857142872", "6"},
 		// 3281.04 is 744 charges of 4.41 an hour: no cap
-		{price{Currency: "USD", Unit: perSecond, Rate: "0.001225000000", MonthlyCap: "3281.04"}, "0.001225", ""},
+		{price{Currency: "USD", Unit: perSecond, Rate: "0.001225000000", MonthlyCap: "3281.04"}, "4.41", ""},
 		// 565.44 is 744.00000039 charges of the rounded rate's 0.7599999996 an hour: no cap
-		{price{Currency: "USD", Unit: perSecond, Rate: "0.000211111111", MonthlyCap: "565.44"}, "0.000211111111", ""},
+		{price{Currency: "USD", Unit: perSecond, Rate: "0.000211111111", MonthlyCap: "565.44"}, "0.7599999996", ""},
 		// just below and at the 740-hour threshold: 1 a second is 3600 an hour
-		{price{Currency: "USD", Unit: perSecond, Rate: "1", MonthlyCap: "2663999.99"}, "1", "2663999.99"},
-		{price{Currency: "USD", Unit: perSecond, Rate: "1", MonthlyCap: "2664000"}, "1", ""},
-		{price{Currency: "USD", Unit: perSecond, Rate: "0.1"}, "0.1", ""},
-		{price{Currency: "USD", Unit: perSecond, Rate: "0.1", MonthlyCap: "0.00"}, "0.1", ""},
+		{price{Currency: "USD", Unit: perSecond, Rate: "1", MonthlyCap: "2663999.99"}, "3600", "2663999.99"},
+		{price{Currency: "USD", Unit: perSecond, Rate: "1", MonthlyCap: "2664000"}, "3600", ""},
+		{price{Currency: "USD", Unit: perSecond, Rate: "0.1"}, "360", ""},
+		{price{Currency: "USD", Unit: perSecond, Rate: "0.1", MonthlyCap: "0.00"}, "360", ""},
+		// the finest rate a decimal may state (18 places) keeps every place an hour
+		{price{Currency: "USD", Unit: perSecond, Rate: "0.000000000000000001"}, "0.0000000000000036", ""},
 	}
 
 	for _, c := range cases {
 		p, pErr := listPrice(sku{Prices: []price{c.p}})
 
-		if pErr != nil || p.GetAmount() != c.amount || p.GetMonthlyCap() != c.monthlyCap || p.GetUnit() != model.PriceUnit_PRICE_UNIT_SECOND || p.GetCurrency() != "USD" {
+		if pErr != nil || p.GetAmount() != c.amount || p.GetMonthlyCap() != c.monthlyCap || p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR || p.GetCurrency() != "USD" {
 			t.Errorf("%v: got %v %v", c.p, p, pErr)
 		}
 	}

@@ -19,11 +19,19 @@
 // Package fly collects fly.io Machine prices from its Markdown pricing page, https://fly.io/pricing.md. fly.io has no price
 // API: the page lists each CPU/RAM preset and the price of additional RAM for Ashburn (iad), and a multiplier per region
 // that applies to both. Regions come from the fly.io region list, https://docs.fly.io/reference/regions.md.
+//
+// Every record is priced per hour. The page states additional RAM per month only ("$6.00 per GB per month"), a figure
+// rounded from the rate per second fly.io bills it at, which only the pricing docs state, https://docs.fly.io/about/pricing,
+// as the RAM_PRICE_PER_GB_SECOND constant of the script that renders their per-second, per-hour and per-month price table
+// (0.000002316 today; the docs' "about $6 per 30 days per GB of additional RAM" is that rate over 2,592,000 seconds).
+// Additional RAM is published per GB-hour at that rate times 3600 (0.0083376). $6.00 over a 30-day month would be
+// 0.008333... an hour, which is neither fly.io's rate nor a finite decimal.
 package fly
 
 import (
 	"context"
 	"math/big"
+	"net/http"
 	"regexp"
 	"strconv"
 	"strings"
@@ -36,12 +44,20 @@ import (
 
 const (
 	// ID is the source registry id.
-	ID          = "fly"
-	provider    = "fly"
-	pricingURL  = "https://fly.io/pricing.md"
-	regionsURL  = "https://docs.fly.io/reference/regions.md"
-	currency    = "USD"
-	maxDocBytes = 1 << 20
+	ID         = "fly"
+	provider   = "fly"
+	pricingURL = "https://fly.io/pricing.md"
+	regionsURL = "https://docs.fly.io/reference/regions.md"
+	// docsPricingURL is the pricing docs page, whose script states the rate per second of additional RAM. Its Markdown
+	// version (docs.fly.io/about/pricing.md) leaves the script's figures out.
+	docsPricingURL = "https://docs.fly.io/about/pricing"
+	docsHost       = "docs.fly.io"
+	currency       = "USD"
+	maxDocBytes    = 1 << 20
+	secondsPerHour = 3600
+	// secondsPerMonth is the docs' month, 30 days: "Monthly Machine prices assume 30 days of continuous runtime", and their
+	// script's SECONDS_PER_MONTH is 2592e3.
+	secondsPerMonth = 30 * 24 * secondsPerHour
 	// memorySku is the sku of the additional-RAM component, which fly.io prices per GB beyond the RAM of a preset.
 	memorySku = "additional-ram"
 	mib       = 1024
@@ -59,12 +75,19 @@ const (
 // multiplier. Both are rounded (multipliers to three decimals, prices to cents), which today accounts for up to 0.4%.
 var sampleTolerance = big.NewRat(1, 100)
 
+// halfCent bounds how far the docs' rate per second of additional RAM, over a 30-day month, may be from the pricing page's
+// monthly price, which is rounded to cents.
+var halfCent = big.NewRat(1, 200)
+
 var (
 	// presetLabel is a preset cell such as "shared-cpu-1x · 256MB" or "performance-16x · 32GB".
 	presetLabel = regexp.MustCompile(`^(([a-z]+)(?:-cpu)?-([0-9]+)x)\s*·\s*([0-9]+(?:\.[0-9]+)?)\s*([MmGg][Bb])$`)
 	extraRAM    = regexp.MustCompile(`more RAM at \$([0-9][0-9,]*(?:\.[0-9]+)?) per GB per month`)
 	baseRegion  = regexp.MustCompile(`Compute prices are for [^(]*\(([a-z0-9-]+)\)`)
 	regionCode  = regexp.MustCompile(`^[a-z0-9-]+$`)
+	// ramRate is the docs script's statement of the rate per second of a GB of additional RAM, a JavaScript number such as
+	// 2316e-9.
+	ramRate = regexp.MustCompile(`\bRAM_PRICE_PER_GB_SECOND\s*=\s*([0-9]*\.?[0-9]+(?:[eE][-+]?[0-9]+)?)\b`)
 )
 
 func init() {
@@ -100,15 +123,19 @@ type preset struct {
 // pricing is what the pricing page says about Machines.
 type pricing struct {
 	presets []preset
-	// ram is the Ashburn price of one additional GB of RAM per month.
+	// ram is the Ashburn price of one additional GB of RAM per month, as the pricing page rounds it.
 	ram *big.Rat
+	// ramHourly is the Ashburn price of one additional GB of RAM per hour, from the pricing docs' rate per second.
+	ramHourly *big.Rat
 	// multipliers maps a region code to its multiplier as written, e.g. "1.038".
 	multipliers map[string]string
 }
 
-// Collect emits, for every region in the fly.io region list, one hourly record per preset and one per-GB-month record for
+// Collect emits, for every region in the fly.io region list, one hourly record per preset and one per-GB-hour record for
 // additional RAM: the Ashburn price times the region's multiplier, as the pricing page defines regional prices. The page
 // states both an hourly and a 30-day price per preset; machines bill by the second, so the hourly price is the one emitted.
+// The page states additional RAM per month only, so its hourly price comes from the rate per second the pricing docs bill
+// it at (see parseRAMRate).
 func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	page, gErr := c.client.GetBytes(ctx, pricingURL, nil, maxDocBytes)
 
@@ -121,6 +148,20 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	if pErr != nil {
 		return nil, pErr
 	}
+
+	docs, dErr := c.client.GetBytes(ctx, docsPricingURL, nil, maxDocBytes)
+
+	if dErr != nil {
+		return nil, dErr
+	}
+
+	ramHourly, hErr := parseRAMRate(string(docs), p.ram)
+
+	if hErr != nil {
+		return nil, hErr
+	}
+
+	p.ramHourly = ramHourly
 
 	list, lErr := c.client.GetBytes(ctx, regionsURL, nil, maxDocBytes)
 
@@ -339,6 +380,56 @@ func parseRegions(md string) ([]string, error) {
 	return out, nil
 }
 
+// parseRAMRate returns the price of a GB of additional RAM per hour: the rate per second the pricing docs state times 3600,
+// exactly. The docs must state one rate, a positive finite decimal, which over the docs' 30-day month must round to
+// monthly, the pricing page's monthly price; a page that states no rate, two rates or one that disagrees fails with
+// format_changed, so that a price change on one page alone is not published.
+func parseRAMRate(page string, monthly *big.Rat) (*big.Rat, error) {
+	var rate *big.Rat
+
+	for _, m := range ramRate.FindAllStringSubmatch(page, -1) {
+		r, ok := new(big.Rat).SetString(m[1])
+
+		if !ok || r.Sign() <= 0 || (rate != nil && rate.Cmp(r) != 0) {
+			return nil, collector.Fail(collector.ClassFormat)
+		}
+
+		rate = r
+	}
+
+	if rate == nil {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
+	delta := new(big.Rat).Sub(new(big.Rat).Mul(rate, big.NewRat(secondsPerMonth, 1)), monthly)
+
+	if delta.Abs(delta).Cmp(halfCent) > 0 {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
+	return rate.Mul(rate, big.NewRat(secondsPerHour, 1)), nil
+}
+
+// TrimFixture keeps only the statements of the RAM rate of the pricing docs page, whose whole is mostly markup and scripts
+// the collector does not read. The pricing page and region list are recorded whole.
+func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) {
+	if req.URL.Host != docsHost || req.URL.Path != "/about/pricing" {
+		return body, nil
+	}
+
+	var b strings.Builder
+
+	b.WriteString("<html><body><script>\n")
+
+	for _, m := range ramRate.FindAll(body, -1) {
+		b.WriteString("const " + string(m) + ";\n")
+	}
+
+	b.WriteString("</script></body></html>\n")
+
+	return []byte(b.String()), nil
+}
+
 // offers prices every preset and additional RAM in each region. A listed region without a multiplier fails the run rather
 // than leaving the region out.
 func (p *pricing) offers(regions []string) ([]*model.CloudOffer, error) {
@@ -360,7 +451,7 @@ func (p *pricing) offers(regions []string) ([]*model.CloudOffer, error) {
 		attrs := map[string]string{"region_multiplier": multiplier}
 
 		for _, pr := range p.presets {
-			o, oErr := offer(region, pr.sku, model.PriceUnit_PRICE_UNIT_HOUR, times(pr.hourly, multiplier), attrs)
+			o, oErr := offer(region, pr.sku, times(pr.hourly, multiplier), attrs)
 
 			if oErr != nil {
 				return nil, oErr
@@ -372,7 +463,7 @@ func (p *pricing) offers(regions []string) ([]*model.CloudOffer, error) {
 			out = append(out, o)
 		}
 
-		o, oErr := offer(region, memorySku, model.PriceUnit_PRICE_UNIT_GIB_MONTH, times(p.ram, multiplier), attrs)
+		o, oErr := offer(region, memorySku, times(p.ramHourly, multiplier), attrs)
 
 		if oErr != nil {
 			return nil, oErr
@@ -386,7 +477,8 @@ func (p *pricing) offers(regions []string) ([]*model.CloudOffer, error) {
 	return out, nil
 }
 
-func offer(region string, sku string, unit model.PriceUnit, amount *big.Rat, attrs map[string]string) (*model.CloudOffer, error) {
+// offer builds the record of an amount per hour.
+func offer(region string, sku string, amount *big.Rat, attrs map[string]string) (*model.CloudOffer, error) {
 	a, fErr := decimal.Format(amount, sku)
 
 	if fErr != nil || !decimal.Positive(a) {
@@ -399,7 +491,7 @@ func offer(region string, sku string, unit model.PriceUnit, amount *big.Rat, att
 		Region:   region,
 		Sku:      sku,
 		Class:    model.ResourceClass_RESOURCE_CLASS_VM,
-		Pricing:  &model.CloudOffer_Price{Price: &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: unit, Currency: currency, Amount: a}},
+		Pricing:  &model.CloudOffer_Price{Price: &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: currency, Amount: a}},
 		Attrs:    map[string]string{},
 		Source:   ID,
 	}

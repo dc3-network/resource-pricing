@@ -344,7 +344,8 @@ func gpuModel(brand, gpuType string) string {
 	return collector.GPUModel(name)
 }
 
-// toPrice returns nil when the plan has no positive price. The monthly price is a monthly_cap only when it caps the bill.
+// toPrice returns nil when the plan has no positive hourly price (see collector.OnDemandPrice). The monthly price is a
+// monthly_cap only when it caps the bill.
 func toPrice(p price) (*model.Price, error) {
 	return collector.OnDemandPrice(text(p.Hourly), text(p.Monthly), currency)
 }

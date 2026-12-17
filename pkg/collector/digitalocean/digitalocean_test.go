@@ -35,18 +35,13 @@ const fixtures = "../../../testdata/digitalocean"
 // recordedRegions are the regions of the recorded availability page.
 var recordedRegions = []string{"ams3", "atl1", "blr1", "fra1", "lon1", "mem1", "mkc1", "nyc1", "nyc2", "nyc3", "ric1", "sfo2", "sfo3", "sgp1", "syd1", "tor1"}
 
-// want builds an expected record. attrs are added to the attributes every record has. A record with a catalog_sku comes
-// from the catalog, a CPU size priced per second; any other record, from a pricing page or a GPU size, is priced per hour.
+// want builds an expected record, priced per hour. attrs are added to the attributes every record has. A record with a
+// catalog_sku comes from the catalog, any other from a pricing page.
 func want(region string, sku string, class model.ResourceClass, amount string, monthlyCap string, resources *model.Resources, attrs map[string]string) *model.CloudOffer {
 	a := map[string]string{collector.AttrPriceScope: collector.Global, attrPriceSource: fromPage}
-	unit := model.PriceUnit_PRICE_UNIT_HOUR
 
 	if attrs["catalog_sku"] != "" {
 		a[attrPriceSource] = fromCatalog
-	}
-
-	if attrs["catalog_sku"] != "" && class == model.ResourceClass_RESOURCE_CLASS_VM {
-		unit = model.PriceUnit_PRICE_UNIT_SECOND
 	}
 
 	maps.Copy(a, attrs)
@@ -59,7 +54,7 @@ func want(region string, sku string, class model.ResourceClass, amount string, m
 		Kind:      model.OfferKind_OFFER_KIND_INSTANCE,
 		Class:     class,
 		Resources: resources,
-		Pricing:   &model.CloudOffer_Price{Price: &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: unit, Currency: "USD", Amount: amount, MonthlyCap: monthlyCap}},
+		Pricing:   &model.CloudOffer_Price{Price: &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: "USD", Amount: amount, MonthlyCap: monthlyCap}},
 		Attrs:     a,
 		Source:    ID,
 	}
@@ -91,12 +86,12 @@ func TestCollectFixtures(t *testing.T) {
 			t.Fatalf("offer without resources: %v", o)
 		}
 
-		// Catalog CPU sizes are priced per second with their 672-hour cap; every other record per hour. GPU and v5 sizes,
-		// billed every hour, have no cap.
+		// Every record is priced per hour. Catalog CPU sizes keep their 672-hour cap; GPU and v5 sizes, billed every hour,
+		// have no cap.
 		gpu, fromCatalogSKU := o.GetClass() == model.ResourceClass_RESOURCE_CLASS_GPU, o.GetAttrs()["catalog_sku"] != ""
-		bySecond := o.GetPrice().GetUnit() == model.PriceUnit_PRICE_UNIT_SECOND
+		catalogCPU := fromCatalogSKU && !gpu
 
-		if (o.GetAttrs()[attrPriceSource] == fromCatalog) != fromCatalogSKU || bySecond != (fromCatalogSKU && !gpu) || (bySecond && o.GetPrice().GetMonthlyCap() == "") || ((gpu || o.GetAttrs()["plan_category"] == v5) && o.GetPrice().GetMonthlyCap() != "") {
+		if (o.GetAttrs()[attrPriceSource] == fromCatalog) != fromCatalogSKU || o.GetPrice().GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR || (catalogCPU && o.GetPrice().GetMonthlyCap() == "") || ((gpu || o.GetAttrs()["plan_category"] == v5) && o.GetPrice().GetMonthlyCap() != "") {
 			t.Fatalf("price: %v", o)
 		}
 
@@ -141,14 +136,14 @@ func TestCollectFixtures(t *testing.T) {
 	vm, accel := model.ResourceClass_RESOURCE_CLASS_VM, model.ResourceClass_RESOURCE_CLASS_GPU
 	cases := []*model.CloudOffer{
 		// the list rate unrounded, and the 672-hour cap: 6 / 672 / 3600
-		want("nyc1", "s-1vcpu-1gb", vm, "0.0000024801587302", "6", &model.Resources{Vcpu: 1, MemoryGib: 1, StorageGib: 25}, map[string]string{"plan_category": "basic", "cpu_option": "regular", "cpu_type": "shared", "transfer_gib": "1000", "catalog_sku": "1-DR-DROPL-00105"}),
+		want("nyc1", "s-1vcpu-1gb", vm, "0.00892857142872", "6", &model.Resources{Vcpu: 1, MemoryGib: 1, StorageGib: 25}, map[string]string{"plan_category": "basic", "cpu_option": "regular", "cpu_type": "shared", "transfer_gib": "1000", "catalog_sku": "1-DR-DROPL-00105"}),
 		// premium CPUs; ATL1 offers only those
-		want("atl1", "s-1vcpu-1gb-amd", vm, "0.0000028935185185", "7", &model.Resources{Vcpu: 1, MemoryGib: 1, StorageGib: 25}, map[string]string{"plan_category": "basic", "cpu_option": "premiumAMD", "cpu_type": "shared", "transfer_gib": "1000", "catalog_sku": "1-DR-DROPL-00191"}),
+		want("atl1", "s-1vcpu-1gb-amd", vm, "0.0104166666666", "7", &model.Resources{Vcpu: 1, MemoryGib: 1, StorageGib: 25}, map[string]string{"plan_category": "basic", "cpu_option": "premiumAMD", "cpu_type": "shared", "transfer_gib": "1000", "catalog_sku": "1-DR-DROPL-00191"}),
 		// sold through the API only, as the droplets page says
-		want("nyc1", "s-1vcpu-1gb-intel", vm, "0.0000028935185185", "7", &model.Resources{Vcpu: 1, MemoryGib: 1, StorageGib: 25}, map[string]string{"plan_category": "basic", "cpu_option": "premiumIntel", "cpu_type": "shared", "api_only": "true", "transfer_gib": "1000", "catalog_sku": "1-DR-DROPL-00185"}),
+		want("nyc1", "s-1vcpu-1gb-intel", vm, "0.0104166666666", "7", &model.Resources{Vcpu: 1, MemoryGib: 1, StorageGib: 25}, map[string]string{"plan_category": "basic", "cpu_option": "premiumIntel", "cpu_type": "shared", "api_only": "true", "transfer_gib": "1000", "catalog_sku": "1-DR-DROPL-00185"}),
 		// dedicated CPUs; RIC1 offers only premium Intel
-		want("ric1", "c-4-intel", vm, "0.0000450562169312", "109", &model.Resources{Vcpu: 4, MemoryGib: 8, StorageGib: 50}, map[string]string{"plan_category": "cpuOptimized", "cpu_option": "premiumIntel", "cpu_type": "dedicated", "transfer_gib": "5000", "catalog_sku": "1-DR-DROPL-00214"}),
-		want("lon1", "m-2vcpu-16gb", vm, "0.0000347222222222", "84", &model.Resources{Vcpu: 2, MemoryGib: 16, StorageGib: 50}, map[string]string{"plan_category": "memoryOptimized", "cpu_option": "regular", "cpu_type": "dedicated", "transfer_gib": "4000", "catalog_sku": "1-DR-DROPL-00138"}),
+		want("ric1", "c-4-intel", vm, "0.16220238095232", "109", &model.Resources{Vcpu: 4, MemoryGib: 8, StorageGib: 50}, map[string]string{"plan_category": "cpuOptimized", "cpu_option": "premiumIntel", "cpu_type": "dedicated", "transfer_gib": "5000", "catalog_sku": "1-DR-DROPL-00214"}),
+		want("lon1", "m-2vcpu-16gb", vm, "0.12499999999992", "84", &model.Resources{Vcpu: 2, MemoryGib: 16, StorageGib: 50}, map[string]string{"plan_category": "memoryOptimized", "cpu_option": "regular", "cpu_type": "dedicated", "transfer_gib": "4000", "catalog_sku": "1-DR-DROPL-00138"}),
 		// GPU sizes: per hour, monthly_cap / 744 (the catalog's rate per second is rounded), with no cap, and GPU memory per GPU
 		want("nyc2", "gpu-h100x1-80gb", accel, "4.41", "", &model.Resources{Vcpu: 20, MemoryGib: 240, StorageGib: 720, Gpu: &model.Gpu{Model: "H100", Count: 1, VramGib: 80}}, map[string]string{"plan_category": "gpu", "transfer_gib": "15000", "catalog_sku": "1-DR-DROPL-00288"}),
 		want("nyc2", "gpu-h100x8-640gb", accel, "35.28", "", &model.Resources{Vcpu: 160, MemoryGib: 1920, StorageGib: 2046, Gpu: &model.Gpu{Model: "H100", Count: 8, VramGib: 80}}, map[string]string{"plan_category": "gpu", "transfer_gib": "60000", "catalog_sku": "1-DR-DROPL-00289"}),
