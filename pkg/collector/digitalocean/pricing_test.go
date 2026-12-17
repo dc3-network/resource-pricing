@@ -101,6 +101,9 @@ func TestToPrice(t *testing.T) {
 		{"0.07628", "56.75", "0.07628", ""},
 		{"4.41", "3281.04", "4.41", ""},
 		{"1.5E-2", "", "0.015", ""},
+		// the threshold is 740 hours
+		{"1", "739.99", "1", "739.99"},
+		{"1", "740", "1", ""},
 		{"0.1", "0", "0.1", ""},
 	}
 
@@ -132,28 +135,79 @@ func gpuPlan() plan {
 }
 
 func TestPageOfferDropsIncompleteSizes(t *testing.T) {
-	edit := func(p plan, f func(*plan)) plan {
+	editPlan := func(p plan, f func(*plan)) plan {
 		f(&p)
 
 		return p
 	}
 	dropped := map[string]plan{
-		"no slug":           edit(basicPlan(), func(p *plan) { p.Slug = "" }),
-		"slug with a colon": edit(basicPlan(), func(p *plan) { p.Slug = "s:1" }),
-		"slug with a space": edit(basicPlan(), func(p *plan) { p.Slug = "s 1" }),
-		"no vcpu":           edit(basicPlan(), func(p *plan) { p.CPUs = "" }),
-		"zero memory":       edit(basicPlan(), func(p *plan) { p.Memory = "0" }),
-		"no hourly price":   edit(basicPlan(), func(p *plan) { p.Price.Hourly = "" }),
-		"zero hourly price": edit(basicPlan(), func(p *plan) { p.Price.Hourly = "0" }),
-		"gpu without gpu":   edit(gpuPlan(), func(p *plan) { p.GPU = nil }),
-		"gpu without model": edit(gpuPlan(), func(p *plan) { p.Description = "NVIDIA" }),
-		"gpu partial count": edit(gpuPlan(), func(p *plan) { p.GPU.Variant = "0.5" }),
-		"gpu zero count":    edit(gpuPlan(), func(p *plan) { p.GPU.Variant = "0" }),
+		"no slug":           editPlan(basicPlan(), func(p *plan) { p.Slug = "" }),
+		"slug with a colon": editPlan(basicPlan(), func(p *plan) { p.Slug = "s:1" }),
+		"slug with a space": editPlan(basicPlan(), func(p *plan) { p.Slug = "s 1" }),
+		"no vcpu":           editPlan(basicPlan(), func(p *plan) { p.CPUs = "" }),
+		"zero memory":       editPlan(basicPlan(), func(p *plan) { p.Memory = "0" }),
+		"no hourly price":   editPlan(basicPlan(), func(p *plan) { p.Price.Hourly = "" }),
+		"zero hourly price": editPlan(basicPlan(), func(p *plan) { p.Price.Hourly = "0" }),
+		"gpu without gpu":   editPlan(gpuPlan(), func(p *plan) { p.GPU = nil }),
+		"gpu without model": editPlan(gpuPlan(), func(p *plan) { p.Description = "NVIDIA" }),
+		"gpu partial count": editPlan(gpuPlan(), func(p *plan) { p.GPU.Variant = "0.5" }),
+		"gpu zero count":    editPlan(gpuPlan(), func(p *plan) { p.GPU.Variant = "0" }),
 	}
 
 	for name, p := range dropped {
 		if o, oErr := pageOffer(p); o != nil || oErr != nil {
 			t.Errorf("%s: kept (%v, %v)", name, o, oErr)
+		}
+	}
+
+	// A listed size without a spec the dataset requires, or a v5 slug of neither v5 prefix, is a change of format.
+	failed := map[string]plan{
+		"no disk":              editPlan(basicPlan(), func(p *plan) { p.Disk.Boot = "" }),
+		"zero disk":            editPlan(basicPlan(), func(p *plan) { p.Disk.Boot = "0" }),
+		"gpu without memory":   editPlan(gpuPlan(), func(p *plan) { p.GPU.Memory = "" }),
+		"v5 of unknown prefix": editPlan(basicPlan(), func(p *plan) { p.category, p.cpuOption, p.Slug = v5, "", "c5-2vcpu-4gb-30gb" }),
+	}
+
+	for name, p := range failed {
+		if _, err := pageOffer(p); err == nil || err.Error() != collector.ClassFormat {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+}
+
+// TestPageOfferAttrs names a page size's CPU type, shared or dedicated, from its category or v5 prefix, and its transfer
+// allowance as the page states it.
+func TestPageOfferAttrs(t *testing.T) {
+	cases := map[string]struct {
+		category, slug, cpuType string
+	}{
+		"basic":          {basic, "s-1vcpu-1gb", shared},
+		"dedicated":      {"cpuOptimized", "c-2", dedicated},
+		"shared v5":      {v5, "s5-2vcpu-4gb-30gb", shared},
+		"dedicated v5":   {v5, "g5-2vcpu-4gb-30gb", dedicated},
+		"storage, other": {"storageOptimized", "so-2vcpu-16gb", dedicated},
+	}
+
+	for name, c := range cases {
+		p := basicPlan()
+		p.category, p.Slug = c.category, c.slug
+		o, oErr := pageOffer(p)
+
+		if oErr != nil || o.GetAttrs()["cpu_type"] != c.cpuType {
+			t.Errorf("%s: %v %v", name, o, oErr)
+		}
+	}
+
+	if o, _ := pageOffer(gpuPlan()); o == nil || o.GetAttrs()["cpu_type"] != "" {
+		t.Errorf("gpu: %v", o)
+	}
+
+	for quota, expected := range map[string]string{"1000": "1000", "1.5E3": "1500", "1000.0000000000000001": "1000.0000000000000001", "0": "", "": ""} {
+		p := basicPlan()
+		p.Price.TransferQuota = json.Number(quota)
+
+		if o, oErr := pageOffer(p); oErr != nil || o.GetAttrs()["transfer_gib"] != expected {
+			t.Errorf("transfer %q: %v %v", quota, o.GetAttrs()["transfer_gib"], oErr)
 		}
 	}
 }
@@ -220,6 +274,7 @@ func TestPageFormatChecks(t *testing.T) {
 	}{
 		"droplets page without a category": {dropletPlans, rscPage(without(droplets, "storageOptimized", ""))},
 		"category of another shape":        {dropletPlans, rscPage(without(droplets, "v5", `{"shared": {"cpu": 1}}`))},
+		"unknown cpu option":               {dropletPlans, rscPage(without(droplets, "basic", `{"regular": [], "premiumARM": [{"slug": "s-1vcpu-1gb-arm", "cpus": 1}]}`))},
 		"droplets page without data":       {dropletPlans, []byte("<html></html>")},
 		"gpu page without plans":           {gpuDropletPlans, rscPage(without(gpus, gpuPlans, ""))},
 		"gpu plans of another shape":       {gpuDropletPlans, rscPage(without(gpus, gpuPlans, `{"h100": {}}`))},

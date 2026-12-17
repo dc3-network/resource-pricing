@@ -21,7 +21,6 @@ package digitalocean
 import (
 	"encoding/json"
 	"maps"
-	"math/big"
 	"regexp"
 	"slices"
 	"strconv"
@@ -41,10 +40,10 @@ const (
 	gpuPlans = "plans"
 	// rscChunk is the type of a payload string chunk; other pushes bootstrap the page.
 	rscChunk = 1
-	// capHours separates a monthly cap from a monthly estimate. Classic droplets bill by the hour up to 672 hours (four
-	// weeks), so their monthly price caps the month; v5 and GPU droplets bill every hour, and their monthly price is 744
-	// hours (31 days). A monthly price below capHours hourly charges is a cap.
-	capHours = 700
+	// v5 slugs begin g5- for General Purpose (dedicated vCPU) configurations and s5- for Shared ones (DigitalOcean's "Choosing
+	// the Right CPU Droplet Plan" docs; the catalog's General Purpose and Shared v5 prices match them).
+	v5Dedicated = "g5-"
+	v5Shared    = "s5-"
 )
 
 var push = regexp.MustCompile(`(?s)self\.__next_f\.push\((\[.*?\])\)\s*</script>`)
@@ -141,7 +140,8 @@ func hasKeys(m map[string]json.RawMessage, keys []string) bool {
 	return len(keys) > 0
 }
 
-// dropletPlans returns the sizes of the droplets page in category and CPU option order.
+// dropletPlans returns the sizes of the droplets page in category and CPU option order, failing with format_changed on a
+// CPU option other than regular, premiumIntel and premiumAMD, which the availability notes could not place.
 func dropletPlans(page []byte) ([]plan, error) {
 	p, pErr := payload(page)
 
@@ -167,14 +167,18 @@ func dropletPlans(page []byte) ([]plan, error) {
 			continue
 		}
 
-		var options map[string][]size
+		var byOption map[string][]size
 
-		if err := json.Unmarshal(data[category], &options); err != nil {
+		if err := json.Unmarshal(data[category], &byOption); err != nil {
 			return nil, collector.Fail(collector.ClassFormat)
 		}
 
-		for _, option := range slices.Sorted(maps.Keys(options)) {
-			out = appendPlans(out, options[option], category, option)
+		for _, option := range slices.Sorted(maps.Keys(byOption)) {
+			if !slices.Contains(slices.Collect(maps.Values(options)), option) {
+				return nil, collector.Fail(collector.ClassFormat)
+			}
+
+			out = appendPlans(out, byOption[option], category, option)
 		}
 	}
 
@@ -229,8 +233,10 @@ func trimPage(page []byte) []byte {
 }
 
 // pageOffer converts a plan into an offer without a region, in the shape the pricing pages state it: the hourly price, with
-// the monthly price as its cap when it is one (see capHours). It returns nil for a size outside the dataset: no usable slug,
-// vCPUs, memory or hourly price, or a GPU size without a GPU model and count.
+// the monthly price as its cap when it is one (see collector.OnDemandPrice). It returns nil for a size outside the dataset:
+// no usable slug, vCPUs, memory or hourly price, or a GPU size without a GPU model and count. A listed size without a boot
+// disk or, for a GPU size, GPU memory, or a v5 slug of neither v5 prefix, fails with format_changed rather than publish a
+// zero or a guess.
 func pageOffer(p plan) (*model.CloudOffer, error) {
 	vcpu, memory, storage := number(p.CPUs.String()), number(p.Memory.String()), number(p.Disk.Boot.String())
 
@@ -242,6 +248,16 @@ func pageOffer(p plan) (*model.CloudOffer, error) {
 
 	if pErr != nil || pr == nil {
 		return nil, pErr
+	}
+
+	if storage <= 0 {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
+	cpuType, cErr := pageCPUType(p)
+
+	if cErr != nil {
+		return nil, cErr
 	}
 
 	o := &model.CloudOffer{
@@ -259,22 +275,26 @@ func pageOffer(p plan) (*model.CloudOffer, error) {
 		o.Attrs["cpu_option"] = p.cpuOption
 	}
 
-	if p.API {
-		o.Attrs["api_only"] = "true"
+	if cpuType != "" {
+		o.Attrs["cpu_type"] = cpuType
 	}
 
-	if q := number(p.Price.TransferQuota.String()); q > 0 {
-		o.Attrs["transfer_gib"] = strconv.FormatFloat(q, 'f', -1, 64)
+	if p.API {
+		o.Attrs[attrAPIOnly] = "true"
+	}
+
+	if q, nErr := decimal.Normalize(p.Price.TransferQuota.String()); nErr == nil && decimal.Positive(q) {
+		o.Attrs["transfer_gib"] = q
 	}
 
 	if p.category != gpuClass {
 		return o, nil
 	}
 
-	g := pageGPU(p)
+	g, gErr := pageGPU(p)
 
-	if g == nil {
-		return nil, nil
+	if gErr != nil || g == nil {
+		return nil, gErr
 	}
 
 	o.Class = model.ResourceClass_RESOURCE_CLASS_GPU
@@ -283,13 +303,30 @@ func pageOffer(p plan) (*model.CloudOffer, error) {
 	return o, nil
 }
 
-// pageGPU returns the GPUs of a GPU size, or nil when the model or a whole count is unknown. The model is spelled as the
-// description has it; build renames it as the availability table spells it.
-func pageGPU(p plan) *model.Gpu {
+// pageCPUType returns the cpu_type of a plan: shared for basic and s5- v5 sizes, dedicated for the other categories and g5-
+// v5 sizes, and none for GPU sizes, which neither source gives a CPU type. A v5 slug of neither prefix fails with
+// format_changed.
+func pageCPUType(p plan) (string, error) {
+	switch {
+	case p.category == gpuClass:
+		return "", nil
+	case p.category == basic || (p.category == v5 && strings.HasPrefix(p.Slug, v5Shared)):
+		return shared, nil
+	case p.category != v5 || strings.HasPrefix(p.Slug, v5Dedicated):
+		return dedicated, nil
+	}
+
+	return "", collector.Fail(collector.ClassFormat)
+}
+
+// pageGPU returns the GPUs of a GPU size, or nil when the model or a whole count is unknown, failing with format_changed when
+// the size lists no GPU memory. The model is spelled as the description has it; build renames it as the availability table
+// spells it.
+func pageGPU(p plan) (*model.Gpu, error) {
 	name := gpuModel(p.Description)
 
 	if p.GPU == nil || name == "" {
-		return nil
+		return nil, nil
 	}
 
 	count := 1.0
@@ -299,50 +336,28 @@ func pageGPU(p plan) *model.Gpu {
 	}
 
 	if count < 1 || count != float64(int32(count)) {
-		return nil
-	}
-
-	return &model.Gpu{Model: name, Count: int32(count), VramGib: number(p.GPU.Memory.String()) / count}
-}
-
-// toPrice returns the hourly price with the monthly price as its cap when the monthly price is one (see capHours), or nil
-// for a size without a positive hourly price.
-func toPrice(p pagePrice) (*model.Price, error) {
-	hourly, hErr := decimal.Normalize(p.Hourly.String())
-
-	if hErr != nil {
-		return nil, collector.Fail(collector.ClassParse)
-	}
-
-	if !decimal.Positive(hourly) {
 		return nil, nil
 	}
 
-	pr := &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: currency, Amount: hourly}
+	vram := number(p.GPU.Memory.String())
 
-	if p.Monthly == "" {
-		return pr, nil
+	if vram <= 0 {
+		return nil, collector.Fail(collector.ClassFormat)
 	}
 
-	monthly, mErr := decimal.Normalize(p.Monthly.String())
+	return &model.Gpu{Model: name, Count: int32(count), VramGib: vram / count}, nil
+}
 
-	if mErr != nil {
-		return nil, collector.Fail(collector.ClassParse)
-	}
+// toPrice returns the hourly price with the monthly price as its cap when it is one (see collector.OnDemandPrice), or nil
+// for a size without a positive hourly price.
+func toPrice(p pagePrice) (*model.Price, error) {
+	pr, pErr := collector.OnDemandPrice(p.Hourly.String(), p.Monthly.String(), currency)
 
-	if isCap(hourly, monthly) {
-		pr.MonthlyCap = monthly
+	if pErr != nil || pr.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR {
+		return nil, pErr
 	}
 
 	return pr, nil
-}
-
-// isCap reports whether monthly is below capHours charges of hourly. Both are normalized decimals.
-func isCap(hourly string, monthly string) bool {
-	h, _ := decimal.Parse(hourly)
-	m, _ := decimal.Parse(monthly)
-
-	return m.Sign() > 0 && m.Cmp(new(big.Rat).Mul(h, big.NewRat(capHours, 1))) < 0
 }
 
 // number parses a page number such as "0.5" or "25"; anything else is 0.

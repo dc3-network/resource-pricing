@@ -229,7 +229,7 @@ func trimAvailability(page []byte) ([]byte, error) {
 	doc, pErr := html.Parse(bytes.NewReader(page))
 
 	if pErr != nil {
-		return nil, pErr
+		return nil, collector.Fail(collector.ClassParse)
 	}
 
 	var b bytes.Buffer
@@ -246,7 +246,7 @@ func trimAvailability(page []byte) ([]byte, error) {
 		}
 
 		if err := html.Render(&b, n); err != nil {
-			return nil, err
+			return nil, collector.Fail(collector.ClassParse)
 		}
 
 		b.WriteString("\n")
