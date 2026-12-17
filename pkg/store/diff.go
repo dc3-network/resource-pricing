@@ -104,7 +104,8 @@ func Diff(prev []*model.Record, next []*model.Record) []*model.Change {
 	return changes
 }
 
-// MergeChanges folds changes into cs so that each id has at most one entry describing its net change for the day.
+// MergeChanges folds changes into cs so that each id has at most one entry describing its net change for the day. cs keeps its
+// entries; the slice is replaced, never modified in place.
 func MergeChanges(cs *model.ChangeSet, changes []*model.Change) {
 	byID := make(map[string]*model.Change, len(cs.GetChanges()))
 
@@ -113,13 +114,21 @@ func MergeChanges(cs *model.ChangeSet, changes []*model.Change) {
 	}
 
 	for _, c := range changes {
-		oldRecord := c.GetOld()
+		prior, ok := byID[c.GetId()]
+		var merged *model.Change
 
-		if prior, ok := byID[c.GetId()]; ok {
-			oldRecord = prior.GetOld()
+		switch {
+		case ok && (Abridged(prior) || Abridged(c)):
+			merged = mergeAbridged(prior, c)
+		case ok:
+			merged = newChange(c.GetId(), prior.GetOld(), c.GetNew())
+		case Abridged(c):
+			merged = c
+		default:
+			merged = newChange(c.GetId(), c.GetOld(), c.GetNew())
 		}
 
-		if merged := newChange(c.GetId(), oldRecord, c.GetNew()); merged != nil {
+		if merged != nil {
 			byID[c.GetId()] = merged
 		} else {
 			delete(byID, c.GetId())
@@ -136,7 +145,45 @@ func MergeChanges(cs *model.ChangeSet, changes []*model.Change) {
 	cs.Changes = merged
 }
 
-// LargeMoves counts the changes flagged as large price moves.
+// Abridge returns copies of changes without their old and new records: id, change type and large_price_move only. A day's
+// change set holds abridged entries for a source whose full changes would exceed the data file size budget.
+func Abridge(changes []*model.Change) []*model.Change {
+	out := make([]*model.Change, 0, len(changes))
+
+	for _, c := range changes {
+		out = append(out, &model.Change{Id: c.GetId(), Change: c.GetChange(), LargePriceMove: c.GetLargePriceMove()})
+	}
+
+	return out
+}
+
+// Abridged reports whether c carries neither its old nor its new record.
+func Abridged(c *model.Change) bool {
+	return c.GetOld() == nil && c.GetNew() == nil
+}
+
+// mergeAbridged folds next into prior, the same id's earlier change that day, when either lacks its records. Without both
+// records the net change is derived from the change types alone: added then removed nets out, added then changed is added,
+// removed then added is changed (equality with the day's first record cannot be checked). The result is abridged.
+func mergeAbridged(prior *model.Change, next *model.Change) *model.Change {
+	first, last := prior.GetChange(), next.GetChange()
+	change := last
+
+	switch {
+	case first == model.ChangeType_CHANGE_TYPE_ADDED && last == model.ChangeType_CHANGE_TYPE_REMOVED:
+		return nil
+	case first == model.ChangeType_CHANGE_TYPE_ADDED:
+		change = model.ChangeType_CHANGE_TYPE_ADDED
+	case first == model.ChangeType_CHANGE_TYPE_REMOVED && last == model.ChangeType_CHANGE_TYPE_ADDED:
+		change = model.ChangeType_CHANGE_TYPE_CHANGED
+	}
+
+	large := change == model.ChangeType_CHANGE_TYPE_CHANGED && (prior.GetLargePriceMove() || next.GetLargePriceMove())
+
+	return &model.Change{Id: next.GetId(), Change: change, LargePriceMove: large}
+}
+
+// LargeMovescounts the changes flagged as large price moves.
 func LargeMoves(changes []*model.Change) int {
 	n := 0
 

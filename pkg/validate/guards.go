@@ -216,7 +216,12 @@ func HardwareFile(f *model.HardwarePriceFile) error {
 
 // FileSize rejects a data file over MaxFileBytes.
 func FileSize(rel string, n int) error {
-	if n > MaxFileBytes {
+	return FileSizeWithin(rel, n, MaxFileBytes)
+}
+
+// FileSizeWithin rejects a data file over limit bytes.
+func FileSizeWithin(rel string, n int, limit int) error {
+	if n > limit {
 		return guard(ClassTooLarge, rel+" is "+strconv.Itoa(n)+" bytes")
 	}
 

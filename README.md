@@ -68,6 +68,8 @@ Every DigitalOcean, fly.io and Linode region matches. The Atlas lists fly.io `bo
 
 Pages serves every file with `Access-Control-Allow-Origin: *`, so browsers can fetch the data directly.
 
+A changes file lists each record added, removed or changed that day with its old and new record. Like every data file it stays under 20 MB: a source whose changes would push it over is listed without the records (id, change type and `large_price_move` only), or, if even that does not fit, left out, and its `status.json` message says `changes_abridged` or `changes_omitted`.
+
 Data files are byte-identical between runs when prices have not changed, so the history of the [`data` branch](https://github.com/dc3-network/resource-pricing/tree/data) is the price history.
 
 ## JSON Schema
@@ -116,7 +118,7 @@ Every instance record carries `resources` (vCPUs, memory and, for GPU instances,
 
 1. Add the source to [`sources/sources.yaml`](sources/sources.yaml).
 2. Create `pkg/collector/<source>/`: implement `collector.Collector`, call `collector.Register` in `init`, and import the package from [`pkg/collector/all`](pkg/collector/all/all.go). Keep provider response structs private to the package; emit only `dc3.pricing.v1` messages, with amounts as decimal strings and ids that never depend on response order or fetch time. A record in region `global` is rejected: for a provider that publishes global prices, fetch its region (or availability) list and pass both to `collector.ExpandGlobal`.
-3. Make every request through the shared `collector.HTTPClient`. Never put a URL, header or upstream body into an error. Up to four collectors run at once and share the client's per-host rate limits, so keep per-run state inside `Collect`.
+3. Make every request through the shared `collector.HTTPClient`. Never put a URL, header or upstream body into an error. Up to eight collectors run at once, each for at most 10 minutes, and share the client's per-host rate limits, so keep per-run state inside `Collect`.
 4. Record fixtures with `go tool mage fixtures:record <source>` (each file must stay under 1 MB) and add a fixture test in the package that builds its client with `collector.NewReplayClient`. Tests never touch the network. Recording and replay stop after `collector.FixturePages` pages of each listing, so a paginating collector must end its loop when `client.PageCapReached(page)` is true.
 5. Run `go tool mage all`.
 

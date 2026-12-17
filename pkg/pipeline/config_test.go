@@ -172,4 +172,25 @@ func TestClassify(t *testing.T) {
 			t.Errorf("Classify(%v) = %q; want %q", err, got, want)
 		}
 	}
+
+	// A wrapped classified error keeps its class, through one or several wrappers.
+	inner := &collector.Error{Class: collector.ClassHTTP, Status: 429}
+
+	if got := Classify(wrapped{wrapped{inner}}); got != "http_status 429" {
+		t.Errorf("wrapped: %q", got)
+	}
+
+	if got := Classify(joined{io.EOF, &validate.GuardError{Class: validate.ClassTooLarge}}); got != "guard "+validate.ClassTooLarge {
+		t.Errorf("joined: %q", got)
+	}
 }
+
+type wrapped struct{ inner error }
+
+func (w wrapped) Error() string { return "wrapped: " + w.inner.Error() }
+func (w wrapped) Unwrap() error { return w.inner }
+
+type joined []error
+
+func (j joined) Error() string   { return "joined" }
+func (j joined) Unwrap() []error { return j }

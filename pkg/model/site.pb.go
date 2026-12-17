@@ -581,14 +581,15 @@ func (x *ChangeSet) GetChanges() []*Change {
 	return nil
 }
 
-// One record change.
+// One record change. An abridged change has neither old nor new: the day's changes of its source were too large for the
+// file size budget with their records, and status.json marks that source changes_abridged.
 type Change struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
 	Id     string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Change ChangeType             `protobuf:"varint,2,opt,name=change,proto3,enum=dc3.pricing.v1.ChangeType" json:"change,omitempty"`
-	// Unset for CHANGE_TYPE_ADDED.
+	// Unset for CHANGE_TYPE_ADDED and for an abridged change.
 	Old *Record `protobuf:"bytes,3,opt,name=old,proto3" json:"old,omitempty"`
-	// Unset for CHANGE_TYPE_REMOVED.
+	// Unset for CHANGE_TYPE_REMOVED and for an abridged change.
 	New *Record `protobuf:"bytes,4,opt,name=new,proto3" json:"new,omitempty"`
 	// Set when a price amount moved by more than 50%.
 	LargePriceMove bool `protobuf:"varint,5,opt,name=large_price_move,json=largePriceMove,proto3" json:"large_price_move,omitempty"`

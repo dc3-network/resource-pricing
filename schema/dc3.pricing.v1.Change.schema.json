@@ -2,7 +2,7 @@
   "$id": "dc3.pricing.v1.Change.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "One record change.",
+  "description": "One record change. An abridged change has neither old nor new: the day's changes of its source were too large for the\n file size budget with their records, and status.json marks that source changes_abridged.",
   "patternProperties": {
     "^(largePriceMove)$": {
       "default": false,
@@ -45,11 +45,11 @@
     },
     "new": {
       "$ref": "dc3.pricing.v1.Record.schema.json",
-      "description": "Unset for CHANGE_TYPE_REMOVED."
+      "description": "Unset for CHANGE_TYPE_REMOVED and for an abridged change."
     },
     "old": {
       "$ref": "dc3.pricing.v1.Record.schema.json",
-      "description": "Unset for CHANGE_TYPE_ADDED."
+      "description": "Unset for CHANGE_TYPE_ADDED and for an abridged change."
     }
   },
   "title": "Change",

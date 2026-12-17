@@ -83,6 +83,34 @@ func TestDiffAndMerge(t *testing.T) {
 	}
 }
 
+// TestMergeAbridged folds changes without records by their change types; the result stays abridged.
+func TestMergeAbridged(t *testing.T) {
+	day := Abridge(Diff([]*model.Record{offer("a", "1"), offer("b", "1"), offer("c", "1")}, []*model.Record{offer("b", "1.1"), offer("c", "2"), offer("d", "1"), offer("e", "1")}))
+
+	for _, c := range day {
+		if !Abridged(c) {
+			t.Fatalf("not abridged: %v", c)
+		}
+	}
+
+	cs := &model.ChangeSet{}
+	MergeChanges(cs, day)
+	first := cs.GetChanges()
+	// a: removed then added; b: changed then removed; c: changed (large) then changed again; d: added then removed; e: added then changed.
+	MergeChanges(cs, Diff([]*model.Record{offer("b", "1.1"), offer("c", "2"), offer("d", "1"), offer("e", "1")}, []*model.Record{offer("a", "1"), offer("c", "2.1"), offer("e", "5")}))
+	want := map[string]model.ChangeType{"a": model.ChangeType_CHANGE_TYPE_CHANGED, "b": model.ChangeType_CHANGE_TYPE_REMOVED, "c": model.ChangeType_CHANGE_TYPE_CHANGED, "e": model.ChangeType_CHANGE_TYPE_ADDED}
+
+	if len(cs.GetChanges()) != len(want) || len(first) != 5 {
+		t.Fatalf("got %v", cs.GetChanges())
+	}
+
+	for _, c := range cs.GetChanges() {
+		if want[c.GetId()] != c.GetChange() || !Abridged(c) || c.GetLargePriceMove() != (c.GetId() == "c") {
+			t.Fatalf("unexpected change %v", c)
+		}
+	}
+}
+
 func TestLoadAndWrite(t *testing.T) {
 	root := t.TempDir()
 	f := &model.CloudOfferFile{}
