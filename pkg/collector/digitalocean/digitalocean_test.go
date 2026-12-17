@@ -32,6 +32,9 @@ import (
 
 const fixtures = "../../../testdata/digitalocean"
 
+// gibGB is n GiB in GB: the catalog and the pricing pages state disk sizes, and the catalog GPU memory, in GiB.
+var gibGB = collector.GiB.GB
+
 // recordedRegions are the regions of the recorded availability page.
 var recordedRegions = []string{"ams3", "atl1", "blr1", "fra1", "lon1", "mem1", "mkc1", "nyc1", "nyc2", "nyc3", "ric1", "sfo2", "sfo3", "sgp1", "syd1", "tor1"}
 
@@ -82,7 +85,7 @@ func TestCollectFixtures(t *testing.T) {
 		inRegion[o.GetRegion()] = true
 		r := o.GetResources()
 
-		if r.GetVcpu() <= 0 || r.GetMemoryGib() <= 0 || r.GetStorageGib() <= 0 || (o.GetClass() == model.ResourceClass_RESOURCE_CLASS_GPU) != (r.GetGpu().GetCount() > 0) {
+		if r.GetVcpu() <= 0 || r.GetMemoryGib() <= 0 || r.GetStorageGb() <= 0 || (o.GetClass() == model.ResourceClass_RESOURCE_CLASS_GPU) != (r.GetGpu().GetCount() > 0) {
 			t.Fatalf("offer without resources: %v", o)
 		}
 
@@ -136,25 +139,25 @@ func TestCollectFixtures(t *testing.T) {
 	vm, accel := model.ResourceClass_RESOURCE_CLASS_VM, model.ResourceClass_RESOURCE_CLASS_GPU
 	cases := []*model.CloudOffer{
 		// the list rate unrounded, and the 672-hour cap: 6 / 672 / 3600
-		want("nyc1", "s-1vcpu-1gb", vm, "0.00892857142872", "6", &model.Resources{Vcpu: 1, MemoryGib: 1, StorageGib: 25}, map[string]string{"plan_category": "basic", "cpu_option": "regular", "cpu_type": "shared", "transfer_gib": "1000", "catalog_sku": "1-DR-DROPL-00105"}),
+		want("nyc1", "s-1vcpu-1gb", vm, "0.00892857142872", "6", &model.Resources{Vcpu: 1, MemoryGib: 1, StorageGb: gibGB(25)}, map[string]string{"plan_category": "basic", "cpu_option": "regular", "cpu_type": "shared", "transfer_gib": "1000", "catalog_sku": "1-DR-DROPL-00105"}),
 		// premium CPUs; ATL1 offers only those
-		want("atl1", "s-1vcpu-1gb-amd", vm, "0.0104166666666", "7", &model.Resources{Vcpu: 1, MemoryGib: 1, StorageGib: 25}, map[string]string{"plan_category": "basic", "cpu_option": "premiumAMD", "cpu_type": "shared", "transfer_gib": "1000", "catalog_sku": "1-DR-DROPL-00191"}),
+		want("atl1", "s-1vcpu-1gb-amd", vm, "0.0104166666666", "7", &model.Resources{Vcpu: 1, MemoryGib: 1, StorageGb: gibGB(25)}, map[string]string{"plan_category": "basic", "cpu_option": "premiumAMD", "cpu_type": "shared", "transfer_gib": "1000", "catalog_sku": "1-DR-DROPL-00191"}),
 		// sold through the API only, as the droplets page says
-		want("nyc1", "s-1vcpu-1gb-intel", vm, "0.0104166666666", "7", &model.Resources{Vcpu: 1, MemoryGib: 1, StorageGib: 25}, map[string]string{"plan_category": "basic", "cpu_option": "premiumIntel", "cpu_type": "shared", "api_only": "true", "transfer_gib": "1000", "catalog_sku": "1-DR-DROPL-00185"}),
+		want("nyc1", "s-1vcpu-1gb-intel", vm, "0.0104166666666", "7", &model.Resources{Vcpu: 1, MemoryGib: 1, StorageGb: gibGB(25)}, map[string]string{"plan_category": "basic", "cpu_option": "premiumIntel", "cpu_type": "shared", "api_only": "true", "transfer_gib": "1000", "catalog_sku": "1-DR-DROPL-00185"}),
 		// dedicated CPUs; RIC1 offers only premium Intel
-		want("ric1", "c-4-intel", vm, "0.16220238095232", "109", &model.Resources{Vcpu: 4, MemoryGib: 8, StorageGib: 50}, map[string]string{"plan_category": "cpuOptimized", "cpu_option": "premiumIntel", "cpu_type": "dedicated", "transfer_gib": "5000", "catalog_sku": "1-DR-DROPL-00214"}),
-		want("lon1", "m-2vcpu-16gb", vm, "0.12499999999992", "84", &model.Resources{Vcpu: 2, MemoryGib: 16, StorageGib: 50}, map[string]string{"plan_category": "memoryOptimized", "cpu_option": "regular", "cpu_type": "dedicated", "transfer_gib": "4000", "catalog_sku": "1-DR-DROPL-00138"}),
+		want("ric1", "c-4-intel", vm, "0.16220238095232", "109", &model.Resources{Vcpu: 4, MemoryGib: 8, StorageGb: gibGB(50)}, map[string]string{"plan_category": "cpuOptimized", "cpu_option": "premiumIntel", "cpu_type": "dedicated", "transfer_gib": "5000", "catalog_sku": "1-DR-DROPL-00214"}),
+		want("lon1", "m-2vcpu-16gb", vm, "0.12499999999992", "84", &model.Resources{Vcpu: 2, MemoryGib: 16, StorageGb: gibGB(50)}, map[string]string{"plan_category": "memoryOptimized", "cpu_option": "regular", "cpu_type": "dedicated", "transfer_gib": "4000", "catalog_sku": "1-DR-DROPL-00138"}),
 		// GPU sizes: per hour, monthly_cap / 744 (the catalog's rate per second is rounded), with no cap, and GPU memory per GPU
-		want("nyc2", "gpu-h100x1-80gb", accel, "4.41", "", &model.Resources{Vcpu: 20, MemoryGib: 240, StorageGib: 720, Gpu: &model.Gpu{Model: "H100", Count: 1, VramGib: 80}}, map[string]string{"plan_category": "gpu", "transfer_gib": "15000", "catalog_sku": "1-DR-DROPL-00288"}),
-		want("nyc2", "gpu-h100x8-640gb", accel, "35.28", "", &model.Resources{Vcpu: 160, MemoryGib: 1920, StorageGib: 2046, Gpu: &model.Gpu{Model: "H100", Count: 8, VramGib: 80}}, map[string]string{"plan_category": "gpu", "transfer_gib": "60000", "catalog_sku": "1-DR-DROPL-00289"}),
-		want("nyc2", "gpu-h200x8-1128gb", accel, "35.76", "", &model.Resources{Vcpu: 192, MemoryGib: 1920, StorageGib: 2046, Gpu: &model.Gpu{Model: "H200", Count: 8, VramGib: 141}}, map[string]string{"plan_category": "gpu", "transfer_gib": "60000", "catalog_sku": "1-DR-DROPL-00338"}),
-		want("tor1", "gpu-4000adax1-20gb", accel, "0.76", "", &model.Resources{Vcpu: 8, MemoryGib: 32, StorageGib: 500, Gpu: &model.Gpu{Model: "RTX 4000 Ada", Count: 1, VramGib: 20}}, map[string]string{"plan_category": "gpu", "transfer_gib": "10000", "catalog_sku": "1-DR-DROPL-00308"}),
+		want("nyc2", "gpu-h100x1-80gb", accel, "4.41", "", &model.Resources{Vcpu: 20, MemoryGib: 240, StorageGb: gibGB(720), Gpu: &model.Gpu{Model: "H100", Count: 1, VramGb: gibGB(80)}}, map[string]string{"plan_category": "gpu", "transfer_gib": "15000", "catalog_sku": "1-DR-DROPL-00288"}),
+		want("nyc2", "gpu-h100x8-640gb", accel, "35.28", "", &model.Resources{Vcpu: 160, MemoryGib: 1920, StorageGb: gibGB(2046), Gpu: &model.Gpu{Model: "H100", Count: 8, VramGb: gibGB(80)}}, map[string]string{"plan_category": "gpu", "transfer_gib": "60000", "catalog_sku": "1-DR-DROPL-00289"}),
+		want("nyc2", "gpu-h200x8-1128gb", accel, "35.76", "", &model.Resources{Vcpu: 192, MemoryGib: 1920, StorageGb: gibGB(2046), Gpu: &model.Gpu{Model: "H200", Count: 8, VramGb: gibGB(141)}}, map[string]string{"plan_category": "gpu", "transfer_gib": "60000", "catalog_sku": "1-DR-DROPL-00338"}),
+		want("tor1", "gpu-4000adax1-20gb", accel, "0.76", "", &model.Resources{Vcpu: 8, MemoryGib: 32, StorageGb: gibGB(500), Gpu: &model.Gpu{Model: "RTX 4000 Ada", Count: 1, VramGb: gibGB(20)}}, map[string]string{"plan_category": "gpu", "transfer_gib": "10000", "catalog_sku": "1-DR-DROPL-00308"}),
 		// from the pricing pages, sizes the catalog lacks: v5 configurations (MEM1 offers only v5), general purpose (g5-) and
 		// shared (s5-), and premium Intel memory-optimized
-		want("mem1", "g5-2vcpu-4gb-30gb", vm, "0.07628", "", &model.Resources{Vcpu: 2, MemoryGib: 4, StorageGib: 30}, map[string]string{"plan_category": "v5", "cpu_type": "dedicated", "transfer_gib": "4000"}),
-		want("mem1", "s5-2vcpu-4gb-30gb", vm, "0.05192", "", &model.Resources{Vcpu: 2, MemoryGib: 4, StorageGib: 30}, map[string]string{"plan_category": "v5", "cpu_type": "shared", "transfer_gib": "4000"}),
-		want("lon1", "m-2vcpu-16gb-intel", vm, "0.14732", "99", &model.Resources{Vcpu: 2, MemoryGib: 16, StorageGib: 50}, map[string]string{"plan_category": "memoryOptimized", "cpu_option": "premiumIntel", "cpu_type": "dedicated", "transfer_gib": "4000"}),
-		want("atl1", "gpu-mi300x8-1536gb", accel, "20.72", "", &model.Resources{Vcpu: 160, MemoryGib: 1920, StorageGib: 2046, Gpu: &model.Gpu{Model: "MI300X", Count: 8, VramGib: 192}}, map[string]string{"plan_category": "gpu", "transfer_gib": "60000", "catalog_sku": "1-DR-DROPL-00324"}),
+		want("mem1", "g5-2vcpu-4gb-30gb", vm, "0.07628", "", &model.Resources{Vcpu: 2, MemoryGib: 4, StorageGb: gibGB(30)}, map[string]string{"plan_category": "v5", "cpu_type": "dedicated", "transfer_gib": "4000"}),
+		want("mem1", "s5-2vcpu-4gb-30gb", vm, "0.05192", "", &model.Resources{Vcpu: 2, MemoryGib: 4, StorageGb: gibGB(30)}, map[string]string{"plan_category": "v5", "cpu_type": "shared", "transfer_gib": "4000"}),
+		want("lon1", "m-2vcpu-16gb-intel", vm, "0.14732", "99", &model.Resources{Vcpu: 2, MemoryGib: 16, StorageGb: gibGB(50)}, map[string]string{"plan_category": "memoryOptimized", "cpu_option": "premiumIntel", "cpu_type": "dedicated", "transfer_gib": "4000"}),
+		want("atl1", "gpu-mi300x8-1536gb", accel, "20.72", "", &model.Resources{Vcpu: 160, MemoryGib: 1920, StorageGb: gibGB(2046), Gpu: &model.Gpu{Model: "MI300X", Count: 8, VramGb: gibGB(192)}}, map[string]string{"plan_category": "gpu", "transfer_gib": "60000", "catalog_sku": "1-DR-DROPL-00324"}),
 	}
 
 	for _, c := range cases {

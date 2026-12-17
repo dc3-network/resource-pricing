@@ -781,12 +781,12 @@ func TestCatalogSizes(t *testing.T) {
 	differ := 0
 
 	for slug, o := range got {
-		if o.GetAttrs()[attrPriceSource] == fromCatalog && disks[slug] > 0 && disks[slug] != o.GetResources().GetStorageGib() {
+		if o.GetAttrs()[attrPriceSource] == fromCatalog && disks[slug] > 0 && disks[slug] != collector.GiB.In(o.GetResources().GetStorageGb()) {
 			differ++
 		}
 	}
 
-	if o := got["m3-16vcpu-128gb"]; differ != 15 || disks["m3-16vcpu-128gb"] != 1170 || o.GetResources().GetStorageGib() != 1200 || o.GetAttrs()[attrPriceSource] != fromCatalog {
+	if o := got["m3-16vcpu-128gb"]; differ != 15 || disks["m3-16vcpu-128gb"] != 1170 || o.GetResources().GetStorageGb() != gibGB(1200) || o.GetAttrs()[attrPriceSource] != fromCatalog {
 		t.Errorf("disk: %d sizes differ, %v", differ, o)
 	}
 

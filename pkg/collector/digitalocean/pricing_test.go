@@ -217,7 +217,7 @@ func TestPageOfferGPU(t *testing.T) {
 	one.GPU = &gpuSpec{Memory: "80"}
 	o, oErr := pageOffer(one)
 
-	if oErr != nil || o.GetClass() != model.ResourceClass_RESOURCE_CLASS_GPU || !proto.Equal(o.GetResources().GetGpu(), &model.Gpu{Model: "H100", Count: 1, VramGib: 80}) || o.GetPrice().GetMonthlyCap() != "" || o.GetAttrs()[attrPriceSource] != fromPage {
+	if oErr != nil || o.GetClass() != model.ResourceClass_RESOURCE_CLASS_GPU || !proto.Equal(o.GetResources().GetGpu(), &model.Gpu{Model: "H100", Count: 1, VramGb: 80}) || o.GetPrice().GetMonthlyCap() != "" || o.GetAttrs()[attrPriceSource] != fromPage {
 		t.Fatalf("got %v %v", o, oErr)
 	}
 

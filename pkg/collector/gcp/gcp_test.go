@@ -74,16 +74,16 @@ func TestCollectFixtures(t *testing.T) {
 		// from the first table of its page, kept for every region
 		{"gcp:asia-northeast2:c4-standard-2:on_demand", "0.12439532", vm, &model.Resources{Vcpu: 2, MemoryGib: 7}},
 		{"gcp:us-central1:m3-ultramem-32:on_demand", "6.0912", vm, &model.Resources{Vcpu: 32, MemoryGib: 976}},
-		{"gcp:us-central1:z3-highmem-14-standardlssd:on_demand", "1.769304123", vm, &model.Resources{Vcpu: 14, MemoryGib: 112, StorageGib: 3000}},
+		{"gcp:us-central1:z3-highmem-14-standardlssd:on_demand", "1.769304123", vm, &model.Resources{Vcpu: 14, MemoryGib: 112, StorageGb: 3221.225472}},
 		// GPU memory per machine type from the GPU documentation, in GB as Google states it: A100 40 GB (a2-highgpu) and 80 GB (a2-ultragpu)
-		{"gcp:us-central1:a2-highgpu-1g:on_demand", "3.673385", gpu, &model.Resources{Vcpu: 12, MemoryGib: 85, Gpu: &model.Gpu{Model: "A100", Count: 1, VramGib: 40}}},
-		{"gcp:us-central1:a2-ultragpu-1g:on_demand", "5.06879789", gpu, &model.Resources{Vcpu: 12, MemoryGib: 170, StorageGib: 275, Gpu: &model.Gpu{Model: "A100", Count: 1, VramGib: 80}}},
-		{"gcp:us-central1:a3-highgpu-8g:on_demand", "88.490000119", gpu, &model.Resources{Vcpu: 208, MemoryGib: 1871, StorageGib: 6000, Gpu: &model.Gpu{Model: "H100", Count: 8, VramGib: 80}}},
-		{"gcp:us-central1:a3-ultragpu-8g:on_demand", "84.806908493", gpu, &model.Resources{Vcpu: 224, MemoryGib: 2952, StorageGib: 12000, Gpu: &model.Gpu{Model: "H200", Count: 8, VramGib: 141}}},
+		{"gcp:us-central1:a2-highgpu-1g:on_demand", "3.673385", gpu, &model.Resources{Vcpu: 12, MemoryGib: 85, Gpu: &model.Gpu{Model: "A100", Count: 1, VramGb: 40}}},
+		{"gcp:us-central1:a2-ultragpu-1g:on_demand", "5.06879789", gpu, &model.Resources{Vcpu: 12, MemoryGib: 170, StorageGb: 295.2790016, Gpu: &model.Gpu{Model: "A100", Count: 1, VramGb: 80}}},
+		{"gcp:us-central1:a3-highgpu-8g:on_demand", "88.490000119", gpu, &model.Resources{Vcpu: 208, MemoryGib: 1871, StorageGb: 6442.450944, Gpu: &model.Gpu{Model: "H100", Count: 8, VramGb: 80}}},
+		{"gcp:us-central1:a3-ultragpu-8g:on_demand", "84.806908493", gpu, &model.Resources{Vcpu: 224, MemoryGib: 2952, StorageGb: 12884.901888, Gpu: &model.Gpu{Model: "H200", Count: 8, VramGb: 141}}},
 		// the A series table prices us-central1 alone (see page.go)
 		{"gcp:europe-west4:a2-highgpu-1g:on_demand", "", gpu, nil},
-		{"gcp:us-central1:g4-standard-6:on_demand", "0.64688", gpu, &model.Resources{Vcpu: 6, MemoryGib: 22, Gpu: &model.Gpu{Model: "RTX PRO 6000", Fraction: 0.125, VramGib: 12}}},
-		{"gcp:us-central1:g2-standard-4:on_demand", "0.706832276", gpu, &model.Resources{Vcpu: 4, MemoryGib: 16, Gpu: &model.Gpu{Model: "L4", Count: 1, VramGib: 24}}},
+		{"gcp:us-central1:g4-standard-6:on_demand", "0.64688", gpu, &model.Resources{Vcpu: 6, MemoryGib: 22, Gpu: &model.Gpu{Model: "RTX PRO 6000", Fraction: 0.125, VramGb: 12}}},
+		{"gcp:us-central1:g2-standard-4:on_demand", "0.706832276", gpu, &model.Resources{Vcpu: 4, MemoryGib: 16, Gpu: &model.Gpu{Model: "L4", Count: 1, VramGb: 24}}},
 		// not sold on demand ("N/A")
 		{"gcp:us-central1:a4-highgpu-8g:on_demand", "", gpu, nil},
 		// sole-tenant nodes are not machine types
@@ -134,7 +134,7 @@ func TestCollectFixtures(t *testing.T) {
 			t.Fatalf("offer without resources: %v", o)
 		case (o.GetClass() == gpu) != (o.GetResources().GetGpu() != nil):
 			t.Fatalf("GPU class without a GPU: %v", o)
-		case o.GetClass() == gpu && o.GetResources().GetGpu().GetVramGib() <= 0:
+		case o.GetClass() == gpu && o.GetResources().GetGpu().GetVramGb() <= 0:
 			t.Fatalf("GPU without memory: %v", o)
 		case aSeries.MatchString(o.GetSku()) && o.GetRegion() != "us-central1":
 			t.Fatalf("A series outside us-central1: %v", o)
@@ -207,5 +207,20 @@ func BenchmarkParsePage(b *testing.B) {
 		if err := p.crossCheck(); err != nil {
 			b.Fatal(err)
 		}
+	}
+}
+
+// TestSizeGB checks Local SSD cells: GiB converted to GB, and a cell without a unit, which states no size, read as none.
+func TestSizeGB(t *testing.T) {
+	cases := map[string]float64{"375 GiB": 402.653184, "3,000 GiB": 3221.225472, "375 GB": 375, "375": 0, "-": 0, "": 0}
+
+	for in, want := range cases {
+		if got := sizeGB(quantitySize.FindStringSubmatch(in)); got != want {
+			t.Errorf("sizeGB(%q) = %v; want %v", in, got, want)
+		}
+	}
+
+	if got := sizeGB(componentSSD.FindStringSubmatch("GPUs: 8 vCPUs: 224 Memory: 2952GiB SSD: 12000 GiB")); got != 12884.901888 {
+		t.Errorf("component SSD = %v", got)
 	}
 }

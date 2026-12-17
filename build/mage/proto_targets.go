@@ -19,18 +19,57 @@
 package mage
 
 import (
+	"bufio"
+	"bytes"
+	"encoding/json"
 	"fmt"
+	"os"
+	"strings"
 
 	"github.com/magefile/mage/mg"
 	"github.com/magefile/mage/sh"
 	"github.com/smoxy-io/goSDK/util/env"
+	"github.com/smoxy-io/goSDK/util/errors"
 )
 
 type Proto mg.Namespace
 
+// breakingViolations is buf breaking's exit status when it finds breaking changes; any other failure has another status.
+const breakingViolations = 100
+
+// breakingChange is one finding of buf breaking --error-format=json.
+type breakingChange struct {
+	Path    string `json:"path"`
+	Line    int    `json:"start_line"`
+	Column  int    `json:"start_column"`
+	Type    string `json:"type"`
+	Message string `json:"message"`
+}
+
+// acceptedBreaks are breaking changes the project accepted, each matched by its exact rule and message, so nothing else
+// (another field, or another rename of the same field) passes. Each is a one-time exception: once the change is on the base
+// branch, buf no longer reports it and the entry matches nothing, so it should then be removed.
+//   - storage_gib and vram_gib became storage_gb and vram_gb, keeping their field numbers, when disk sizes and GPU memory
+//     moved to decimal GB at every provider; the dataset had no known consumers yet.
+var acceptedBreaks = []breakingChange{
+	{Type: "FIELD_SAME_NAME", Message: `Field "3" on message "Resources" changed name from "storage_gib" to "storage_gb".`},
+	{Type: "FIELD_SAME_JSON_NAME", Message: `Field "3" with name "storage_gb" on message "Resources" changed option "json_name" from "storageGib" to "storageGb".`},
+	{Type: "FIELD_SAME_NAME", Message: `Field "3" on message "Gpu" changed name from "vram_gib" to "vram_gb".`},
+	{Type: "FIELD_SAME_JSON_NAME", Message: `Field "3" with name "vram_gb" on message "Gpu" changed option "json_name" from "vramGib" to "vramGb".`},
+}
+
+var (
+	ErrBreaking       = errors.New("breaking changes against %s:\n%s")
+	ErrBreakingOutput = errors.New("unreadable buf breaking output: %s")
+)
+
 // buf runs the buf CLI pinned in tools/go.mod.
 func buf(args ...string) error {
-	return sh.RunV("go", append([]string{"tool", "-modfile=tools/go.mod", "buf"}, args...)...)
+	return sh.RunV("go", bufArgs(args...)...)
+}
+
+func bufArgs(args ...string) []string {
+	return append([]string{"tool", "-modfile=tools/go.mod", "buf"}, args...)
 }
 
 // Generate regenerates the Go types (pkg/model) and the JSON Schema (schema/) from proto/.
@@ -43,7 +82,8 @@ func (Proto) Lint() error {
 	return buf("lint")
 }
 
-// Breaking runs buf breaking against the base branch (main by default). It is skipped while the base has no proto files.
+// Breaking runs buf breaking against the base branch (main by default) and fails on any breaking change but the
+// acceptedBreaks. It is skipped while the base has no proto files.
 func (Proto) Breaking() error {
 	ref := "origin/" + env.Get(EnvBaseRef, "main")
 
@@ -57,5 +97,63 @@ func (Proto) Breaking() error {
 		return nil
 	}
 
-	return buf("breaking", "--against", ".git#ref="+ref)
+	var out bytes.Buffer
+
+	_, bErr := sh.Exec(nil, &out, os.Stderr, "go", bufArgs("breaking", "--against", ".git#ref="+ref, "--error-format=json")...)
+
+	if bErr != nil && sh.ExitStatus(bErr) != breakingViolations {
+		return bErr
+	}
+
+	rejected, rErr := unacceptedBreaks(out.Bytes())
+
+	if rErr != nil {
+		return rErr
+	}
+
+	if len(rejected) > 0 {
+		return ErrBreaking.WithVars(ref, strings.Join(rejected, "\n"))
+	}
+
+	return nil
+}
+
+// unacceptedBreaks returns the findings of buf breaking's JSON output that are not acceptedBreaks, as buf prints them.
+func unacceptedBreaks(out []byte) ([]string, error) {
+	var rejected []string
+
+	lines := bufio.NewScanner(bytes.NewReader(out))
+
+	for lines.Scan() {
+		if len(bytes.TrimSpace(lines.Bytes())) == 0 {
+			continue
+		}
+
+		var c breakingChange
+
+		if err := json.Unmarshal(lines.Bytes(), &c); err != nil {
+			return nil, ErrBreakingOutput.WithVars(lines.Text())
+		}
+
+		if isAccepted(c) {
+			fmt.Println("accepted breaking change: " + c.Message)
+
+			continue
+		}
+
+		rejected = append(rejected, fmt.Sprintf("%s:%d:%d:%s", c.Path, c.Line, c.Column, c.Message))
+	}
+
+	return rejected, lines.Err()
+}
+
+// isAccepted reports whether a finding is one of the acceptedBreaks.
+func isAccepted(c breakingChange) bool {
+	for _, a := range acceptedBreaks {
+		if a.Type == c.Type && a.Message == c.Message {
+			return true
+		}
+	}
+
+	return false
 }

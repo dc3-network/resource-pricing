@@ -37,6 +37,7 @@ const (
 	baseURL  = "https://api.linode.com/v4"
 	pageSize = 500
 	currency = "USD"
+	// gib is the MB of the types API in a GiB (see linodeType).
 	gib      = 1024
 	maxPages = 100
 )
@@ -61,7 +62,7 @@ var gpuModel = regexp.MustCompile(`RTX\s?[0-9]+(?:\s?Ada)?`)
 // API lists neither. A label's "RTX6000" is the Quadro RTX 6000, not the RTX 6000 Ada or the RTX PRO 6000.
 var gpus = map[string]gpu{"RTX 4000 Ada": {"RTX 4000 Ada", 20}, "RTX 6000": {"Quadro RTX 6000", 24}}
 
-// gpu is a gpus entry: the GPU's model and the memory of one GPU.
+// gpu is a gpus entry: the GPU's model and the memory of one GPU, in GB as Akamai states it ("20 GB GDDR6").
 type gpu struct {
 	model string
 	vram  float64
@@ -104,6 +105,10 @@ type regionPrice struct {
 	price
 }
 
+// linodeType is a plan of the types API, which states disk "in MB" and memory in the same unit without defining MB
+// (https://techdocs.akamai.com/linode-api/reference/get-linode-type). Its MB is binary, a MiB: the "Linode 4 GB" plan has
+// memory 4096 (4 GiB of RAM) and disk 81920, the "80 GB" of storage Akamai's plan tables list, 1,024 MB to the GB. So
+// disk is converted from MiB: 81920 MiB is 85.89934592 GB.
 type linodeType struct {
 	ID                 string        `json:"id"`
 	Label              string        `json:"label"`
@@ -252,7 +257,7 @@ func offer(t linodeType, region string) (*model.CloudOffer, error) {
 		Sku:       t.ID,
 		Kind:      model.OfferKind_OFFER_KIND_INSTANCE,
 		Class:     model.ResourceClass_RESOURCE_CLASS_VM,
-		Resources: &model.Resources{Vcpu: float64(t.VCPUs), MemoryGib: float64(t.Memory) / gib, StorageGib: float64(t.Disk) / gib},
+		Resources: &model.Resources{Vcpu: float64(t.VCPUs), MemoryGib: float64(t.Memory) / gib, StorageGb: collector.MiB.GB(float64(t.Disk))},
 		Pricing:   &model.CloudOffer_Price{Price: pr},
 		Attrs:     map[string]string{"plan_class": t.Class},
 		Source:    ID,
@@ -272,7 +277,7 @@ func offer(t linodeType, region string) (*model.CloudOffer, error) {
 		}
 
 		o.Class = model.ResourceClass_RESOURCE_CLASS_GPU
-		o.Resources.Gpu = &model.Gpu{Model: name, Count: t.GPUs, VramGib: g.vram}
+		o.Resources.Gpu = &model.Gpu{Model: name, Count: t.GPUs, VramGb: collector.GB.GB(g.vram)}
 	}
 
 	if t.AcceleratedDevices > 0 {

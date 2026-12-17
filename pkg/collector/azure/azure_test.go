@@ -50,9 +50,9 @@ func TestCollectFixtures(t *testing.T) {
 		class      model.ResourceClass
 		resources  *model.Resources
 	}{
-		{"azure:westus3:Standard_ND96isr_H100_v5:on_demand", "98.32", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 96, MemoryGib: 1900, Gpu: &model.Gpu{Model: "H100", Count: 8, VramGib: 80}}},
+		{"azure:westus3:Standard_ND96isr_H100_v5:on_demand", "98.32", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 96, MemoryGib: 1900, Gpu: &model.Gpu{Model: "H100", Count: 8, VramGb: 80}}},
 		// a partition of a GPU
-		{"azure:eastus:Standard_NV6ads_A10_v5:on_demand", "0.454", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 6, MemoryGib: 55, Gpu: &model.Gpu{Model: "A10", Fraction: 1.0 / 6, VramGib: 4}}},
+		{"azure:eastus:Standard_NV6ads_A10_v5:on_demand", "0.454", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 6, MemoryGib: 55, Gpu: &model.Gpu{Model: "A10", Fraction: 1.0 / 6, VramGb: 4}}},
 		// a constrained-vCPU size of Standard_E32ads_v6, in a non-primary meter region
 		{"azure:francecentral:Standard_E32-16ads_v6:on_demand", "2.726", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 16, MemoryGib: 256}},
 		// a zero-priced row is dropped

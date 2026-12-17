@@ -44,7 +44,8 @@ const (
 	pageSize = 100
 	// maxPages is a safety limit far above today's 3 pages of droplets.
 	maxPages = 50
-	// perSecond is the only price unit of a size today; gib the unit of its memory, disk and GPU memory.
+	// perSecond is the only price unit of a size today; gib the unit of its memory, disk and GPU memory: the catalog states
+	// disk_gb and gpu_vram_gb in "GIB" despite their names, so they are converted from GiB to GB.
 	perSecond = "ITEM_PER_SECOND"
 	gib       = "GIB"
 	// billedHours is the month of a size billed every hour (GPU, v5): 744 hours (31 days). Each of today's GPU sizes has a

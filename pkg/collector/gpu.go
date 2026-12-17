@@ -26,7 +26,7 @@ import (
 var (
 	// gpuNotes are notes beside a model: bracketed ("(80GB)", "(NVlink)") or after a comma ("B300, air-cooled").
 	gpuNotes = regexp.MustCompile(`\([^)]*\)|\[[^\]]*\]|,.*$|™|®`)
-	// gpuMemory is a memory size in a model ("A100 80GB"); memory is recorded as vram_gib, not in the name.
+	// gpuMemory is a memory size in a model ("A100 80GB"); memory is recorded as vram_gb, not in the name.
 	gpuMemory = regexp.MustCompile(`(?i)\b[0-9]+\s*GI?B\b`)
 	// gpuNoise is what vendors and providers add to a model: vendor, platform and product line ("HGX", "Tesla", "Instinct",
 	// "Radeon PRO"), marketing ("Tensor Core", "Server Edition", "Generation", "Virtual Workstation") and form factor
@@ -43,7 +43,7 @@ var (
 // "MI300X", "RTX 4000 Ada", "RTX PRO 6000" or "Quadro RTX 6000", without vendor, product line, marketing words, form factor
 // or memory size ("NVIDIA HGX H100 SXM5 80GB" is "H100"), with words separated by single spaces (underscores count as
 // spaces: "NVIDIA_A100_SXM" is "A100") and model numbers in upper case ("T4g" is "T4G"). Form factors (SXM, PCIe, NVL) and
-// memory sizes are not part of the name, so one GPU matches across providers; a GPU's memory is its vram_gib. Words that
+// memory sizes are not part of the name, so one GPU matches across providers; a GPU's memory is its vram_gb. Words that
 // tell different GPUs apart are kept: "A10" and "A10G", "RTX 6000 Ada", "RTX PRO 6000" and "Quadro RTX 6000".
 func GPUModel(raw string) string {
 	s := gpuNotes.ReplaceAllString(strings.ReplaceAll(raw, "_", " "), " ")

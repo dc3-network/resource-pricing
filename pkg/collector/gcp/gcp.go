@@ -286,9 +286,11 @@ func (ds *dataset) result(docs map[string]gpuDoc) ([]*model.CloudOffer, error) {
 				vram = doc.vram
 			}
 
-			g.VramGib = vram * min(gpus, 1)
+			// Both sources state GPU memory in GB (the documentation's "GPU memory (GB HBM3)", the price tables' "24 GB
+			// GDDR6"), so it is recorded as is; a partition gets its share.
+			g.VramGb = collector.GB.GB(vram * min(gpus, 1))
 
-			if g.VramGib <= 0 {
+			if g.VramGb <= 0 {
 				return nil, collector.Fail(collector.ClassFormat)
 			}
 		}
@@ -307,7 +309,7 @@ func instanceOffer(category string, in instance) *model.CloudOffer {
 		Sku:       in.sku,
 		Kind:      model.OfferKind_OFFER_KIND_INSTANCE,
 		Class:     model.ResourceClass_RESOURCE_CLASS_VM,
-		Resources: &model.Resources{Vcpu: in.vcpu, MemoryGib: in.memoryGiB, StorageGib: in.storageGiB},
+		Resources: &model.Resources{Vcpu: in.vcpu, MemoryGib: in.memoryGiB, StorageGb: in.storageGB},
 		Pricing:   &model.CloudOffer_Price{Price: &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: currency, Amount: in.amount}},
 		Attrs:     map[string]string{"category": category},
 		Source:    ID,

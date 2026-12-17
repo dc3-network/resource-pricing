@@ -21,7 +21,6 @@ package aws
 import (
 	"context"
 	"html"
-	"math"
 	"regexp"
 	"strings"
 
@@ -73,9 +72,9 @@ var productFamilies = map[string]familyGPU{
 // productGPUs are GPU instance types that none of the guides above describe, as AWS's own instance type pages state them. An
 // entry applies only while the type's vCPU count still matches it, so a changed type is dropped rather than mislabelled.
 //   - G7, https://aws.amazon.com/ec2/instance-types/g7/ (read 2026-12-17): "NVIDIA RTX PRO 4500 Blackwell Server Edition
-//     GPUs … with 32 GB memory per GPU"; g7.metal 8 GPUs and 192 vCPUs.
+//     GPUs … with 32 GB memory per GPU"; g7.metal 8 GPUs and 192 vCPUs. The page states GB, so memoryGB is 32 as is.
 var productGPUs = map[string]productGPU{
-	"g7.metal": {accelerator{name: "RTX PRO 4500", count: 8, memoryGiB: 32}, 192},
+	"g7.metal": {accelerator{name: "RTX PRO 4500", count: 8, memoryGB: 32}, 192},
 }
 
 // size matches a size and its unit as the guides label GPU memory: "80 GiB", "2,016 GB", "1.5 TiB".
@@ -95,12 +94,12 @@ var (
 	familyRe  = regexp.MustCompile(`(?m)^\+ \[Amazon EC2 ([A-Za-z0-9-]+) Instances\]\([^)]*\) have up to ([1-9][0-9]*) (\S.*?) GPUs\.[ \t]*$`)
 )
 
-// accelerator is what the documentation says about an instance type's accelerators. memoryGiB is per accelerator, or of
-// the partition when count is below 1, in GiB (see toGiB).
+// accelerator is what the documentation says about an instance type's accelerators. memoryGB is per accelerator, or of
+// the partition when count is below 1, in GB (see sizeGB).
 type accelerator struct {
-	name      string
-	count     float64
-	memoryGiB float64
+	name     string
+	count    float64
+	memoryGB float64
 }
 
 // productGPU is a productGPUs entry: the accelerators of an instance type and the vCPU count they were stated for.
@@ -264,13 +263,9 @@ func parseAccelerator(desc string, mem string) (accelerator, bool) {
 	a := accelerator{name: strings.TrimSpace(m[2]), count: count}
 
 	if pm := perUnitRe.FindStringSubmatch(mem); pm != nil {
-		a.memoryGiB = toGiB(pm)
+		a.memoryGB = sizeGB(pm, 1)
 	} else if tm := totalRe.FindStringSubmatch(strings.TrimSpace(mem)); tm != nil {
-		a.memoryGiB = toGiB(tm)
-
-		if count > 1 {
-			a.memoryGiB = round(a.memoryGiB / count)
-		}
+		a.memoryGB = sizeGB(tm, max(count, 1))
 	}
 
 	return a, true
@@ -292,10 +287,11 @@ func parseBatchGPUs(page string) map[string]accelerator {
 				continue
 			}
 
-			count, total := collector.Number(row[1]), toGiB(sizeRe.FindStringSubmatch(row[2]))
+			count := collector.Number(row[1])
+			each := sizeGB(sizeRe.FindStringSubmatch(row[2]), count)
 
-			if _, seen := out[row[0]]; !seen && total > 0 {
-				out[row[0]] = accelerator{count: count, memoryGiB: round(total / count)}
+			if _, seen := out[row[0]]; !seen && each > 0 {
+				out[row[0]] = accelerator{count: count, memoryGB: each}
 			}
 		}
 	}
@@ -319,27 +315,17 @@ func parseFamilyGPUs(page string) map[string]familyGPU {
 	return out
 }
 
-// toGiB returns a size match (number, unit) in GiB, or 0 for no match. GPU memory is recorded as the vendor states it, as
-// every collector records it: capacities are marketed in binary units (an "80 GB" H100 has 80 GiB), and the guides label
-// one quantity either way (the H200's "141 GiB", the Rubin's "288 GB"), so GB and GiB are both read as GiB, with no decimal
-// GB-to-GiB conversion. Only a binary unit of another scale is normalized: TiB times 1,024.
-func toGiB(m []string) float64 {
+// sizeGB returns a size match (number, unit) shared among parts, in GB, or 0 for no match. Each size is converted from the
+// unit the guide labels it with: the guides label GPU memory "GiB" ("80 GiB" for an H100, the Batch table's "1.5 TiB")
+// except the Rubin's "GB" ("2,016 GB (8 x 252 GB)"), so an H100 has 85.89934592 GB and a Rubin 252.
+func sizeGB(m []string, parts float64) float64 {
 	if m == nil {
 		return 0
 	}
 
-	n := collector.Number(m[1])
+	unit, _ := collector.ParseUnit(m[2])
 
-	if m[2] == "TiB" {
-		return n * 1024
-	}
-
-	return n
-}
-
-// round rounds to hundredths.
-func round(f float64) float64 {
-	return math.Round(f*100) / 100
+	return unit.Each(collector.Number(m[1]), parts)
 }
 
 // gpu returns the GPU of an instance type, or nil when the type has no documented accelerator or a count that is neither a
@@ -352,12 +338,12 @@ func (a accelerator) gpu() *model.Gpu {
 	case a.count <= 0 || gpuModel == "":
 		return nil
 	case a.count < 1:
-		return &model.Gpu{Model: gpuModel, Fraction: a.count, VramGib: a.memoryGiB}
+		return &model.Gpu{Model: gpuModel, Fraction: a.count, VramGb: a.memoryGB}
 	case a.count != float64(int32(a.count)):
 		return nil
 	}
 
-	return &model.Gpu{Model: gpuModel, Count: int32(a.count), VramGib: a.memoryGiB}
+	return &model.Gpu{Model: gpuModel, Count: int32(a.count), VramGb: a.memoryGB}
 }
 
 // cells returns the cells of an HTML table row as text, without footnote markers.

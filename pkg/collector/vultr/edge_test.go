@@ -58,7 +58,7 @@ func TestResources(t *testing.T) {
 	count, gpuType, vram := int32(2), "NVIDIA_L40S", float64(96)
 	gpu, gpuClass := resources(plan{VCPUCount: 32, RAM: 384000, Disk: 2200, StorageType: "local_storage", GPUBrand: "NVIDIA", GPUCount: &count, GPUType: &gpuType, GPUVRAMGB: &vram})
 
-	if g := gpu.GetGpu(); gpuClass != model.ResourceClass_RESOURCE_CLASS_GPU || g.GetModel() != "L40S" || g.GetCount() != 2 || g.GetVramGib() != 48 || gpu.GetMemoryGib() != 375 || gpu.GetStorageGib() != 2200 {
+	if g := gpu.GetGpu(); gpuClass != model.ResourceClass_RESOURCE_CLASS_GPU || g.GetModel() != "L40S" || g.GetCount() != 2 || g.GetVramGb() != 48 || gpu.GetMemoryGib() != 375 || gpu.GetStorageGb() != 2200 {
 		t.Fatalf("gpu: %v %v", gpu, gpuClass)
 	}
 
@@ -70,7 +70,7 @@ func TestResources(t *testing.T) {
 	// pricingPageGPUs fills a vdm plan while its vCPU count matches the pricing page, and only then.
 	a16, a16Class := resources(plan{ID: "vcg-a16-12c-120g-32vram", VCPUCount: 12, RAM: 122880, GPUBrand: "NVIDIA"})
 
-	if g := a16.GetGpu(); a16Class != model.ResourceClass_RESOURCE_CLASS_GPU || g.GetModel() != "A16" || g.GetCount() != 2 || g.GetVramGib() != 16 {
+	if g := a16.GetGpu(); a16Class != model.ResourceClass_RESOURCE_CLASS_GPU || g.GetModel() != "A16" || g.GetCount() != 2 || g.GetVramGb() != 16 {
 		t.Fatalf("a16: %v %v", a16, a16Class)
 	}
 
@@ -84,13 +84,13 @@ func TestResources(t *testing.T) {
 
 	vm, vmClass := resources(plan{VCPUCount: 2, RAM: 4096, Disk: 1, StorageType: blockStorage, GPUBrand: "none"})
 
-	if vmClass != model.ResourceClass_RESOURCE_CLASS_VM || vm.GetStorageGib() != 0 || vm.GetGpu() != nil {
+	if vmClass != model.ResourceClass_RESOURCE_CLASS_VM || vm.GetStorageGb() != 0 || vm.GetGpu() != nil {
 		t.Fatalf("vm: %v %v", vm, vmClass)
 	}
 
 	metal, metalClass := resources(plan{CPUThreads: 16, CPUCores: 8, RAM: 131072, Disk: 1920, DiskCount: 2, GPUBrand: "none", metal: true})
 
-	if metalClass != model.ResourceClass_RESOURCE_CLASS_BAREMETAL || metal.GetVcpu() != 16 || metal.GetStorageGib() != 3840 {
+	if metalClass != model.ResourceClass_RESOURCE_CLASS_BAREMETAL || metal.GetVcpu() != 16 || metal.GetStorageGb() != 3840 {
 		t.Fatalf("metal: %v %v", metal, metalClass)
 	}
 

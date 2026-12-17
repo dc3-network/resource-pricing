@@ -135,10 +135,10 @@ func TestParsePageReadsTables(t *testing.T) {
 		"europe-west1:e2-standard-2":             {region: "europe-west1", sku: "e2-standard-2", amount: "0.07371546", cell: "$0.07371546 / 1 hour", vcpu: 2, memoryGiB: 8},
 		"us-central1:f1-micro":                   {region: "us-central1", sku: "f1-micro", amount: "0.0076", cell: "$0.0076 / 1 hour", vcpu: 0.2, memoryGiB: 0.6},
 		"us-central1:c4n-standard-2":             {region: "us-central1", sku: "c4n-standard-2", amount: "1234.5", cell: "$1,234.5 / 1 hour", vcpu: 2, memoryGiB: 7},
-		"us-central1:z3-highmem-14-standardlssd": {region: "us-central1", sku: "z3-highmem-14-standardlssd", amount: "1.769304123", cell: "$1.769304123 / 1 hour", vcpu: 14, memoryGiB: 112, storageGiB: 3000},
+		"us-central1:z3-highmem-14-standardlssd": {region: "us-central1", sku: "z3-highmem-14-standardlssd", amount: "1.769304123", cell: "$1.769304123 / 1 hour", vcpu: 14, memoryGiB: 112, storageGB: 3221.225472},
 		"us-central1:h4d-standard-192":           {region: "us-central1", sku: "h4d-standard-192", amount: "7.85376", cell: "$7.85376 / 1 hour", vcpu: 192, memoryGiB: 720},
 		"us-central1:g4-standard-6":              {region: "us-central1", sku: "g4-standard-6", amount: "0.64688", cell: "$0.64688 / 1 hour", vcpu: 6, memoryGiB: 22, gpuModel: "RTX PRO 6000", gpuCount: 0.125, gpu: true},
-		"us-central1:a3-highgpu-8g":              {region: "us-central1", sku: "a3-highgpu-8g", amount: "88.490000119", cell: "<p>$88.490000119 / 1 hour</p>", vcpu: 208, memoryGiB: 1871, storageGiB: 6000, gpuModel: "H100", gpuCount: 8, gpu: true},
+		"us-central1:a3-highgpu-8g":              {region: "us-central1", sku: "a3-highgpu-8g", amount: "88.490000119", cell: "<p>$88.490000119 / 1 hour</p>", vcpu: 208, memoryGiB: 1871, storageGB: 6442.450944, gpuModel: "H100", gpuCount: 8, gpu: true},
 	}
 
 	if len(got) != len(want) || len(p.instances) != len(want) {
@@ -322,15 +322,15 @@ func TestOffers(t *testing.T) {
 
 		switch o.GetSku() {
 		case "g4-standard-6":
-			if o.GetId() != "gcp:us-central1:g4-standard-6:on_demand" || o.GetClass() != model.ResourceClass_RESOURCE_CLASS_GPU || g.GetCount() != 0 || g.GetFraction() != 0.125 || g.GetVramGib() != 12 || o.GetAttrs()["category"] != "accelerator-optimized" {
+			if o.GetId() != "gcp:us-central1:g4-standard-6:on_demand" || o.GetClass() != model.ResourceClass_RESOURCE_CLASS_GPU || g.GetCount() != 0 || g.GetFraction() != 0.125 || g.GetVramGb() != 12 || o.GetAttrs()["category"] != "accelerator-optimized" {
 				t.Errorf("fraction: %v", o)
 			}
 		case "a3-highgpu-8g":
-			if g.GetCount() != 8 || g.GetFraction() != 0 || g.GetVramGib() != 80 {
+			if g.GetCount() != 8 || g.GetFraction() != 0 || g.GetVramGb() != 80 {
 				t.Errorf("documented memory: %v", o)
 			}
 		case "a3-megagpu-8g":
-			if g.GetCount() != 8 || g.GetVramGib() != 80 {
+			if g.GetCount() != 8 || g.GetVramGb() != 80 {
 				t.Errorf("documented memory: %v", o)
 			}
 		default:

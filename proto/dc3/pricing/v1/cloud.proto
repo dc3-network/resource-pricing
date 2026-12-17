@@ -109,8 +109,10 @@ message CloudOffer {
 // Resources included in an offer.
 message Resources {
   double vcpu = 1;
+  // Memory in GiB (2^30 bytes).
   double memory_gib = 2;
-  double storage_gib = 3;
+  // Local instance storage in decimal GB (10^9 bytes), converted from the unit the provider states it in; unset when none.
+  double storage_gb = 3;
   Gpu gpu = 4;
 }
 
@@ -119,8 +121,9 @@ message Gpu {
   string model = 1;
   // Whole GPUs; 0 when the offer gets a partition of one GPU (see fraction).
   int32 count = 2;
-  // Memory per GPU, or of the partition when fraction is set.
-  double vram_gib = 3;
+  // Memory per GPU, or of the partition when fraction is set, in decimal GB (10^9 bytes), converted from the unit the source
+  // states it in (an "80 GiB" GPU is 85.89934592 GB; an "80 GB" one is 80).
+  double vram_gb = 3;
   // Share of one GPU, in (0, 1), for an offer that gets a partition of a GPU; unset otherwise.
   double fraction = 4;
 }

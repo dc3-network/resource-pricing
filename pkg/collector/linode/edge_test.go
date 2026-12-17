@@ -64,8 +64,13 @@ func TestOfferRegionOverrideAndGPU(t *testing.T) {
 		t.Fatalf("override: %v / %v", base, over)
 	}
 
-	if g := base.GetResources().GetGpu(); g.GetModel() != "Quadro RTX 6000" || g.GetCount() != 2 || g.GetVramGib() != 24 || base.GetClass() != model.ResourceClass_RESOURCE_CLASS_GPU || base.GetResources().GetMemoryGib() != 64 {
+	if g := base.GetResources().GetGpu(); g.GetModel() != "Quadro RTX 6000" || g.GetCount() != 2 || g.GetVramGb() != 24 || base.GetClass() != model.ResourceClass_RESOURCE_CLASS_GPU || base.GetResources().GetMemoryGib() != 64 {
 		t.Fatalf("gpu: %v", base)
+	}
+
+	// The API's disk is in MiB: 1,310,720 MiB (1,280 GiB) is 1,374.38953472 GB.
+	if got := base.GetResources().GetStorageGb(); got != 1374.38953472 {
+		t.Errorf("storage_gb = %v", got)
 	}
 
 	free, _ := offer(linodeType{ID: "x", Price: price{}}, "us-east")
@@ -78,7 +83,7 @@ func TestOfferRegionOverrideAndGPU(t *testing.T) {
 func TestOfferGPUModel(t *testing.T) {
 	ada, _ := offer(linodeType{ID: "g2-gpu-rtx4000a2-s", Label: "RTX4000 Ada x2 Small", Price: price{Hourly: num("1.04")}, Memory: 32768, VCPUs: 8, GPUs: 2}, "us-ord")
 
-	if g := ada.GetResources().GetGpu(); g.GetModel() != "RTX 4000 Ada" || g.GetCount() != 2 || g.GetVramGib() != 20 {
+	if g := ada.GetResources().GetGpu(); g.GetModel() != "RTX 4000 Ada" || g.GetCount() != 2 || g.GetVramGb() != 20 {
 		t.Fatalf("ada: %v", ada)
 	}
 

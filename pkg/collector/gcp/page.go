@@ -60,6 +60,8 @@ var (
 	hourly       = regexp.MustCompile(`^\$\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*/\s*1 hour$`)
 	perGiBHourly = regexp.MustCompile(`^\$\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*/\s*1 (?:gibibyte )?hour$`)
 	quantityGiB  = regexp.MustCompile(`^([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:GiB|GB)?$`)
+	// quantitySize is a size with its unit, such as a Local SSD cell's "375 GiB"; a cell without a unit has no size.
+	quantitySize = regexp.MustCompile(`^([0-9][0-9,]*(?:\.[0-9]+)?)\s*(GiB|GB|TiB|TB)$`)
 	gpuMemory    = regexp.MustCompile(`^([0-9]+(?:\.[0-9]+)?)\s*GB\b`)
 	tag          = regexp.MustCompile(`<[^>]*>`)
 	headerNoise  = regexp.MustCompile(`[^a-z0-9()]+`)
@@ -68,7 +70,7 @@ var (
 	componentGPUs   = regexp.MustCompile(`GPUs:\s*([0-9]+(?:/[0-9]+)?)\b`)
 	componentVCPUs  = regexp.MustCompile(`vCPUs:\s*([0-9][0-9,]*(?:\.[0-9]+)?)`)
 	componentMemory = regexp.MustCompile(`Memory:\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:GiB|GB)\b`)
-	componentSSD    = regexp.MustCompile(`SSD:\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*GiB\b`)
+	componentSSD    = regexp.MustCompile(`SSD:\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*(GiB)\b`)
 )
 
 // Columns the parser reads.
@@ -112,16 +114,16 @@ var columnNames = map[string]string{
 
 // instance is one machine type's on-demand price in one region.
 type instance struct {
-	region     string
-	sku        string
-	amount     string
-	cell       string
-	vcpu       float64
-	memoryGiB  float64
-	storageGiB float64
-	gpuModel   string
-	gpuCount   float64
-	gpu        bool
+	region    string
+	sku       string
+	amount    string
+	cell      string
+	vcpu      float64
+	memoryGiB float64
+	storageGB float64
+	gpuModel  string
+	gpuCount  float64
+	gpu       bool
 }
 
 // component is the on-demand price of one vCPU or one GiB of memory of a family's custom machine types in one region.
@@ -752,7 +754,7 @@ func readInstance(region string, cols map[string]int, row []string) (instance, b
 		comp := plain(at(row, cols, colComponents))
 		in.vcpu = collector.Number(collector.FirstSubmatch(componentVCPUs, comp))
 		in.memoryGiB = collector.Number(collector.FirstSubmatch(componentMemory, comp))
-		in.storageGiB = collector.Number(collector.FirstSubmatch(componentSSD, comp))
+		in.storageGB = sizeGB(componentSSD.FindStringSubmatch(comp))
 		in.gpuModel = collector.GPUModel(plain(at(row, cols, colGPU)))
 		in.gpuCount = collector.Quantity(collector.FirstSubmatch(componentGPUs, comp))
 		in.gpu = true
@@ -764,9 +766,22 @@ func readInstance(region string, cols map[string]int, row []string) (instance, b
 
 	in.vcpu = collector.Number(plain(at(row, cols, colVCPU)))
 	in.memoryGiB = collector.Number(collector.FirstSubmatch(quantityGiB, plain(at(row, cols, colMemory))))
-	in.storageGiB = collector.Number(collector.FirstSubmatch(quantityGiB, plain(at(row, cols, colSSD))))
+	in.storageGB = sizeGB(quantitySize.FindStringSubmatch(plain(at(row, cols, colSSD))))
 
 	return in, in.vcpu > 0 && in.memoryGiB > 0
+}
+
+// sizeGB returns a size match (number, unit) in GB, or 0 for no match. The pricing pages state Local SSD in GiB, in the
+// Local SSD column ("375 GiB") and in the accelerator-optimized tables' components ("SSD: 3000 GiB"), so 375 GiB is
+// 402.653184 GB.
+func sizeGB(m []string) float64 {
+	if m == nil {
+		return 0
+	}
+
+	unit, _ := collector.ParseUnit(m[2])
+
+	return unit.GB(collector.Number(m[1]))
 }
 
 // readComponent reads the "Custom vCPUs" or "Custom Memory" row of a custom machine type table; extended memory is left out.

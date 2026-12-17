@@ -59,17 +59,17 @@ func TestGpuParsing(t *testing.T) {
 	cases := []struct {
 		qty        string
 		sizeMemory float64
-		perGPU     float64
+		perGPU     memorySize
 		want       *model.Gpu
 	}{
-		{"2", 160, 80, &model.Gpu{Model: "A100", Count: 2, VramGib: 80}},
-		{"4", 192, 0, &model.Gpu{Model: "A100", Count: 4, VramGib: 48}},
-		{"1/4", 8, 32, &model.Gpu{Model: "A100", Fraction: 0.25, VramGib: 8}},
-		{"0.5", 12, 0, &model.Gpu{Model: "A100", Fraction: 0.5, VramGib: 12}},
-		{"", 8, 0, nil},
-		{"1.5", 8, 0, nil},
-		{"0/4", 8, 0, nil},
-		{"n/a", 8, 0, nil},
+		{"2", 160, memorySize{amount: 80, unit: collector.GB}, &model.Gpu{Model: "A100", Count: 2, VramGb: 80}},
+		{"4", 192, memorySize{}, &model.Gpu{Model: "A100", Count: 4, VramGb: 48}},
+		{"1/4", 8, memorySize{amount: 32, unit: collector.GB}, &model.Gpu{Model: "A100", Fraction: 0.25, VramGb: 8}},
+		{"0.5", 12, memorySize{}, &model.Gpu{Model: "A100", Fraction: 0.5, VramGb: 12}},
+		{"", 8, memorySize{}, nil},
+		{"1.5", 8, memorySize{}, nil},
+		{"0/4", 8, memorySize{}, nil},
+		{"n/a", 8, memorySize{}, nil},
 	}
 
 	for _, c := range cases {
@@ -87,10 +87,10 @@ func TestGpuParsing(t *testing.T) {
 	calculator := map[string]*model.Gpu{
 		"8x H100":               {Model: "H100", Count: 8},
 		"1/2X A10":              {Model: "A10", Fraction: 0.5},
-		"8x 80GB A100 (NVlink)": {Model: "A100", Count: 8, VramGib: 80},
-		"1x MI25 (16GB VRAM)":   {Model: "MI25", Count: 1, VramGib: 16},
-		"1/8th MI25 (2GB VRAM)": {Model: "MI25", Fraction: 0.125, VramGib: 2},
-		"1/4th MI25 (4GB VRAM)": {Model: "MI25", Fraction: 0.25, VramGib: 4},
+		"8x 80GB A100 (NVlink)": {Model: "A100", Count: 8, VramGb: 80},
+		"1x MI25 (16GB VRAM)":   {Model: "MI25", Count: 1, VramGb: 16},
+		"1/8th MI25 (2GB VRAM)": {Model: "MI25", Fraction: 0.125, VramGb: 2},
+		"1/4th MI25 (4GB VRAM)": {Model: "MI25", Fraction: 0.25, VramGb: 4},
 		"0.25":                  {Fraction: 0.25},
 		"1 V710":                {Model: "V710", Count: 1},
 		"":                      nil,
@@ -104,7 +104,7 @@ func TestGpuParsing(t *testing.T) {
 }
 
 func TestResolve(t *testing.T) {
-	h100 := &model.Gpu{Model: "H100", Count: 1, VramGib: 94}
+	h100 := &model.Gpu{Model: "H100", Count: 1, VramGb: 94}
 	s := &specs{
 		docs: &docSizes{base: map[string]spec{"standard_d32s_v3": {vcpu: 32, memoryGiB: 128}, "standard_m176ds_3_v3": {vcpu: 176, memoryGiB: 2794}, "standard_nc40ads_h100_v5": {vcpu: 40, memoryGiB: 320}, "standard_nd40rs_v2": {vcpu: 40, memoryGiB: 672}, "standard_nv4as_v4": {vcpu: 4, memoryGiB: 14}}, gpus: map[string]*model.Gpu{"standard_nc40ads_h100_v5": h100}, accelMemory: map[string]float64{"standard_nd40rs_v2": 256, "standard_nv4as_v4": 2}},
 		calc: map[string]calcOffer{"linux-a1-basic": {Cores: 1, RAM: 1.75}, "linux-nc6-standard": {Cores: 6, RAM: 56, GPU: "1X K80"}, "linux-d2sv5-standard": {Cores: 99, RAM: 99}, "linux-nd40rsv2-standard": {Cores: 40, RAM: 672, GPU: "8X V100 (NVlink)"}, "linux-nv4asv4-standard": {Cores: 4, RAM: 14, GPU: "1/8th MI25"}},
@@ -118,7 +118,7 @@ func TestResolve(t *testing.T) {
 		"Basic_A1":                  {vcpu: 1, memoryGiB: 1.75},
 		// The calculator's count divides a documented accelerator memory that has no count of its own.
 		"Standard_NC6":       {vcpu: 6, memoryGiB: 56, gpu: &model.Gpu{Model: "K80", Count: 1}},
-		"Standard_ND40rs_v2": {vcpu: 40, memoryGiB: 672, gpu: &model.Gpu{Model: "V100", Count: 8, VramGib: 32}},
+		"Standard_ND40rs_v2": {vcpu: 40, memoryGiB: 672, gpu: &model.Gpu{Model: "V100", Count: 8, VramGb: 32}},
 		// a partition has no count to divide by
 		"Standard_NV4as_v4": {vcpu: 4, memoryGiB: 14, gpu: &model.Gpu{Model: "MI25", Fraction: 0.125}},
 	}
@@ -273,14 +273,14 @@ func TestFormatChecks(t *testing.T) {
 
 	// NVv3 counts each GPU of a two-GPU M60 board: its include's 16 GB is the board's, the size table's 8 GB per GPU holds.
 	want := map[string]*model.Gpu{
-		"standard_nv12s_v3":              {Model: "M60", Count: 1, VramGib: 8},
-		"standard_nv24s_v3":              {Model: "M60", Count: 2, VramGib: 8},
-		"standard_nv48s_v3":              {Model: "M60", Count: 4, VramGib: 8},
-		"standard_nv24":                  {Model: "M60", Count: 2, VramGib: 16},
-		"standard_nd96amsr_a100_v4":      {Model: "A100", Count: 8, VramGib: 80},
-		"standard_nd96isr_mi300x_v5":     {Model: "MI300X", Count: 8, VramGib: 192},
-		"standard_nd128isr_ndr_gb200_v6": {Model: "GB200", Count: 4, VramGib: 192},
-		"standard_nd128isr_gb300_v6":     {Model: "B300", Count: 4, VramGib: 288},
+		"standard_nv12s_v3":              {Model: "M60", Count: 1, VramGb: 8},
+		"standard_nv24s_v3":              {Model: "M60", Count: 2, VramGb: 8},
+		"standard_nv48s_v3":              {Model: "M60", Count: 4, VramGb: 8},
+		"standard_nv24":                  {Model: "M60", Count: 2, VramGb: 16},
+		"standard_nd96amsr_a100_v4":      {Model: "A100", Count: 8, VramGb: 80},
+		"standard_nd96isr_mi300x_v5":     {Model: "MI300X", Count: 8, VramGb: 192},
+		"standard_nd128isr_ndr_gb200_v6": {Model: "GB200", Count: 4, VramGb: 206.158430208},
+		"standard_nd128isr_gb300_v6":     {Model: "B300", Count: 4, VramGb: 288},
 	}
 
 	for size, g := range want {
@@ -289,7 +289,7 @@ func TestFormatChecks(t *testing.T) {
 		}
 	}
 
-	if nd, ok := s.resolve("Standard_ND40rs_v2"); !ok || !proto.Equal(nd.gpu, &model.Gpu{Model: "V100", Count: 8, VramGib: 32}) {
+	if nd, ok := s.resolve("Standard_ND40rs_v2"); !ok || !proto.Equal(nd.gpu, &model.Gpu{Model: "V100", Count: 8, VramGb: 32}) {
 		t.Errorf("Standard_ND40rs_v2: %v", nd.gpu)
 	}
 }
@@ -309,14 +309,14 @@ func TestReadPage(t *testing.T) {
 		want                   map[string]*model.Gpu
 	}{
 		// per-size figures are totals: the include's per-GPU memory
-		"totals": {sizes + accel + "| Standard_X8 | 1/2 | 40 |\n| Standard_X16 | 1 | 80 |\n| Standard_X32 | 4 | 320 |\n" + specInc, include("Nvidia H100 GPU (80GB)"), "", map[string]*model.Gpu{"standard_x8": {Model: "H100", Fraction: 0.5, VramGib: 40}, "standard_x16": {Model: "H100", Count: 1, VramGib: 80}, "standard_x32": {Model: "H100", Count: 4, VramGib: 80}}},
+		"totals": {sizes + accel + "| Standard_X8 | 1/2 | 40 |\n| Standard_X16 | 1 | 80 |\n| Standard_X32 | 4 | 320 |\n" + specInc, include("Nvidia H100 GPU (80GB)"), "", map[string]*model.Gpu{"standard_x8": {Model: "H100", Fraction: 0.5, VramGb: 40}, "standard_x16": {Model: "H100", Count: 1, VramGb: 80}, "standard_x32": {Model: "H100", Count: 4, VramGb: 80}}},
 		// a per-size figure that is the per-GPU memory
-		"per gpu": {sizes + accel + "| Standard_X32 | 8 | 80 |\n" + specInc, include("Nvidia A100 GPU (80GB)"), "", map[string]*model.Gpu{"standard_x32": {Model: "A100", Count: 8, VramGib: 80}}},
+		"per gpu": {sizes + accel + "| Standard_X32 | 8 | 80 |\n" + specInc, include("Nvidia A100 GPU (80GB)"), "", map[string]*model.Gpu{"standard_x32": {Model: "A100", Count: 8, VramGb: 80}}},
 		// a row contradicting the include: the per-size figures divided by the count, on every row of the page
-		"board memory": {sizes + accel + "| Standard_X8 | 1 | 8 |\n| Standard_X16 | 2 | 16 |\n| Standard_X32 | 4 | 32 |\n" + specInc, include("Nvidia Tesla M60 GPU (16GB)"), "", map[string]*model.Gpu{"standard_x8": {Model: "M60", Count: 1, VramGib: 8}, "standard_x16": {Model: "M60", Count: 2, VramGib: 8}, "standard_x32": {Model: "M60", Count: 4, VramGib: 8}}},
+		"board memory": {sizes + accel + "| Standard_X8 | 1 | 8 |\n| Standard_X16 | 2 | 16 |\n| Standard_X32 | 4 | 32 |\n" + specInc, include("Nvidia Tesla M60 GPU (16GB)"), "", map[string]*model.Gpu{"standard_x8": {Model: "M60", Count: 1, VramGb: 8}, "standard_x16": {Model: "M60", Count: 2, VramGb: 8}, "standard_x32": {Model: "M60", Count: 4, VramGb: 8}}},
 		// an architecture in the include gives way to the GPU its summary names
-		"stated model":    {sizes + accel + "| Standard_X32 | 4 | 192 |\n[!INCLUDE [summary](./includes/x-series-summary.md)]\n" + specInc, include("Nvidia Blackwell GPU (192 GiB)"), "These VMs leverage the NVIDIA GB200 Tensor Core GPUs, built on Blackwell.\n", map[string]*model.Gpu{"standard_x32": {Model: "GB200", Count: 4, VramGib: 192}}},
-		"no stated model": {sizes + accel + "| Standard_X32 | 4 | 192 |\n" + specInc, include("Nvidia Blackwell GPU (192 GiB)"), "", map[string]*model.Gpu{"standard_x32": {Model: "Blackwell", Count: 4, VramGib: 192}}},
+		"stated model":    {sizes + accel + "| Standard_X32 | 4 | 192 |\n[!INCLUDE [summary](./includes/x-series-summary.md)]\n" + specInc, include("Nvidia Blackwell GPU (192 GiB)"), "These VMs leverage the NVIDIA GB200 Tensor Core GPUs, built on Blackwell.\n", map[string]*model.Gpu{"standard_x32": {Model: "GB200", Count: 4, VramGb: 206.158430208}}},
+		"no stated model": {sizes + accel + "| Standard_X32 | 4 | 192 |\n" + specInc, include("Nvidia Blackwell GPU (192 GiB)"), "", map[string]*model.Gpu{"standard_x32": {Model: "Blackwell", Count: 4, VramGb: 206.158430208}}},
 	}
 
 	for name, c := range cases {

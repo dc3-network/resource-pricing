@@ -57,7 +57,7 @@ var (
 	bareSize       = regexp.MustCompile(`^[A-Z][A-Za-z0-9_-]*[0-9][A-Za-z0-9_-]*$`)
 	specInclude    = regexp.MustCompile(`\[!INCLUDE \[[^\]]*\]\((\./includes/[A-Za-z0-9._-]+-specs\.md)\)\]`)
 	summaryInclude = regexp.MustCompile(`\[!INCLUDE \[[^\]]*\]\((\./includes/[A-Za-z0-9._-]+-summary\.md)\)\]`)
-	gpuMemory      = regexp.MustCompile(`(?i)\(\s*([0-9]+(?:\.[0-9]+)?)\s*GI?B\s*\)`)
+	gpuMemory      = regexp.MustCompile(`(?i)\(\s*([0-9]+(?:\.[0-9]+)?)\s*(GI?B)\s*\)`)
 	// statedGpu finds a GPU named in prose, such as "NVIDIA GB200 Tensor Core GPUs" or "NVIDIA Blackwell B300 GPUs".
 	statedGpu = regexp.MustCompile(`(?i)\bNVIDIA\s+(?:Blackwell\s+)?([A-Z]+[0-9]+[A-Z0-9]*)(?:\s+Tensor\s+Core)?\s+GPUs?\b`)
 	commitSha = regexp.MustCompile(`^[0-9a-f]{40}$`)
@@ -87,14 +87,15 @@ type tree struct {
 	Tree      []entry `json:"tree"`
 }
 
-// accelerator is a size's row of an accelerator table: the quantity as written and the accelerator memory.
+// accelerator is a size's row of an accelerator table: the quantity as written and the accelerator memory. Every
+// accelerator table heads its memory column "Accelerator-Memory (GB)" or "Accelerator Memory (GB)", so memory is in GB.
 type accelerator struct {
 	qty    string
 	memory float64
 }
 
 // docSizes holds what the documentation says about each size, keyed by lowercase size name: its specs, its GPU, and the
-// accelerator memory of a size whose accelerator row gives no count.
+// accelerator memory, in GB as the accelerator table states it, of a size whose accelerator row gives no count.
 type docSizes struct {
 	base        map[string]spec
 	gpus        map[string]*model.Gpu
@@ -254,8 +255,8 @@ func (c *Collector) readPage(ctx context.Context, base string, pagePath string, 
 		return iErr
 	}
 
-	if !perGPUFits(accel, perGPU) {
-		perGPU = 0
+	if !perGPUFits(accel, perGPU.amount) {
+		perGPU = memorySize{}
 	}
 
 	for size, a := range accel {
@@ -270,7 +271,8 @@ func (c *Collector) readPage(ctx context.Context, base string, pagePath string, 
 // perGPUFits reports whether the per-GPU memory of a page's specs include agrees with every whole-GPU row of its
 // accelerator table, which gives either that memory or that memory times the count. A row that agrees with neither shows
 // the include describes another unit than the sizes' GPU: NVv3 counts each GPU of a two-GPU M60 board, whose include
-// gives the board's 16 GB.
+// gives the board's 16 GB. The figures are compared as stated, whatever their units: the GB200 include's "192 GiB" is the
+// same figure as its table's 192 GB.
 func perGPUFits(accel map[string]accelerator, perGPU float64) bool {
 	for _, a := range accel {
 		q := collector.Quantity(a.qty)
@@ -289,13 +291,20 @@ func near(a float64, b float64) bool {
 	return math.Abs(a-b) <= memoryTolerance*b
 }
 
+// memorySize is a memory size as a source states it: the amount, in unit.
+type memorySize struct {
+	amount float64
+	unit   collector.Unit
+}
+
 // readInclude returns the GPU model and per-GPU memory from the Accelerators row of a page's specs include, if it has one.
-// A model without a number, an architecture such as "Blackwell", gives way to the GPU the page or its summary names.
-func (c *Collector) readInclude(ctx context.Context, base string, pagePath string, text string) (string, float64, error) {
+// A model without a number, an architecture such as "Blackwell", gives way to the GPU the page or its summary names. The
+// memory keeps the unit the include states: "(80GB)" for most GPUs, "(192 GiB)" for the GB200.
+func (c *Collector) readInclude(ctx context.Context, base string, pagePath string, text string) (string, memorySize, error) {
 	b, found, gErr := c.readLinked(ctx, base, pagePath, specInclude, text)
 
 	if gErr != nil || !found {
-		return "", 0, gErr
+		return "", memorySize{}, gErr
 	}
 
 	for _, t := range docTables(string(b)) {
@@ -311,7 +320,7 @@ func (c *Collector) readInclude(ctx context.Context, base string, pagePath strin
 				stated, sErr := c.statedModel(ctx, base, pagePath, text)
 
 				if sErr != nil {
-					return "", 0, sErr
+					return "", memorySize{}, sErr
 				}
 
 				if stated != "" {
@@ -319,11 +328,19 @@ func (c *Collector) readInclude(ctx context.Context, base string, pagePath strin
 				}
 			}
 
-			return name, collector.Number(collector.FirstSubmatch(gpuMemory, desc)), nil
+			m := gpuMemory.FindStringSubmatch(desc)
+
+			if m == nil {
+				return name, memorySize{}, nil
+			}
+
+			unit, _ := collector.ParseUnit(m[2])
+
+			return name, memorySize{amount: collector.Number(m[1]), unit: unit}, nil
 		}
 	}
 
-	return "", 0, nil
+	return "", memorySize{}, nil
 }
 
 // statedModel returns the GPU named in the prose of a page or else of its summary include, or "".
@@ -364,28 +381,28 @@ func (c *Collector) readLinked(ctx context.Context, base string, pagePath string
 	return b, true, nil
 }
 
-// gpu builds the GPU of a size from its accelerator quantity ("2" or a partition such as "1/6") and accelerator memory.
-// Whole GPUs take perGPU when it is given, since the per-size column is not consistently a total, and otherwise the
-// per-size memory divided by the count; a partition takes the per-size memory.
-func gpu(qty string, sizeMemory float64, name string, perGPU float64) *model.Gpu {
+// gpu builds the GPU of a size from its accelerator quantity ("2" or a partition such as "1/6") and accelerator memory in
+// GB. Whole GPUs take perGPU, converted from its stated unit, when it is given, since the per-size column is not
+// consistently a total, and otherwise the per-size memory divided by the count; a partition takes the per-size memory.
+func gpu(qty string, sizeMemoryGB float64, name string, perGPU memorySize) *model.Gpu {
 	q := collector.Quantity(qty)
 
 	switch {
 	case q <= 0:
 		return nil
 	case q < 1:
-		return &model.Gpu{Model: name, Fraction: q, VramGib: sizeMemory}
+		return &model.Gpu{Model: name, Fraction: q, VramGb: collector.GB.GB(sizeMemoryGB)}
 	case q != float64(int32(q)):
 		return nil
 	}
 
-	vram := perGPU
+	vram := perGPU.unit.GB(perGPU.amount)
 
-	if vram == 0 && sizeMemory > 0 {
-		vram = sizeMemory / q
+	if vram == 0 {
+		vram = collector.GB.Each(sizeMemoryGB, q)
 	}
 
-	return &model.Gpu{Model: name, Count: int32(q), VramGib: vram}
+	return &model.Gpu{Model: name, Count: int32(q), VramGb: vram}
 }
 
 // normalizeSize returns the lowercase size name of a table cell; older tables omit the "Standard_" prefix.

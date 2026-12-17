@@ -46,7 +46,8 @@ var (
 	// constrainedSize is a constrained-vCPU size such as Standard_D32-16s_v3 (the memory of Standard_D32s_v3 with 16 vCPUs)
 	// or Standard_M176ds-44_3_v3 (Standard_M176ds_3_v3 with 44 vCPUs).
 	constrainedSize = regexp.MustCompile(`^(Standard_[A-Za-z]+[0-9]+)([a-z]*)-([0-9]+)(.*)$`)
-	// calculatorGpu splits GPU text such as "8x H100", "1/2X A10" or "1/8th MI25 (2GB VRAM)" into quantity and model.
+	// calculatorGpu splits GPU text such as "8x H100", "1/2X A10" or "1/8th MI25 (2GB VRAM)" into quantity and model; the
+	// calculator states GPU memory in GB only ("8x 80GB A100 (NVlink)", "(16GB VRAM)").
 	calculatorGpu  = regexp.MustCompile(`^\s*([0-9]+/[0-9]+|[0-9]+(?:\.[0-9]+)?)(?:(?:st|nd|rd|th)\b)?\s*[xX]?\s*(.*)$`)
 	calculatorVram = regexp.MustCompile(`(?i)\b([0-9]+(?:\.[0-9]+)?)\s*GB\b`)
 )
@@ -142,9 +143,9 @@ func (s *specs) direct(sku string) (spec, bool) {
 	if sp.gpu == nil && inCalc {
 		sp.gpu = c.gpu()
 
-		// A documented accelerator memory without a count (Standard_ND40rs_v2) is a total; the calculator gives the count.
-		if total := s.docs.accelMemory[key]; sp.gpu != nil && sp.gpu.GetCount() > 0 && sp.gpu.GetVramGib() == 0 && total > 0 {
-			sp.gpu.VramGib = total / float64(sp.gpu.GetCount())
+		// A documented accelerator memory without a count (Standard_ND40rs_v2) is a total in GB; the calculator gives the count.
+		if total := s.docs.accelMemory[key]; sp.gpu != nil && sp.gpu.GetCount() > 0 && sp.gpu.GetVramGb() == 0 && total > 0 {
+			sp.gpu.VramGb = collector.GB.Each(total, float64(sp.gpu.GetCount()))
 		}
 	}
 
@@ -181,7 +182,7 @@ func (o calcOffer) gpu() *model.Gpu {
 
 	vram := collector.Number(collector.FirstSubmatch(calculatorVram, m[2]))
 
-	return gpu(m[1], vram, collector.GPUModel(m[2]), vram)
+	return gpu(m[1], vram, collector.GPUModel(m[2]), memorySize{amount: vram, unit: collector.GB})
 }
 
 // parseCalculator stream-decodes the calculator response (about 65 MB) up to the end of its offers and keeps the Linux

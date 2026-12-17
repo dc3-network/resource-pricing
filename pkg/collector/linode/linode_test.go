@@ -81,7 +81,7 @@ func TestCollectFixtures(t *testing.T) {
 
 	gpu := byID["linode:us-ord:g2-gpu-rtx4000a1-s:on_demand"].GetResources().GetGpu()
 
-	if gpu.GetModel() != "RTX 4000 Ada" || gpu.GetCount() != 1 || gpu.GetVramGib() != 20 {
+	if gpu.GetModel() != "RTX 4000 Ada" || gpu.GetCount() != 1 || gpu.GetVramGb() != 20 {
 		t.Errorf("gpu: got %v", gpu)
 	}
 

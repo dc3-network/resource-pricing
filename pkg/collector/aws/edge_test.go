@@ -87,7 +87,7 @@ func TestOfferFiltersRows(t *testing.T) {
 }
 
 func TestOfferClasses(t *testing.T) {
-	accels := map[string]accelerator{"g4dn.metal": {name: "NVIDIA T4 GPU", count: 8, memoryGiB: 16}, "f2.6xlarge": {name: "Xilinx Virtex UltraScale+ (VU47P) FPGA", count: 1, memoryGiB: 80}}
+	accels := map[string]accelerator{"g4dn.metal": {name: "NVIDIA T4 GPU", count: 8, memoryGB: gib(16)}, "f2.6xlarge": {name: "Xilinx Virtex UltraScale+ (VU47P) FPGA", count: 1, memoryGB: gib(80)}}
 	cases := []struct {
 		instance, family string
 		class            model.ResourceClass
@@ -161,14 +161,14 @@ func TestParseStorage(t *testing.T) {
 	r := sample("i4i.large", "1")
 	r.Storage = "1 x 468 NVMe SSD"
 
-	if o, _ := offer(r, paris, nil); o.GetResources().GetStorageGib() != 468 {
+	if o, _ := offer(r, paris, nil); o.GetResources().GetStorageGb() != 468 {
 		t.Errorf("storage: got %v", o)
 	}
 
 	// a Storage value that does not parse keeps the offer without storage
 	r.Storage = "1 x 468 Optane"
 
-	if o, _ := offer(r, paris, nil); o == nil || o.GetResources().GetStorageGib() != 0 {
+	if o, _ := offer(r, paris, nil); o == nil || o.GetResources().GetStorageGb() != 0 {
 		t.Errorf("odd storage: got %v", o)
 	}
 }
@@ -179,7 +179,7 @@ func TestProductGPUs(t *testing.T) {
 		vcpu     string
 		gpu      *model.Gpu
 	}{
-		{"g7.metal", "192", &model.Gpu{Model: "RTX PRO 4500", Count: 8, VramGib: 32}},
+		{"g7.metal", "192", &model.Gpu{Model: "RTX PRO 4500", Count: 8, VramGb: 32}},
 		// a type whose vCPUs no longer match the product page is dropped rather than mislabelled
 		{"g7.metal", "96", nil},
 		// p2 and g3s come from the Batch table, not productGPUs
@@ -201,9 +201,9 @@ func TestProductGPUs(t *testing.T) {
 	// the guides take precedence over productGPUs
 	r := sample("g7.metal", "1")
 	r.InstanceFamily, r.VCPU = gpuFamily, "192"
-	o, _ := offer(r, paris, map[string]accelerator{"g7.metal": {name: "NVIDIA RTX PRO 4500 GPU", count: 8, memoryGiB: 31}})
+	o, _ := offer(r, paris, map[string]accelerator{"g7.metal": {name: "NVIDIA RTX PRO 4500 GPU", count: 8, memoryGB: 31}})
 
-	if o.GetResources().GetGpu().GetVramGib() != 31 {
+	if o.GetResources().GetGpu().GetVramGb() != 31 {
 		t.Errorf("guides: got %v", o)
 	}
 }

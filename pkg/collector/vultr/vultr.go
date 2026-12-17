@@ -67,8 +67,8 @@ var pricingPageGPUs = map[string]pricingPageGPU{
 	"vcg-a100-96c-960g-640vram": {"A100", 8, 80, 96},
 }
 
-// pricingPageGPU is a pricingPageGPUs entry: a plan's GPU model, count and memory per GPU, and the vCPU count they were
-// stated for.
+// pricingPageGPU is a pricingPageGPUs entry: a plan's GPU model, count and memory per GPU (in GB, as the tables' "GPU RAM"
+// column states it: "16 GB"), and the vCPU count they were stated for.
 type pricingPageGPU struct {
 	model string
 	count int32
@@ -283,7 +283,8 @@ func offer(p plan, region string) (*model.CloudOffer, error) {
 
 // resources returns nil when the plan lacks vCPUs or memory, or is a GPU plan whose GPU count or model is unset (or names
 // the brand alone) and that pricingPageGPUs does not describe. A bare metal plan's vCPUs are its hardware threads;
-// gpu_vram_gb is the plan's total GPU memory.
+// gpu_vram_gb is the plan's total GPU memory. Vultr states disk and gpu_vram_gb in GB (its plan documentation gives the
+// disk size in GB; the pricing page lists disks as "2 x 960 GB NVMe"), so both are recorded as is.
 func resources(p plan) (*model.Resources, model.ResourceClass) {
 	class := model.ResourceClass_RESOURCE_CLASS_VM
 	res := &model.Resources{Vcpu: p.VCPUCount, MemoryGib: p.RAM / mib}
@@ -294,7 +295,7 @@ func resources(p plan) (*model.Resources, model.ResourceClass) {
 	}
 
 	if p.StorageType != blockStorage {
-		res.StorageGib = p.Disk * max(p.DiskCount, 1)
+		res.StorageGb = collector.GB.GB(p.Disk * max(p.DiskCount, 1))
 	}
 
 	if res.Vcpu <= 0 || res.MemoryGib <= 0 {
@@ -318,7 +319,7 @@ func resources(p plan) (*model.Resources, model.ResourceClass) {
 			return nil, class
 		}
 
-		res.Gpu = &model.Gpu{Model: g.model, Count: g.count, VramGib: g.vram}
+		res.Gpu = &model.Gpu{Model: g.model, Count: g.count, VramGb: collector.GB.GB(g.vram)}
 
 		return res, model.ResourceClass_RESOURCE_CLASS_GPU
 	}
@@ -326,7 +327,7 @@ func resources(p plan) (*model.Resources, model.ResourceClass) {
 	res.Gpu = &model.Gpu{Model: name, Count: *p.GPUCount}
 
 	if p.GPUVRAMGB != nil {
-		res.Gpu.VramGib = *p.GPUVRAMGB / float64(*p.GPUCount)
+		res.Gpu.VramGb = collector.GB.Each(*p.GPUVRAMGB, float64(*p.GPUCount))
 	}
 
 	return res, model.ResourceClass_RESOURCE_CLASS_GPU

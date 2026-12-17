@@ -46,14 +46,14 @@ func TestParseAccelerator(t *testing.T) {
 		want      accelerator
 		ok        bool
 	}{
-		{"8 x NVIDIA H100 GPU", "640 GiB (8 x 80 GiB)", accelerator{name: "NVIDIA H100 GPU", count: 8, memoryGiB: 80}, true},
-		{"0.125 x NVIDIA L4 GPU", "2.79 GiB", accelerator{name: "NVIDIA L4 GPU", count: 0.125, memoryGiB: 2.79}, true},
-		// GB and GiB are both read as GiB: GPU memory is recorded as the vendor states it, never converted from decimal GB
-		{"8 x NVIDIA Rubin GPU", "2,016 GB (8 x 252 GB)", accelerator{name: "NVIDIA Rubin GPU", count: 8, memoryGiB: 252}, true},
-		{"4 x NVIDIA Rubin GPU", "1,152 GB", accelerator{name: "NVIDIA Rubin GPU", count: 4, memoryGiB: 288}, true},
-		{"8 x NVIDIA H200 GPU", "1128 GiB (8 x 141 GiB)", accelerator{name: "NVIDIA H200 GPU", count: 8, memoryGiB: 141}, true},
+		{"8 x NVIDIA H100 GPU", "640 GiB (8 x 80 GiB)", accelerator{name: "NVIDIA H100 GPU", count: 8, memoryGB: gib(80)}, true},
+		{"0.125 x NVIDIA L4 GPU", "2.79 GiB", accelerator{name: "NVIDIA L4 GPU", count: 0.125, memoryGB: gib(2.79)}, true},
+		// each size is converted from its stated unit: GiB to GB, GB as is
+		{"8 x NVIDIA Rubin GPU", "2,016 GB (8 x 252 GB)", accelerator{name: "NVIDIA Rubin GPU", count: 8, memoryGB: 252}, true},
+		{"4 x NVIDIA Rubin GPU", "1,152 GB", accelerator{name: "NVIDIA Rubin GPU", count: 4, memoryGB: 288}, true},
+		{"8 x NVIDIA H200 GPU", "1128 GiB (8 x 141 GiB)", accelerator{name: "NVIDIA H200 GPU", count: 8, memoryGB: gib(141)}, true},
 		{"1 x NVIDIA T4 GPU", "16 Gb", accelerator{name: "NVIDIA T4 GPU", count: 1}, true},
-		{"4 x NVIDIA L4 GPU", "88 GiB", accelerator{name: "NVIDIA L4 GPU", count: 4, memoryGiB: 22}, true},
+		{"4 x NVIDIA L4 GPU", "88 GiB", accelerator{name: "NVIDIA L4 GPU", count: 4, memoryGB: gib(22)}, true},
 		{"1 x AWS Inferentia2 inference accelerator", "", accelerator{name: "AWS Inferentia2 inference accelerator", count: 1}, true},
 		{"✗ No", "✗ No", accelerator{}, false},
 		{"0 x NVIDIA T4 GPU", "0 GiB", accelerator{}, false},
@@ -72,16 +72,16 @@ func TestAcceleratorGpu(t *testing.T) {
 		a    accelerator
 		want *model.Gpu
 	}{
-		{accelerator{name: "NVIDIA H100 GPU", count: 8, memoryGiB: 80}, &model.Gpu{Model: "H100", Count: 8, VramGib: 80}},
-		{accelerator{name: "AMD Radeon Pro V520 GPU", count: 2, memoryGiB: 8}, &model.Gpu{Model: "V520", Count: 2, VramGib: 8}},
+		{accelerator{name: "NVIDIA H100 GPU", count: 8, memoryGB: gib(80)}, &model.Gpu{Model: "H100", Count: 8, VramGb: gib(80)}},
+		{accelerator{name: "AMD Radeon Pro V520 GPU", count: 2, memoryGB: gib(8)}, &model.Gpu{Model: "V520", Count: 2, VramGb: gib(8)}},
 		// form factor, architecture and product line are not part of the model, as the other collectors publish it
-		{accelerator{name: "NVIDIA RTX PRO Server 6000 GPU", count: 1, memoryGiB: 96}, &model.Gpu{Model: "RTX PRO 6000", Count: 1, VramGib: 96}},
-		{accelerator{name: "NVIDIA RTX PRO 6000 Blackwell Server Edition", count: 1, memoryGiB: 96}, &model.Gpu{Model: "RTX PRO 6000", Count: 1, VramGib: 96}},
-		{accelerator{name: "NVIDIA L40S Tensor Core", count: 1, memoryGiB: 48}, &model.Gpu{Model: "L40S", Count: 1, VramGib: 48}},
-		{accelerator{name: "NVIDIA Blackwell GB200", count: 4, memoryGiB: 185}, &model.Gpu{Model: "GB200", Count: 4, VramGib: 185}},
-		{accelerator{name: "NVIDIA L4 GPU", count: 0.5, memoryGiB: 11.18}, &model.Gpu{Model: "L4", Fraction: 0.5, VramGib: 11.18}},
-		{accelerator{name: "AMD Radeon™ Pro V520 GPU", count: 1, memoryGiB: 8}, &model.Gpu{Model: "V520", Count: 1, VramGib: 8}},
-		{accelerator{name: "NVIDIA Tesla V100", count: 1, memoryGiB: 16}, &model.Gpu{Model: "V100", Count: 1, VramGib: 16}},
+		{accelerator{name: "NVIDIA RTX PRO Server 6000 GPU", count: 1, memoryGB: gib(96)}, &model.Gpu{Model: "RTX PRO 6000", Count: 1, VramGb: gib(96)}},
+		{accelerator{name: "NVIDIA RTX PRO 6000 Blackwell Server Edition", count: 1, memoryGB: gib(96)}, &model.Gpu{Model: "RTX PRO 6000", Count: 1, VramGb: gib(96)}},
+		{accelerator{name: "NVIDIA L40S Tensor Core", count: 1, memoryGB: gib(48)}, &model.Gpu{Model: "L40S", Count: 1, VramGb: gib(48)}},
+		{accelerator{name: "NVIDIA Blackwell GB200", count: 4, memoryGB: gib(185)}, &model.Gpu{Model: "GB200", Count: 4, VramGb: gib(185)}},
+		{accelerator{name: "NVIDIA L4 GPU", count: 0.5, memoryGB: gib(11.18)}, &model.Gpu{Model: "L4", Fraction: 0.5, VramGb: gib(11.18)}},
+		{accelerator{name: "AMD Radeon™ Pro V520 GPU", count: 1, memoryGB: gib(8)}, &model.Gpu{Model: "V520", Count: 1, VramGb: gib(8)}},
+		{accelerator{name: "NVIDIA Tesla V100", count: 1, memoryGB: gib(16)}, &model.Gpu{Model: "V100", Count: 1, VramGb: gib(16)}},
 		{accelerator{name: "NVIDIA L4 GPU", count: 1.5}, nil},
 		{accelerator{name: "GPU", count: 1}, nil},
 		{accelerator{}, nil},
@@ -94,13 +94,20 @@ func TestAcceleratorGpu(t *testing.T) {
 	}
 }
 
-func TestToGiB(t *testing.T) {
-	cases := map[string]float64{"80 GiB": 80, "2.79 GiB": 2.79, "1,128 GiB": 1128, "141 GiB": 141, "252 GB": 252, "288 GB": 288, "1 GB": 1, "1.5 TiB": 1536, "16 Gb": 0, "16 gib": 0, "16": 0, "": 0}
+// gib is n GiB in GB, as sizeGB converts the guides' GiB.
+var gib = collector.GiB.GB
+
+func TestSizeGB(t *testing.T) {
+	cases := map[string]float64{"80 GiB": 85.89934592, "2.79 GiB": 2.99573968896, "1,128 GiB": 1211.180777472, "141 GiB": 151.397597184, "252 GB": 252, "288 GB": 288, "1 GB": 1, "1.5 TiB": 1649.267441664, "16 Gb": 0, "16 gib": 0, "16": 0, "": 0}
 
 	for in, want := range cases {
-		if got := toGiB(sizeRe.FindStringSubmatch(in)); got != want {
-			t.Errorf("toGiB(%q) = %v", in, got)
+		if got := sizeGB(sizeRe.FindStringSubmatch(in), 1); got != want {
+			t.Errorf("sizeGB(%q) = %v", in, got)
 		}
+	}
+
+	if got := sizeGB(sizeRe.FindStringSubmatch("1.5 TiB"), 16); got != 103.079215104 {
+		t.Errorf("sizeGB(1.5 TiB, 16) = %v", got)
 	}
 }
 
@@ -115,7 +122,7 @@ func TestParseBatchGPUs(t *testing.T) {
 		"| g9.2xlarge | 1 | 16 Gbps | 4 | 16 GiB | 10 Gbps |\n" +
 		"| g6.16.xlarge | 1 | 24 GiB | 64 | 256 GiB | 25 Gbps |\n" +
 		"\n**Note**\n| g9.4xlarge | 1 | 16 GiB | 4 | 16 GiB | 10 Gbps |\n"
-	want := map[string]accelerator{"p3.8xlarge": {count: 4, memoryGiB: 16}, "p2.16xlarge": {count: 16, memoryGiB: 12}, "trn2.48xlarge": {count: 16, memoryGiB: 96}, "x9.large": {count: 2, memoryGiB: 24}}
+	want := map[string]accelerator{"p3.8xlarge": {count: 4, memoryGB: gib(16)}, "p2.16xlarge": {count: 16, memoryGB: gib(12)}, "trn2.48xlarge": {count: 16, memoryGB: gib(96)}, "x9.large": {count: 2, memoryGB: 24}}
 
 	if got := parseBatchGPUs(page); !maps.Equal(got, want) {
 		t.Fatalf("got %+v", got)
@@ -150,7 +157,7 @@ func TestParseAccelerators(t *testing.T) {
 		t.Fatal("no accelerator table found")
 	}
 
-	want := map[string]accelerator{"p5.48xlarge": {name: "NVIDIA H100 GPU", count: 8, memoryGiB: 80}, "g4ad.xlarge": {name: "AMD Radeon™ Pro V520 GPU", count: 1, memoryGiB: 8}}
+	want := map[string]accelerator{"p5.48xlarge": {name: "NVIDIA H100 GPU", count: 8, memoryGB: gib(80)}, "g4ad.xlarge": {name: "AMD Radeon™ Pro V520 GPU", count: 1, memoryGB: gib(8)}}
 
 	if len(out) != len(want) || out["p5.48xlarge"] != want["p5.48xlarge"] || out["g4ad.xlarge"] != want["g4ad.xlarge"] {
 		t.Fatalf("got %+v", out)
@@ -286,7 +293,7 @@ func TestFetchDocsFallback(t *testing.T) {
 		t.Fatal(dErr)
 	}
 
-	want := map[string]*model.Gpu{"p3.8xlarge": {Model: "V100", Count: 4, VramGib: 16}, "p9.x0": {Model: "T4", Count: 1, VramGib: 16}, "p2.xlarge": {Model: "K80", Count: 1, VramGib: 12}, "p2.16xlarge": {Model: "K80", Count: 16, VramGib: 12}, "p3.32xlarge": nil, "p3dn.24xlarge": nil, "g3s.xlarge": nil}
+	want := map[string]*model.Gpu{"p3.8xlarge": {Model: "V100", Count: 4, VramGb: gib(16)}, "p9.x0": {Model: "T4", Count: 1, VramGb: gib(16)}, "p2.xlarge": {Model: "K80", Count: 1, VramGb: gib(12)}, "p2.16xlarge": {Model: "K80", Count: 16, VramGb: gib(12)}, "p3.32xlarge": nil, "p3dn.24xlarge": nil, "g3s.xlarge": nil}
 
 	for instance, g := range want {
 		if got := accels[instance].gpu(); !proto.Equal(got, g) {
@@ -295,8 +302,8 @@ func TestFetchDocsFallback(t *testing.T) {
 	}
 }
 
-// TestRecordedDocs checks the recorded pages: every GPU family documented, the first page winning for a type on both, GB
-// read as GiB, and the GPU instance types only the Batch and Deep Learning AMI guides describe.
+// TestRecordedDocs checks the recorded pages: every GPU family documented, the first page winning for a type on both, GiB
+// converted to GB and GB kept as stated, and the GPU instance types only the Batch and Deep Learning AMI guides describe.
 func TestRecordedDocs(t *testing.T) {
 	accels, dErr := New(collector.NewReplayClient(fixtures)).(*Collector).fetchDocs(context.Background())
 
@@ -305,21 +312,21 @@ func TestRecordedDocs(t *testing.T) {
 	}
 
 	want := map[string]*model.Gpu{
-		"p6-b200.48xlarge":  {Model: "B200", Count: 8, VramGib: 179},
-		"p5e.48xlarge":      {Model: "H200", Count: 8, VramGib: 141},
-		"p7-rubin.48xlarge": {Model: "Rubin", Count: 8, VramGib: 252},
-		"g3.4xlarge":        {Model: "M60", Count: 1, VramGib: 8},
-		"g6f.4xlarge":       {Model: "L4", Fraction: 0.5, VramGib: 11.18},
-		"g5.12xlarge":       {Model: "A10G", Count: 4, VramGib: 22},
-		"p3dn.24xlarge":     {Model: "V100", Count: 8, VramGib: 32},
-		"p3.2xlarge":        {Model: "V100", Count: 1, VramGib: 16},
-		"p3.8xlarge":        {Model: "V100", Count: 4, VramGib: 16},
-		"p3.16xlarge":       {Model: "V100", Count: 8, VramGib: 16},
-		"g7e.2xlarge":       {Model: "RTX PRO 6000", Count: 1, VramGib: 96},
+		"p6-b200.48xlarge":  {Model: "B200", Count: 8, VramGb: gib(179)},
+		"p5e.48xlarge":      {Model: "H200", Count: 8, VramGb: gib(141)},
+		"p7-rubin.48xlarge": {Model: "Rubin", Count: 8, VramGb: 252},
+		"g3.4xlarge":        {Model: "M60", Count: 1, VramGb: gib(8)},
+		"g6f.4xlarge":       {Model: "L4", Fraction: 0.5, VramGb: gib(11.18)},
+		"g5.12xlarge":       {Model: "A10G", Count: 4, VramGb: gib(22)},
+		"p3dn.24xlarge":     {Model: "V100", Count: 8, VramGb: gib(32)},
+		"p3.2xlarge":        {Model: "V100", Count: 1, VramGb: gib(16)},
+		"p3.8xlarge":        {Model: "V100", Count: 4, VramGb: gib(16)},
+		"p3.16xlarge":       {Model: "V100", Count: 8, VramGb: gib(16)},
+		"g7e.2xlarge":       {Model: "RTX PRO 6000", Count: 1, VramGb: gib(96)},
 		// the Batch table and productFamilies
-		"p2.xlarge":   {Model: "K80", Count: 1, VramGib: 12},
-		"p2.16xlarge": {Model: "K80", Count: 16, VramGib: 12},
-		"g3s.xlarge":  {Model: "M60", Count: 1, VramGib: 8},
+		"p2.xlarge":   {Model: "K80", Count: 1, VramGb: gib(12)},
+		"p2.16xlarge": {Model: "K80", Count: 16, VramGb: gib(12)},
+		"g3s.xlarge":  {Model: "M60", Count: 1, VramGb: gib(8)},
 		// no guide describes g7.metal; productGPUs covers it
 		"g7.metal": nil,
 	}

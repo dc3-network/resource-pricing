@@ -330,7 +330,7 @@ func (c *Collector) locationOffers(ctx context.Context, loc location, accels map
 // offer converts a row, or returns nil for a row outside the dataset: not a Linux on-demand rate without pre-installed
 // software, from another location, unpriced, or without vCPUs, memory or (for a GPU instance) documented GPUs. Rows carry no
 // tenancy; the plan's rates are the Price List's shared-tenancy ones (every eu-west-3 rate code and price matched on 2026-12-17).
-// A Storage value that does not parse leaves storage_gib unset (locationOffers counts it).
+// A Storage value that does not parse leaves storage_gb unset (locationOffers counts it).
 func offer(r row, loc location, accels map[string]accelerator) (*model.CloudOffer, error) {
 	_, term, _ := strings.Cut(r.RateCode, ".")
 
@@ -358,7 +358,7 @@ func offer(r row, loc location, accels map[string]accelerator) (*model.CloudOffe
 		Sku:       r.InstanceType,
 		Kind:      model.OfferKind_OFFER_KIND_INSTANCE,
 		Class:     model.ResourceClass_RESOURCE_CLASS_VM,
-		Resources: &model.Resources{Vcpu: vcpu, MemoryGib: mem, StorageGib: disk},
+		Resources: &model.Resources{Vcpu: vcpu, MemoryGib: mem, StorageGb: disk},
 		Pricing:   &model.CloudOffer_Price{Price: &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: currency, Amount: amount}},
 		Attrs:     map[string]string{"os": "linux", "tenancy": "shared", "instance_family": r.InstanceFamily},
 		Source:    ID,
@@ -389,9 +389,9 @@ func offer(r row, loc location, accels map[string]accelerator) (*model.CloudOffe
 		o.Attrs["accelerator"] = a.name
 		o.Attrs["accelerator_count"] = strconv.FormatFloat(a.count, 'f', -1, 64)
 
-		// Per accelerator, as the documentation states it (see toGiB).
-		if a.memoryGiB > 0 {
-			o.Attrs["accelerator_memory_gib"] = strconv.FormatFloat(a.memoryGiB, 'f', -1, 64)
+		// Per accelerator, in GiB: the documentation states these accelerators' memory in GiB (see sizeGB).
+		if a.memoryGB > 0 {
+			o.Attrs["accelerator_memory_gib"] = strconv.FormatFloat(collector.GiB.In(a.memoryGB), 'f', -1, 64)
 		}
 	}
 
@@ -448,8 +448,8 @@ func parseMemory(s string) float64 {
 
 // parseStorage returns the local instance storage of a Storage value, the disk count times the disk size, and whether the
 // value parsed: "EBS only" is 0, "2 x 900 GB NVMe SSD" 1,800 and "900 GB NVMe SSD" 900. AWS states disk sizes in GB, with
-// or without the unit; they are recorded as stated, as the other collectors record disks (GCP's local SSD GB, Vultr's and
-// DigitalOcean's disk GB), with no decimal GB-to-GiB conversion.
+// or without the unit (the instance type documentation gives the same volumes as "2 x 1900 GB"), so the size is in GB as
+// stated, with no conversion.
 func parseStorage(s string) (float64, bool) {
 	v := strings.TrimSpace(s)
 
@@ -473,5 +473,5 @@ func parseStorage(s string) (float64, bool) {
 		return 0, false
 	}
 
-	return disks * each, true
+	return collector.GB.GB(disks * each), true
 }

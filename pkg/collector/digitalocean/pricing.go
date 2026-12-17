@@ -47,7 +47,8 @@ const (
 
 var push = regexp.MustCompile(`(?s)self\.__next_f\.push\((\[.*?\])\)\s*</script>`)
 
-// size is one droplet size as the pricing pages list it. Memory, disk and GPU memory are GiB.
+// size is one droplet size as the pricing pages list it. The pages render memory and disk in GiB ("2 GiB", "50 GiB", the
+// GPU page's "Boot Disk 720 GiB NVMe") and GPU memory in GB ("GPU Memory 80 GB").
 type size struct {
 	Slug        string      `json:"slug"`
 	Memory      json.Number `json:"memory"`
@@ -264,7 +265,7 @@ func pageOffer(p plan) (*model.CloudOffer, error) {
 		Sku:       p.Slug,
 		Kind:      model.OfferKind_OFFER_KIND_INSTANCE,
 		Class:     model.ResourceClass_RESOURCE_CLASS_VM,
-		Resources: &model.Resources{Vcpu: vcpu, MemoryGib: memory, StorageGib: storage},
+		Resources: &model.Resources{Vcpu: vcpu, MemoryGib: memory, StorageGb: collector.GiB.GB(storage)},
 		Pricing:   &model.CloudOffer_Price{Price: pr},
 		Attrs:     map[string]string{"plan_category": p.category, attrPriceSource: fromPage, collector.AttrPriceScope: collector.Global},
 		Source:    ID,
@@ -344,7 +345,7 @@ func pageGPU(p plan) (*model.Gpu, error) {
 		return nil, collector.Fail(collector.ClassFormat)
 	}
 
-	return &model.Gpu{Model: name, Count: int32(count), VramGib: vram / count}, nil
+	return &model.Gpu{Model: name, Count: int32(count), VramGb: collector.GB.Each(vram, count)}, nil
 }
 
 // toPrice returns the hourly price with the monthly price as its cap when it is one (see collector.OnDemandPrice), or nil

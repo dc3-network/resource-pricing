@@ -120,11 +120,12 @@ type gpuSize struct {
 	count int32
 }
 
-// gpuShape identifies a GPU size across sources by specs: its GPU count and memory per GPU (the sources' total GPU memory
-// divided by the count, computed the same way for both).
+// gpuShape identifies a GPU size across sources by specs: its GPU count and memory per GPU as the source states it (the
+// sources' total GPU memory divided by the count, computed the same way for both). The catalog states GPU memory in GiB
+// and the GPU pricing page in GB, the same figures for the same sizes (80 for an H100), so shapes compare stated figures.
 type gpuShape struct {
-	count   int32
-	vramGib float64
+	count int32
+	vram  float64
 }
 
 // pages are the pricing pages' sizes as offers without a region, and the page sizes by slug and, for GPU sizes, by gpuSize.
@@ -301,7 +302,7 @@ func build(in sources, dropletAvail *availability, gpuAvail *availability) (*col
 			continue
 		}
 
-		id, shape := gpuSizeOf(template), gpuShapeOf(template)
+		id, shape := gpuSizeOf(template), gpuShapeOf(template, collector.GiB)
 
 		if seenGPU[id] {
 			return nil, collector.Fail(collector.ClassFormat)
@@ -329,7 +330,7 @@ func build(in sources, dropletAvail *availability, gpuAvail *availability) (*col
 	}
 
 	for _, o := range pg.gpus {
-		id, shape := gpuSizeOf(o), gpuShapeOf(o)
+		id, shape := gpuSizeOf(o), gpuShapeOf(o, collector.GB)
 		named, byName := catalogGPUs[id]
 
 		// rtx6000ada and l40s sizes share a shape, so a shape may match several catalog sizes; a name matches at most one.
@@ -437,13 +438,14 @@ func adopt(template *model.CloudOffer, s sku, page *model.CloudOffer) bool {
 	return true
 }
 
-// gpuSizeOf returns the name of an offer's GPU size; gpuShapeOf its specs.
+// gpuSizeOf returns the name of an offer's GPU size; gpuShapeOf its specs, with GPU memory converted back to stated, the unit
+// the offer's source states it in.
 func gpuSizeOf(o *model.CloudOffer) gpuSize {
 	return gpuSize{key: gpuKey(o.GetResources().GetGpu().GetModel()), count: o.GetResources().GetGpu().GetCount()}
 }
 
-func gpuShapeOf(o *model.CloudOffer) gpuShape {
-	return gpuShape{count: o.GetResources().GetGpu().GetCount(), vramGib: o.GetResources().GetGpu().GetVramGib()}
+func gpuShapeOf(o *model.CloudOffer, stated collector.Unit) gpuShape {
+	return gpuShape{count: o.GetResources().GetGpu().GetCount(), vram: stated.In(o.GetResources().GetGpu().GetVramGb())}
 }
 
 // place appends a copy of template per region.
@@ -548,7 +550,7 @@ func gpuOffer(s sku) (*model.CloudOffer, error) {
 		return nil, nErr
 	}
 
-	// gpu_vram_gb is the memory of all of a size's GPUs: 640 for eight H100s.
+	// gpu_vram_gb is the memory of all of a size's GPUs in GiB: 640 for eight H100s.
 	vram, vErr := quantity(a, attrGPUVRAM, gib)
 
 	if vErr != nil {
@@ -562,7 +564,7 @@ func gpuOffer(s sku) (*model.CloudOffer, error) {
 	}
 
 	o.Class = model.ResourceClass_RESOURCE_CLASS_GPU
-	o.Resources.Gpu = &model.Gpu{Model: gpuName, Count: int32(count), VramGib: vram / count}
+	o.Resources.Gpu = &model.Gpu{Model: gpuName, Count: int32(count), VramGb: collector.GiB.Each(vram, count)}
 
 	return o, nil
 }
@@ -587,6 +589,7 @@ func sizeOffer(s sku, a map[string]attribute, slug string, category string) (*mo
 		return nil, mErr
 	}
 
+	// disk_gb is in GiB (see gib).
 	storage, dErr := quantity(a, attrDisk, gib)
 
 	if dErr != nil {
@@ -604,7 +607,7 @@ func sizeOffer(s sku, a map[string]attribute, slug string, category string) (*mo
 		Sku:       slug,
 		Kind:      model.OfferKind_OFFER_KIND_INSTANCE,
 		Class:     model.ResourceClass_RESOURCE_CLASS_VM,
-		Resources: &model.Resources{Vcpu: vcpu, MemoryGib: memory, StorageGib: storage},
+		Resources: &model.Resources{Vcpu: vcpu, MemoryGib: memory, StorageGb: collector.GiB.GB(storage)},
 		Attrs:     map[string]string{"plan_category": category, "catalog_sku": s.SKU, attrPriceSource: fromCatalog, collector.AttrPriceScope: collector.Global},
 		Source:    ID,
 	}
