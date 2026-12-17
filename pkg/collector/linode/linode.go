@@ -41,7 +41,24 @@ const (
 	maxPages = 100
 )
 
+// Sanity floors that catch a change of upstream format: today the API lists 75 plan types and 2,475 availability rows, of
+// which 1,420 are available in 33 regions; every available plan is a listed type and every GPU plan names a known GPU.
+const (
+	minTypes        = 50
+	minRows         = 1600
+	minAvailable    = 1000
+	minRegions      = 25
+	maxUnknownPlans = 10
+	minGPUCoverage  = 0.5
+)
+
+// gpuModel finds the GPU in a GPU plan's label: "RTX4000 Ada" in "RTX4000 Ada x1 Small", "RTX6000" in
+// "Dedicated 32GB + RTX6000 GPU x1".
 var gpuModel = regexp.MustCompile(`RTX\s?[0-9]+(?:\s?Ada)?`)
+
+// gpuVRAM is the memory of one GPU in GB as Akamai states it per GPU model
+// (https://techdocs.akamai.com/cloud-computing/docs/gpu-compute-instances); the types API does not list it.
+var gpuVRAM = map[string]float64{"RTX4000 Ada": 20, "RTX6000": 24}
 
 func init() {
 	collector.Register(ID, New)
@@ -108,10 +125,25 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		return nil, tErr
 	}
 
+	if len(types) < minTypes {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
 	avail, aErr := fetchAll[availability](ctx, c.client, "/regions/availability")
 
 	if aErr != nil {
 		return nil, aErr
+	}
+
+	return offers(types, avail)
+}
+
+// offers builds the records of the available rows of avail. It fails with format_changed when the listing is implausibly
+// small, when more than maxUnknownPlans available rows name a plan that types does not list, or when fewer than
+// minGPUCoverage of the available GPU plans resolve (a label that names no GPU gpuModel recognizes leaves its plan out).
+func offers(types []linodeType, avail []availability) (*collector.Result, error) {
+	if len(avail) < minRows {
+		return nil, collector.Fail(collector.ClassFormat)
 	}
 
 	byPlan := make(map[string]linodeType, len(types))
@@ -120,13 +152,28 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		byPlan[t.ID] = t
 	}
 
-	offers := make([]*model.CloudOffer, 0, len(avail))
+	out := make([]*model.CloudOffer, 0, len(avail))
+	regions := map[string]bool{}
+	gpuPlans, gpuResolved := map[string]bool{}, map[string]bool{}
+	available, unknown := 0, 0
 
 	for _, a := range avail {
+		if !a.Available {
+			continue
+		}
+
+		available++
+		regions[a.Region] = true
 		t, ok := byPlan[a.Plan]
 
-		if !a.Available || !ok {
+		if !ok {
+			unknown++
+
 			continue
+		}
+
+		if t.GPUs > 0 {
+			gpuPlans[t.ID] = true
 		}
 
 		o, oErr := offer(t, a.Region)
@@ -135,12 +182,22 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 			return nil, oErr
 		}
 
-		if o != nil {
-			offers = append(offers, o)
+		if o == nil {
+			continue
+		}
+
+		out = append(out, o)
+
+		if t.GPUs > 0 {
+			gpuResolved[t.ID] = true
 		}
 	}
 
-	return &collector.Result{Offers: offers}, nil
+	if available < minAvailable || len(regions) < minRegions || unknown > maxUnknownPlans || float64(len(gpuResolved)) < minGPUCoverage*float64(len(gpuPlans)) {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
+	return &collector.Result{Offers: out}, nil
 }
 
 func fetchAll[T any](ctx context.Context, client *collector.HTTPClient, path string) ([]T, error) {
@@ -165,6 +222,7 @@ func fetchAll[T any](ctx context.Context, client *collector.HTTPClient, path str
 	return nil, collector.Fail(collector.ClassParse)
 }
 
+// offer returns nil when the plan has no price in region, or is a GPU plan whose label names no GPU gpuModel recognizes.
 func offer(t linodeType, region string) (*model.CloudOffer, error) {
 	p := t.Price
 
@@ -194,8 +252,14 @@ func offer(t linodeType, region string) (*model.CloudOffer, error) {
 	}
 
 	if t.GPUs > 0 {
+		g := gpuModel.FindString(t.Label)
+
+		if g == "" {
+			return nil, nil
+		}
+
 		o.Class = model.ResourceClass_RESOURCE_CLASS_GPU
-		o.Resources.Gpu = &model.Gpu{Model: gpuModel.FindString(t.Label), Count: t.GPUs}
+		o.Resources.Gpu = &model.Gpu{Model: g, Count: t.GPUs, VramGib: gpuVRAM[g]}
 	}
 
 	if t.AcceleratedDevices > 0 {

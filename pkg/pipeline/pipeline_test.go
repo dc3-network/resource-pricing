@@ -294,9 +294,19 @@ func TestCountDropGuard(t *testing.T) {
 	h.run(filepath.Join(root, "testdata", linode.ID), day1, nil)
 	before := h.snapshot()
 
+	// The dedicated and premium plans lose their prices: the listings keep the shape and size the collector's own format
+	// checks require, but the records fall by more than 30%.
 	shrunk := fixtures(t, func(name string, doc map[string]any) {
-		if strings.Contains(name, "availability") && !strings.Contains(name, "page=1_") {
-			doc["data"] = []any{}
+		if !strings.Contains(name, "linode_types") {
+			return
+		}
+
+		for _, item := range doc["data"].([]any) {
+			typ := item.(map[string]any)
+
+			if typ["class"] == "dedicated" || typ["class"] == "premium" {
+				typ["price"], typ["region_prices"] = map[string]any{}, []any{}
+			}
 		}
 	})
 
