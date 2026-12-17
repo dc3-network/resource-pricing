@@ -19,12 +19,16 @@
 package pipeline
 
 import (
+	"io/fs"
+	"os"
+	"path/filepath"
 	"strings"
 	"time"
 
 	"github.com/dc3-network/resource-pricing/pkg/model"
 	"github.com/dc3-network/resource-pricing/pkg/store"
 	"github.com/dc3-network/resource-pricing/pkg/validate"
+	"google.golang.org/protobuf/encoding/protojson"
 )
 
 // Notes on an OK source whose changes the day's change set cannot hold in full, because it would exceed the data file size
@@ -153,6 +157,76 @@ func (d *dayChanges) merge(changes []*model.Change) (*staged, error) {
 	}
 
 	return &staged{cs: cs, b: b}, nil
+}
+
+// abridgeInvalidChanges rewrites, abridged (store.Abridge), every changes file that no longer validates (validate.File), or
+// removes it when even abridged it does not. The run never rewrites a past day's changes file, and merges into the day's only
+// one it can read, so a file written before a breaking schema change would otherwise fail validate:data, and with it every run.
+// The records of a change are what a schema change invalidates; its id, change type and large price move flag still say what
+// changed that day, as they do for a source whose changes are too large to publish in full. The file is decoded without its
+// unknown fields only to read those. The paths are logged. It returns an error only when a file cannot be read or written.
+func abridgeInvalidChanges(cfg Config) error {
+	dir := filepath.Join(cfg.DataDir, store.Version, "changes")
+
+	wErr := filepath.WalkDir(dir, func(p string, d fs.DirEntry, walkErr error) error {
+		if walkErr != nil || d.IsDir() || strings.HasPrefix(d.Name(), ".") || !strings.HasSuffix(d.Name(), ".json") {
+			return walkErr
+		}
+
+		b, rErr := os.ReadFile(p)
+
+		if rErr != nil {
+			return rErr
+		}
+
+		rel := filepath.ToSlash(strings.TrimPrefix(p, filepath.Join(cfg.DataDir, store.Version)+string(filepath.Separator)))
+		problem := validate.File(cfg.Schemas, rel, b)
+
+		if problem == nil {
+			return nil
+		}
+
+		cfg.Log.Warn("changes file invalid", "path", rel, "detail", detail(problem))
+		abridged, aErr := abridgeFile(cfg.Schemas, rel, b)
+
+		if aErr != nil {
+			cfg.Log.Warn("removed changes file", "path", rel, "detail", detail(aErr))
+
+			return store.Remove(cfg.DataDir, store.Version+"/"+rel)
+		}
+
+		cfg.Log.Warn("abridged changes file", "path", rel)
+
+		return store.WriteBytes(cfg.DataDir, store.Version+"/"+rel, abridged)
+	})
+
+	if wErr != nil && !os.IsNotExist(wErr) {
+		return wErr
+	}
+
+	return nil
+}
+
+// abridgeFile returns the changes file b, at rel, with its changes abridged, validated as validate:data validates it.
+func abridgeFile(schemas *validate.Schemas, rel string, b []byte) ([]byte, error) {
+	cs := &model.ChangeSet{}
+
+	if err := (protojson.UnmarshalOptions{DiscardUnknown: true}).Unmarshal(b, cs); err != nil {
+		return nil, err
+	}
+
+	cs.Changes = store.Abridge(cs.GetChanges())
+	abridged, mErr := store.Marshal(cs)
+
+	if mErr != nil {
+		return nil, mErr
+	}
+
+	if err := validate.File(schemas, rel, abridged); err != nil {
+		return nil, err
+	}
+
+	return abridged, nil
 }
 
 func tooLarge(err error) bool {
