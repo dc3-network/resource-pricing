@@ -23,6 +23,17 @@ sources:
     redistribute: unknown
     enabled: true
     notes: Linux on-demand VM meters (Windows, Cloud Services, dedicated hosts, spot and low priority excluded upstream and again per row). Specs from github.com/MicrosoftDocs/azure-compute-docs (CC BY 4.0), then the pricing calculator's public data; sizes with neither are left out.
+  - id: digitalocean
+    kind: cloud
+    provider: digitalocean
+    method: scrape
+    cadence: daily
+    required_env: []
+    docs_url: https://www.digitalocean.com/pricing/droplets
+    terms_url: https://www.digitalocean.com/legal/terms-of-service-agreement
+    redistribute: unknown
+    enabled: true
+    notes: Droplet and on-demand GPU Droplet sizes from the data embedded in the public pricing pages (droplets, gpu-droplets); regions per plan type and CPU option from docs.digitalocean.com/platform/regional-availability. No API token. GPU spot and commitment prices are left out (no vCPU or memory listed).
   - id: linode
     kind: cloud
     provider: linode
