@@ -1,0 +1,131 @@
+// resource-pricing: a public dataset of cloud and hardware list prices.
+// Copyright (C) 2026 DC3 Network Inc.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+package aws
+
+import (
+	"context"
+	"maps"
+	"testing"
+
+	"github.com/dc3-network/resource-pricing/pkg/collector"
+	"github.com/dc3-network/resource-pricing/pkg/model"
+	"google.golang.org/protobuf/proto"
+)
+
+const fixtures = "../../../testdata/aws"
+
+func TestCollectFixtures(t *testing.T) {
+	res, cErr := New(collector.NewReplayClient(fixtures)).Collect(context.Background())
+
+	if cErr != nil {
+		t.Fatal(cErr)
+	}
+
+	byID := map[string]*model.CloudOffer{}
+	regions := map[string]bool{}
+
+	for _, o := range res.Offers {
+		byID[o.GetId()] = o
+		regions[o.GetRegion()] = true
+	}
+
+	// Replay reads the first five locations by code: 2,355 rows, of which 7 are GPU instances the documentation lacks.
+	if len(byID) != 2348 || len(res.Offers) != len(byID) {
+		t.Fatalf("%d offers, %d distinct", len(res.Offers), len(byID))
+	}
+
+	if want := map[string]bool{"af-south-1": true, "af-south-1-los-1": true, "ap-east-1": true, "ap-east-2": true, "ap-northeast-1": true}; !maps.Equal(regions, want) {
+		t.Fatalf("regions %v", regions)
+	}
+
+	linux := func(family string) map[string]string {
+		return map[string]string{"os": "linux", "tenancy": "shared", "instance_family": family}
+	}
+	inferentia := linux("Machine Learning ASIC Instances")
+	inferentia["accelerator"], inferentia["accelerator_count"] = "AWS Inferentia2 inference accelerator", "1"
+	localZone := linux("GPU instance")
+	localZone["location_type"] = "local_zone"
+	cases := []struct {
+		id, amount string
+		class      model.ResourceClass
+		resources  *model.Resources
+		attrs      map[string]string
+	}{
+		// a general-purpose type priced differently in two regions
+		{"aws:ap-northeast-1:m5.large:on_demand:linux", "0.124", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 2, MemoryGib: 8}, linux("General purpose")},
+		{"aws:ap-east-1:m5.large:on_demand:linux", "0.132", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 2, MemoryGib: 8}, linux("General purpose")},
+		{"aws:ap-northeast-1:p5.48xlarge:on_demand:linux", "68.8", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 192, MemoryGib: 2048, Gpu: &model.Gpu{Model: "H100", Count: 8, VramGib: 80}}, linux("GPU instance")},
+		// a partition of a GPU
+		{"aws:ap-northeast-1:g6f.large:on_demand:linux", "0.29296", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 2, MemoryGib: 8, Gpu: &model.Gpu{Model: "L4", Fraction: 0.125, VramGib: 2.79}}, linux("GPU instance")},
+		{"aws:ap-northeast-1:m5.metal:on_demand:linux", "5.952", model.ResourceClass_RESOURCE_CLASS_BAREMETAL, &model.Resources{Vcpu: 96, MemoryGib: 384}, linux("General purpose")},
+		// a metal GPU instance is a GPU offer
+		{"aws:af-south-1:g4dn.metal:on_demand:linux", "10.381", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 96, MemoryGib: 384, Gpu: &model.Gpu{Model: "T4", Count: 8, VramGib: 16}}, linux("GPU instance")},
+		// a Local Zone (Lagos) under its zone group code
+		{"aws:af-south-1-los-1:g4dn.2xlarge:on_demand:linux", "1.247", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 8, MemoryGib: 32, Gpu: &model.Gpu{Model: "T4", Count: 1, VramGib: 16}}, localZone},
+		// an accelerator that is not a GPU
+		{"aws:ap-northeast-1:inf2.xlarge:on_demand:linux", "1.1373", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 4, MemoryGib: 16}, inferentia},
+		{"aws:ap-northeast-1:t3.micro:on_demand:linux", "0.0136", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 2, MemoryGib: 1}, linux("General purpose")},
+		// a GPU instance the documentation does not list is dropped
+		{"aws:ap-northeast-1:p3.2xlarge:on_demand:linux", "", model.ResourceClass_RESOURCE_CLASS_GPU, nil, nil},
+	}
+
+	for _, c := range cases {
+		o := byID[c.id]
+
+		if c.amount == "" {
+			if o != nil {
+				t.Errorf("emitted: %s", c.id)
+			}
+
+			continue
+		}
+
+		if o == nil {
+			t.Errorf("missing %s", c.id)
+
+			continue
+		}
+
+		p := o.GetPrice()
+
+		if p.GetAmount() != c.amount || o.GetClass() != c.class || p.GetModel() != model.PricingModel_PRICING_MODEL_ON_DEMAND || p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR || p.GetCurrency() != "USD" || !proto.Equal(o.GetResources(), c.resources) || !maps.Equal(o.GetAttrs(), c.attrs) {
+			t.Errorf("%s: got %v", c.id, o)
+		}
+	}
+
+	for _, o := range res.Offers {
+		r := o.GetResources()
+
+		if r.GetVcpu() <= 0 || r.GetMemoryGib() <= 0 || o.GetKind() != model.OfferKind_OFFER_KIND_INSTANCE || o.GetSource() != ID || o.GetProvider() != provider {
+			t.Fatalf("incomplete offer: %v", o)
+		}
+
+		if (o.GetClass() == model.ResourceClass_RESOURCE_CLASS_GPU) != (r.GetGpu().GetCount() > 0 || r.GetGpu().GetFraction() > 0) {
+			t.Fatalf("GPU class and GPU disagree: %v", o)
+		}
+	}
+}
+
+func TestHTTPErrorClass(t *testing.T) {
+	_, cErr := New(collector.NewReplayClient(t.TempDir())).Collect(context.Background())
+
+	if e, ok := cErr.(*collector.Error); !ok || e.Error() != "http_status 404" {
+		t.Fatalf("got %v", cErr)
+	}
+}
