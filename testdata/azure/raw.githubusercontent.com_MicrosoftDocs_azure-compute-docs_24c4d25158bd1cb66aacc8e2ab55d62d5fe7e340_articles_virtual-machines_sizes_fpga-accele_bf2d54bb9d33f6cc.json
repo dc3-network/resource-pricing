@@ -44,4 +44,8 @@
 |[Ephemeral OS Disk](../../ephemeral-os-disks.md)| Supported |
 |[Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization)| Not Supported |
 
+- **[NDv2 VMs](../gpu-accelerated/ndv2-series.md)** – Best for demanding GPU-accelerated AI training, HPC, and simulation workloads requiring high GPU memory and NVLink interconnect (NVIDIA V100 GPUs).
+- **[NCads_H100_v5 VMs](../gpu-accelerated/ncadsh100v5-series.md)** – Ideal for Azure Applied AI training and batch inference workloads requiring the latest GPU generation (NVIDIA H100 GPUs).
+- **[NCasT4_v3 VMs](../gpu-accelerated/ncast4v3-series.md)** – Suitable for real-time AI inference, interactive graphics, video transcoding, and analytics workloads at lower cost (NVIDIA T4 GPUs).
+
 [!INCLUDE [sizes-footer](../includes/sizes-footer.md)]

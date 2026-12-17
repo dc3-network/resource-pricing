@@ -40,8 +40,8 @@ func TestCollectFixtures(t *testing.T) {
 		byID[o.GetId()] = o
 	}
 
-	// The recorded pages hold 5,000 rows: three are unpriced and 164 are sizes without documented specs.
-	if len(byID) != 4833 || len(res.Offers) != len(byID) {
+	// The recorded pages hold 5,000 rows: three are unpriced and 162 are sizes without specs.
+	if len(byID) != 4835 || len(res.Offers) != len(byID) {
 		t.Fatalf("%d offers, %d distinct", len(res.Offers), len(byID))
 	}
 
