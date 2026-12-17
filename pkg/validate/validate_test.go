@@ -40,6 +40,10 @@ func TestCloudFileGuards(t *testing.T) {
 		"zero amount":     func(o *model.CloudOffer) { o.GetPrice().Amount = "0" },
 		"negative cap":    func(o *model.CloudOffer) { o.GetPrice().MonthlyCap = "-1" },
 		"float amount":    func(o *model.CloudOffer) { o.GetPrice().Amount = "NaN" },
+		"padded amount":   func(o *model.CloudOffer) { o.GetPrice().Amount = "0.50" },
+		"exponent amount": func(o *model.CloudOffer) { o.GetPrice().Amount = "5e-1" },
+		"hex amount":      func(o *model.CloudOffer) { o.GetPrice().Amount = "0x10" },
+		"padded cap":      func(o *model.CloudOffer) { o.GetPrice().MonthlyCap = "360.0" },
 		"bad id":          func(o *model.CloudOffer) { o.Id = "acme:R1:Big.Box:on_demand" },
 		"global region":   func(o *model.CloudOffer) { o.Id, o.Region = "acme:global:Big.Box:on_demand", "global" },
 		"no resources":    func(o *model.CloudOffer) { o.Resources = nil },
@@ -127,6 +131,7 @@ func TestMarketGuards(t *testing.T) {
 	for name, brk := range map[string]func(o *model.CloudOffer){
 		"zero offers":  func(o *model.CloudOffer) { o.GetMarket().Offers = 0 },
 		"zero median":  func(o *model.CloudOffer) { o.GetMarket().Median = "0" },
+		"padded min":   func(o *model.CloudOffer) { o.GetMarket().Min = "01" },
 		"wrong model":  func(o *model.CloudOffer) { o.Id = "vast:us:H100:on_demand" },
 		"no unit":      func(o *model.CloudOffer) { o.GetMarket().Unit = model.PriceUnit_PRICE_UNIT_UNSPECIFIED },
 		"bad currency": func(o *model.CloudOffer) { o.GetMarket().Currency = "" },
@@ -152,6 +157,7 @@ func TestHardwareGuards(t *testing.T) {
 	for name, brk := range map[string]func(p *model.HardwarePrice){
 		"zero amount":   func(p *model.HardwarePrice) { p.Price.Amount = "0" },
 		"bad max":       func(p *model.HardwarePrice) { p.Price.AmountMax = "x" },
+		"padded amount": func(p *model.HardwarePrice) { p.Price.Amount = "12460.00" },
 		"no type":       func(p *model.HardwarePrice) { p.Price.Type = model.ListPriceType_LIST_PRICE_TYPE_UNSPECIFIED },
 		"no category":   func(p *model.HardwarePrice) { p.Category = model.HardwareCategory_HARDWARE_CATEGORY_UNSPECIFIED },
 		"wrong vendor":  func(p *model.HardwarePrice) { p.Vendor = "amd" },
