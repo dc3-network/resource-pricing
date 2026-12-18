@@ -1,0 +1,3061 @@
+{
+  "changes": [
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "aws:eu-west-2:m8a.12xlarge:on_demand:linux",
+      "new": {
+        "offer": {
+          "attrs": {
+            "instance_family": "General purpose",
+            "os": "linux",
+            "tenancy": "shared"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "aws:eu-west-2:m8a.12xlarge:on_demand:linux",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "3.37752",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "aws",
+          "region": "eu-west-2",
+          "resources": {
+            "memory_gib": 192,
+            "vcpu": 48
+          },
+          "sku": "m8a.12xlarge",
+          "source": "aws"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "aws:eu-west-2:m8a.16xlarge:on_demand:linux",
+      "new": {
+        "offer": {
+          "attrs": {
+            "instance_family": "General purpose",
+            "os": "linux",
+            "tenancy": "shared"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "aws:eu-west-2:m8a.16xlarge:on_demand:linux",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "4.50336",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "aws",
+          "region": "eu-west-2",
+          "resources": {
+            "memory_gib": 256,
+            "vcpu": 64
+          },
+          "sku": "m8a.16xlarge",
+          "source": "aws"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "aws:eu-west-2:m8a.24xlarge:on_demand:linux",
+      "new": {
+        "offer": {
+          "attrs": {
+            "instance_family": "General purpose",
+            "os": "linux",
+            "tenancy": "shared"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "aws:eu-west-2:m8a.24xlarge:on_demand:linux",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "6.75504",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "aws",
+          "region": "eu-west-2",
+          "resources": {
+            "memory_gib": 384,
+            "vcpu": 96
+          },
+          "sku": "m8a.24xlarge",
+          "source": "aws"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "aws:eu-west-2:m8a.2xlarge:on_demand:linux",
+      "new": {
+        "offer": {
+          "attrs": {
+            "instance_family": "General purpose",
+            "os": "linux",
+            "tenancy": "shared"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "aws:eu-west-2:m8a.2xlarge:on_demand:linux",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.56292",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "aws",
+          "region": "eu-west-2",
+          "resources": {
+            "memory_gib": 32,
+            "vcpu": 8
+          },
+          "sku": "m8a.2xlarge",
+          "source": "aws"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "aws:eu-west-2:m8a.48xlarge:on_demand:linux",
+      "new": {
+        "offer": {
+          "attrs": {
+            "instance_family": "General purpose",
+            "os": "linux",
+            "tenancy": "shared"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "aws:eu-west-2:m8a.48xlarge:on_demand:linux",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "13.51008",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "aws",
+          "region": "eu-west-2",
+          "resources": {
+            "memory_gib": 768,
+            "vcpu": 192
+          },
+          "sku": "m8a.48xlarge",
+          "source": "aws"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "aws:eu-west-2:m8a.4xlarge:on_demand:linux",
+      "new": {
+        "offer": {
+          "attrs": {
+            "instance_family": "General purpose",
+            "os": "linux",
+            "tenancy": "shared"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "aws:eu-west-2:m8a.4xlarge:on_demand:linux",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.12584",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "aws",
+          "region": "eu-west-2",
+          "resources": {
+            "memory_gib": 64,
+            "vcpu": 16
+          },
+          "sku": "m8a.4xlarge",
+          "source": "aws"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "aws:eu-west-2:m8a.8xlarge:on_demand:linux",
+      "new": {
+        "offer": {
+          "attrs": {
+            "instance_family": "General purpose",
+            "os": "linux",
+            "tenancy": "shared"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "aws:eu-west-2:m8a.8xlarge:on_demand:linux",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.25168",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "aws",
+          "region": "eu-west-2",
+          "resources": {
+            "memory_gib": 128,
+            "vcpu": 32
+          },
+          "sku": "m8a.8xlarge",
+          "source": "aws"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "aws:eu-west-2:m8a.large:on_demand:linux",
+      "new": {
+        "offer": {
+          "attrs": {
+            "instance_family": "General purpose",
+            "os": "linux",
+            "tenancy": "shared"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "aws:eu-west-2:m8a.large:on_demand:linux",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.14073",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "aws",
+          "region": "eu-west-2",
+          "resources": {
+            "memory_gib": 8,
+            "vcpu": 2
+          },
+          "sku": "m8a.large",
+          "source": "aws"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "aws:eu-west-2:m8a.medium:on_demand:linux",
+      "new": {
+        "offer": {
+          "attrs": {
+            "instance_family": "General purpose",
+            "os": "linux",
+            "tenancy": "shared"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "aws:eu-west-2:m8a.medium:on_demand:linux",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.07037",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "aws",
+          "region": "eu-west-2",
+          "resources": {
+            "memory_gib": 4,
+            "vcpu": 1
+          },
+          "sku": "m8a.medium",
+          "source": "aws"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "aws:eu-west-2:m8a.metal-24xl:on_demand:linux",
+      "new": {
+        "offer": {
+          "attrs": {
+            "instance_family": "General purpose",
+            "os": "linux",
+            "tenancy": "shared"
+          },
+          "class": "RESOURCE_CLASS_BAREMETAL",
+          "id": "aws:eu-west-2:m8a.metal-24xl:on_demand:linux",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "6.75504",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "aws",
+          "region": "eu-west-2",
+          "resources": {
+            "memory_gib": 384,
+            "vcpu": 96
+          },
+          "sku": "m8a.metal-24xl",
+          "source": "aws"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "aws:eu-west-2:m8a.metal-48xl:on_demand:linux",
+      "new": {
+        "offer": {
+          "attrs": {
+            "instance_family": "General purpose",
+            "os": "linux",
+            "tenancy": "shared"
+          },
+          "class": "RESOURCE_CLASS_BAREMETAL",
+          "id": "aws:eu-west-2:m8a.metal-48xl:on_demand:linux",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "13.51008",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "aws",
+          "region": "eu-west-2",
+          "resources": {
+            "memory_gib": 768,
+            "vcpu": 192
+          },
+          "sku": "m8a.metal-48xl",
+          "source": "aws"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "aws:eu-west-2:m8a.xlarge:on_demand:linux",
+      "new": {
+        "offer": {
+          "attrs": {
+            "instance_family": "General purpose",
+            "os": "linux",
+            "tenancy": "shared"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "aws:eu-west-2:m8a.xlarge:on_demand:linux",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.28146",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "aws",
+          "region": "eu-west-2",
+          "resources": {
+            "memory_gib": 16,
+            "vcpu": 4
+          },
+          "sku": "m8a.xlarge",
+          "source": "aws"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-custom:on_demand:memory_gib",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "component": "COMPONENT_MEMORY_GIB",
+          "id": "gcp:asia-east1:n4a-custom:on_demand:memory_gib",
+          "kind": "OFFER_KIND_COMPONENT",
+          "price": {
+            "amount": "0.0036601",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "sku": "n4a-custom",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-custom:on_demand:vcpu",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "component": "COMPONENT_VCPU",
+          "id": "gcp:asia-east1:n4a-custom:on_demand:vcpu",
+          "kind": "OFFER_KIND_COMPONENT",
+          "price": {
+            "amount": "0.0321699",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "sku": "n4a-custom",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-highcpu-16:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-highcpu-16:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.6017376",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 32,
+            "vcpu": 16
+          },
+          "sku": "n4a-highcpu-16",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-highcpu-1:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-highcpu-1:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.0376086",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 2,
+            "vcpu": 1
+          },
+          "sku": "n4a-highcpu-1",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-highcpu-2:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-highcpu-2:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.0752172",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 4,
+            "vcpu": 2
+          },
+          "sku": "n4a-highcpu-2",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-highcpu-32:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-highcpu-32:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.2034752",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 64,
+            "vcpu": 32
+          },
+          "sku": "n4a-highcpu-32",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-highcpu-48:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-highcpu-48:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.8052128",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 96,
+            "vcpu": 48
+          },
+          "sku": "n4a-highcpu-48",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-highcpu-4:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-highcpu-4:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.1504344",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 8,
+            "vcpu": 4
+          },
+          "sku": "n4a-highcpu-4",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-highcpu-64:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-highcpu-64:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.4069504",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 128,
+            "vcpu": 64
+          },
+          "sku": "n4a-highcpu-64",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-highcpu-8:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-highcpu-8:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.3008688",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 16,
+            "vcpu": 8
+          },
+          "sku": "n4a-highcpu-8",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-highmem-16:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-highmem-16:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.9363264",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 128,
+            "vcpu": 16
+          },
+          "sku": "n4a-highmem-16",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-highmem-1:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-highmem-1:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.0585204",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 8,
+            "vcpu": 1
+          },
+          "sku": "n4a-highmem-1",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-highmem-2:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-highmem-2:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.1170408",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 16,
+            "vcpu": 2
+          },
+          "sku": "n4a-highmem-2",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-highmem-32:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-highmem-32:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.8726528",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 256,
+            "vcpu": 32
+          },
+          "sku": "n4a-highmem-32",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-highmem-48:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-highmem-48:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.8089792",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 384,
+            "vcpu": 48
+          },
+          "sku": "n4a-highmem-48",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-highmem-4:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-highmem-4:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.2340816",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 32,
+            "vcpu": 4
+          },
+          "sku": "n4a-highmem-4",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-highmem-64:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-highmem-64:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "3.7453056",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 512,
+            "vcpu": 64
+          },
+          "sku": "n4a-highmem-64",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-highmem-8:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-highmem-8:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.4681632",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 64,
+            "vcpu": 8
+          },
+          "sku": "n4a-highmem-8",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-standard-16:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-standard-16:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.7132672",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 64,
+            "vcpu": 16
+          },
+          "sku": "n4a-standard-16",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-standard-1:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-standard-1:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.0445792",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 4,
+            "vcpu": 1
+          },
+          "sku": "n4a-standard-1",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-standard-2:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-standard-2:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.0891584",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 8,
+            "vcpu": 2
+          },
+          "sku": "n4a-standard-2",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-standard-32:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-standard-32:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.4265344",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 128,
+            "vcpu": 32
+          },
+          "sku": "n4a-standard-32",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-standard-48:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-standard-48:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.1398016",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 192,
+            "vcpu": 48
+          },
+          "sku": "n4a-standard-48",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-standard-4:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-standard-4:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.1783168",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 16,
+            "vcpu": 4
+          },
+          "sku": "n4a-standard-4",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-standard-64:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-standard-64:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.8530688",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 256,
+            "vcpu": 64
+          },
+          "sku": "n4a-standard-64",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "gcp:asia-east1:n4a-standard-8:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "category": "general-purpose"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "gcp:asia-east1:n4a-standard-8:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.3566336",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "gcp",
+          "region": "asia-east1",
+          "resources": {
+            "memory_gib": 32,
+            "vcpu": 8
+          },
+          "sku": "n4a-standard-8",
+          "source": "gcp"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:ap-southeast:g7-highmem-16:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "highmem"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:ap-southeast:g7-highmem-16:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.44",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "960",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "ap-southeast",
+          "resources": {
+            "memory_gib": 286.102294921875,
+            "storage_gb": 348.16,
+            "vcpu": 16
+          },
+          "sku": "g7-highmem-16",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:au-mel:g7-dedicated-128-50:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:au-mel:g7-dedicated-128-50:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.073",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1382",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "au-mel",
+          "resources": {
+            "memory_gib": 122.0703125,
+            "storage_gb": 2560,
+            "vcpu": 50
+          },
+          "sku": "g7-dedicated-128-50",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:au-mel:g7-dedicated-256-56:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:au-mel:g7-dedicated-256-56:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "4.1475",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "2765",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "au-mel",
+          "resources": {
+            "memory_gib": 244.140625,
+            "storage_gb": 5120,
+            "vcpu": 56
+          },
+          "sku": "g7-dedicated-256-56",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:au-mel:g7-dedicated-64-32:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:au-mel:g7-dedicated-64-32:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.0365",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "691",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "au-mel",
+          "resources": {
+            "memory_gib": 61.03515625,
+            "storage_gb": 1310.72,
+            "vcpu": 32
+          },
+          "sku": "g7-dedicated-64-32",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:au-mel:g7-dedicated-96-48:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:au-mel:g7-dedicated-96-48:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.5555",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1037",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "au-mel",
+          "resources": {
+            "memory_gib": 91.552734375,
+            "storage_gb": 1966.08,
+            "vcpu": 48
+          },
+          "sku": "g7-dedicated-96-48",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:au-mel:g7-premium-32:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "premium"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:au-mel:g7-premium-32:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.0365",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "691",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "au-mel",
+          "resources": {
+            "memory_gib": 61.03515625,
+            "storage_gb": 1310.72,
+            "vcpu": 32
+          },
+          "sku": "g7-premium-32",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:au-mel:g7-premium-48:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "premium"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:au-mel:g7-premium-48:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.5555",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1037",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "au-mel",
+          "resources": {
+            "memory_gib": 91.552734375,
+            "storage_gb": 1966.08,
+            "vcpu": 48
+          },
+          "sku": "g7-premium-48",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:au-mel:g7-premium-50:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "premium"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:au-mel:g7-premium-50:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.073",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1382",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "au-mel",
+          "resources": {
+            "memory_gib": 122.0703125,
+            "storage_gb": 2560,
+            "vcpu": 50
+          },
+          "sku": "g7-premium-50",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:au-mel:g7-premium-56:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "premium"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:au-mel:g7-premium-56:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "4.1475",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "2765",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "au-mel",
+          "resources": {
+            "memory_gib": 244.140625,
+            "storage_gb": 5120,
+            "vcpu": 56
+          },
+          "sku": "g7-premium-56",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:de-fra-2:g2-gpu-rtx4000a1-l:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:de-fra-2:g2-gpu-rtx4000a1-l:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.96",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "de-fra-2",
+          "resources": {
+            "gpu": {
+              "count": 1,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 61.03515625,
+            "storage_gb": 524.288,
+            "vcpu": 16
+          },
+          "sku": "g2-gpu-rtx4000a1-l",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:de-fra-2:g2-gpu-rtx4000a1-m:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:de-fra-2:g2-gpu-rtx4000a1-m:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.67",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "de-fra-2",
+          "resources": {
+            "gpu": {
+              "count": 1,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 30.517578125,
+            "storage_gb": 524.288,
+            "vcpu": 8
+          },
+          "sku": "g2-gpu-rtx4000a1-m",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:de-fra-2:g2-gpu-rtx4000a1-s:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:de-fra-2:g2-gpu-rtx4000a1-s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.52",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "de-fra-2",
+          "resources": {
+            "gpu": {
+              "count": 1,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 15.2587890625,
+            "storage_gb": 524.288,
+            "vcpu": 4
+          },
+          "sku": "g2-gpu-rtx4000a1-s",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:de-fra-2:g2-gpu-rtx4000a1-xl:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:de-fra-2:g2-gpu-rtx4000a1-xl:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.53",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "de-fra-2",
+          "resources": {
+            "gpu": {
+              "count": 1,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 122.0703125,
+            "storage_gb": 524.288,
+            "vcpu": 32
+          },
+          "sku": "g2-gpu-rtx4000a1-xl",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:fr-par:g2-gpu-rtx4000a2-hs:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:fr-par:g2-gpu-rtx4000a2-hs:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.49",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "fr-par",
+          "resources": {
+            "gpu": {
+              "count": 2,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 61.03515625,
+            "storage_gb": 2097.152,
+            "vcpu": 16
+          },
+          "sku": "g2-gpu-rtx4000a2-hs",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:fr-par:g2-gpu-rtx4000a2-m:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:fr-par:g2-gpu-rtx4000a2-m:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.34",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "fr-par",
+          "resources": {
+            "gpu": {
+              "count": 2,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 61.03515625,
+            "storage_gb": 1048.576,
+            "vcpu": 16
+          },
+          "sku": "g2-gpu-rtx4000a2-m",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:fr-par:g2-gpu-rtx4000a2-s:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:fr-par:g2-gpu-rtx4000a2-s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.05",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "fr-par",
+          "resources": {
+            "gpu": {
+              "count": 2,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 30.517578125,
+            "storage_gb": 1048.576,
+            "vcpu": 8
+          },
+          "sku": "g2-gpu-rtx4000a2-s",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:gb-lon:g6-dedicated-56:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:gb-lon:g6-dedicated-56:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "3.456",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "2304",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "gb-lon",
+          "resources": {
+            "memory_gib": 244.140625,
+            "storage_gb": 5120,
+            "vcpu": 56
+          },
+          "sku": "g6-dedicated-56",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:in-bom-2:g2-gpu-rtx4000a1-l:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:in-bom-2:g2-gpu-rtx4000a1-l:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.96",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "in-bom-2",
+          "resources": {
+            "gpu": {
+              "count": 1,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 61.03515625,
+            "storage_gb": 524.288,
+            "vcpu": 16
+          },
+          "sku": "g2-gpu-rtx4000a1-l",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:in-bom-2:g2-gpu-rtx4000a1-m:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:in-bom-2:g2-gpu-rtx4000a1-m:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.67",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "in-bom-2",
+          "resources": {
+            "gpu": {
+              "count": 1,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 30.517578125,
+            "storage_gb": 524.288,
+            "vcpu": 8
+          },
+          "sku": "g2-gpu-rtx4000a1-m",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:in-bom-2:g2-gpu-rtx4000a1-s:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:in-bom-2:g2-gpu-rtx4000a1-s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.52",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "in-bom-2",
+          "resources": {
+            "gpu": {
+              "count": 1,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 15.2587890625,
+            "storage_gb": 524.288,
+            "vcpu": 4
+          },
+          "sku": "g2-gpu-rtx4000a1-s",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:in-bom-2:g2-gpu-rtx4000a1-xl:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:in-bom-2:g2-gpu-rtx4000a1-xl:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.53",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "in-bom-2",
+          "resources": {
+            "gpu": {
+              "count": 1,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 122.0703125,
+            "storage_gb": 524.288,
+            "vcpu": 32
+          },
+          "sku": "g2-gpu-rtx4000a1-xl",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:in-bom-2:g2-gpu-rtx4000a2-hs:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:in-bom-2:g2-gpu-rtx4000a2-hs:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.49",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "in-bom-2",
+          "resources": {
+            "gpu": {
+              "count": 2,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 61.03515625,
+            "storage_gb": 2097.152,
+            "vcpu": 16
+          },
+          "sku": "g2-gpu-rtx4000a2-hs",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:in-bom-2:g2-gpu-rtx4000a2-m:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:in-bom-2:g2-gpu-rtx4000a2-m:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.34",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "in-bom-2",
+          "resources": {
+            "gpu": {
+              "count": 2,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 61.03515625,
+            "storage_gb": 1048.576,
+            "vcpu": 16
+          },
+          "sku": "g2-gpu-rtx4000a2-m",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:in-bom-2:g2-gpu-rtx4000a2-s:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:in-bom-2:g2-gpu-rtx4000a2-s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.05",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "in-bom-2",
+          "resources": {
+            "gpu": {
+              "count": 2,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 30.517578125,
+            "storage_gb": 1048.576,
+            "vcpu": 8
+          },
+          "sku": "g2-gpu-rtx4000a2-s",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g2-gpu-rtx4000a1-l:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:sg-sin-2:g2-gpu-rtx4000a1-l:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.96",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "gpu": {
+              "count": 1,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 61.03515625,
+            "storage_gb": 524.288,
+            "vcpu": 16
+          },
+          "sku": "g2-gpu-rtx4000a1-l",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g2-gpu-rtx4000a1-m:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:sg-sin-2:g2-gpu-rtx4000a1-m:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.67",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "gpu": {
+              "count": 1,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 30.517578125,
+            "storage_gb": 524.288,
+            "vcpu": 8
+          },
+          "sku": "g2-gpu-rtx4000a1-m",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g2-gpu-rtx4000a1-s:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:sg-sin-2:g2-gpu-rtx4000a1-s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.52",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "gpu": {
+              "count": 1,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 15.2587890625,
+            "storage_gb": 524.288,
+            "vcpu": 4
+          },
+          "sku": "g2-gpu-rtx4000a1-s",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g2-gpu-rtx4000a1-xl:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:sg-sin-2:g2-gpu-rtx4000a1-xl:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.53",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "gpu": {
+              "count": 1,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 122.0703125,
+            "storage_gb": 524.288,
+            "vcpu": 32
+          },
+          "sku": "g2-gpu-rtx4000a1-xl",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g6-dedicated-16:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:sg-sin-2:g6-dedicated-16:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.432",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "288",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "memory_gib": 30.517578125,
+            "storage_gb": 655.36,
+            "vcpu": 16
+          },
+          "sku": "g6-dedicated-16",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g6-dedicated-32:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:sg-sin-2:g6-dedicated-32:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.864",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "576",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "memory_gib": 61.03515625,
+            "storage_gb": 1310.72,
+            "vcpu": 32
+          },
+          "sku": "g6-dedicated-32",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g7-highmem-16:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "highmem"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:sg-sin-2:g7-highmem-16:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.44",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "960",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "memory_gib": 286.102294921875,
+            "storage_gb": 348.16,
+            "vcpu": 16
+          },
+          "sku": "g7-highmem-16",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:us-sea:g2-gpu-rtx4000a4-m:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:us-sea:g2-gpu-rtx4000a4-m:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "3.57",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "us-sea",
+          "resources": {
+            "gpu": {
+              "count": 4,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 186.920166015625,
+            "storage_gb": 2097.152,
+            "vcpu": 48
+          },
+          "sku": "g2-gpu-rtx4000a4-m",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:us-sea:g2-gpu-rtx4000a4-s:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:us-sea:g2-gpu-rtx4000a4-s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.96",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "us-sea",
+          "resources": {
+            "gpu": {
+              "count": 4,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 122.0703125,
+            "storage_gb": 2097.152,
+            "vcpu": 32
+          },
+          "sku": "g2-gpu-rtx4000a4-s",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:us-sea:g8-dedicated-96-24:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:us-sea:g8-dedicated-96-24:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.26",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "us-sea",
+          "resources": {
+            "memory_gib": 91.552734375,
+            "storage_gb": 1006.592,
+            "vcpu": 24
+          },
+          "sku": "g8-dedicated-96-24",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:atl:vcg-a16-12c-120g-32vram:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vdm",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "vultr:atl:vcg-a16-12c-120g-32vram:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.942",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "688",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "atl",
+          "resources": {
+            "gpu": {
+              "count": 2,
+              "model": "A16",
+              "vram_gb": 16
+            },
+            "memory_gib": 114.44091796875,
+            "storage_gb": 700,
+            "vcpu": 12
+          },
+          "sku": "vcg-a16-12c-120g-32vram",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:atl:vhp-8c-16gb-amd:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "vhp",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:atl:vhp-8c-16gb-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.132",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "96",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "atl",
+          "resources": {
+            "memory_gib": 15.2587890625,
+            "storage_gb": 350,
+            "vcpu": 8
+          },
+          "sku": "vhp-8c-16gb-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:atl:vx1-g-48c-192g-2880s:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vx1",
+            "storage_type": "local_and_block_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:atl:vx1-g-48c-192g-2880s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.835",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1339.55",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "atl",
+          "resources": {
+            "memory_gib": 183.10546875,
+            "storage_gb": 2880,
+            "vcpu": 48
+          },
+          "sku": "vx1-g-48c-192g-2880s",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:atl:vx1-m-32c-256g-1920s:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vx1",
+            "storage_type": "local_and_block_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:atl:vx1-m-32c-256g-1920s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.543",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1126.39",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "atl",
+          "resources": {
+            "memory_gib": 244.140625,
+            "storage_gb": 1920,
+            "vcpu": 32
+          },
+          "sku": "vx1-m-32c-256g-1920s",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:atl:vx1-m-48c-384g-2880s:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vx1",
+            "storage_type": "local_and_block_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:atl:vx1-m-48c-384g-2880s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.315",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1689.95",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "atl",
+          "resources": {
+            "memory_gib": 366.2109375,
+            "storage_gb": 2880,
+            "vcpu": 48
+          },
+          "sku": "vx1-m-48c-384g-2880s",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:dfw:vhp-12c-24gb-amd:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "vhp",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:dfw:vhp-12c-24gb-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.197",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "144",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "dfw",
+          "resources": {
+            "memory_gib": 22.88818359375,
+            "storage_gb": 500,
+            "vcpu": 12
+          },
+          "sku": "vhp-12c-24gb-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:ewr:vcg-a100-12c-120g-80vram:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vdm",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "vultr:ewr:vcg-a100-12c-120g-80vram:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.397",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1750",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "ewr",
+          "resources": {
+            "gpu": {
+              "count": 1,
+              "model": "A100",
+              "vram_gb": 80
+            },
+            "memory_gib": 114.44091796875,
+            "storage_gb": 1400,
+            "vcpu": 12
+          },
+          "sku": "vcg-a100-12c-120g-80vram",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:fra:voc-c-32c-64gb-1000s-amd:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:fra:voc-c-32c-64gb-1000s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.986",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "720",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "fra",
+          "resources": {
+            "memory_gib": 61.03515625,
+            "storage_gb": 1000,
+            "vcpu": 32
+          },
+          "sku": "voc-c-32c-64gb-1000s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:fra:voc-c-32c-64gb-500s-amd:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:fra:voc-c-32c-64gb-500s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.877",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "640",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "fra",
+          "resources": {
+            "memory_gib": 61.03515625,
+            "storage_gb": 500,
+            "vcpu": 32
+          },
+          "sku": "voc-c-32c-64gb-500s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:fra:voc-g-32c-128gb-640s-amd:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:fra:voc-g-32c-128gb-640s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.315",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "960",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "fra",
+          "resources": {
+            "memory_gib": 122.0703125,
+            "storage_gb": 640,
+            "vcpu": 32
+          },
+          "sku": "voc-g-32c-128gb-640s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:fra:voc-m-32c-256gb-1600s-amd:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:fra:voc-m-32c-256gb-1600s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.753",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1280",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "fra",
+          "resources": {
+            "memory_gib": 244.140625,
+            "storage_gb": 1600,
+            "vcpu": 32
+          },
+          "sku": "voc-m-32c-256gb-1600s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:fra:voc-m-32c-256gb-3200s-amd:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:fra:voc-m-32c-256gb-3200s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.144",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1565",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "fra",
+          "resources": {
+            "memory_gib": 244.140625,
+            "storage_gb": 3200,
+            "vcpu": 32
+          },
+          "sku": "voc-m-32c-256gb-3200s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:fra:vx1-c-48c-96g-2880s:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vx1",
+            "storage_type": "local_and_block_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:fra:vx1-c-48c-96g-2880s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.35452",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "988.8",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "fra",
+          "resources": {
+            "memory_gib": 91.552734375,
+            "storage_gb": 2880,
+            "vcpu": 48
+          },
+          "sku": "vx1-c-48c-96g-2880s",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:fra:vx1-g-48c-192g-2880s:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vx1",
+            "storage_type": "local_and_block_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:fra:vx1-g-48c-192g-2880s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.835",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1339.55",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "fra",
+          "resources": {
+            "memory_gib": 183.10546875,
+            "storage_gb": 2880,
+            "vcpu": 48
+          },
+          "sku": "vx1-g-48c-192g-2880s",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:fra:vx1-m-48c-384g-2880s:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vx1",
+            "storage_type": "local_and_block_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:fra:vx1-m-48c-384g-2880s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.315",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1689.95",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "fra",
+          "resources": {
+            "memory_gib": 366.2109375,
+            "storage_gb": 2880,
+            "vcpu": 48
+          },
+          "sku": "vx1-m-48c-384g-2880s",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:itm:voc-g-64c-192gb-960s-amd:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:itm:voc-g-64c-192gb-960s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.63",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1920",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "itm",
+          "resources": {
+            "memory_gib": 183.10546875,
+            "storage_gb": 960,
+            "vcpu": 64
+          },
+          "sku": "voc-g-64c-192gb-960s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:jnb:vc2-1c-1gb:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "vc2",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:jnb:vc2-1c-1gb:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.007",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "5",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "jnb",
+          "resources": {
+            "memory_gib": 0.95367431640625,
+            "storage_gb": 25,
+            "vcpu": 1
+          },
+          "sku": "vc2-1c-1gb",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:jnb:vhf-4c-16gb:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "vhf",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:jnb:vhf-4c-16gb:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.132",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "96",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "jnb",
+          "resources": {
+            "memory_gib": 15.2587890625,
+            "storage_gb": 384,
+            "vcpu": 4
+          },
+          "sku": "vhf-4c-16gb",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:lax:vbm-64c-1536gb-amd:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "bare_metal": "true",
+            "cpu_cores": "64",
+            "cpu_model": "EPYC 9354",
+            "disk_type": "NVMe",
+            "invoice_type": "monthly"
+          },
+          "class": "RESOURCE_CLASS_BAREMETAL",
+          "id": "vultr:lax:vbm-64c-1536gb-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "4.007",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "2925",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "lax",
+          "resources": {
+            "memory_gib": 1464.84375,
+            "storage_gb": 480,
+            "vcpu": 128
+          },
+          "sku": "vbm-64c-1536gb-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:mia:voc-s-32c-256gb-5760s-amd:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:mia:voc-s-32c-256gb-5760s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.74",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "2000",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "mia",
+          "resources": {
+            "memory_gib": 244.140625,
+            "storage_gb": 5760,
+            "vcpu": 32
+          },
+          "sku": "voc-s-32c-256gb-5760s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:nrt:voc-g-24c-96gb-480s-amd:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:nrt:voc-g-24c-96gb-480s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.986",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "720",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "nrt",
+          "resources": {
+            "memory_gib": 91.552734375,
+            "storage_gb": 480,
+            "vcpu": 24
+          },
+          "sku": "voc-g-24c-96gb-480s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:nrt:voc-m-24c-192gb-1200s-amd:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:nrt:voc-m-24c-192gb-1200s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.315",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "960",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "nrt",
+          "resources": {
+            "memory_gib": 183.10546875,
+            "storage_gb": 1200,
+            "vcpu": 24
+          },
+          "sku": "voc-m-24c-192gb-1200s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:nrt:voc-m-24c-192gb-2400s-amd:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:nrt:voc-m-24c-192gb-2400s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.61",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1175",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "nrt",
+          "resources": {
+            "memory_gib": 183.10546875,
+            "storage_gb": 2400,
+            "vcpu": 24
+          },
+          "sku": "voc-m-24c-192gb-2400s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:nrt:voc-m-24c-192gb-4800s-amd:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:nrt:voc-m-24c-192gb-4800s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.055",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1500",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "nrt",
+          "resources": {
+            "memory_gib": 183.10546875,
+            "storage_gb": 4800,
+            "vcpu": 24
+          },
+          "sku": "voc-m-24c-192gb-4800s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:nrt:voc-s-24c-192gb-3840s-amd:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:nrt:voc-s-24c-192gb-3840s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.055",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1500",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "nrt",
+          "resources": {
+            "memory_gib": 183.10546875,
+            "storage_gb": 3840,
+            "vcpu": 24
+          },
+          "sku": "voc-s-24c-192gb-3840s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:scl:vhf-1c-1gb:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "vhf",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:scl:vhf-1c-1gb:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.008",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "scl",
+          "resources": {
+            "memory_gib": 0.95367431640625,
+            "storage_gb": 32,
+            "vcpu": 1
+          },
+          "sku": "vhf-1c-1gb",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:sgp:vhf-8c-32gb:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "vhf",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:sgp:vhf-8c-32gb:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.263",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "192",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "sgp",
+          "resources": {
+            "memory_gib": 30.517578125,
+            "storage_gb": 512,
+            "vcpu": 8
+          },
+          "sku": "vhf-8c-32gb",
+          "source": "vultr"
+        }
+      }
+    }
+  ],
+  "date": "2026-12-18"
+}

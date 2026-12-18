@@ -666,32 +666,6 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:dfw:vhp-12c-24gb-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.197",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "144",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "dfw",
-      "resources": {
-        "memory_gib": 22.88818359375,
-        "storage_gb": 500,
-        "vcpu": 12
-      },
-      "sku": "vhp-12c-24gb-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "vhp",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:dfw:vhp-12c-24gb-intel:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {

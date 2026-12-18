@@ -413,30 +413,6 @@
         "plan_class": "highmem"
       },
       "class": "RESOURCE_CLASS_VM",
-      "id": "linode:ap-southeast:g7-highmem-16:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.44",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "960",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "linode",
-      "region": "ap-southeast",
-      "resources": {
-        "memory_gib": 286.102294921875,
-        "storage_gb": 348.16,
-        "vcpu": 16
-      },
-      "sku": "g7-highmem-16",
-      "source": "linode"
-    },
-    {
-      "attrs": {
-        "plan_class": "highmem"
-      },
-      "class": "RESOURCE_CLASS_VM",
       "id": "linode:ap-southeast:g7-highmem-1:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {

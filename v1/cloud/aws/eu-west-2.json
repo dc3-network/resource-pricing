@@ -13039,6 +13039,294 @@
         "tenancy": "shared"
       },
       "class": "RESOURCE_CLASS_VM",
+      "id": "aws:eu-west-2:m8a.12xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.37752",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "eu-west-2",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "m8a.12xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:eu-west-2:m8a.16xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.50336",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "eu-west-2",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "m8a.16xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:eu-west-2:m8a.24xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.75504",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "eu-west-2",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "m8a.24xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:eu-west-2:m8a.2xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.56292",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "eu-west-2",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "m8a.2xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:eu-west-2:m8a.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "13.51008",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "eu-west-2",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 192
+      },
+      "sku": "m8a.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:eu-west-2:m8a.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.12584",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "eu-west-2",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "m8a.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:eu-west-2:m8a.8xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.25168",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "eu-west-2",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "m8a.8xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:eu-west-2:m8a.large:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.14073",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "eu-west-2",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "m8a.large",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:eu-west-2:m8a.medium:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.07037",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "eu-west-2",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 1
+      },
+      "sku": "m8a.medium",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:eu-west-2:m8a.metal-24xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.75504",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "eu-west-2",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 96
+      },
+      "sku": "m8a.metal-24xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "aws:eu-west-2:m8a.metal-48xl:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "13.51008",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "eu-west-2",
+      "resources": {
+        "memory_gib": 768,
+        "vcpu": 192
+      },
+      "sku": "m8a.metal-48xl",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "aws:eu-west-2:m8a.xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.28146",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "eu-west-2",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "m8a.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "General purpose",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_VM",
       "id": "aws:eu-west-2:m8g.12xlarge:on_demand:linux",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {

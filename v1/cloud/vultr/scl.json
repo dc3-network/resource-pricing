@@ -324,31 +324,6 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:scl:vhf-1c-1gb:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.008",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "scl",
-      "resources": {
-        "memory_gib": 0.95367431640625,
-        "storage_gb": 32,
-        "vcpu": 1
-      },
-      "sku": "vhf-1c-1gb",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "vhf",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:scl:vhf-1c-2gb:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
