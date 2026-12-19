@@ -6705,6 +6705,66 @@
     },
     {
       "attrs": {
+        "instance_family": "GPU instance",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "aws:eu-central-2:p5.48xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "74.304",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "eu-central-2",
+      "resources": {
+        "gpu": {
+          "count": 8,
+          "model": "H100",
+          "vram_gb": 85.89934592
+        },
+        "memory_gib": 2048,
+        "storage_gb": 30720,
+        "vcpu": 192
+      },
+      "sku": "p5.48xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "instance_family": "GPU instance",
+        "os": "linux",
+        "tenancy": "shared"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "aws:eu-central-2:p5.4xlarge:on_demand:linux",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.288",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "eu-central-2",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "H100",
+          "vram_gb": 85.89934592
+        },
+        "memory_gib": 256,
+        "storage_gb": 3840,
+        "vcpu": 16
+      },
+      "sku": "p5.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
         "instance_family": "Memory optimized",
         "os": "linux",
         "tenancy": "shared"

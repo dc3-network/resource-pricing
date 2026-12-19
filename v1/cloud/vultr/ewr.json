@@ -142,34 +142,6 @@
     {
       "attrs": {
         "bare_metal": "true",
-        "cpu_cores": "6",
-        "cpu_model": "E-2286G",
-        "disk_type": "SSD",
-        "invoice_type": "monthly"
-      },
-      "class": "RESOURCE_CLASS_BAREMETAL",
-      "id": "vultr:ewr:vbm-6c-32gb:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.253",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "185",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "ewr",
-      "resources": {
-        "memory_gib": 30.517578125,
-        "storage_gb": 1920,
-        "vcpu": 12
-      },
-      "sku": "vbm-6c-32gb",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "bare_metal": "true",
         "cpu_cores": "8",
         "cpu_model": "E-2388G",
         "disk_type": "NVMe",
@@ -479,6 +451,37 @@
         "vcpu": 8
       },
       "sku": "vc2-8c-32gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "hourly",
+        "plan_type": "vdm",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "vultr:ewr:vcg-a100-12c-120g-80vram:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.397",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1750",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "ewr",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "A100",
+          "vram_gb": 80
+        },
+        "memory_gib": 114.44091796875,
+        "storage_gb": 1400,
+        "vcpu": 12
+      },
+      "sku": "vcg-a100-12c-120g-80vram",
       "source": "vultr"
     },
     {
@@ -799,32 +802,6 @@
         "vcpu": 8
       },
       "sku": "vhf-8c-32gb",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "vhp",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:ewr:vhp-12c-24gb-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.197",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "144",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "ewr",
-      "resources": {
-        "memory_gib": 22.88818359375,
-        "storage_gb": 500,
-        "vcpu": 12
-      },
-      "sku": "vhp-12c-24gb-amd",
       "source": "vultr"
     },
     {
