@@ -478,7 +478,7 @@ func placeGPU(offers *[]*model.CloudOffer, template *model.CloudOffer, gpuAvail 
 }
 
 // dropletOffer converts a SKU of the droplets group into an offer without a region, with its category and CPU option. A SKU
-// that is not a size (Public IPv4, Custom Images) has no category; a v5 configuration, which the catalog gives no size
+// that is not a size (Public IPv4) has no category; a v5 configuration, which the catalog gives no size
 // slug, has a category but no offer, and a size without a positive price an offer without a price. A size outside the known
 // groups, without a required attribute, of an unknown plan or CPU type or, v5 aside, without a size slug fails with
 // format_changed.

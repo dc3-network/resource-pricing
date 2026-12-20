@@ -27,6 +27,7 @@ import (
 	"net/url"
 	"regexp"
 	"strings"
+	"sync"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
 	"github.com/dc3-network/resource-pricing/pkg/model"
@@ -76,18 +77,64 @@ type specs struct {
 	calc map[string]calcOffer
 }
 
-// fetchSpecs reads both sources and fails with format_changed when either yields implausibly few sizes.
+// fetchSpecs reads both sources, at once since they are on different hosts, and fails with format_changed when either yields
+// implausibly few sizes. The first failure cancels the other read and is the one returned.
 func (c *Collector) fetchSpecs(ctx context.Context) (*specs, error) {
-	docs, dErr := c.fetchDocs(ctx)
+	runCtx, cancel := context.WithCancel(ctx)
+	defer cancel()
 
-	if dErr != nil {
-		return nil, dErr
+	var docs *docSizes
+	var calc map[string]calcOffer
+	var first error
+	var once sync.Once
+	var wg sync.WaitGroup
+
+	fail := func(e error) {
+		once.Do(func() {
+			first = e
+			cancel()
+		})
 	}
 
-	if len(docs.base) < minDocSizes {
-		return nil, collector.Fail(collector.ClassFormat)
+	wg.Go(func() {
+		d, dErr := c.fetchDocs(runCtx)
+
+		if dErr == nil && len(d.base) < minDocSizes {
+			dErr = collector.Fail(collector.ClassFormat)
+		}
+
+		if dErr != nil {
+			fail(dErr)
+
+			return
+		}
+
+		docs = d
+	})
+
+	wg.Go(func() {
+		m, mErr := c.fetchCalculator(runCtx)
+
+		if mErr != nil {
+			fail(mErr)
+
+			return
+		}
+
+		calc = m
+	})
+
+	wg.Wait()
+
+	if first != nil {
+		return nil, first
 	}
 
+	return &specs{docs: docs, calc: calc}, nil
+}
+
+// fetchCalculator reads the calculator's sizes, failing with format_changed when it lists implausibly few.
+func (c *Collector) fetchCalculator(ctx context.Context) (map[string]calcOffer, error) {
 	resp, gErr := c.client.Get(ctx, calculatorURL, nil)
 
 	if gErr != nil {
@@ -106,7 +153,7 @@ func (c *Collector) fetchSpecs(ctx context.Context) (*specs, error) {
 		return nil, collector.Fail(collector.ClassFormat)
 	}
 
-	return &specs{docs: docs, calc: calc}, nil
+	return calc, nil
 }
 
 // resolve returns the spec of sku: documented or listed by the calculator, or derived from the size it is a promotion or

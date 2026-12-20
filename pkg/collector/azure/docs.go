@@ -98,7 +98,7 @@ type docSizes struct {
 }
 
 // fetchDocs reads every size article the table of contents lists, in URL order, then the size articles those pages link
-// to that it does not list: Learn keeps a retired series' page, such as NCv3's, linked from its family overview after
+// to that it does not list (fetchWidth pages at a time, each read in that order): Learn keeps a retired series' page, such as NCv3's, linked from its family overview after
 // dropping it from the table of contents, and its sizes may still be priced. A linked page that no longer exists (404) is
 // skipped; any other failure fails the source. It fails with format_changed when the table of contents lists implausibly
 // few size articles or implausibly few of them have a size table.
@@ -117,12 +117,10 @@ func (c *Collector) fetchDocs(ctx context.Context) (*docSizes, error) {
 	linked := map[string]bool{}
 	withSizes := 0
 
-	for _, p := range pages {
-		links, sized, rErr := c.readPage(ctx, p, docs)
-
-		if rErr != nil {
-			return nil, rErr
-		}
+	lErr = collector.Ordered(ctx, len(pages), fetchWidth, func(pageCtx context.Context, i int) ([]byte, error) {
+		return c.fetchPage(pageCtx, pages[i])
+	}, func(i int, b []byte) (bool, error) {
+		links, sized, aErr := addPage(pages[i], b, docs)
 
 		if sized {
 			withSizes++
@@ -131,20 +129,47 @@ func (c *Collector) fetchDocs(ctx context.Context) (*docSizes, error) {
 		for _, l := range links {
 			linked[l] = true
 		}
+
+		return false, aErr
+	})
+
+	if lErr != nil {
+		return nil, lErr
 	}
 
 	if withSizes < minSizePages {
 		return nil, collector.Fail(collector.ClassFormat)
 	}
 
+	var unlisted []string
+
 	for _, l := range slices.Sorted(maps.Keys(linked)) {
-		if _, listed := slices.BinarySearch(pages, l); listed {
-			continue
+		if _, listed := slices.BinarySearch(pages, l); !listed {
+			unlisted = append(unlisted, l)
+		}
+	}
+
+	// A linked page that no longer exists is fetched as nil and skipped.
+	uErr := collector.Ordered(ctx, len(unlisted), fetchWidth, func(pageCtx context.Context, i int) ([]byte, error) {
+		b, fErr := c.fetchPage(pageCtx, unlisted[i])
+
+		if gone(fErr) {
+			return nil, nil
 		}
 
-		if _, _, err := c.readPage(ctx, l, docs); err != nil && !gone(err) {
-			return nil, err
+		return b, fErr
+	}, func(i int, b []byte) (bool, error) {
+		if b == nil {
+			return false, nil
 		}
+
+		_, _, aErr := addPage(unlisted[i], b, docs)
+
+		return false, aErr
+	})
+
+	if uErr != nil {
+		return nil, uErr
 	}
 
 	return docs, nil
@@ -154,7 +179,7 @@ func (c *Collector) fetchDocs(ctx context.Context) (*docSizes, error) {
 func gone(err error) bool {
 	e, ok := err.(*collector.Error)
 
-	return ok && e.Class == collector.ClassHTTP && e.Status == http.StatusNotFound
+	return ok && e != nil && e.Class == collector.ClassHTTP && e.Status == http.StatusNotFound
 }
 
 // listPages returns the sorted, distinct URLs of the size articles the table of contents links: those directly inside a
@@ -208,12 +233,22 @@ func articleURL(base *url.URL, href string) string {
 // Ev6, Ev7, Dnv6 and HB/HC/HX pages "Memory (GB)", so Standard_E2s_v5's 16 is 14.901161193847656 GiB. A memory column
 // without a unit fails with format_changed.
 func (c *Collector) readPage(ctx context.Context, pageURL string, docs *docSizes) ([]string, bool, error) {
-	b, gErr := c.client.GetBytes(ctx, pageURL, markdownAccept, maxDocBytes)
+	b, gErr := c.fetchPage(ctx, pageURL)
 
 	if gErr != nil {
 		return nil, false, gErr
 	}
 
+	return addPage(pageURL, b, docs)
+}
+
+// fetchPage returns the Markdown of the article at pageURL; it is never nil without an error.
+func (c *Collector) fetchPage(ctx context.Context, pageURL string) ([]byte, error) {
+	return c.client.GetBytes(ctx, pageURL, markdownAccept, maxDocBytes)
+}
+
+// addPage is readPage on an article already fetched.
+func addPage(pageURL string, b []byte, docs *docSizes) ([]string, bool, error) {
 	text := string(b)
 	sized, fErr := addSizes(text, docs)
 

@@ -50,6 +50,8 @@ const (
 )
 
 // HTTPClient is the shared client: per-request timeout, retry with exponential backoff on 429 and 5xx, a per-host rate limit and a fixed User-Agent.
+// A Retry-After on a 429 or 503 pauses every request to that host, not only the one retried, so concurrent requests do not run
+// into the same throttle.
 type HTTPClient struct {
 	client   *http.Client
 	attempts int
@@ -57,7 +59,7 @@ type HTTPClient struct {
 	perHost  rate.Limit
 	maxPages int
 	mu       sync.Mutex
-	limiters map[string]*rate.Limiter
+	limiters map[string]*hostLimit
 	// jsonLimit and streamLimit bound GetJSON and Get bodies.
 	jsonLimit   int64
 	streamLimit int64
@@ -88,7 +90,7 @@ func WithMaxPages(n int) Option {
 
 // NewHTTPClient returns a client with the default policy.
 func NewHTTPClient(opts ...Option) *HTTPClient {
-	c := &HTTPClient{client: &http.Client{Timeout: defaultTimeout}, attempts: defaultAttempts, backoff: defaultBackoff, perHost: defaultRatePerHost, limiters: map[string]*rate.Limiter{}, jsonLimit: maxJSONBytes, streamLimit: maxStreamBytes}
+	c := &HTTPClient{client: &http.Client{Timeout: defaultTimeout}, attempts: defaultAttempts, backoff: defaultBackoff, perHost: defaultRatePerHost, limiters: map[string]*hostLimit{}, jsonLimit: maxJSONBytes, streamLimit: maxStreamBytes}
 
 	for _, o := range opts {
 		o(c)
@@ -101,6 +103,15 @@ func NewHTTPClient(opts ...Option) *HTTPClient {
 // Production clients have no cap; collectors still apply their own safety limit.
 func (c *HTTPClient) PageCapReached(page int) bool {
 	return c.maxPages > 0 && page >= c.maxPages
+}
+
+// PageLimit returns n, or the client's page cap when that is lower: the most pages a collector that fetches pages ahead may request.
+func (c *HTTPClient) PageLimit(n int) int {
+	if c.maxPages > 0 {
+		return min(n, c.maxPages)
+	}
+
+	return n
 }
 
 // GetJSON fetches rawURL and decodes its JSON body, at most maxJSONBytes, into v. It asks for application/json unless header
@@ -138,6 +149,7 @@ func (c *HTTPClient) GetBytes(ctx context.Context, rawURL string, header http.He
 		}
 
 		body = b
+		statsFrom(ctx).read(len(b))
 
 		return nil
 	})
@@ -155,7 +167,7 @@ func (c *HTTPClient) Get(ctx context.Context, rawURL string, header http.Header)
 	var out *http.Response
 
 	fail := c.do(ctx, rawURL, header, func(resp *http.Response) *Error {
-		resp.Body = http.MaxBytesReader(nil, resp.Body, c.streamLimit)
+		resp.Body = countingBody{ReadCloser: http.MaxBytesReader(nil, resp.Body, c.streamLimit), stats: statsFrom(ctx)}
 		out = resp
 
 		return nil
@@ -173,9 +185,14 @@ func (c *HTTPClient) Get(ctx context.Context, rawURL string, header http.Header)
 func (c *HTTPClient) do(ctx context.Context, rawURL string, header http.Header, read func(resp *http.Response) *Error) *Error {
 	var last *Error
 
+	stats := statsFrom(ctx)
+
 	for attempt := 0; attempt < c.attempts; attempt++ {
 		if attempt > 0 {
-			if err := sleep(ctx, c.delay(attempt, last)); err != nil {
+			d := c.delay(attempt, last)
+			stats.retry(d)
+
+			if err := sleep(ctx, d); err != nil {
 				return Fail(ClassTimeout)
 			}
 		}
@@ -214,10 +231,16 @@ func (c *HTTPClient) try(ctx context.Context, rawURL string, header http.Header)
 
 	req.Header.Set("User-Agent", UserAgent)
 
-	if err := c.limiter(req.URL.Hostname()).Wait(ctx); err != nil {
+	stats := statsFrom(ctx)
+	host := c.limiter(req.URL.Hostname())
+	start := time.Now()
+
+	if err := host.wait(ctx); err != nil {
 		return nil, 0, Fail(ClassTimeout)
 	}
 
+	stats.waited(time.Since(start))
+	stats.request()
 	resp, dErr := c.client.Do(req)
 
 	if dErr != nil {
@@ -228,11 +251,19 @@ func (c *HTTPClient) try(ctx context.Context, rawURL string, header http.Header)
 		return resp, 0, nil
 	}
 
+	stats.status(resp.StatusCode)
+
 	// Upstream error bodies are drained and discarded, never stored.
 	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 1<<20))
 	resp.Body.Close()
 
-	return nil, retryAfter(resp.Header.Get("Retry-After"), time.Now()), &Error{Class: ClassHTTP, Status: resp.StatusCode}
+	wait := retryAfter(resp.Header.Get("Retry-After"), time.Now())
+
+	if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusServiceUnavailable {
+		host.pause(min(wait, maxBackoff))
+	}
+
+	return nil, wait, &Error{Class: ClassHTTP, Status: resp.StatusCode}
 }
 
 // transportFailure classifies a failed request or body read: a timeout once ctx is done, else a (retryable) network error.
@@ -274,31 +305,66 @@ func withAccept(header http.Header, accept string) http.Header {
 	return out
 }
 
-func (c *HTTPClient) limiter(host string) *rate.Limiter {
+func (c *HTTPClient) limiter(host string) *hostLimit {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 
 	l, ok := c.limiters[host]
 
 	if !ok {
-		l = rate.NewLimiter(c.perHost, 1)
+		l = &hostLimit{rate: rate.NewLimiter(c.perHost, 1)}
 		c.limiters[host] = l
 	}
 
 	return l
 }
 
-func (c *HTTPClient) delay(attempt int, last *Error) time.Duration {
-	d := c.backoff << (attempt - 1)
+// hostLimit paces the requests to one host: its rate limit, and a pause while the host asks clients to back off.
+type hostLimit struct {
+	rate  *rate.Limiter
+	mu    sync.Mutex
+	until time.Time
+}
 
-	if last != nil && last.retryAfter > d {
-		d = last.retryAfter
+// wait blocks until the host is not paused and its rate limit admits a request.
+func (h *hostLimit) wait(ctx context.Context) error {
+	for d := h.paused(); d > 0; d = h.paused() {
+		if err := sleep(ctx, d); err != nil {
+			return err
+		}
 	}
 
-	d = min(d, maxBackoff)
+	return h.rate.Wait(ctx)
+}
 
-	// Up to 25% jitter spreads retries from concurrent runs.
-	return d + time.Duration(rand.Int64N(int64(d)/4+1))
+func (h *hostLimit) paused() time.Duration {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	return time.Until(h.until)
+}
+
+// pause holds the host's requests for d from now, unless it is already paused for longer.
+func (h *hostLimit) pause(d time.Duration) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	if t := time.Now().Add(d); t.After(h.until) {
+		h.until = t
+	}
+}
+
+// delay is the wait before a retry: exponential backoff with up to 25% jitter, which spreads retries from concurrent runs, or
+// the upstream's Retry-After when that is longer, as given. Both are capped at maxBackoff.
+func (c *HTTPClient) delay(attempt int, last *Error) time.Duration {
+	d := c.backoff << (attempt - 1)
+	d = min(d+time.Duration(rand.Int64N(int64(d)/4+1)), maxBackoff)
+
+	if last != nil && last.retryAfter > d {
+		return min(last.retryAfter, maxBackoff)
+	}
+
+	return d
 }
 
 func retryable(e *Error) bool {

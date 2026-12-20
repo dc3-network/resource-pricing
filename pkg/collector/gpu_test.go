@@ -108,6 +108,24 @@ func TestGPUModel(t *testing.T) {
 		// linode: the model a plan label names
 		{"RTX4000 Ada", "RTX 4000 Ada"},
 		{"RTX6000", "RTX 6000"},
+		// upcloud: the plan list's gpuModel and the GPU table of the configurations page
+		{"NVIDIA B300 SXM6 AC", "B300"},
+		{"NVIDIA RTX PRO 6000 Blackwell Server Edition", "RTX PRO 6000"},
+		{"RTX Pro 6000", "RTX Pro 6000"},
+		// oci: the price list's GPUs cells, without the "8x" count
+		{"NVIDIA RTX PRO 6000 96GB", "RTX PRO 6000"},
+		{"Nvidia B200 180GB", "B200"},
+		{"Nvidia B200 189GB (NVL72)", "B200"},
+		{"Nvidia B300 279GB (NVL72)", "B300"},
+		{"Nvidia H200 141GB Tensor Core", "H200"},
+		{"NVIDIA H100 80GB Tensor Core", "H100"},
+		{"AMD MI300X 192 GB Matrix Core", "MI300X"},
+		{"AMD MI355X 288GB Matrix Core", "MI355X"},
+		{"NVIDIA A100 40GB Tensor Core", "A100"},
+		{"NVIDIA L40S 48GB", "L40S"},
+		{"NVIDIA A10 Tensor Core", "A10"},
+		{"NVIDIA V100 Tensor Core", "V100"},
+		{"NVIDIA P100", "P100"},
 		// vultr: gpu_type, with and without the brand prefix
 		{"NVIDIA_A100_SXM", "A100"},
 		{"A100_SXM", "A100"},

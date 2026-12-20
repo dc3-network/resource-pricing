@@ -29,6 +29,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"testing"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
@@ -209,14 +210,15 @@ func TestCollectRejectsForeignNextLink(t *testing.T) {
 	}
 }
 
-// endlessPages answers every request with one row and a next link back to the API, counting requests.
+// endlessPages answers every request with one row and a link to the next page, counting requests.
 type endlessPages struct {
-	requests int
+	requests atomic.Int32
 }
 
 func (e *endlessPages) RoundTrip(req *http.Request) (*http.Response, error) {
-	e.requests++
-	b, _ := json.Marshal(page{Items: []item{row("Standard_D2_v5", "0.1")}, NextPageLink: "https://prices.azure.com:443/api/retail/prices?$skip=" + strconv.Itoa(e.requests*1000)})
+	e.requests.Add(1)
+	skip, _ := strconv.Atoi(req.URL.Query().Get("$skip"))
+	b, _ := json.Marshal(page{Items: []item{row("Standard_D2_v5", "0.1")}, NextPageLink: "https://prices.azure.com:443/api/retail/prices?$skip=" + strconv.Itoa(skip+1000)})
 
 	return &http.Response{StatusCode: http.StatusOK, Header: http.Header{}, Body: io.NopCloser(bytes.NewReader(b)), Request: req}, nil
 }
@@ -225,7 +227,32 @@ func TestCollectStopsAtMaxPages(t *testing.T) {
 	pages := &endlessPages{}
 	client := collector.NewHTTPClient(collector.WithTransport(pages), collector.WithRateLimit(1e6))
 
-	if _, cErr := New(client).(*Collector).prices(context.Background()); cErr == nil || cErr.Error() != collector.ClassParse || pages.requests != maxPages {
-		t.Fatalf("got %v after %d requests", cErr, pages.requests)
+	if _, cErr := New(client).(*Collector).prices(context.Background()); cErr == nil || cErr.Error() != collector.ClassParse || pages.requests.Load() != maxPages {
+		t.Fatalf("got %v after %d requests", cErr, pages.requests.Load())
+	}
+}
+
+func TestPager(t *testing.T) {
+	pageURL, pErr := pager("https://prices.azure.com:443/api/retail/prices?$filter=a%20eq%20%27b%27&$skip=1000")
+
+	if pErr != nil || pageURL(0) != "https://prices.azure.com:443/api/retail/prices?$filter=a%20eq%20%27b%27&$skip=0" || pageURL(85) != "https://prices.azure.com:443/api/retail/prices?$filter=a%20eq%20%27b%27&$skip=85000" {
+		t.Fatalf("pager: %v", pErr)
+	}
+
+	for _, link := range []string{"https://prices.azure.com/api/retail/prices?$top=1000", "https://prices.azure.com/api/retail/prices?$skip=0", "https://prices.azure.com/api/retail/prices?$skip=1000&$skip=2000"} {
+		if _, err := pager(link); err == nil || err.Error() != collector.ClassFormat {
+			t.Errorf("%q: %v", link, err)
+		}
+	}
+}
+
+// TestCollectRejectsUnpredictedNextLink fails a listing whose next links stop following the $skip offsets the pages are
+// fetched ahead by.
+func TestCollectRejectsUnpredictedNextLink(t *testing.T) {
+	link := "https://prices.azure.com:443/api/retail/prices?$skip="
+	client := replay(t, page{Items: []item{row("Standard_D2_v5", "0.1")}, NextPageLink: link + "1000"}, page{Items: []item{row("Standard_D4_v5", "0.2")}, NextPageLink: link + "1500"}, page{})
+
+	if _, cErr := New(client).(*Collector).prices(context.Background()); cErr == nil || cErr.Error() != collector.ClassFormat {
+		t.Fatalf("got %v", cErr)
 	}
 }

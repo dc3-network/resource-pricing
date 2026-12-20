@@ -229,8 +229,9 @@ func TestListPrice(t *testing.T) {
 		p                  price
 		amount, monthlyCap string
 	}{
-		// list_rate is the unrounded list rate; rate is rounded to 12 places. Times 3600 exactly, not the page's 0.00893. 6 is
-		// 672 hourly charges: a cap.
+		// A droplet's rate is stated to 16 places. Times 3600 exactly, not the page's 0.00893. 6 is 672 hourly charges: a cap.
+		{price{Currency: "USD", Unit: perSecond, Rate: "0.0000024801587302", MonthlyCap: "6.00"}, "0.00892857142872", "6"},
+		// Until 2026-12 a droplet stated that rate as list_rate and rate rounded to 12 places: list_rate is preferred.
 		{price{Currency: "USD", Unit: perSecond, Rate: "0.000002480159", ListRate: "0.0000024801587302", MonthlyCap: "6.00"}, "0.00892857142872", "6"},
 		// 3281.04 is 744 charges of 4.41 an hour: no cap
 		{price{Currency: "USD", Unit: perSecond, Rate: "0.001225000000", MonthlyCap: "3281.04"}, "4.41", ""},
@@ -285,6 +286,8 @@ func TestHourlyPrice(t *testing.T) {
 		{"rate truncated, not rounded", gpu("0.005755555555", "", "15415.68"), "", ""},
 		{"hourly price does not terminate", gpu("0.000000000373", "", "0.001"), "", ""},
 		{"list rate stated", gpu("0.000002480159", "0.0000024801587302", "6"), "", ""},
+		{"droplet rate, 672-hour cap", gpu("0.0000024801587302", "", "6.00"), "", ""},
+		{"droplet rate, 672-hour cap, page agrees", gpu("0.0000024801587302", "", "6.00"), "0.00893", ""},
 		{"no cap", gpu("0.000211111111", "", ""), "", ""},
 		{"zero cap", gpu("0", "", "0"), "", ""},
 		{"rate with an exponent", gpu("2.11111111E-4", "", "565.44"), "", ""},
@@ -487,6 +490,7 @@ func TestFormatChecks(t *testing.T) {
 		"unknown cpu option":            onDroplet(func(s *sku) { s.DisplayName = "Shared Premium ARM Droplets - 1VCPU 1GB RAM 25GB" }),
 		"name disagrees with cpu type":  onDroplet(func(s *sku) { setAttr(s, attrCPUType, "Dedicated", "") }),
 		"size in an unknown group":      onDroplet(func(s *sku) { s.Group.ID = "droplet-arm" }),
+		"size in a retired group":       onDroplet(func(s *sku) { s.Group.ID = "droplet-basic" }),
 		"size without a slug":           onDroplet(func(s *sku) { setAttr(s, attrSlug, "", "") }),
 		"slug unfit for an id":          onDroplet(func(s *sku) { setAttr(s, attrSlug, "s:1", "") }),
 		"price per hour":                onDroplet(func(s *sku) { s.Prices[0].Unit = "ITEM_PER_HOUR" }),
@@ -555,16 +559,15 @@ func TestFormatChecks(t *testing.T) {
 // price unpriced.
 func TestSizesLeftOut(t *testing.T) {
 	cases := map[string]sku{
-		"public ipv4":  {SKU: "1-DR-DROPL-0IPV4", DisplayName: "Public IPv4", Group: group{ID: dropletsGroup}, Prices: []price{{Currency: "USD", Unit: perSecond, Rate: "0"}}},
-		"custom image": {SKU: "1-DR-DROPL-0CUST", DisplayName: "Custom Images", Group: group{ID: "droplet-custom-images"}, Prices: []price{{Currency: "USD", Unit: "GB_PER_HOUR", Rate: "0.00009"}}},
-		"v5":           {SKU: "1-DR-DROPL-00641", DisplayName: "General Purpose v5 Droplets - 2VCPU 4GB RAM 30GB", Group: group{ID: "droplet-dedicated-amd"}, Attributes: []attribute{{Name: attrCPUType, Value: "Dedicated"}, {Name: attrDisk, Value: "30", Unit: gib}, {Name: attrMemory, Value: "4", Unit: gib}, {Name: attrFamily, Value: "General Purpose"}, {Name: attrVCPU, Value: "2"}}, Prices: []price{{Currency: "USD", Unit: perSecond, Rate: "0.000021188023", MonthlyCap: "56.75"}}},
-		"free":         {SKU: "1-DR-DROPL-00105", DisplayName: "Shared Regular Droplets - 1VCPU 1GB RAM 25GB", Group: group{ID: "droplet-basic"}, Attributes: []attribute{{Name: attrCPUType, Value: "Shared"}, {Name: attrDisk, Value: "25", Unit: gib}, {Name: attrMemory, Value: "1", Unit: gib}, {Name: attrFamily, Value: "General Purpose"}, {Name: attrSlug, Value: "s-1vcpu-1gb"}, {Name: attrVCPU, Value: "1"}}, Prices: []price{{Currency: "USD", Unit: perSecond, Rate: "0", MonthlyCap: "0.00"}}},
+		"public ipv4": {SKU: "1-DR-DROPL-0IPV4", DisplayName: "Public IPv4", Group: group{ID: dropletsGroup}, Prices: []price{{Currency: "USD", Unit: perSecond, Rate: "0"}}},
+		"v5":          {SKU: "1-DR-DROPL-00641", DisplayName: "General Purpose v5 Droplets - 2VCPU 4GB RAM 30GB", Group: group{ID: "droplet-v5"}, Attributes: []attribute{{Name: attrCPUType, Value: "Dedicated"}, {Name: attrDisk, Value: "30", Unit: gib}, {Name: attrMemory, Value: "4", Unit: gib}, {Name: attrFamily, Value: "General Purpose"}, {Name: attrVCPU, Value: "2"}}, Prices: []price{{Currency: "USD", Unit: perSecond, Rate: "0.000021188023", MonthlyCap: "56.75"}}},
+		"free":        {SKU: "1-DR-DROPL-00105", DisplayName: "Shared Regular Droplets - 1VCPU 1GB RAM 25GB", Group: group{ID: "droplet-shared"}, Attributes: []attribute{{Name: attrCPUType, Value: "Shared"}, {Name: attrDisk, Value: "25", Unit: gib}, {Name: attrMemory, Value: "1", Unit: gib}, {Name: attrFamily, Value: "General Purpose"}, {Name: attrSlug, Value: "s-1vcpu-1gb"}, {Name: attrVCPU, Value: "1"}}, Prices: []price{{Currency: "USD", Unit: perSecond, Rate: "0", MonthlyCap: "0.00"}}},
 	}
 
 	for name, s := range cases {
 		o, category, _, oErr := dropletOffer(s)
 
-		if oErr != nil || (o != nil) != (name == "free") || o.GetPricing() != nil || (category == "") != (name == "public ipv4" || name == "custom image") {
+		if oErr != nil || (o != nil) != (name == "free") || o.GetPricing() != nil || (category == "") != (name == "public ipv4") {
 			t.Errorf("%s: %v %q %v", name, o, category, oErr)
 		}
 	}

@@ -406,3 +406,58 @@ func TestRegistryMatchesSources(t *testing.T) {
 		t.Fatal("an unknown --source was accepted")
 	}
 }
+
+// TestSourceTimingLogged logs each source's duration and HTTP work when its collection returns, with no URL.
+func TestSourceTimingLogged(t *testing.T) {
+	h := newHarness(t)
+	var logged bytes.Buffer
+	client := collector.NewReplayClient(filepath.Join(root, "testdata", linode.ID))
+	cfg := Config{DataDir: h.data, LicenseFile: filepath.Join(root, "licenses", "ODbL-1.0.txt"), Schemas: h.schemas, Sources: h.sources, Collectors: map[string]collector.Collector{linode.ID: linode.New(client)}, Now: day1, Cadence: collector.Daily, Log: slog.New(slog.NewJSONHandler(&logged, nil))}
+
+	if _, err := Run(context.Background(), cfg); err != nil {
+		t.Fatal(err)
+	}
+
+	var line map[string]any
+
+	for l := range strings.Lines(logged.String()) {
+		if strings.Contains(l, `"source collected"`) {
+			if err := json.Unmarshal([]byte(l), &line); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+
+	if line == nil || line["source"] != linode.ID || line["outcome"] != "ok" {
+		t.Fatalf("no timing line for linode in:\n%s", logged.String())
+	}
+
+	if line["requests"].(float64) < 1 || line["bytes"].(float64) < 1 || line["retries"].(float64) != 0 {
+		t.Fatalf("counts: %v", line)
+	}
+
+	for _, k := range []string{"queued", "duration", "limiter_wait", "backoff_wait", "http_429", "http_5xx"} {
+		if _, ok := line[k]; !ok {
+			t.Errorf("missing %s: %v", k, line)
+		}
+	}
+
+	if strings.Contains(logged.String(), "://") {
+		t.Fatalf("log holds a URL:\n%s", logged.String())
+	}
+}
+
+// TestAllDailySourcesRunAtOnce keeps maxParallel at or above the number of daily sources, so no source waits for a slot.
+func TestAllDailySourcesRunAtOnce(t *testing.T) {
+	daily := 0
+
+	for _, s := range newHarness(t).registry {
+		if s.Cadence == collector.Daily {
+			daily++
+		}
+	}
+
+	if daily > maxParallel {
+		t.Fatalf("%d daily sources, maxParallel %d", daily, maxParallel)
+	}
+}
