@@ -112,6 +112,25 @@ func TestDriveGB(t *testing.T) {
 	}
 }
 
+// TestCores corrects a CPU type's total cores to its cores per processor, and only while the stated figures match.
+func TestCores(t *testing.T) {
+	cases := []struct {
+		in   cpu
+		want float64
+	}{
+		{cpu{Type: "AMD 9355", Cores: 64, Count: 2}, 32},
+		{cpu{Type: "AMD 9355", Cores: 32, Count: 2}, 32},
+		{cpu{Type: "AMD 9355", Cores: 32, Count: 1}, 32},
+		{cpu{Type: "AMD Epyc 9555", Cores: 64, Count: 2}, 64},
+	}
+
+	for _, c := range cases {
+		if got := cores(c.in); got != c.want {
+			t.Errorf("%v: got %v, want %v", c.in, got, c.want)
+		}
+	}
+}
+
 func TestResources(t *testing.T) {
 	// Six cores at two threads each; memory and drives in GB.
 	r, class, rErr := resources(metal())

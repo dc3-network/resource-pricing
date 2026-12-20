@@ -68,6 +68,12 @@ var (
 	driveSize = regexp.MustCompile(`^\s*([0-9]+(?:\.[0-9]+)?)\s*([A-Za-z]*)\s*$`)
 )
 
+// cpuCores is AMD's cores per processor for each CPU type that a plan states with cores as the total of its processors rather
+// than per processor: g4.rtx6kpro.large states 2 x "AMD 9355" of 64 cores, and the EPYC 9355 has 32 cores
+// (https://www.amd.com/en/products/processors/server/epyc/9005-series/amd-epyc-9355.html), where g4.b300.large's 2 x 64 cores
+// of the 64-core EPYC 9555 are per processor.
+var cpuCores = map[string]float64{"AMD 9355": 32}
+
 func init() {
 	collector.Register(ID, New)
 }
@@ -306,9 +312,21 @@ func offer(p plan, r region, site string, res *model.Resources, class model.Reso
 		Class:     class,
 		Resources: res,
 		Pricing:   &model.CloudOffer_Price{Price: pr},
-		Attrs:     map[string]string{"bare_metal": "true", "plan_name": p.Attributes.Name, "country": r.Name, "cpu_model": cpuSpec.Type, "cpu_count": format(cpuSpec.Count), "cpu_cores": format(cpuSpec.Cores * cpuSpec.Count)},
+		Attrs:     map[string]string{"bare_metal": "true", "plan_name": p.Attributes.Name, "country": r.Name, "cpu_model": cpuSpec.Type, "cpu_count": format(cpuSpec.Count), "cpu_cores": format(cores(cpuSpec) * cpuSpec.Count)},
 		Source:    ID,
 	}
+}
+
+// cores returns the cores of each of c's processors: the stated cores, or AMD's cores per processor where the stated cores are
+// that figure times the processors, so that a correction stops applying once the page states the cores per processor.
+func cores(c cpu) float64 {
+	perCPU, ok := cpuCores[c.Type]
+
+	if ok && c.Count > 1 && c.Cores == perCPU*c.Count {
+		return perCPU
+	}
+
+	return c.Cores
 }
 
 // resources returns nil for a plan without cores or memory, with a CPU other than AMD's (whose threads per core the page
@@ -332,7 +350,7 @@ func resources(s specs) (*model.Resources, model.ResourceClass, error) {
 	}
 
 	class := model.ResourceClass_RESOURCE_CLASS_BAREMETAL
-	threads := s.CPU.Cores * max(s.CPU.Count, 1) * threadsPerCore
+	threads := cores(s.CPU) * max(s.CPU.Count, 1) * threadsPerCore
 	res := &model.Resources{Vcpu: threads, MemoryGib: collector.GB.GiB(s.Memory.Total), StorageGb: storage}
 
 	if !strings.HasPrefix(strings.ToUpper(strings.TrimSpace(s.CPU.Type)), amdPrefix) || res.GetVcpu() <= 0 || res.GetMemoryGib() <= 0 {

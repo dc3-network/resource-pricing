@@ -102,7 +102,8 @@ func TestCollectFixtures(t *testing.T) {
 		// two CPUs of 64 cores; 1536 GB; 2 x 960GB + 4 x 7.6TB
 		{"latitude:ash:g4-b300-large:on_demand", "128", model.ResourceClass_RESOURCE_CLASS_GPU, 256, 1430.511474609375, 32320},
 		{"latitude:dal:g3-h100-small:on_demand", "3.37", model.ResourceClass_RESOURCE_CLASS_GPU, 32, 178.81393432617188, 7600},
-		{"latitude:ams:g4-rtx6kpro-large:on_demand", "48", model.ResourceClass_RESOURCE_CLASS_GPU, 256, 1430.511474609375, 15200},
+		// two 32-core EPYC 9355s, stated as 64 cores in all
+		{"latitude:ams:g4-rtx6kpro-large:on_demand", "48", model.ResourceClass_RESOURCE_CLASS_GPU, 128, 1430.511474609375, 15200},
 	}
 
 	for _, c := range cases {
@@ -135,6 +136,10 @@ func TestCollectFixtures(t *testing.T) {
 
 	if attrs["bare_metal"] != "true" || attrs["plan_name"] != "g4.b300.large" || attrs["country"] != "United States" || attrs["cpu_model"] != "AMD Epyc 9555" || attrs["cpu_count"] != "2" || attrs["cpu_cores"] != "128" {
 		t.Errorf("attrs: %v", attrs)
+	}
+
+	if attrs := byID["latitude:ash:g4-rtx6kpro-large:on_demand"].GetAttrs(); attrs["cpu_count"] != "2" || attrs["cpu_cores"] != "64" {
+		t.Errorf("rtx6kpro attrs: %v", attrs)
 	}
 
 	// The United Kingdom has no price for the RTX PRO 6000 plan, and virtual machine plans list no locations.
