@@ -1,0 +1,557 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:b3-128:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.819",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 400,
+        "vcpu": 32
+      },
+      "sku": "b3-128",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:b3-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1023",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "b3-16",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:b3-256:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.637",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 238.4185791015625,
+        "storage_gb": 400,
+        "vcpu": 64
+      },
+      "sku": "b3-256",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:b3-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2046",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 200,
+        "vcpu": 8
+      },
+      "sku": "b3-32",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:b3-512:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.274",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 476.837158203125,
+        "storage_gb": 400,
+        "vcpu": 128
+      },
+      "sku": "b3-512",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:b3-640:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.092",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 596.0464477539062,
+        "storage_gb": 400,
+        "vcpu": 160
+      },
+      "sku": "b3-640",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:b3-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.4092",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 400,
+        "vcpu": 16
+      },
+      "sku": "b3-64",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:b3-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0512",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "storage_gb": 50,
+        "vcpu": 2
+      },
+      "sku": "b3-8",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:c3-128:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.461",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 400,
+        "vcpu": 64
+      },
+      "sku": "c3-128",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:c3-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1825",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 200,
+        "vcpu": 8
+      },
+      "sku": "c3-16",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:c3-256:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.921",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 238.4185791015625,
+        "storage_gb": 400,
+        "vcpu": 128
+      },
+      "sku": "c3-256",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:c3-320:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.651",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 298.0232238769531,
+        "storage_gb": 400,
+        "vcpu": 160
+      },
+      "sku": "c3-320",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:c3-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.365",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 400,
+        "vcpu": 16
+      },
+      "sku": "c3-32",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:c3-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0457",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 3.725290298461914,
+        "storage_gb": 50,
+        "vcpu": 2
+      },
+      "sku": "c3-4",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:c3-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.7301",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 400,
+        "vcpu": 32
+      },
+      "sku": "c3-64",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:c3-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0913",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "c3-8",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:r3-1024:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.236",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 953.67431640625,
+        "storage_gb": 400,
+        "vcpu": 128
+      },
+      "sku": "r3-1024",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:r3-128:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.53",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 400,
+        "vcpu": 16
+      },
+      "sku": "r3-128",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:r3-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0663",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 50,
+        "vcpu": 2
+      },
+      "sku": "r3-16",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:r3-256:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.059",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 238.4185791015625,
+        "storage_gb": 400,
+        "vcpu": 32
+      },
+      "sku": "r3-256",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:r3-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1324",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "r3-32",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:r3-512:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.118",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 476.837158203125,
+        "storage_gb": 400,
+        "vcpu": 64
+      },
+      "sku": "r3-512",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:eu-south-mil:r3-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2648",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-south-mil",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 200,
+        "vcpu": 8
+      },
+      "sku": "r3-64",
+      "source": "ovh"
+    }
+  ],
+  "provider": "ovh"
+}

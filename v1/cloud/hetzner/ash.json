@@ -1,0 +1,302 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "cpu": "AMD",
+        "disk_type": "NVMe",
+        "plan_category": "general-purpose",
+        "traffic_tb": "1"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "hetzner:ash:ccx13:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0697",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "43.49",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hetzner",
+      "region": "ash",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "storage_gb": 80,
+        "vcpu": 2
+      },
+      "sku": "ccx13",
+      "source": "hetzner"
+    },
+    {
+      "attrs": {
+        "cpu": "AMD",
+        "disk_type": "NVMe",
+        "plan_category": "general-purpose",
+        "traffic_tb": "2"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "hetzner:ash:ccx23:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1402",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "87.49",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hetzner",
+      "region": "ash",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 160,
+        "vcpu": 4
+      },
+      "sku": "ccx23",
+      "source": "hetzner"
+    },
+    {
+      "attrs": {
+        "cpu": "AMD",
+        "disk_type": "NVMe",
+        "plan_category": "general-purpose",
+        "traffic_tb": "3"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "hetzner:ash:ccx33:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2259",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "140.99",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hetzner",
+      "region": "ash",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 240,
+        "vcpu": 8
+      },
+      "sku": "ccx33",
+      "source": "hetzner"
+    },
+    {
+      "attrs": {
+        "cpu": "AMD",
+        "disk_type": "NVMe",
+        "plan_category": "general-purpose",
+        "traffic_tb": "4"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "hetzner:ash:ccx43:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.4479",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "279.49",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hetzner",
+      "region": "ash",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 360,
+        "vcpu": 16
+      },
+      "sku": "ccx43",
+      "source": "hetzner"
+    },
+    {
+      "attrs": {
+        "cpu": "AMD",
+        "disk_type": "NVMe",
+        "plan_category": "general-purpose",
+        "traffic_tb": "6"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "hetzner:ash:ccx53:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.863",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "538.49",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hetzner",
+      "region": "ash",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 600,
+        "vcpu": 32
+      },
+      "sku": "ccx53",
+      "source": "hetzner"
+    },
+    {
+      "attrs": {
+        "cpu": "AMD",
+        "disk_type": "NVMe",
+        "plan_category": "general-purpose",
+        "traffic_tb": "8"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "hetzner:ash:ccx63:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.3782",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "859.99",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hetzner",
+      "region": "ash",
+      "resources": {
+        "memory_gib": 178.81393432617188,
+        "storage_gb": 960,
+        "vcpu": 48
+      },
+      "sku": "ccx63",
+      "source": "hetzner"
+    },
+    {
+      "attrs": {
+        "cpu": "AMD",
+        "disk_type": "NVMe",
+        "plan_category": "regular-performance",
+        "traffic_tb": "1"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "hetzner:ash:cpx11:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.028",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "17.49",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hetzner",
+      "region": "ash",
+      "resources": {
+        "memory_gib": 1.862645149230957,
+        "storage_gb": 40,
+        "vcpu": 2
+      },
+      "sku": "cpx11",
+      "source": "hetzner"
+    },
+    {
+      "attrs": {
+        "cpu": "AMD",
+        "disk_type": "NVMe",
+        "plan_category": "regular-performance",
+        "traffic_tb": "2"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "hetzner:ash:cpx21:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0513",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "31.99",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hetzner",
+      "region": "ash",
+      "resources": {
+        "memory_gib": 3.725290298461914,
+        "storage_gb": 80,
+        "vcpu": 3
+      },
+      "sku": "cpx21",
+      "source": "hetzner"
+    },
+    {
+      "attrs": {
+        "cpu": "AMD",
+        "disk_type": "NVMe",
+        "plan_category": "regular-performance",
+        "traffic_tb": "3"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "hetzner:ash:cpx31:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1001",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "62.49",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hetzner",
+      "region": "ash",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "storage_gb": 160,
+        "vcpu": 4
+      },
+      "sku": "cpx31",
+      "source": "hetzner"
+    },
+    {
+      "attrs": {
+        "cpu": "AMD",
+        "disk_type": "NVMe",
+        "plan_category": "regular-performance",
+        "traffic_tb": "4"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "hetzner:ash:cpx41:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1931",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "120.49",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hetzner",
+      "region": "ash",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 240,
+        "vcpu": 8
+      },
+      "sku": "cpx41",
+      "source": "hetzner"
+    },
+    {
+      "attrs": {
+        "cpu": "AMD",
+        "disk_type": "NVMe",
+        "plan_category": "regular-performance",
+        "traffic_tb": "5"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "hetzner:ash:cpx51:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3814",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "237.99",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hetzner",
+      "region": "ash",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 360,
+        "vcpu": 16
+      },
+      "sku": "cpx51",
+      "source": "hetzner"
+    }
+  ],
+  "provider": "hetzner"
+}

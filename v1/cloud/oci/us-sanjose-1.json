@@ -1,0 +1,1966 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "ocpus": "52",
+        "part_number": "B88515",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:us-sanjose-1:BM.DenseIO2.52:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.63",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 715.2557373046875,
+        "storage_gb": 51200,
+        "vcpu": 104
+      },
+      "sku": "BM.DenseIO2.52",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "gpu_price": "2",
+        "ocpus": "64",
+        "part_number": "B95909",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:BM.GPU.A10.4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 4,
+          "model": "A10",
+          "vram_gb": 24
+        },
+        "memory_gib": 953.67431640625,
+        "storage_gb": 7680,
+        "vcpu": 128
+      },
+      "sku": "BM.GPU.A10.4",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "gpu_price": "4",
+        "ocpus": "128",
+        "part_number": "B95907",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:BM.GPU.A100-v2.8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "32",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 8,
+          "model": "A100",
+          "vram_gb": 80
+        },
+        "memory_gib": 1907.3486328125,
+        "storage_gb": 27200,
+        "vcpu": 256
+      },
+      "sku": "BM.GPU.A100-v2.8",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "gpu_price": "14",
+        "ocpus": "128",
+        "part_number": "B110978",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:BM.GPU.B200.8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "112",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 8,
+          "model": "B200",
+          "vram_gb": 180
+        },
+        "memory_gib": 3814.697265625,
+        "storage_gb": 30720,
+        "vcpu": 256
+      },
+      "sku": "BM.GPU.B200.8",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "gpu_price": "15",
+        "ocpus": "128",
+        "part_number": "B112237",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:BM.GPU.B300.8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "120",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 8,
+          "model": "B300",
+          "vram_gb": 263
+        },
+        "memory_gib": 3814.697265625,
+        "storage_gb": 30720,
+        "vcpu": 256
+      },
+      "sku": "BM.GPU.B300.8",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "gpu_price": "16",
+        "ocpus": "144",
+        "part_number": "B110979",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:BM.GPU.GB200.4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "64",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 4,
+          "model": "B200",
+          "vram_gb": 189
+        },
+        "memory_gib": 894.0696716308594,
+        "storage_gb": 30720,
+        "vcpu": 144
+      },
+      "sku": "BM.GPU.GB200.4",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "gpu_price": "18",
+        "ocpus": "144",
+        "part_number": "B112140",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:BM.GPU.GB300.4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "72",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 4,
+          "model": "B300",
+          "vram_gb": 279
+        },
+        "memory_gib": 894.0696716308594,
+        "storage_gb": 30720,
+        "vcpu": 144
+      },
+      "sku": "BM.GPU.GB300.4",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "gpu_price": "10",
+        "ocpus": "112",
+        "part_number": "B98415",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:BM.GPU.H100.8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "80",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 8,
+          "model": "H100",
+          "vram_gb": 80
+        },
+        "memory_gib": 1907.3486328125,
+        "storage_gb": 61440,
+        "vcpu": 224
+      },
+      "sku": "BM.GPU.H100.8",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "gpu_price": "10",
+        "ocpus": "112",
+        "part_number": "B110519",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:BM.GPU.H200.8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "80",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 8,
+          "model": "H200",
+          "vram_gb": 141
+        },
+        "memory_gib": 2861.02294921875,
+        "storage_gb": 30720,
+        "vcpu": 224
+      },
+      "sku": "BM.GPU.H200.8",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "gpu_price": "3.5",
+        "ocpus": "112",
+        "part_number": "B109479",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:BM.GPU.L40S.4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "14",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 4,
+          "model": "L40S",
+          "vram_gb": 48
+        },
+        "memory_gib": 953.67431640625,
+        "storage_gb": 7680,
+        "vcpu": 224
+      },
+      "sku": "BM.GPU.L40S.4",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "gpu_price": "6",
+        "ocpus": "112",
+        "part_number": "B109485",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:BM.GPU.MI300X.8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "48",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 8,
+          "model": "MI300X",
+          "vram_gb": 192
+        },
+        "memory_gib": 1907.3486328125,
+        "storage_gb": 30720,
+        "vcpu": 224
+      },
+      "sku": "BM.GPU.MI300X.8",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "gpu_price": "8.6",
+        "ocpus": "128",
+        "part_number": "B111758",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:BM.GPU.MI355X.8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "68.8",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 8,
+          "model": "MI355X",
+          "vram_gb": 288
+        },
+        "memory_gib": 2861.02294921875,
+        "storage_gb": 61440,
+        "vcpu": 256
+      },
+      "sku": "BM.GPU.MI355X.8",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "gpu_price": "4.5",
+        "ocpus": "144",
+        "part_number": "B112613",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:BM.GPU.RTXPRO.8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "36",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 8,
+          "model": "RTX PRO 6000",
+          "vram_gb": 96
+        },
+        "memory_gib": 2861.02294921875,
+        "storage_gb": 61440,
+        "vcpu": 288
+      },
+      "sku": "BM.GPU.RTXPRO.8",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "gpu_price": "1.275",
+        "ocpus": "28",
+        "part_number": "B88517",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:BM.GPU2.2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.55",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 2,
+          "model": "P100",
+          "vram_gb": 16
+        },
+        "memory_gib": 178.81393432617188,
+        "vcpu": 56
+      },
+      "sku": "BM.GPU2.2",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "gpu_price": "2.95",
+        "ocpus": "52",
+        "part_number": "B89734",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:BM.GPU3.8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "23.6",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 8,
+          "model": "V100",
+          "vram_gb": 16
+        },
+        "memory_gib": 715.2557373046875,
+        "vcpu": 104
+      },
+      "sku": "BM.GPU3.8",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "gpu_price": "3.05",
+        "ocpus": "64",
+        "part_number": "B92740",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:BM.GPU4.8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "24.4",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 8,
+          "model": "A100",
+          "vram_gb": 40
+        },
+        "memory_gib": 1907.3486328125,
+        "storage_gb": 27200,
+        "vcpu": 128
+      },
+      "sku": "BM.GPU4.8",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "ocpus": "144",
+        "part_number": "B96531",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:us-sanjose-1:BM.HPC.E5.144:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.336",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 715.2557373046875,
+        "storage_gb": 3840,
+        "vcpu": 288
+      },
+      "sku": "BM.HPC.E5.144",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "ocpus": "44",
+        "part_number": "B91119",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:us-sanjose-1:BM.Standard.B1.44:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.8072",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 476.837158203125,
+        "vcpu": 88
+      },
+      "sku": "BM.Standard.B1.44",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "ocpus": "64",
+        "part_number": "B90425",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:us-sanjose-1:BM.Standard.E2.64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.92",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 476.837158203125,
+        "vcpu": 128
+      },
+      "sku": "BM.Standard.E2.64",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "ocpus": "52",
+        "part_number": "B88513",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:us-sanjose-1:BM.Standard2.52:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.3176",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 715.2557373046875,
+        "vcpu": 104
+      },
+      "sku": "BM.Standard2.52",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gb_price": "0.0015",
+        "part_number": "B93122",
+        "price_scope": "global",
+        "shapes": "BM.DenseIO.E4.128,VM.DenseIO.E4.Flex"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "oci:us-sanjose-1:DenseIO.E4:on_demand:memory_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.001610612736",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "DenseIO.E4",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "part_number": "B93123",
+        "price_scope": "global",
+        "shapes": "BM.DenseIO.E4.128,VM.DenseIO.E4.Flex",
+        "tb_price": "0.0612"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "oci:us-sanjose-1:DenseIO.E4:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0000657129996288",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "DenseIO.E4",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpu_price": "0.025",
+        "part_number": "B93121",
+        "price_scope": "global",
+        "shapes": "BM.DenseIO.E4.128,VM.DenseIO.E4.Flex",
+        "vcpus_per_ocpu": "2"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_VCPU",
+      "id": "oci:us-sanjose-1:DenseIO.E4:on_demand:vcpu",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0125",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "DenseIO.E4",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gb_price": "0.002",
+        "part_number": "B98203",
+        "price_scope": "global",
+        "shapes": "BM.DenseIO.E5.128,VM.DenseIO.E5.Flex"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "oci:us-sanjose-1:DenseIO.E5:on_demand:memory_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.002147483648",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "DenseIO.E5",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "part_number": "B98204",
+        "price_scope": "global",
+        "shapes": "BM.DenseIO.E5.128,VM.DenseIO.E5.Flex",
+        "tb_price": "0.0612"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "oci:us-sanjose-1:DenseIO.E5:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0000657129996288",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "DenseIO.E5",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpu_price": "0.03",
+        "part_number": "B98202",
+        "price_scope": "global",
+        "shapes": "BM.DenseIO.E5.128,VM.DenseIO.E5.Flex",
+        "vcpus_per_ocpu": "2"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_VCPU",
+      "id": "oci:us-sanjose-1:DenseIO.E5:on_demand:vcpu",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.015",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "DenseIO.E5",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gb_price": "0.009",
+        "part_number": "B112557",
+        "price_scope": "global",
+        "shapes": "BM.DenseIO.E6.Ax.192,VM.DenseIO.E6.Ax.Flex"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "oci:us-sanjose-1:DenseIO.E6.Ax:on_demand:memory_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.009663676416",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "DenseIO.E6.Ax",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "part_number": "B112558",
+        "price_scope": "global",
+        "shapes": "BM.DenseIO.E6.Ax.192,VM.DenseIO.E6.Ax.Flex",
+        "tb_price": "0.1433"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "oci:us-sanjose-1:DenseIO.E6.Ax:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0001538672033792",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "DenseIO.E6.Ax",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpu_price": "0.0108",
+        "part_number": "B112556",
+        "price_scope": "global",
+        "shapes": "BM.DenseIO.E6.Ax.192,VM.DenseIO.E6.Ax.Flex",
+        "vcpus_per_ocpu": "2"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_VCPU",
+      "id": "oci:us-sanjose-1:DenseIO.E6.Ax:on_demand:vcpu",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0054",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "DenseIO.E6.Ax",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gb_price": "0.0015",
+        "part_number": "B93312",
+        "price_scope": "global",
+        "shapes": "BM.Optimized3.36,VM.Optimized3.Flex"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "oci:us-sanjose-1:Optimized3:on_demand:memory_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.001610612736",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Optimized3",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpu_price": "0.054",
+        "part_number": "B93311",
+        "price_scope": "global",
+        "shapes": "BM.Optimized3.36,VM.Optimized3.Flex",
+        "vcpus_per_ocpu": "2"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_VCPU",
+      "id": "oci:us-sanjose-1:Optimized3:on_demand:vcpu",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.027",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Optimized3",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gb_price": "0.0015",
+        "part_number": "B93298",
+        "price_scope": "global",
+        "shapes": "BM.Standard.A1.160,VM.Standard.A1.Flex"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "oci:us-sanjose-1:Standard.A1:on_demand:memory_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.001610612736",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.A1",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpu_price": "0.01",
+        "part_number": "B93297",
+        "price_scope": "global",
+        "shapes": "BM.Standard.A1.160,VM.Standard.A1.Flex",
+        "vcpus_per_ocpu": "1"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_VCPU",
+      "id": "oci:us-sanjose-1:Standard.A1:on_demand:vcpu",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.01",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.A1",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gb_price": "0.002",
+        "part_number": "B109530",
+        "price_scope": "global",
+        "shapes": "VM.Standard.A2.Flex"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "oci:us-sanjose-1:Standard.A2:on_demand:memory_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.002147483648",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.A2",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpu_price": "0.014",
+        "part_number": "B109529",
+        "price_scope": "global",
+        "shapes": "VM.Standard.A2.Flex",
+        "vcpus_per_ocpu": "2"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_VCPU",
+      "id": "oci:us-sanjose-1:Standard.A2:on_demand:vcpu",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.007",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.A2",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gb_price": "0.0084",
+        "part_number": "B112533",
+        "price_scope": "global",
+        "shapes": "BM.Standard.A4.Ax.48,VM.Standard.A4.Ax.Flex"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "oci:us-sanjose-1:Standard.A4.Ax:on_demand:memory_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0090194313216",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.A4.Ax",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpu_price": "0.019",
+        "part_number": "B112532",
+        "price_scope": "global",
+        "shapes": "BM.Standard.A4.Ax.48,VM.Standard.A4.Ax.Flex",
+        "vcpus_per_ocpu": "2"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_VCPU",
+      "id": "oci:us-sanjose-1:Standard.A4.Ax:on_demand:vcpu",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0095",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.A4.Ax",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gb_price": "0.0027",
+        "part_number": "B112146",
+        "price_scope": "global",
+        "shapes": "BM.Standard.A4.48,VM.Standard.A4.Flex"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "oci:us-sanjose-1:Standard.A4:on_demand:memory_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0028991029248",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.A4",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpu_price": "0.0138",
+        "part_number": "B112145",
+        "price_scope": "global",
+        "shapes": "BM.Standard.A4.48,VM.Standard.A4.Flex",
+        "vcpus_per_ocpu": "2"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_VCPU",
+      "id": "oci:us-sanjose-1:Standard.A4:on_demand:vcpu",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0069",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.A4",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gb_price": "0.0015",
+        "part_number": "B92307",
+        "price_scope": "global",
+        "shapes": "BM.Standard.E3.128,VM.Standard.E3.Flex"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "oci:us-sanjose-1:Standard.E3:on_demand:memory_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.001610612736",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.E3",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpu_price": "0.025",
+        "part_number": "B92306",
+        "price_scope": "global",
+        "shapes": "BM.Standard.E3.128,VM.Standard.E3.Flex",
+        "vcpus_per_ocpu": "2"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_VCPU",
+      "id": "oci:us-sanjose-1:Standard.E3:on_demand:vcpu",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0125",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.E3",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gb_price": "0.0015",
+        "part_number": "B93114",
+        "price_scope": "global",
+        "shapes": "BM.Standard.E4.128,VM.Standard.E4.Flex"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "oci:us-sanjose-1:Standard.E4:on_demand:memory_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.001610612736",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.E4",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpu_price": "0.025",
+        "part_number": "B93113",
+        "price_scope": "global",
+        "shapes": "BM.Standard.E4.128,VM.Standard.E4.Flex",
+        "vcpus_per_ocpu": "2"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_VCPU",
+      "id": "oci:us-sanjose-1:Standard.E4:on_demand:vcpu",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0125",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.E4",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gb_price": "0.002",
+        "part_number": "B97385",
+        "price_scope": "global",
+        "shapes": "BM.Standard.E5.192,VM.Standard.E5.Flex"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "oci:us-sanjose-1:Standard.E5:on_demand:memory_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.002147483648",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.E5",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpu_price": "0.03",
+        "part_number": "B97384",
+        "price_scope": "global",
+        "shapes": "BM.Standard.E5.192,VM.Standard.E5.Flex",
+        "vcpus_per_ocpu": "2"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_VCPU",
+      "id": "oci:us-sanjose-1:Standard.E5:on_demand:vcpu",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.015",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.E5",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gb_price": "0.0108",
+        "part_number": "B112531",
+        "price_scope": "global",
+        "shapes": "BM.Standard.E6.Ax.192,VM.Standard.E6.Ax.Flex"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "oci:us-sanjose-1:Standard.E6.Ax:on_demand:memory_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0115964116992",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.E6.Ax",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpu_price": "0.0138",
+        "part_number": "B112530",
+        "price_scope": "global",
+        "shapes": "BM.Standard.E6.Ax.192,VM.Standard.E6.Ax.Flex",
+        "vcpus_per_ocpu": "2"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_VCPU",
+      "id": "oci:us-sanjose-1:Standard.E6.Ax:on_demand:vcpu",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0069",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.E6.Ax",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gb_price": "0.002",
+        "part_number": "B111130",
+        "price_scope": "global",
+        "shapes": "BM.Standard.E6.256,VM.Standard.E6.Flex"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "oci:us-sanjose-1:Standard.E6:on_demand:memory_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.002147483648",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.E6",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpu_price": "0.03",
+        "part_number": "B111129",
+        "price_scope": "global",
+        "shapes": "BM.Standard.E6.256,VM.Standard.E6.Flex",
+        "vcpus_per_ocpu": "2"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_VCPU",
+      "id": "oci:us-sanjose-1:Standard.E6:on_demand:vcpu",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.015",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard.E6",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gb_price": "0.0015",
+        "part_number": "B94177",
+        "price_scope": "global",
+        "shapes": "BM.Standard3.64,VM.Standard3.Flex"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "oci:us-sanjose-1:Standard3:on_demand:memory_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.001610612736",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard3",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpu_price": "0.04",
+        "part_number": "B94176",
+        "price_scope": "global",
+        "shapes": "BM.Standard3.64,VM.Standard3.Flex",
+        "vcpus_per_ocpu": "2"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_VCPU",
+      "id": "oci:us-sanjose-1:Standard3:on_demand:vcpu",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.02",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard3",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gb_price": "0.0114",
+        "part_number": "B112142",
+        "price_scope": "global",
+        "shapes": "BM.Standard4.Ax.120,VM.Standard4.Ax.Flex"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_MEMORY_GIB",
+      "id": "oci:us-sanjose-1:Standard4.Ax:on_demand:memory_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0122406567936",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard4.Ax",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpu_price": "0.0119",
+        "part_number": "B112141",
+        "price_scope": "global",
+        "shapes": "BM.Standard4.Ax.120,VM.Standard4.Ax.Flex",
+        "vcpus_per_ocpu": "2"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_VCPU",
+      "id": "oci:us-sanjose-1:Standard4.Ax:on_demand:vcpu",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.00595",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "sku": "Standard4.Ax",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "16",
+        "part_number": "B88516",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.DenseIO2.16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.04",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 223.51741790771484,
+        "storage_gb": 12800,
+        "vcpu": 32
+      },
+      "sku": "VM.DenseIO2.16",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "24",
+        "part_number": "B88516",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.DenseIO2.24:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.06",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 298.0232238769531,
+        "storage_gb": 25600,
+        "vcpu": 48
+      },
+      "sku": "VM.DenseIO2.24",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "8",
+        "part_number": "B88516",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.DenseIO2.8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.02",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 111.75870895385742,
+        "storage_gb": 6400,
+        "vcpu": 16
+      },
+      "sku": "VM.DenseIO2.8",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gpu_price": "2",
+        "ocpus": "15",
+        "part_number": "B95909",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:VM.GPU.A10.1:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "A10",
+          "vram_gb": 24
+        },
+        "memory_gib": 223.51741790771484,
+        "vcpu": 30
+      },
+      "sku": "VM.GPU.A10.1",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gpu_price": "2",
+        "ocpus": "30",
+        "part_number": "B95909",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:VM.GPU.A10.2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 2,
+          "model": "A10",
+          "vram_gb": 24
+        },
+        "memory_gib": 447.0348358154297,
+        "vcpu": 60
+      },
+      "sku": "VM.GPU.A10.2",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gpu_price": "1.275",
+        "ocpus": "12",
+        "part_number": "B88518",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:VM.GPU2.1:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.275",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "P100",
+          "vram_gb": 16
+        },
+        "memory_gib": 67.05522537231445,
+        "vcpu": 24
+      },
+      "sku": "VM.GPU2.1",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gpu_price": "2.95",
+        "ocpus": "6",
+        "part_number": "B89734",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:VM.GPU3.1:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.95",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "V100",
+          "vram_gb": 16
+        },
+        "memory_gib": 83.81903171539307,
+        "vcpu": 12
+      },
+      "sku": "VM.GPU3.1",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gpu_price": "2.95",
+        "ocpus": "12",
+        "part_number": "B89734",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:VM.GPU3.2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.9",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 2,
+          "model": "V100",
+          "vram_gb": 16
+        },
+        "memory_gib": 167.63806343078613,
+        "vcpu": 24
+      },
+      "sku": "VM.GPU3.2",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "gpu_price": "2.95",
+        "ocpus": "24",
+        "part_number": "B89734",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "oci:us-sanjose-1:VM.GPU3.4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.8",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "gpu": {
+          "count": 4,
+          "model": "V100",
+          "vram_gb": 16
+        },
+        "memory_gib": 335.27612686157227,
+        "vcpu": 48
+      },
+      "sku": "VM.GPU3.4",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "16",
+        "part_number": "B91120",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.Standard.B1.16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.0208",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 178.81393432617188,
+        "vcpu": 32
+      },
+      "sku": "VM.Standard.B1.16",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "1",
+        "part_number": "B91120",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.Standard.B1.1:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0638",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 11.175870895385742,
+        "vcpu": 2
+      },
+      "sku": "VM.Standard.B1.1",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "2",
+        "part_number": "B91120",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.Standard.B1.2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1276",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 22.351741790771484,
+        "vcpu": 4
+      },
+      "sku": "VM.Standard.B1.2",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "4",
+        "part_number": "B91120",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.Standard.B1.4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2552",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 44.70348358154297,
+        "vcpu": 8
+      },
+      "sku": "VM.Standard.B1.4",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "8",
+        "part_number": "B91120",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.Standard.B1.8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.5104",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 89.40696716308594,
+        "vcpu": 16
+      },
+      "sku": "VM.Standard.B1.8",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "1",
+        "part_number": "B90425",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.Standard.E2.1:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.03",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "vcpu": 2
+      },
+      "sku": "VM.Standard.E2.1",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "2",
+        "part_number": "B90425",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.Standard.E2.2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.06",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "vcpu": 4
+      },
+      "sku": "VM.Standard.E2.2",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "4",
+        "part_number": "B90425",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.Standard.E2.4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.12",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "vcpu": 8
+      },
+      "sku": "VM.Standard.E2.4",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "8",
+        "part_number": "B90425",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.Standard.E2.8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.24",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 16
+      },
+      "sku": "VM.Standard.E2.8",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "16",
+        "part_number": "B88514",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.Standard2.16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.0208",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 223.51741790771484,
+        "vcpu": 32
+      },
+      "sku": "VM.Standard2.16",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "1",
+        "part_number": "B88514",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.Standard2.1:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0638",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 13.969838619232178,
+        "vcpu": 2
+      },
+      "sku": "VM.Standard2.1",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "24",
+        "part_number": "B88514",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.Standard2.24:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.5312",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 298.0232238769531,
+        "vcpu": 48
+      },
+      "sku": "VM.Standard2.24",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "2",
+        "part_number": "B88514",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.Standard2.2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1276",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 27.939677238464355,
+        "vcpu": 4
+      },
+      "sku": "VM.Standard2.2",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "4",
+        "part_number": "B88514",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.Standard2.4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2552",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 55.87935447692871,
+        "vcpu": 8
+      },
+      "sku": "VM.Standard2.4",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "ocpus": "8",
+        "part_number": "B88514",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "oci:us-sanjose-1:VM.Standard2.8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.5104",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "us-sanjose-1",
+      "resources": {
+        "memory_gib": 111.75870895385742,
+        "vcpu": 16
+      },
+      "sku": "VM.Standard2.8",
+      "source": "oci"
+    }
+  ],
+  "provider": "oci"
+}

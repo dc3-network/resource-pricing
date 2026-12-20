@@ -1,0 +1,89 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "country": "Chile",
+        "cpu_cores": "12",
+        "cpu_count": "1",
+        "cpu_model": "AMD 4484PX",
+        "plan_name": "f4.metal.small"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "latitude:san3:f4-metal-small:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.48",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "latitude",
+      "region": "san3",
+      "resources": {
+        "memory_gib": 89.40696716308594,
+        "storage_gb": 1920,
+        "vcpu": 24
+      },
+      "sku": "f4-metal-small",
+      "source": "latitude"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "country": "Chile",
+        "cpu_cores": "16",
+        "cpu_count": "1",
+        "cpu_model": "AMD 9124",
+        "plan_name": "m4.metal.medium"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "latitude:san3:m4-metal-medium:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.58",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "latitude",
+      "region": "san3",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 4760,
+        "vcpu": 32
+      },
+      "sku": "m4-metal-medium",
+      "source": "latitude"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "country": "Chile",
+        "cpu_cores": "6",
+        "cpu_count": "1",
+        "cpu_model": "AMD 4244P",
+        "plan_name": "m4.metal.small"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "latitude:san3:m4-metal-small:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.11",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "latitude",
+      "region": "san3",
+      "resources": {
+        "memory_gib": 44.70348358154297,
+        "storage_gb": 1920,
+        "vcpu": 12
+      },
+      "sku": "m4-metal-small",
+      "source": "latitude"
+    }
+  ],
+  "provider": "latitude"
+}

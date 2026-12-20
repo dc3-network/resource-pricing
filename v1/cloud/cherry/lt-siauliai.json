@@ -1,0 +1,1773 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "48",
+        "cpu_model": "2x AMD EPYC 7402 48c/96t - 2.80GHz",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:2x-amd-epyc-7402:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.615",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 238.4185791015625,
+        "storage_gb": 1000,
+        "vcpu": 96
+      },
+      "sku": "2x-amd-epyc-7402",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "48",
+        "cpu_model": "2x AMD EPYC 7443",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:2x-amd-epyc-7443:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.632",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 238.4185791015625,
+        "storage_gb": 3000,
+        "vcpu": 96
+      },
+      "sku": "2x-amd-epyc-7443",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "64",
+        "cpu_model": "2x AMD EPYC 7543",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:2x-amd-epyc-7543:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.683",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 238.4185791015625,
+        "storage_gb": 2000,
+        "vcpu": 128
+      },
+      "sku": "2x-amd-epyc-7543",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "16",
+        "cpu_model": "2x E5-2620v4",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:2x-e5-2620v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.5979",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 500,
+        "vcpu": 32
+      },
+      "sku": "2x-e5-2620v4",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "20",
+        "cpu_model": "2x E5-2630Lv4",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:2x-e5-2630lv4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.6322",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 8000,
+        "vcpu": 40
+      },
+      "sku": "2x-e5-2630lv4",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "16",
+        "cpu_model": "2x E5-2630v3",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:2x-e5-2630v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.6836",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 500,
+        "vcpu": 32
+      },
+      "sku": "2x-e5-2630v3",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "24",
+        "cpu_model": "2x E5-2650v4",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:2x-e5-2650v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.8035",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 500,
+        "vcpu": 48
+      },
+      "sku": "2x-e5-2650v4",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "24",
+        "cpu_model": "2x E5-2670v3",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:2x-e5-2670v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.9063",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 500,
+        "vcpu": 48
+      },
+      "sku": "2x-e5-2670v3",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "28",
+        "cpu_model": "2x E5-2680v4",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:2x-e5-2680v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.9577",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 500,
+        "vcpu": 56
+      },
+      "sku": "2x-e5-2680v4",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "52",
+        "cpu_model": "2x Intel Gold 6230R",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:2x-intel-gold-6230r:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.615",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 238.4185791015625,
+        "storage_gb": 1000,
+        "vcpu": 104
+      },
+      "sku": "2x-intel-gold-6230r",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "56",
+        "cpu_model": "2x Intel GOLD 6330 56c/112t - 2.0GHz",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:2x-intel-gold-6330:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.632",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 238.4185791015625,
+        "storage_gb": 1000,
+        "vcpu": 112
+      },
+      "sku": "2x-intel-gold-6330",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:B1-1-1gb-20s-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.015",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 0.9313225746154785,
+        "storage_gb": 20,
+        "vcpu": 1
+      },
+      "sku": "B1-1-1gb-20s-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:B1-2-2gb-40s-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.033",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 1.862645149230957,
+        "storage_gb": 40,
+        "vcpu": 2
+      },
+      "sku": "B1-2-2gb-40s-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:B1-4-4gb-80s-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.05",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 3.725290298461914,
+        "storage_gb": 80,
+        "vcpu": 4
+      },
+      "sku": "B1-4-4gb-80s-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:B1-6-6gb-100s-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.067",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 5.587935447692871,
+        "storage_gb": 100,
+        "vcpu": 6
+      },
+      "sku": "B1-6-6gb-100s-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:B2-1-1gb-20s-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.015",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 0.9313225746154785,
+        "storage_gb": 20,
+        "vcpu": 1
+      },
+      "sku": "B2-1-1gb-20s-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:B2-2-2gb-40s-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.033",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 1.862645149230957,
+        "storage_gb": 40,
+        "vcpu": 2
+      },
+      "sku": "B2-2-2gb-40s-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:B2-4-4gb-80s-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.05",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 3.725290298461914,
+        "storage_gb": 80,
+        "vcpu": 4
+      },
+      "sku": "B2-4-4gb-80s-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:B2-6-6gb-100s-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.067",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 5.587935447692871,
+        "storage_gb": 100,
+        "vcpu": 6
+      },
+      "sku": "B2-6-6gb-100s-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "performance-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:C1-12-48gb-600nv-perf:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.255",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 44.70348358154297,
+        "storage_gb": 600,
+        "vcpu": 12
+      },
+      "sku": "C1-12-48gb-600nv-perf",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "performance-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:C1-16-64gb-800nv-perf:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.289",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 800,
+        "vcpu": 16
+      },
+      "sku": "C1-16-64gb-800nv-perf",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "performance-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:C1-4-16gb-200nv-perf:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.152",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 200,
+        "vcpu": 4
+      },
+      "sku": "C1-4-16gb-200nv-perf",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "performance-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:C1-8-32gb-400nv-perf:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.221",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 400,
+        "vcpu": 8
+      },
+      "sku": "C1-8-32gb-400nv-perf",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "arm-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:G1-1-6gb-25nv-arm64-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.033",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 5.587935447692871,
+        "storage_gb": 25,
+        "vcpu": 1
+      },
+      "sku": "G1-1-6gb-25nv-arm64-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:G1-12-48gb-300nv-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.187",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 44.70348358154297,
+        "storage_gb": 300,
+        "vcpu": 12
+      },
+      "sku": "G1-12-48gb-300nv-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "arm-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:G1-12-56gb-300nv-arm64-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.307",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 52.1540641784668,
+        "storage_gb": 300,
+        "vcpu": 12
+      },
+      "sku": "G1-12-56gb-300nv-arm64-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:G1-16-64gb-400nv-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.221",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 400,
+        "vcpu": 16
+      },
+      "sku": "G1-16-64gb-400nv-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "arm-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:G1-16-72gb-400nv-arm64-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.375",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 67.05522537231445,
+        "storage_gb": 400,
+        "vcpu": 16
+      },
+      "sku": "G1-16-72gb-400nv-arm64-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "arm-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:G1-2-12gb-50nv-arm64-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.067",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 11.175870895385742,
+        "storage_gb": 50,
+        "vcpu": 2
+      },
+      "sku": "G1-2-12gb-50nv-arm64-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:G1-4-16gb-100nv-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.084",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "G1-4-16gb-100nv-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "arm-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:G1-4-24gb-100nv-arm64-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.101",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 22.351741790771484,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "G1-4-24gb-100nv-arm64-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:G1-8-32gb-200nv-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.152",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 200,
+        "vcpu": 8
+      },
+      "sku": "G1-8-32gb-200nv-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "arm-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:G1-8-40gb-200nv-arm64-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.238",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 37.25290298461914,
+        "storage_gb": 200,
+        "vcpu": 8
+      },
+      "sku": "G1-8-40gb-200nv-arm64-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "storage-vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:S1-1-2gb-700hdd-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.033",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 1.862645149230957,
+        "storage_gb": 700,
+        "vcpu": 1
+      },
+      "sku": "S1-1-2gb-700hdd-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "storage-vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:S1-1-4gb-1000hdd-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.05",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 3.725290298461914,
+        "storage_gb": 1000,
+        "vcpu": 1
+      },
+      "sku": "S1-1-4gb-1000hdd-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "storage-vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:S1-2-6gb-2000hdd-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.067",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 5.587935447692871,
+        "storage_gb": 2000,
+        "vcpu": 2
+      },
+      "sku": "S1-2-6gb-2000hdd-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "storage-vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:lt-siauliai:S1-2-8gb-3000hdd-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.084",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "storage_gb": 3000,
+        "vcpu": 3
+      },
+      "sku": "S1-2-8gb-3000hdd-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "16",
+        "cpu_model": "AMD EPYC 7313P",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-epyc-7313p:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.272",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 500,
+        "vcpu": 32
+      },
+      "sku": "amd-epyc-7313p",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "24",
+        "cpu_model": "AMD EPYC 7402P",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-epyc-7402p:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.272",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 500,
+        "vcpu": 48
+      },
+      "sku": "amd-epyc-7402p",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "24",
+        "cpu_model": "AMD EPYC 7443P",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-epyc-7443p:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.289",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 500,
+        "vcpu": 48
+      },
+      "sku": "amd-epyc-7443p",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "32",
+        "cpu_model": "AMD EPYC 7543",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-epyc-7543:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.307",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 1000,
+        "vcpu": 64
+      },
+      "sku": "amd-epyc-7543",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "16",
+        "cpu_model": "AMD EPYC 9124P",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-epyc-9124p:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.61",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 2000,
+        "vcpu": 32
+      },
+      "sku": "amd-epyc-9124p",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "24",
+        "cpu_model": "AMD EPYC 9254P",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-epyc-9254p:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.7",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 178.81393432617188,
+        "storage_gb": 2000,
+        "vcpu": 48
+      },
+      "sku": "amd-epyc-9254p",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "24",
+        "cpu_model": "AMD EPYC 9255",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-epyc-9255:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.786",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 178.81393432617188,
+        "storage_gb": 2000,
+        "vcpu": 48
+      },
+      "sku": "amd-epyc-9255",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "24",
+        "cpu_model": "AMD EPYC 9275F",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-epyc-9275f:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.505",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 357.62786865234375,
+        "storage_gb": 6000,
+        "vcpu": 48
+      },
+      "sku": "amd-epyc-9275f",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "32",
+        "cpu_model": "AMD EPYC 9354P",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-epyc-9354p:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.94",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 178.81393432617188,
+        "storage_gb": 2000,
+        "vcpu": 64
+      },
+      "sku": "amd-epyc-9354p",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "32",
+        "cpu_model": "AMD EPYC 9355",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-epyc-9355:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.026",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 178.81393432617188,
+        "storage_gb": 2000,
+        "vcpu": 64
+      },
+      "sku": "amd-epyc-9355",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "32",
+        "cpu_model": "AMD EPYC 9375F",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-epyc-9375F:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.693",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 357.62786865234375,
+        "storage_gb": 10000,
+        "vcpu": 64
+      },
+      "sku": "amd-epyc-9375F",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "48",
+        "cpu_model": "AMD EPYC 9474F",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-epyc-9474F:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.539",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 357.62786865234375,
+        "storage_gb": 2000,
+        "vcpu": 96
+      },
+      "sku": "amd-epyc-9474F",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "64",
+        "cpu_model": "AMD EPYC 9554P",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-epyc-9554p:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.265",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 357.62786865234375,
+        "storage_gb": 2000,
+        "vcpu": 128
+      },
+      "sku": "amd-epyc-9554p",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "64",
+        "cpu_model": "AMD EPYC 9575F",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-epyc-9575F:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.313",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 357.62786865234375,
+        "storage_gb": 6000,
+        "vcpu": 128
+      },
+      "sku": "amd-epyc-9575F",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "96",
+        "cpu_model": "AMD EPYC 9654P",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-epyc-9654:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.711",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 715.2557373046875,
+        "storage_gb": 8000,
+        "vcpu": 192
+      },
+      "sku": "amd-epyc-9654",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "128",
+        "cpu_model": "AMD EPYC 9754P",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-epyc-9754:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.882",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 1072.8836059570312,
+        "storage_gb": 8000,
+        "vcpu": 256
+      },
+      "sku": "amd-epyc-9754",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "lightweight",
+        "cpu_cores": "8",
+        "cpu_model": "AMD Ryzen 7700X",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-ryzen-7700x:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.272",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 2000,
+        "vcpu": 16
+      },
+      "sku": "amd-ryzen-7700x",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "lightweight",
+        "cpu_cores": "12",
+        "cpu_model": "AMD Ryzen 7900",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-ryzen-7900:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.307",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 89.40696716308594,
+        "storage_gb": 2000,
+        "vcpu": 24
+      },
+      "sku": "amd-ryzen-7900",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "lightweight",
+        "cpu_cores": "16",
+        "cpu_model": "AMD Ryzen 7950X",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-ryzen-7950x:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.341",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 2000,
+        "vcpu": 32
+      },
+      "sku": "amd-ryzen-7950x",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "lightweight",
+        "cpu_cores": "16",
+        "cpu_model": "AMD Ryzen 9950X",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-ryzen-9950x:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.598",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 2000,
+        "vcpu": 32
+      },
+      "sku": "amd-ryzen-9950x",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "24",
+        "cpu_model": "AMD Threadripper PRO 7965WX",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-threadripper-pro-7965wx:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.676",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 476.837158203125,
+        "storage_gb": 10000,
+        "vcpu": 48
+      },
+      "sku": "amd-threadripper-pro-7965wx",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "32",
+        "cpu_model": "AMD Threadripper PRO 7975WX",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:amd-threadripper-pro-7975wx:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.139",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 715.2557373046875,
+        "storage_gb": 10000,
+        "vcpu": 64
+      },
+      "sku": "amd-threadripper-pro-7975wx",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "lightweight",
+        "cpu_cores": "4",
+        "cpu_model": "E3-1240Lv5",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:e3-1240lv5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.197",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 500,
+        "vcpu": 8
+      },
+      "sku": "e3-1240lv5",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "lightweight",
+        "cpu_cores": "4",
+        "cpu_model": "E3-1240v3",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:e3-1240v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.084",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 250,
+        "vcpu": 8
+      },
+      "sku": "e3-1240v3",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "lightweight",
+        "cpu_cores": "4",
+        "cpu_model": "E3-1240v5",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:e3-1240v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.101",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 500,
+        "vcpu": 8
+      },
+      "sku": "e3-1240v5",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "lightweight",
+        "cpu_cores": "4",
+        "cpu_model": "E5-1620v4",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:e5-1620v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.197",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 500,
+        "vcpu": 8
+      },
+      "sku": "e5-1620v4",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "6",
+        "cpu_model": "E5-1650v3",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:e5-1650v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3067",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 500,
+        "vcpu": 12
+      },
+      "sku": "e5-1650v3",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "6",
+        "cpu_model": "E5-1650v4",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:e5-1650v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3238",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 1000,
+        "vcpu": 12
+      },
+      "sku": "e5-1650v4",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "8",
+        "cpu_model": "E5-1660v3",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:e5-1660v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3409",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 500,
+        "vcpu": 16
+      },
+      "sku": "e5-1660v3",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "8",
+        "cpu_model": "E5-1660v4",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:e5-1660v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3581",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 1000,
+        "vcpu": 16
+      },
+      "sku": "e5-1660v4",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "lightweight",
+        "cpu_cores": "8",
+        "cpu_model": "Intel Gold 5315Y",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:intel-gold-5315y:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.255",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 500,
+        "vcpu": 16
+      },
+      "sku": "intel-gold-5315y",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "26",
+        "cpu_model": "Intel Gold 6230R",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:intel-gold-6230r:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.272",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 500,
+        "vcpu": 52
+      },
+      "sku": "intel-gold-6230r",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "32",
+        "cpu_model": "AMD EPYC 9355",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:lt-siauliai:solana-server-gen5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.053",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "lt-siauliai",
+      "resources": {
+        "memory_gib": 715.2557373046875,
+        "storage_gb": 10000,
+        "vcpu": 64
+      },
+      "sku": "solana-server-gen5",
+      "source": "cherry"
+    }
+  ],
+  "provider": "cherry"
+}

@@ -1,0 +1,1123 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:GP1-L:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.16178",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "GP1-L",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:GP1-M:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.57528",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "GP1-M",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:GP1-S:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.28662",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "GP1-S",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:GP1-XL:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.51073",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 48
+      },
+      "sku": "GP1-XL",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:GP1-XS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.13974",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "GP1-XS",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-12C-48G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.6525",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 48,
+        "vcpu": 12
+      },
+      "sku": "POP2-12C-48G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-16C-64G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.885",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "POP2-16C-64G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-24C-96G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.3275",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 24
+      },
+      "sku": "POP2-24C-96G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-2C-8G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1103",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "POP2-2C-8G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-32C-128G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.77",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "POP2-32C-128G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-48C-192G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.655",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "POP2-48C-192G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-4C-16G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2205",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "POP2-4C-16G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-64C-256G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.525",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "POP2-64C-256G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-6C-24G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.33075",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 24,
+        "vcpu": 6
+      },
+      "sku": "POP2-6C-24G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-8C-32G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.435",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "POP2-8C-32G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HC-12C-24G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.4788",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 24,
+        "vcpu": 12
+      },
+      "sku": "POP2-HC-12C-24G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HC-16C-32G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.6384",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "POP2-HC-16C-32G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HC-24C-48G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.9576",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 48,
+        "vcpu": 24
+      },
+      "sku": "POP2-HC-24C-48G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HC-2C-4G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0798",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "POP2-HC-2C-4G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HC-32C-64G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.2768",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "POP2-HC-32C-64G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HC-48C-96G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.905",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "POP2-HC-48C-96G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HC-4C-8G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1596",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "POP2-HC-4C-8G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HC-64C-128G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.5536",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "POP2-HC-64C-128G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HC-6C-12G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2394",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 12,
+        "vcpu": 6
+      },
+      "sku": "POP2-HC-6C-12G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HC-8C-16G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3192",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "POP2-HC-8C-16G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HM-12C-96G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.927",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 12
+      },
+      "sku": "POP2-HM-12C-96G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HM-16C-128G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.236",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "POP2-HM-16C-128G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HM-24C-192G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.854",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 24
+      },
+      "sku": "POP2-HM-24C-192G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HM-2C-16G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1545",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "POP2-HM-2C-16G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HM-32C-256G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.472",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "POP2-HM-32C-256G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HM-48C-384G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.705",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "POP2-HM-48C-384G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HM-4C-32G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.309",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "POP2-HM-4C-32G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HM-64C-512G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.944",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 512,
+        "vcpu": 64
+      },
+      "sku": "POP2-HM-64C-512G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HM-6C-48G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.4635",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 48,
+        "vcpu": 6
+      },
+      "sku": "POP2-HM-6C-48G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HM-8C-64G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.618",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "POP2-HM-8C-64G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HN-10:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.0896",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "POP2-HN-10",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HN-3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3831",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "POP2-HN-3",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:POP2-HN-5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.6786",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "POP2-HN-5",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:PRO2-L:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.3413",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "PRO2-L",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:PRO2-M:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.67116",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "PRO2-M",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:PRO2-S:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.33558",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "PRO2-S",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:PRO2-XS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.16728",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "PRO2-XS",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:fr-par-3:PRO2-XXS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.08364",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "PRO2-XXS",
+      "source": "scaleway"
+    }
+  ],
+  "provider": "scaleway"
+}

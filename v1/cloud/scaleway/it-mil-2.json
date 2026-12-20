@@ -1,0 +1,1097 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:BASIC3-X12C-24G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2711",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 24,
+        "vcpu": 12
+      },
+      "sku": "BASIC3-X12C-24G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:BASIC3-X12C-48G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3104",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 48,
+        "vcpu": 12
+      },
+      "sku": "BASIC3-X12C-48G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:BASIC3-X16C-32G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.355247",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "BASIC3-X16C-32G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:BASIC3-X16C-64G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.473285",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "BASIC3-X16C-64G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:BASIC3-X2C-4G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.039449",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "BASIC3-X2C-4G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:BASIC3-X2C-8G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.059225",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "BASIC3-X2C-8G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:BASIC3-X4C-16G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.11845",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "BASIC3-X4C-16G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:BASIC3-X4C-8G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.079001",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "BASIC3-X4C-8G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:BASIC3-X6C-12G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1356",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 12,
+        "vcpu": 6
+      },
+      "sku": "BASIC3-X6C-12G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:BASIC3-X6C-24G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1553",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 24,
+        "vcpu": 6
+      },
+      "sku": "BASIC3-X6C-24G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:BASIC3-X8C-16G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.177675",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "BASIC3-X8C-16G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "true",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:BASIC3-X8C-32G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.236797",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "BASIC3-X8C-32G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:COMPUTE3-X12C-24G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3511",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 24,
+        "vcpu": 12
+      },
+      "sku": "COMPUTE3-X12C-24G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:COMPUTE3-X16C-32G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.4682",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "COMPUTE3-X16C-32G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:COMPUTE3-X24C-48G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.7022",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 48,
+        "vcpu": 24
+      },
+      "sku": "COMPUTE3-X24C-48G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:COMPUTE3-X2C-4G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0585",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "COMPUTE3-X2C-4G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:COMPUTE3-X32C-64G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.9363",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "COMPUTE3-X32C-64G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:COMPUTE3-X48C-96G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.397",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "COMPUTE3-X48C-96G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:COMPUTE3-X4C-8G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.117",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "COMPUTE3-X4C-8G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:COMPUTE3-X64C-128G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.8726",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "COMPUTE3-X64C-128G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:COMPUTE3-X6C-12G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1756",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 12,
+        "vcpu": 6
+      },
+      "sku": "COMPUTE3-X6C-12G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:COMPUTE3-X8C-16G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2341",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "COMPUTE3-X8C-16G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:COMPUTE3-X96C-192G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.794",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "COMPUTE3-X96C-192G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:MEMORY3-X12C-96G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.6798",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 12
+      },
+      "sku": "MEMORY3-X12C-96G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:MEMORY3-X16C-128G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.9064",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 16
+      },
+      "sku": "MEMORY3-X16C-128G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:MEMORY3-X24C-192G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.3596",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 24
+      },
+      "sku": "MEMORY3-X24C-192G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:MEMORY3-X2C-16G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1133",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "MEMORY3-X2C-16G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:MEMORY3-X32C-256G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.8128",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 32
+      },
+      "sku": "MEMORY3-X32C-256G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:MEMORY3-X48C-384G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.717",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 384,
+        "vcpu": 48
+      },
+      "sku": "MEMORY3-X48C-384G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:MEMORY3-X4C-32G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2266",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 4
+      },
+      "sku": "MEMORY3-X4C-32G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:MEMORY3-X6C-48G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3399",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 48,
+        "vcpu": 6
+      },
+      "sku": "MEMORY3-X6C-48G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "Specialized",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:MEMORY3-X8C-64G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.4532",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 8
+      },
+      "sku": "MEMORY3-X8C-64G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:STANDARD3-X12C-48G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.4626",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 48,
+        "vcpu": 12
+      },
+      "sku": "STANDARD3-X12C-48G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:STANDARD3-X16C-64G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.649",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 16
+      },
+      "sku": "STANDARD3-X16C-64G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:STANDARD3-X24C-96G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.9411",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 24
+      },
+      "sku": "STANDARD3-X24C-96G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:STANDARD3-X2C-8G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0809",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "STANDARD3-X2C-8G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:STANDARD3-X32C-128G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.298",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 32
+      },
+      "sku": "STANDARD3-X32C-128G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:STANDARD3-X48C-192G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.947",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 48
+      },
+      "sku": "STANDARD3-X48C-192G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:STANDARD3-X4C-16G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1617",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 4
+      },
+      "sku": "STANDARD3-X4C-16G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:STANDARD3-X64C-256G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.585",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 256,
+        "vcpu": 64
+      },
+      "sku": "STANDARD3-X64C-256G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:STANDARD3-X6C-24G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2345",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 24,
+        "vcpu": 6
+      },
+      "sku": "STANDARD3-X6C-24G",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "billing_unit": "hour",
+        "cpu_arch": "x64",
+        "range": "General Purpose",
+        "shared_cpu": "false",
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "scaleway:it-mil-2:STANDARD3-X8C-32G:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.319",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-2",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 8
+      },
+      "sku": "STANDARD3-X8C-32G",
+      "source": "scaleway"
+    }
+  ],
+  "provider": "scaleway"
+}

@@ -1,0 +1,257 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "country": "Brazil",
+        "cpu_cores": "96",
+        "cpu_count": "1",
+        "cpu_model": "AMD 9655P",
+        "plan_name": "c4.metal.large"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "latitude:sao:c4-metal-large:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "10.91",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "latitude",
+      "region": "sao",
+      "resources": {
+        "memory_gib": 357.62786865234375,
+        "storage_gb": 9520,
+        "vcpu": 192
+      },
+      "sku": "c4-metal-large",
+      "source": "latitude"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "country": "Brazil",
+        "cpu_cores": "24",
+        "cpu_count": "1",
+        "cpu_model": "AMD 9275F",
+        "plan_name": "f4.metal.large"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "latitude:sao:f4-metal-large:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.49",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "latitude",
+      "region": "sao",
+      "resources": {
+        "memory_gib": 715.2557373046875,
+        "storage_gb": 8560,
+        "vcpu": 48
+      },
+      "sku": "f4-metal-large",
+      "source": "latitude"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "country": "Brazil",
+        "cpu_cores": "16",
+        "cpu_count": "1",
+        "cpu_model": "AMD 4564P",
+        "plan_name": "f4.metal.medium"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "latitude:sao:f4-metal-medium:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.18",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "latitude",
+      "region": "sao",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 4760,
+        "vcpu": 32
+      },
+      "sku": "f4-metal-medium",
+      "source": "latitude"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "country": "Brazil",
+        "cpu_cores": "12",
+        "cpu_count": "1",
+        "cpu_model": "AMD 4484PX",
+        "plan_name": "f4.metal.small"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "latitude:sao:f4-metal-small:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.48",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "latitude",
+      "region": "sao",
+      "resources": {
+        "memory_gib": 89.40696716308594,
+        "storage_gb": 1920,
+        "vcpu": 24
+      },
+      "sku": "f4-metal-small",
+      "source": "latitude"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "country": "Brazil",
+        "cpu_cores": "24",
+        "cpu_count": "1",
+        "cpu_model": "AMD 9254",
+        "plan_name": "m4.metal.large"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "latitude:sao:m4-metal-large:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "5.15",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "latitude",
+      "region": "sao",
+      "resources": {
+        "memory_gib": 357.62786865234375,
+        "storage_gb": 8560,
+        "vcpu": 48
+      },
+      "sku": "m4-metal-large",
+      "source": "latitude"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "country": "Brazil",
+        "cpu_cores": "16",
+        "cpu_count": "1",
+        "cpu_model": "AMD 9124",
+        "plan_name": "m4.metal.medium"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "latitude:sao:m4-metal-medium:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.58",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "latitude",
+      "region": "sao",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 4760,
+        "vcpu": 32
+      },
+      "sku": "m4-metal-medium",
+      "source": "latitude"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "country": "Brazil",
+        "cpu_cores": "6",
+        "cpu_count": "1",
+        "cpu_model": "AMD 4244P",
+        "plan_name": "m4.metal.small"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "latitude:sao:m4-metal-small:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.11",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "latitude",
+      "region": "sao",
+      "resources": {
+        "memory_gib": 44.70348358154297,
+        "storage_gb": 1920,
+        "vcpu": 12
+      },
+      "sku": "m4-metal-small",
+      "source": "latitude"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "country": "Brazil",
+        "cpu_cores": "32",
+        "cpu_count": "1",
+        "cpu_model": "AMD 9354P",
+        "plan_name": "rs4.metal.large"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "latitude:sao:rs4-metal-large:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "8.78",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "latitude",
+      "region": "sao",
+      "resources": {
+        "memory_gib": 715.2557373046875,
+        "storage_gb": 16960,
+        "vcpu": 64
+      },
+      "sku": "rs4-metal-large",
+      "source": "latitude"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "country": "Brazil",
+        "cpu_cores": "64",
+        "cpu_count": "1",
+        "cpu_model": "AMD 9554P",
+        "plan_name": "rs4.metal.xlarge"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "latitude:sao:rs4-metal-xlarge:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "14.85",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "latitude",
+      "region": "sao",
+      "resources": {
+        "memory_gib": 1430.511474609375,
+        "storage_gb": 32960,
+        "vcpu": 128
+      },
+      "sku": "rs4-metal-xlarge",
+      "source": "latitude"
+    }
+  ],
+  "provider": "latitude"
+}

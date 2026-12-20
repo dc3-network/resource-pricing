@@ -1,0 +1,1337 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:b2-120:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.28",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 111.75870895385742,
+        "storage_gb": 400,
+        "vcpu": 32
+      },
+      "sku": "b2-120",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:b2-15:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1663",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 13.969838619232178,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "b2-15",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:b2-30:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3364",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 27.939677238464355,
+        "storage_gb": 200,
+        "vcpu": 8
+      },
+      "sku": "b2-30",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:b2-60:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.652",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 55.87935447692871,
+        "storage_gb": 400,
+        "vcpu": 16
+      },
+      "sku": "b2-60",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:b2-7:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0879",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 6.51925802230835,
+        "storage_gb": 50,
+        "vcpu": 2
+      },
+      "sku": "b2-7",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:b3-128:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.967",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 400,
+        "vcpu": 32
+      },
+      "sku": "b3-128",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:b3-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1208",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "b3-16",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:b3-256:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.932",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 238.4185791015625,
+        "storage_gb": 400,
+        "vcpu": 64
+      },
+      "sku": "b3-256",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:b3-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2415",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 200,
+        "vcpu": 8
+      },
+      "sku": "b3-32",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:b3-512:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.864",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 476.837158203125,
+        "storage_gb": 400,
+        "vcpu": 128
+      },
+      "sku": "b3-512",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:b3-640:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.829",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 596.0464477539062,
+        "storage_gb": 400,
+        "vcpu": 160
+      },
+      "sku": "b3-640",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:b3-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.4829",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 400,
+        "vcpu": 16
+      },
+      "sku": "b3-64",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:b3-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0605",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "storage_gb": 50,
+        "vcpu": 2
+      },
+      "sku": "b3-8",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:c2-120:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.909",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 111.75870895385742,
+        "storage_gb": 400,
+        "vcpu": 32
+      },
+      "sku": "c2-120",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:c2-15:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2449",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 13.969838619232178,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "c2-15",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:c2-30:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.4937",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 27.939677238464355,
+        "storage_gb": 200,
+        "vcpu": 8
+      },
+      "sku": "c2-30",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:c2-60:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.966",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 55.87935447692871,
+        "storage_gb": 400,
+        "vcpu": 16
+      },
+      "sku": "c2-60",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:c2-7:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1262",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 6.51925802230835,
+        "storage_gb": 50,
+        "vcpu": 2
+      },
+      "sku": "c2-7",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:c3-128:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.724",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 400,
+        "vcpu": 64
+      },
+      "sku": "c3-128",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:c3-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2154",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 200,
+        "vcpu": 8
+      },
+      "sku": "c3-16",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:c3-256:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.447",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 238.4185791015625,
+        "storage_gb": 400,
+        "vcpu": 128
+      },
+      "sku": "c3-256",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:c3-320:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.309",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 298.0232238769531,
+        "storage_gb": 400,
+        "vcpu": 160
+      },
+      "sku": "c3-320",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:c3-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.4307",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 400,
+        "vcpu": 16
+      },
+      "sku": "c3-32",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:c3-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.054",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 3.725290298461914,
+        "storage_gb": 50,
+        "vcpu": 2
+      },
+      "sku": "c3-4",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:c3-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.8616",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 400,
+        "vcpu": 32
+      },
+      "sku": "c3-64",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:c3-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1078",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "c3-8",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "discovery",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:d2-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0129",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 1.862645149230957,
+        "storage_gb": 25,
+        "vcpu": 1
+      },
+      "sku": "d2-2",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "discovery",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:d2-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0256",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 3.725290298461914,
+        "storage_gb": 50,
+        "vcpu": 2
+      },
+      "sku": "d2-4",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "discovery",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:d2-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0461",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "storage_gb": 50,
+        "vcpu": 4
+      },
+      "sku": "d2-8",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cloud-gpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "ovh:us-west-or-1:l4-180:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "gpu": {
+          "count": 2,
+          "model": "L4",
+          "vram_gb": 24
+        },
+        "memory_gib": 167.63806343078613,
+        "storage_gb": 400,
+        "vcpu": 45
+      },
+      "sku": "l4-180",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cloud-gpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "ovh:us-west-or-1:l4-360:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "gpu": {
+          "count": 4,
+          "model": "L4",
+          "vram_gb": 24
+        },
+        "memory_gib": 335.27612686157227,
+        "storage_gb": 400,
+        "vcpu": 90
+      },
+      "sku": "l4-360",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cloud-gpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "ovh:us-west-or-1:l4-90:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "L4",
+          "vram_gb": 24
+        },
+        "memory_gib": 83.81903171539307,
+        "storage_gb": 400,
+        "vcpu": 22
+      },
+      "sku": "l4-90",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cloud-gpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "ovh:us-west-or-1:l40s-180:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.6",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "gpu": {
+          "count": 2,
+          "model": "L40S",
+          "vram_gb": 48
+        },
+        "memory_gib": 167.63806343078613,
+        "storage_gb": 400,
+        "vcpu": 30
+      },
+      "sku": "l40s-180",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cloud-gpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "ovh:us-west-or-1:l40s-360:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.2",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "gpu": {
+          "count": 4,
+          "model": "L40S",
+          "vram_gb": 48
+        },
+        "memory_gib": 335.27612686157227,
+        "storage_gb": 400,
+        "vcpu": 60
+      },
+      "sku": "l40s-360",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cloud-gpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "ovh:us-west-or-1:l40s-90:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.8",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "L40S",
+          "vram_gb": 48
+        },
+        "memory_gib": 83.81903171539307,
+        "storage_gb": 400,
+        "vcpu": 15
+      },
+      "sku": "l40s-90",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:r2-120:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.572",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 111.75870895385742,
+        "storage_gb": 200,
+        "vcpu": 8
+      },
+      "sku": "r2-120",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:r2-15:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1262",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 13.969838619232178,
+        "storage_gb": 50,
+        "vcpu": 2
+      },
+      "sku": "r2-15",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:r2-240:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.123",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 223.51741790771484,
+        "storage_gb": 400,
+        "vcpu": 16
+      },
+      "sku": "r2-240",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:r2-30:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1458",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 27.939677238464355,
+        "storage_gb": 50,
+        "vcpu": 2
+      },
+      "sku": "r2-30",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:r2-60:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2835",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 55.87935447692871,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "r2-60",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:r3-1024:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.999",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 953.67431640625,
+        "storage_gb": 400,
+        "vcpu": 128
+      },
+      "sku": "r3-1024",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:r3-128:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.626",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 400,
+        "vcpu": 16
+      },
+      "sku": "r3-128",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:r3-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0783",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 50,
+        "vcpu": 2
+      },
+      "sku": "r3-16",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:r3-256:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.25",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 238.4185791015625,
+        "storage_gb": 400,
+        "vcpu": 32
+      },
+      "sku": "r3-256",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:r3-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1563",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "r3-32",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:r3-512:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.5",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 476.837158203125,
+        "storage_gb": 400,
+        "vcpu": 64
+      },
+      "sku": "r3-512",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "ram",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-or-1:r3-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.3125",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 200,
+        "vcpu": 8
+      },
+      "sku": "r3-64",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cloud-gpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "ovh:us-west-or-1:t2-180:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.53",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "gpu": {
+          "count": 4,
+          "model": "V100S",
+          "vram_gb": 32
+        },
+        "memory_gib": 167.63806343078613,
+        "storage_gb": 4050,
+        "vcpu": 60
+      },
+      "sku": "t2-180",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cloud-gpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "ovh:us-west-or-1:t2-45:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.88",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "V100S",
+          "vram_gb": 32
+        },
+        "memory_gib": 41.90951585769653,
+        "storage_gb": 400,
+        "vcpu": 15
+      },
+      "sku": "t2-45",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cloud-gpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "ovh:us-west-or-1:t2-90:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.76",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "gpu": {
+          "count": 2,
+          "model": "V100S",
+          "vram_gb": 32
+        },
+        "memory_gib": 83.81903171539307,
+        "storage_gb": 800,
+        "vcpu": 30
+      },
+      "sku": "t2-90",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cloud-gpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "ovh:us-west-or-1:t2-le-180:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.53",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "gpu": {
+          "count": 4,
+          "model": "V100S",
+          "vram_gb": 32
+        },
+        "memory_gib": 167.63806343078613,
+        "storage_gb": 500,
+        "vcpu": 60
+      },
+      "sku": "t2-le-180",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cloud-gpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "ovh:us-west-or-1:t2-le-45:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.88",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "V100S",
+          "vram_gb": 32
+        },
+        "memory_gib": 41.90951585769653,
+        "storage_gb": 300,
+        "vcpu": 15
+      },
+      "sku": "t2-le-45",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "cloud-gpu",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "ovh:us-west-or-1:t2-le-90:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.76",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-or-1",
+      "resources": {
+        "gpu": {
+          "count": 2,
+          "model": "V100S",
+          "vram_gb": 32
+        },
+        "memory_gib": 83.81903171539307,
+        "storage_gb": 500,
+        "vcpu": 30
+      },
+      "sku": "t2-le-90",
+      "source": "ovh"
+    }
+  ],
+  "provider": "ovh"
+}

@@ -143,34 +143,6 @@
     {
       "attrs": {
         "bare_metal": "true",
-        "cpu_cores": "6",
-        "cpu_model": "E-2286G",
-        "disk_type": "SSD",
-        "invoice_type": "monthly"
-      },
-      "class": "RESOURCE_CLASS_BAREMETAL",
-      "id": "vultr:mia:vbm-6c-32gb:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.253",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "185",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "mia",
-      "resources": {
-        "memory_gib": 30.517578125,
-        "storage_gb": 1920,
-        "vcpu": 12
-      },
-      "sku": "vbm-6c-32gb",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "bare_metal": "true",
         "cpu_cores": "8",
         "cpu_model": "E-2388G",
         "disk_type": "NVMe",
@@ -1489,6 +1461,32 @@
         "vcpu": 32
       },
       "sku": "voc-g-32c-128gb-640s-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "voc",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:mia:voc-g-40c-160gb-768s-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.644",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1200",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "mia",
+      "resources": {
+        "memory_gib": 152.587890625,
+        "storage_gb": 768,
+        "vcpu": 40
+      },
+      "sku": "voc-g-40c-160gb-768s-amd",
       "source": "vultr"
     },
     {

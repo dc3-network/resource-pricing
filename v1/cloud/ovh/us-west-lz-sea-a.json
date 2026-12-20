@@ -1,0 +1,101 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-lz-sea-a:b3-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.1208",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-lz-sea-a",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "b3-16",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-lz-sea-a:b3-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.2415",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-lz-sea-a",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 200,
+        "vcpu": 8
+      },
+      "sku": "b3-32",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-lz-sea-a:b3-64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.4829",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-lz-sea-a",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 400,
+        "vcpu": 16
+      },
+      "sku": "b3-64",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose",
+        "subsidiary": "US"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "ovh:us-west-lz-sea-a:b3-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0605",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "us-west-lz-sea-a",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "storage_gb": 50,
+        "vcpu": 2
+      },
+      "sku": "b3-8",
+      "source": "ovh"
+    }
+  ],
+  "provider": "ovh"
+}

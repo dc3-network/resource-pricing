@@ -1,0 +1,1161 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "48",
+        "cpu_model": "2x AMD EPYC 7402 48c/96t - 2.80GHz",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:2x-amd-epyc-7402:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.615",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 238.4185791015625,
+        "storage_gb": 1000,
+        "vcpu": 96
+      },
+      "sku": "2x-amd-epyc-7402",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "48",
+        "cpu_model": "2x AMD EPYC 7443",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:2x-amd-epyc-7443:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.632",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 238.4185791015625,
+        "storage_gb": 3000,
+        "vcpu": 96
+      },
+      "sku": "2x-amd-epyc-7443",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "28",
+        "cpu_model": "2x E5-2680v4",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:2x-e5-2680v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.9577",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 500,
+        "vcpu": 56
+      },
+      "sku": "2x-e5-2680v4",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "52",
+        "cpu_model": "2x Intel Gold 6230R",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:2x-intel-gold-6230r:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.615",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 238.4185791015625,
+        "storage_gb": 1000,
+        "vcpu": 104
+      },
+      "sku": "2x-intel-gold-6230r",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "56",
+        "cpu_model": "2x Intel GOLD 6330 56c/112t - 2.0GHz",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:2x-intel-gold-6330:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.632",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 238.4185791015625,
+        "storage_gb": 1000,
+        "vcpu": 112
+      },
+      "sku": "2x-intel-gold-6330",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:B1-1-1gb-20s-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.015",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 0.9313225746154785,
+        "storage_gb": 20,
+        "vcpu": 1
+      },
+      "sku": "B1-1-1gb-20s-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:B1-2-2gb-40s-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.033",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 1.862645149230957,
+        "storage_gb": 40,
+        "vcpu": 2
+      },
+      "sku": "B1-2-2gb-40s-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:B1-4-4gb-80s-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.05",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 3.725290298461914,
+        "storage_gb": 80,
+        "vcpu": 4
+      },
+      "sku": "B1-4-4gb-80s-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:B1-6-6gb-100s-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.067",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 5.587935447692871,
+        "storage_gb": 100,
+        "vcpu": 6
+      },
+      "sku": "B1-6-6gb-100s-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:B2-1-1gb-20s-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.015",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 0.9313225746154785,
+        "storage_gb": 20,
+        "vcpu": 1
+      },
+      "sku": "B2-1-1gb-20s-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:B2-2-2gb-40s-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.033",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 1.862645149230957,
+        "storage_gb": 40,
+        "vcpu": 2
+      },
+      "sku": "B2-2-2gb-40s-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:B2-4-4gb-80s-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.05",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 3.725290298461914,
+        "storage_gb": 80,
+        "vcpu": 4
+      },
+      "sku": "B2-4-4gb-80s-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Shared resources",
+        "plan_type": "vps"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:B2-6-6gb-100s-shared:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.067",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 5.587935447692871,
+        "storage_gb": 100,
+        "vcpu": 6
+      },
+      "sku": "B2-6-6gb-100s-shared",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "performance-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:C1-12-48gb-600nv-perf:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.255",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 44.70348358154297,
+        "storage_gb": 600,
+        "vcpu": 12
+      },
+      "sku": "C1-12-48gb-600nv-perf",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "performance-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:C1-16-64gb-800nv-perf:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.289",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 800,
+        "vcpu": 16
+      },
+      "sku": "C1-16-64gb-800nv-perf",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "performance-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:C1-4-16gb-200nv-perf:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.152",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 200,
+        "vcpu": 4
+      },
+      "sku": "C1-4-16gb-200nv-perf",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "performance-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:C1-8-32gb-400nv-perf:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.221",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 400,
+        "vcpu": 8
+      },
+      "sku": "C1-8-32gb-400nv-perf",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:G1-12-48gb-300nv-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.187",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 44.70348358154297,
+        "storage_gb": 300,
+        "vcpu": 12
+      },
+      "sku": "G1-12-48gb-300nv-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:G1-16-64gb-400nv-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.221",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 400,
+        "vcpu": 16
+      },
+      "sku": "G1-16-64gb-400nv-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:G1-4-16gb-100nv-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.084",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "G1-4-16gb-100nv-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:G1-8-32gb-200nv-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.152",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 200,
+        "vcpu": 8
+      },
+      "sku": "G1-8-32gb-200nv-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "premium-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:P1-12-48gb-300nv-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.221",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 44.70348358154297,
+        "storage_gb": 300,
+        "vcpu": 12
+      },
+      "sku": "P1-12-48gb-300nv-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "premium-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:P1-16-64gb-400nv-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.255",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 400,
+        "vcpu": 16
+      },
+      "sku": "P1-16-64gb-400nv-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "premium-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:P1-4-16gb-100nv-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.118",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "P1-4-16gb-100nv-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "Dedicated resources",
+        "plan_type": "premium-vds"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cherry:nl-amsterdam:P1-8-32gb-200nv-ded:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.187",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 200,
+        "vcpu": 8
+      },
+      "sku": "P1-8-32gb-200nv-ded",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "16",
+        "cpu_model": "AMD EPYC 7313P",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-epyc-7313p:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.272",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 500,
+        "vcpu": 32
+      },
+      "sku": "amd-epyc-7313p",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "24",
+        "cpu_model": "AMD EPYC 7443P",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-epyc-7443p:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.289",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 500,
+        "vcpu": 48
+      },
+      "sku": "amd-epyc-7443p",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "32",
+        "cpu_model": "AMD EPYC 7543",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-epyc-7543:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.307",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 1000,
+        "vcpu": 64
+      },
+      "sku": "amd-epyc-7543",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "16",
+        "cpu_model": "AMD EPYC 9124P",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-epyc-9124p:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.61",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 2000,
+        "vcpu": 32
+      },
+      "sku": "amd-epyc-9124p",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "24",
+        "cpu_model": "AMD EPYC 9254P",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-epyc-9254p:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.7",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 178.81393432617188,
+        "storage_gb": 2000,
+        "vcpu": 48
+      },
+      "sku": "amd-epyc-9254p",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "24",
+        "cpu_model": "AMD EPYC 9255",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-epyc-9255:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.786",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 178.81393432617188,
+        "storage_gb": 2000,
+        "vcpu": 48
+      },
+      "sku": "amd-epyc-9255",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "24",
+        "cpu_model": "AMD EPYC 9275F",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-epyc-9275f:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.505",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 357.62786865234375,
+        "storage_gb": 6000,
+        "vcpu": 48
+      },
+      "sku": "amd-epyc-9275f",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "32",
+        "cpu_model": "AMD EPYC 9354P",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-epyc-9354p:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.94",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 178.81393432617188,
+        "storage_gb": 2000,
+        "vcpu": 64
+      },
+      "sku": "amd-epyc-9354p",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "middleweight",
+        "cpu_cores": "32",
+        "cpu_model": "AMD EPYC 9355",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-epyc-9355:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.026",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 178.81393432617188,
+        "storage_gb": 2000,
+        "vcpu": 64
+      },
+      "sku": "amd-epyc-9355",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "32",
+        "cpu_model": "AMD EPYC 9375F",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-epyc-9375F:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.693",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 357.62786865234375,
+        "storage_gb": 10000,
+        "vcpu": 64
+      },
+      "sku": "amd-epyc-9375F",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "64",
+        "cpu_model": "AMD EPYC 9554P",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-epyc-9554p:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.265",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 357.62786865234375,
+        "storage_gb": 2000,
+        "vcpu": 128
+      },
+      "sku": "amd-epyc-9554p",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "64",
+        "cpu_model": "AMD EPYC 9575F",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-epyc-9575F:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.313",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 357.62786865234375,
+        "storage_gb": 6000,
+        "vcpu": 128
+      },
+      "sku": "amd-epyc-9575F",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "lightweight",
+        "cpu_cores": "8",
+        "cpu_model": "AMD Ryzen 7700X",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-ryzen-7700x:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.272",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "storage_gb": 2000,
+        "vcpu": 16
+      },
+      "sku": "amd-ryzen-7700x",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "lightweight",
+        "cpu_cores": "16",
+        "cpu_model": "AMD Ryzen 7950X",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-ryzen-7950x:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.341",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 2000,
+        "vcpu": 32
+      },
+      "sku": "amd-ryzen-7950x",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "lightweight",
+        "cpu_cores": "8",
+        "cpu_model": "AMD Ryzen 9700X",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-ryzen-9700x:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.324",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 89.40696716308594,
+        "storage_gb": 2000,
+        "vcpu": 16
+      },
+      "sku": "amd-ryzen-9700x",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "lightweight",
+        "cpu_cores": "12",
+        "cpu_model": "AMD Ryzen 9900X",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-ryzen-9900x:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.336",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 89.40696716308594,
+        "storage_gb": 2000,
+        "vcpu": 24
+      },
+      "sku": "amd-ryzen-9900x",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "lightweight",
+        "cpu_cores": "16",
+        "cpu_model": "AMD Ryzen 9950X",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-ryzen-9950x:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.598",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 2000,
+        "vcpu": 32
+      },
+      "sku": "amd-ryzen-9950x",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "24",
+        "cpu_model": "AMD Threadripper PRO 7965WX",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-threadripper-pro-7965wx:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.676",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 476.837158203125,
+        "storage_gb": 10000,
+        "vcpu": 48
+      },
+      "sku": "amd-threadripper-pro-7965wx",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "32",
+        "cpu_model": "AMD Threadripper PRO 7975WX",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:amd-threadripper-pro-7975wx:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.139",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 715.2557373046875,
+        "storage_gb": 10000,
+        "vcpu": 64
+      },
+      "sku": "amd-threadripper-pro-7975wx",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "lightweight",
+        "cpu_cores": "4",
+        "cpu_model": "E5-1620v4",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:e5-1620v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.197",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 500,
+        "vcpu": 8
+      },
+      "sku": "e5-1620v4",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "category": "heavyweight",
+        "cpu_cores": "32",
+        "cpu_model": "AMD EPYC 9355",
+        "plan_type": "baremetal"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "cherry:nl-amsterdam:solana-server-gen5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.053",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "nl-amsterdam",
+      "resources": {
+        "memory_gib": 715.2557373046875,
+        "storage_gb": 10000,
+        "vcpu": 64
+      },
+      "sku": "solana-server-gen5",
+      "source": "cherry"
+    }
+  ],
+  "provider": "cherry"
+}
