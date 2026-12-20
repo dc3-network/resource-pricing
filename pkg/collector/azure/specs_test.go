@@ -304,9 +304,9 @@ func TestFormatChecks(t *testing.T) {
 		t.Errorf("linked page gone: %v", err)
 	}
 
-	// Too few documented sizes fail before the calculator is requested: it is not in this replay, so a request would be a 404.
-	if _, sErr := New(override(t, fewBodies)).(*Collector).fetchSpecs(context.Background()); sErr == nil || sErr.Error() != collector.ClassFormat {
-		t.Errorf("docs checked first: %v", sErr)
+	// The documentation and the calculator are read at once; either failure fails the specs.
+	if _, sErr := New(override(t, map[string]string{tocURL: recordedToc(t), calculatorURL: `{}`}, fixtures)).(*Collector).fetchSpecs(context.Background()); sErr == nil || sErr.Error() != collector.ClassFormat {
+		t.Errorf("calculator failure: %v", sErr)
 	}
 
 	s, sErr := New(collector.NewReplayClient(fixtures)).(*Collector).fetchSpecs(context.Background())

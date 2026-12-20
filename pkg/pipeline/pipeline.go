@@ -42,14 +42,17 @@ import (
 // staleAfter is how long a failing source stays FAILED before it becomes STALE.
 const staleAfter = 72 * time.Hour
 
-// collectTimeout bounds one collector run. The slowest source, Azure, takes 88 s, and about 5 minutes when its API throttles
-// (measured 2026-12-17); twice that leaves headroom without letting one hung source hold the run for long.
-const collectTimeout = 10 * time.Minute
+// collectTimeout bounds one collector run. The slowest source, Azure, takes about 55 s from a workstation (measured
+// 2026-12-20), but took 7.5 minutes on a GitHub-hosted runner on 2026-12-17 and hit a 10-minute bound on each of the next three
+// days; the "source collected" log shows where such a run spends its time. Every source runs at once, so twenty minutes still
+// fits the collect job's 45-minute timeout.
+const collectTimeout = 20 * time.Minute
 
-// maxParallel is how many collectors run at once. It is at least the number of daily sources, so all of them run in one round
-// and a run's collection is bounded by one collectTimeout, well inside the collect job's 45-minute limit. Sources on different
-// hosts do not contend; sources on one host share the client's per-host rate limit.
-const maxParallel = 8
+// maxParallel is how many collectors run at once. It is at least the number of daily sources (TestAllDailySourcesRunAtOnce),
+// so all of them run in one round, none waits for a slot behind a slow one, and a run's collection is bounded by one
+// collectTimeout, well inside the collect job's 45-minute limit. Collectors mostly wait on the network; sources on different
+// hosts do not contend, and sources on one host share the client's per-host rate limit.
+const maxParallel = 16
 
 // noteDropAccepted marks, in status.message, a record-count drop accepted by Config.AcceptDrop.
 const noteDropAccepted = "drop accepted"
@@ -256,17 +259,37 @@ func (r *run) collect(ctx context.Context, jobs []*job) {
 		}
 
 		wg.Go(func() {
+			queued := time.Now()
 			sem <- struct{}{}
 			defer func() { <-sem }()
 
 			cctx, cancel := context.WithTimeout(ctx, collectTimeout)
 			defer cancel()
 
-			j.res, j.err = r.collectOne(cctx, j.c)
+			j.res, j.err = r.collectTimed(cctx, j.c, time.Since(queued))
 		})
 	}
 
 	wg.Wait()
+}
+
+// collectTimed runs c and logs, as soon as it returns, how long it took and the HTTP work it did: the per-source timing that
+// finish, run later in id order, cannot show. queued is how long the source waited for a collection slot. The log holds counts
+// and durations only, never URLs.
+func (r *run) collectTimed(ctx context.Context, c collector.Collector, queued time.Duration) (*collector.Result, error) {
+	stats := &collector.Stats{}
+	start := time.Now()
+	res, cErr := r.collectOne(collector.WithStats(ctx, stats), c)
+	n := stats.Snapshot()
+	outcome := "ok"
+
+	if cErr != nil {
+		outcome = Classify(cErr)
+	}
+
+	r.cfg.Log.Info("source collected", "source", c.ID(), "outcome", outcome, "queued", queued.Round(time.Millisecond), "duration", time.Since(start).Round(time.Millisecond), "requests", n.Requests, "retries", n.Retries, "http_429", n.Throttled, "http_5xx", n.ServerErrors, "bytes", n.Bytes, "limiter_wait", n.LimiterWait.Round(time.Millisecond), "backoff_wait", n.BackoffWait.Round(time.Millisecond))
+
+	return res, cErr
 }
 
 // collectOne runs c, turning a panic into an internal_error failure of that source alone. The panic value may hold upstream

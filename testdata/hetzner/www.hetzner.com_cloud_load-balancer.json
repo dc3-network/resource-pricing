@@ -1,0 +1,46 @@
+<!doctype html><html><body>
+<a class="flyout-item" data-event-action="To-Cloud-CostOptimized" data-event-category="Navigation" data-event-name="nav" data-event-type="1" href="/cloud/cost-optimized/">
+    
+    <span class="flyout-item-body">
+        <span class="flyout-item-label">
+             
+            Cost-Optimized
+        </span>
+        <span class="flyout-item-sub">Perfect for test environments</span>
+    </span>
+    
+</a>
+<a class="flyout-item" data-event-action="To-Cloud-RegularPerformance" data-event-category="Navigation" data-event-name="nav" data-event-type="1" href="/cloud/regular-performance/">
+    
+    <span class="flyout-item-body">
+        <span class="flyout-item-label">
+             
+            Regular Performance
+        </span>
+        <span class="flyout-item-sub">Best price-performance ratio</span>
+    </span>
+    
+</a>
+<a class="flyout-item" data-event-action="To-Cloud-GeneralPurpose" data-event-category="Navigation" data-event-name="nav" data-event-type="1" href="/cloud/general-purpose/">
+    
+    <span class="flyout-item-body">
+        <span class="flyout-item-label">
+             
+            General Purpose
+        </span>
+        <span class="flyout-item-sub">Ideal for business applications</span>
+    </span>
+    
+</a>
+<a class="flyout-item" data-event-action="To-Services-LoadBalancer" data-event-category="Navigation" data-event-name="nav" data-event-type="1" href="/cloud/load-balancer/">
+    
+    <span class="flyout-item-body">
+        <span class="flyout-item-label">
+             
+            Load Balancer
+        </span>
+        <span class="flyout-item-sub">Automatically distributing traffic</span>
+    </span>
+    
+</a>
+</body></html>

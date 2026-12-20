@@ -49,10 +49,17 @@ Every cloud record has a concrete region: a provider that prices an offer once f
 |---|---|---|---|
 | `aws` | 75 | 25,593 | 16 MB |
 | `azure` | 82 | 81,653 | 45 MB |
+| `cherry` | 7 | 288 | 0.2 MB |
 | `digitalocean` | 16 | 2,996 | 2.4 MB |
 | `fly` | 17 | 255 | 0.2 MB |
 | `gcp` | 46 | 19,727 | 11 MB |
+| `hetzner` | 6 | 79 | 0.06 MB |
+| `latitude` | 26 | 261 | 0.2 MB |
 | `linode` | 33 | 1,430 | 0.9 MB |
+| `oci` | 45 | 3,465 | 2.3 MB |
+| `ovh` | 55 | 1,144 | 0.8 MB |
+| `scaleway` | 12 | 1,009 | 0.7 MB |
+| `upcloud` | 16 | 2,416 | 1.6 MB |
 | `vultr` | 36 | 3,146 | 2.1 MB |
 
 Measured 2026-12-17. A full daily collection takes about a minute (63 s measured, 355 MB peak memory).
@@ -63,10 +70,14 @@ Regions published here that the DC3 Latency Atlas catalog does not list (compare
 |---|---|
 | `aws` | GovCloud `us-gov-east-1`, `us-gov-west-1`; `sa-west-1` (Chile); 38 Local Zones, e.g. `us-east-1-atl-1`, `eu-central-1-ham-1` |
 | `azure` | Government `usgovarizona`, `usgoviowa`, `usgovtexas`, `usgovvirginia`; AT&T edge zones `attatlanta1`, `attdallas1`, `attdetroit1`, `attnewyork1`; `eastus3`, `israelnorthwest`, `losangeles`, `luxembourg`, `malaysiasouth`, `perth`, `portland`, `saudiarabiaeast`, `sgxsingapore1`, `southcentralus2`, `southeastasia3`, `southwestus`, `taiwannorth`, `taiwannorthwest` |
+| `cherry` | Every region, as the API's slug lowercased: the Atlas spells them in mixed case (`LT-Siauliai` is `lt-siauliai`) |
 | `gcp` | `europe-west5`, `us-east7`, `us-west8` |
+| `ovh` | 33 Local Zones, which OVHcloud names with an `-a` suffix the Atlas drops (`eu-west-lz-bru-a` is the Atlas's `eu-west-lz-bru`); `bhs1`, `bhs3`, `gra1`, `gra3` |
+| `scaleway` | `it-mil-2`, `it-mil-3` |
+| `upcloud` | `se-pit1` (Piteå) |
 | `vultr` | `cmh`, `mci`, `mxp`, `stl` |
 
-Every DigitalOcean, fly.io and Linode region matches. The Atlas lists fly.io `bom`, which fly.io's region list no longer includes.
+Every DigitalOcean, fly.io, Hetzner, Latitude.sh, Linode and OCI region matches. The Atlas lists fly.io `bom`, which fly.io's region list no longer includes; Latitude.sh `mel`, which no Latitude.sh plan lists; and OVHcloud `af-central-lz-abj`, `ap-southeast-syd-2`, `ca-east-tor` and `eu-south-lz-mil`, where OVHcloud's pricing pages list no instance (Toronto has Object Storage only).
 
 Pages serves every file with `Access-Control-Allow-Origin: *`, so browsers can fetch the data directly.
 
@@ -111,10 +122,17 @@ The source registry is [`sources/sources.yaml`](sources/sources.yaml); current h
 |---|---|---|---|
 | `aws` | Amazon EC2 | Scrape | The [on-demand pricing page](https://aws.amazon.com/ec2/pricing/on-demand/)'s per-location JSON (Linux, shared tenancy, local instance storage), regions and Local Zones; GPUs from the EC2 instance-type documentation, the AWS Batch and Deep Learning AMI guides |
 | `azure` | Microsoft Azure | API | `GET https://prices.azure.com/api/retail/prices`, Linux on-demand virtual machine meters |
+| `cherry` | Cherry Servers | API | `GET https://api.cherryservers.com/v1/plans?currency=EUR` (unauthenticated), bare metal and virtual plans at the hourly price, per region listed |
 | `digitalocean` | DigitalOcean | API, Scrape | The [Product Catalog API](https://docs.digitalocean.com/reference/api/reference/product-catalog-public-preview/) (public preview, unauthenticated), `GET /v2/catalog/product-groups/droplets/skus` and `.../gpu-droplet-standard/skus`: CPU sizes at the rate per second times 3600, exactly, so with more places than the pricing page's rounded hourly price (0.00892857142872 against 0.00893), and GPU sizes at the monthly cap over 744 hours (the catalog's GPU rates are rounded); for sizes the catalog lacks (v5 configurations, which it gives no size slug, and a few others) the [Droplet](https://www.digitalocean.com/pricing/droplets) and [GPU Droplet](https://www.digitalocean.com/pricing/gpu-droplets) pricing pages, priced per hour. `attrs.price_source` names each record's source. Regions from the [regional availability](https://docs.digitalocean.com/platform/regional-availability/) docs |
 | `fly` | fly.io | Scrape | [`fly.io/pricing.md`](https://fly.io/pricing.md) (Ashburn prices times region multipliers; additional RAM per GB-hour at the rate per second of the [pricing docs](https://docs.fly.io/about/pricing) times 3600, as the page states it per month only), [`docs.fly.io/reference/regions.md`](https://docs.fly.io/reference/regions.md) |
 | `gcp` | Google Compute Engine | Scrape | The [Compute Engine pricing pages](https://cloud.google.com/products/compute/pricing), which embed every region's on-demand prices (the A series GPU table, a2/a3/a4, only us-central1); GPU memory from the [GPU machine types documentation](https://docs.cloud.google.com/compute/docs/gpus.md.txt) |
+| `hetzner` | Hetzner Cloud | Scrape | The [cloud server category pages](https://www.hetzner.com/cloud/) (server types, specs and the locations each is sold in) and the price list they load, `live_data_prices.json` (hourly and monthly prices per location, net of VAT, in EUR). The pages' prices include the primary IPv4; records price the server alone, as the Cloud API does |
+| `latitude` | Latitude.sh | Scrape | The [pricing page](https://www.latitude.sh/pricing)'s embedded bare metal plans, which are the [`GET /plans`](https://www.latitude.sh/docs/api-reference/get-plans) response (the API itself needs a key): hourly prices per country, published in each location (site) the plan lists there, in stock or not. The page states CPU cores only, so `vcpu` is cores times two threads, as every CPU it lists is an AMD EPYC; a plan with another CPU is left out |
 | `linode` | Linode (Akamai Cloud) | API | `GET /v4/linode/types`, `GET /v4/regions/availability` |
+| `oci` | Oracle Cloud Infrastructure | API, Scrape | `GET https://apexapps.oracle.com/pls/apex/cetools/api/v1/products/?currencyCode=USD` (unauthenticated; the prices the [price list](https://www.oracle.com/cloud/price-list/) shows), the same in every region: series priced per OCPU and per GB of memory as per-vCPU, per-GiB and, for Dense I/O, per-GiB local NVMe `COMPONENT` records (sku the shape family, `Standard.E4`); fixed shapes priced per OCPU alone (X7, E2, B1, HPC E5) and GPU shapes (the GPU price times the GPU count, parts from the price list's GPU table) as instances. Specs from the [compute shapes documentation](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm), regions from the [regions documentation](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm) |
+| `ovh` | OVHcloud Public Cloud | API, Scrape | The order catalog `GET /1.0/order/catalog/public/cloud` (unauthenticated; prices in micro-cents, hourly "consumption" pricings only) of OVH SAS (`ovhSubsidiary=FR`, EUR) for every region outside the US and of OVH US (`api.us.ovhcloud.com`, `ovhSubsidiary=US`, USD) for the US regions, which only OVH US sells; regions per flavor and price from the product catalog embedded in each subsidiary's pricing page ([FR](https://www.ovhcloud.com/fr/public-cloud/prices/), [US](https://us.ovhcloud.com/public-cloud/prices/)), as the catalog lists none |
+| `scaleway` | Scaleway | API | The [Product Catalog API](https://www.scaleway.com/en/developers/api/product-catalog/public-catalog/) (v2alpha1, unauthenticated), `GET /product-catalog/v2alpha1/public-catalog/products`, Instances and Elastic Metal servers still sold, per zone, in EUR; GPU Instances, priced per minute, at 60 times that per hour, exactly. Windows Instances, Apple silicon, Dedibox and monthly Elastic Metal prices are left out. GPU memory from the Instance API's `GET /instance/v1/zones/{zone}/products/servers` (unauthenticated) |
+| `upcloud` | UpCloud | Scrape | The public [cost calculator](https://calc.upcloud.com/cloud-servers)'s page data, which embeds the price list of every zone (as the API's `GET /1.3/price` returns it, in euro cents per hour) and the plan list (`GET /1.3/plan`); the API itself needs an account. Prices in EUR; Cloud Server plans capped at 672 hours a month, GPU plans uncapped; spot GPU plans left out. GPU memory from the [GPU Server configurations](https://upcloud.com/docs/products/gpu-servers/configurations/) docs |
 | `vultr` | Vultr | API | `GET /v2/plans`, `GET /v2/plans-metal` (unauthenticated) |
 
 A source with `enabled: false` is not collected: like a failing source it keeps its last files while they still validate (see [Freshness](#freshness)), and `status.json` marks it `DISABLED`. The files of a source marked `redistribute: no`, or removed from `sources.yaml`, are deleted by the next run, and `validate:data` and `site:build` reject any provider or vendor file that no source in `sources.yaml` publishes.
@@ -131,10 +149,17 @@ Every size is taken in the unit its source states, literally: MB is 10^6 bytes, 
 |---|---|---|---|
 | `aws` | Price List `Memory`, GiB ("8 GiB") | Price List storage, GB ("2 x 900 GB NVMe SSD"; the unit is often omitted, and the instance type documentation states the same volumes in GB) | Instance type documentation, GiB ("640 GiB (8 x 80 GiB)"), except the Rubin's GB ("2,016 GB (8 x 252 GB)"); AWS Batch guide, GiB and TiB; the G7 product page, GB |
 | `azure` | Size documentation tables, the unit their header states: GiB ("Memory (GiB)", "Memory: GiB") on most series, GB ("Memory (GB)") on the Ev4–Ev7, Dnv6 and HB/HC/HX pages; pricing calculator `ram`, unitless, kept as GiB (see below) | none | Accelerator tables, GB ("Accelerator-Memory (GB)"); specs includes, GB ("(80GB)") except the GB200's GiB ("(192 GiB)"); pricing calculator, GB ("80GB") |
+| `cherry` | Plans API `specs.memory`, the unit it states (`"total": 16, "unit": "GB"`) | Plans API `specs.storage`, count times size in the unit it states (GB, TB) | none |
 | `digitalocean` | Catalog `memory_gb`, whose unit is `GIB`; pricing pages, GiB ("512 MiB", "2 GiB" rendered from GiB figures) | Catalog `disk_gb`, whose unit is `GIB`; pricing pages, GiB ("50 GiB") | Catalog `gpu_vram_gb`, unit `GIB`; GPU pricing page, GB ("GPU Memory 80 GB") |
 | `fly` | Preset labels, MB or GB ("256MB" is 0.2384185791015625 GiB, "2GB" 1.862645149230957) | none | none |
 | `gcp` | Pricing pages, the unit the cell states (nearly all "8 GiB"; the A2 Ultra and A3 components "Memory: 1,871GB"), else the column's: "Memory (GiB)" (M4N) GiB, a plain "Memory" with bare figures (C4N) GB, as Google's [machine type documentation](https://cloud.google.com/compute/docs/network-optimized-machines) heads the same figures "Memory (GB)" | Pricing pages' Local SSD, GiB ("375 GiB", "SSD: 3000 GiB") | GPU documentation, GB ("GPU memory (GB HBM3)"); pricing pages' GPU tables, GB ("24 GB GDDR6") |
+| `hetzner` | Category pages' RAM, GB ("4 GB") | Category pages' drive, GB ("40 GB") | none |
+| `latitude` | Plans `memory.total`, GB: unitless, and the API reference filters plans by "The ram size in Gigabytes" (the page renders "384 GB") | Plans `drives` (count times size), the unit each size states ("960GB", "3.8TB"), else GB ("The disk size in Gigabytes") | Plans `vramPerGpu`, GB ("VRAM per GPU in GB") |
 | `linode` | Types API `memory`, MB: the types reference gives no unit, and the [Linode a type deploys](https://techdocs.akamai.com/linode-api/reference/get-linode-instance) states the same figure as "The amount of RAM, in MB" | Types API `disk`, MB ("The Linode type's disk size in MB") | [Akamai's GPU documentation](https://techdocs.akamai.com/cloud-computing/docs/gpu-compute-instances), GB ("20 GB GDDR6") |
+| `oci` | Shapes documentation, GB ("Memory (GB)", "CPU Memory (GB)") | Shapes documentation, the unit the cell states ("2 x 960 GB NVMe", "27.2 TB NVMe SSD") | Price list GPU table, GB ("8x NVIDIA H100 80GB"); else the documentation's total "GPU Memory (GB)" over the GPU count |
+| `ovh` | Catalog `memory.size`, "Size of the RAM in Gb" (API schema), read as GB as the pricing pages state the same figures ("8 GB"); `sizeUnit` where stated (metal, GiB) | Catalog disk `capacity` times `number`, "Disk capacity in Gb", read as GB ("400 GB NVMe") | Catalog `gpu.memory.size`, Gb read as GB ("1x L4 (24 GB GDDR6)") |
+| `scaleway` | Catalog `ram.size`, bytes ("The size of the RAM in bytes") | Catalog `storage.total`, bytes ("The total size of the storage in bytes"; Elastic Metal local disks, none for Instances) | Instance API `gpu_info.gpu_memory`, bytes ("RAM of a single GPU, in bytes"); none for Elastic Metal |
+| `upcloud` | Plan list `memoryAmount`, MiB (`1xCPU-2GB` has 2048, which the docs' plan tables state as "2 GiB"; the API states account memory limits "in MiB"), checked against the GiB in the plan name | none: a plan's bundled storage is block storage, published as `attrs.plan_storage_gib` | [GPU Server configurations](https://upcloud.com/docs/products/gpu-servers/configurations/), GB ("24 GB GDDR6") |
 | `vultr` | Plans API `ram`, MB ("The amount of RAM in MB") | Plans API `disk` (times `disk_count`), GB ("The disk size in GB") | Plans API `gpu_vram_gb`, GB; the archived pricing page's "GPU RAM", GB |
 
 The Azure pricing calculator's `ram` carries no unit and its own display strings disagree: its sizes table renders it in GiB ("{0} Gib" under "RAM", and its Spot filter asks for "Min. RAM (GiBs)") while its size drop-down says "GB RAM". It is kept in GiB, as the table states it; it applies only to sizes the documentation lacks.
@@ -152,7 +177,7 @@ The Azure pricing calculator's `ram` carries no unit and its own display strings
 
 1. Add the source to [`sources/sources.yaml`](sources/sources.yaml).
 2. Create `pkg/collector/<source>/`: implement `collector.Collector`, call `collector.Register` in `init`, and import the package from [`pkg/collector/all`](pkg/collector/all/all.go). Keep provider response structs private to the package; emit only `dc3.pricing.v1` messages, with amounts as decimal strings and ids that never depend on response order or fetch time. A record in region `global` is rejected: for a provider that publishes global prices, fetch its region (or availability) list and pass both to `collector.ExpandGlobal`.
-3. Make every request through the shared `collector.HTTPClient`. Never put a URL, header or upstream body into an error. Up to eight collectors run at once, each for at most 10 minutes, and share the client's per-host rate limits, so keep per-run state inside `Collect`.
+3. Make every request through the shared `collector.HTTPClient`. Never put a URL, header or upstream body into an error. Every daily collector runs at once (up to sixteen), each for at most 20 minutes, and share the client's per-host rate limits, so keep per-run state inside `Collect`.
 4. Record fixtures with `go tool mage fixtures:record <source>` (each file must stay under 1 MB) and add a fixture test in the package that builds its client with `collector.NewReplayClient`. Tests never touch the network. Recording and replay stop after `collector.FixturePages` pages of each listing, so a paginating collector must end its loop when `client.PageCapReached(page)` is true.
 5. Run `go tool mage all`.
 

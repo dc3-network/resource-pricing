@@ -277,3 +277,25 @@ func TestRetryAfter(t *testing.T) {
 		}
 	}
 }
+
+func TestDelay(t *testing.T) {
+	c := NewHTTPClient(WithBackoff(time.Second))
+
+	for attempt, base := range map[int]time.Duration{1: time.Second, 2: 2 * time.Second, 3: 4 * time.Second} {
+		if d := c.delay(attempt, nil); d < base || d > base+base/4 {
+			t.Errorf("attempt %d: %s", attempt, d)
+		}
+	}
+
+	if d := c.delay(1, &Error{retryAfter: 30 * time.Second}); d != 30*time.Second {
+		t.Errorf("Retry-After 30s: waited %s; want exactly 30s", d)
+	}
+
+	if d := c.delay(1, &Error{retryAfter: time.Hour}); d != maxBackoff {
+		t.Errorf("Retry-After 1h: waited %s; want %s", d, maxBackoff)
+	}
+
+	if d := c.delay(9, nil); d != maxBackoff {
+		t.Errorf("attempt 9: %s", d)
+	}
+}

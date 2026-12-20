@@ -27,6 +27,7 @@ import (
 	"net/url"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -45,7 +46,13 @@ const (
 	hourly   = "1 Hour"
 	// maxPages bounds pagination; the filtered listing is about 90 pages of 1,000 rows.
 	maxPages = 500
+	// fetchWidth is how many price pages, or documentation pages, are requested at once; the client's per-host rate limit
+	// still paces them. Each request takes about 0.5 s (prices) or 0.15 s (docs), so one at a time leaves the rate limit idle.
+	fetchWidth = 4
 )
+
+// skipParam is the offset parameter of a next-page link.
+var skipParam = regexp.MustCompile(`([?&]\$skip=)([0-9]+)`)
 
 // excluded rows: Windows, classic Cloud Services roles, dedicated hosts, spot and low-priority meters. The same list builds the
 // upstream $filter and is applied again to every row, so a filter the API stops honouring cannot leak rows into the file.
@@ -171,52 +178,63 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 }
 
 // prices pages through the price list and returns one offer per id, with global rows resolved by collector.ExpandGlobal.
+// Pages are read in order, as a sequential walk of the next-page links would, but fetched fetchWidth at a time: page n's link
+// is page 1's with its $skip offset scaled by n, and each page's own next link must be the one predicted. Up to fetchWidth-1
+// requests past the last page are made and dropped.
 func (c *Collector) prices(ctx context.Context) ([]*model.CloudOffer, error) {
 	now := time.Now().UTC().Format(time.RFC3339)
 	byID := map[string]candidate{}
-	next := firstPage()
+	var first page
 
-	for n := 1; next != ""; n++ {
-		if n > maxPages {
+	if err := c.client.GetJSON(ctx, firstPage(), nil, &first); err != nil {
+		return nil, err
+	}
+
+	if err := addRows(first, byID, now); err != nil {
+		return nil, err
+	}
+
+	next, lErr := nextPage(first.NextPageLink)
+
+	if lErr != nil {
+		return nil, lErr
+	}
+
+	if next != "" && !c.client.PageCapReached(1) {
+		pageURL, pErr := pager(next)
+
+		if pErr != nil {
+			return nil, pErr
+		}
+
+		ended := false
+
+		// Index i is page i+2 (1-based).
+		oErr := collector.Ordered(ctx, c.client.PageLimit(maxPages)-1, fetchWidth, func(pageCtx context.Context, i int) (page, error) {
+			var p page
+			gErr := c.client.GetJSON(pageCtx, pageURL(i+1), nil, &p)
+
+			return p, gErr
+		}, func(i int, p page) (bool, error) {
+			if err := addRows(p, byID, now); err != nil {
+				return false, err
+			}
+
+			if p.NextPageLink != "" && p.NextPageLink != pageURL(i+2) {
+				return false, collector.Fail(collector.ClassFormat)
+			}
+
+			ended = p.NextPageLink == "" || c.client.PageCapReached(i+2)
+
+			return ended, nil
+		})
+
+		if oErr != nil {
+			return nil, oErr
+		}
+
+		if !ended {
 			return nil, collector.Fail(collector.ClassParse)
-		}
-
-		var p page
-
-		if err := c.client.GetJSON(ctx, next, nil, &p); err != nil {
-			return nil, err
-		}
-
-		for _, it := range p.Items {
-			o, oErr := offer(it)
-
-			if oErr != nil {
-				return nil, oErr
-			}
-
-			if o == nil {
-				continue
-			}
-
-			cand := candidate{it: it, offer: o}
-
-			if prev, seen := byID[o.GetId()]; seen && !preferred(cand, prev, now) {
-				continue
-			}
-
-			byID[o.GetId()] = cand
-		}
-
-		nextLink, lErr := nextPage(p.NextPageLink)
-
-		if lErr != nil {
-			return nil, lErr
-		}
-
-		next = nextLink
-
-		if c.client.PageCapReached(n) {
-			break
 		}
 	}
 
@@ -233,6 +251,51 @@ func (c *Collector) prices(ctx context.Context) ([]*model.CloudOffer, error) {
 
 	// The VM price list itself is Azure's region list: every region that sells a virtual machine appears in it.
 	return collector.ExpandGlobal(offers, slices.Sorted(maps.Keys(regions))), nil
+}
+
+// addRows keeps the preferred row of each offer id in byID.
+func addRows(p page, byID map[string]candidate, now string) error {
+	for _, it := range p.Items {
+		o, oErr := offer(it)
+
+		if oErr != nil {
+			return oErr
+		}
+
+		if o == nil {
+			continue
+		}
+
+		cand := candidate{it: it, offer: o}
+
+		if prev, seen := byID[o.GetId()]; seen && !preferred(cand, prev, now) {
+			continue
+		}
+
+		byID[o.GetId()] = cand
+	}
+
+	return nil
+}
+
+// pager returns the URL of the page at a 0-based index from the first next-page link, which must carry one positive $skip
+// offset: the page size. It fails with format_changed otherwise.
+func pager(next string) (func(i int) string, error) {
+	m := skipParam.FindAllStringSubmatchIndex(next, -1)
+
+	if len(m) != 1 {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
+	size, aErr := strconv.Atoi(next[m[0][4]:m[0][5]])
+
+	if aErr != nil || size <= 0 {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
+	return func(i int) string {
+		return next[:m[0][4]] + strconv.Itoa(i*size) + next[m[0][5]:]
+	}, nil
 }
 
 // firstPage is the URL of the first page of the filtered price list.

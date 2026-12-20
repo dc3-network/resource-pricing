@@ -37,7 +37,7 @@ import (
 // total_count required and page_size 1 to 100.
 const (
 	apiBase = "https://api.digitalocean.com/v2/catalog/product-groups/"
-	// dropletsGroup holds the CPU Droplet plans, plus SKUs that are not sizes (Public IPv4, Custom Images).
+	// dropletsGroup holds the CPU Droplet plans, plus SKUs that are not sizes (Public IPv4).
 	dropletsGroup = "droplets"
 	// gpuGroup holds the on-demand GPU Droplet sizes; its sibling gpu-droplet-spot holds the spot ones.
 	gpuGroup = "gpu-droplet-standard"
@@ -81,9 +81,11 @@ const (
 	dedicated    = "dedicated"
 )
 
-// dropletGroups are the groups under droplets that hold sizes. A size in any other group fails the source with
-// format_changed rather than being placed by guesswork.
-var dropletGroups = map[string]bool{"droplet-basic": true, "droplet-general-purpose": true, "droplet-cpu-optimized": true, "droplet-memory-optimized": true, "droplet-storage-optimized": true, "droplet-dedicated-amd": true}
+// dropletGroups are the groups under droplets that hold sizes: since 2026-12 one per CPU type, plus one for the v5
+// configurations (until then one per plan category, plus droplet-dedicated-amd for the dedicated v5 ones). A size in any
+// other group fails the source with format_changed rather than being placed by guesswork. A size's category comes from its
+// name and plan_family, not its group: the old groups misfiled some sizes (c-32-intel was in droplet-basic).
+var dropletGroups = map[string]bool{"droplet-shared": true, "droplet-dedicated": true, "droplet-v5": true}
 
 // families maps the plan_family of a dedicated-CPU size to its category. Shared-CPU sizes are basic whatever their family.
 var families = map[string]string{"General Purpose": "generalPurpose", "CPU Optimized": "cpuOptimized", "Memory Optimized": "memoryOptimized", "Storage Optimized": "storageOptimized"}
@@ -134,9 +136,10 @@ type attribute struct {
 }
 
 // price is one way a SKU is charged. The docs define rate, the price per unit, and monthly_cap, the most charged in a month,
-// left out when there is no cap; they do not mention list_rate. Droplet sizes carry list_rate, the rate unrounded, and a
-// rate rounded to 12 places (0.000002480159 for 0.0000024801587302, 6 / 672 / 3600). GPU sizes carry no list_rate, so
-// their rate is rounded (0.000211111111 for 0.76 / 3600); see hourlyPrice.
+// left out when there is no cap; they do not mention list_rate. Droplet sizes state their rate to 16 places
+// (0.0000024801587302 for 6 / 672 / 3600); until 2026-12 they stated that figure as list_rate and a rate rounded to 12
+// places (0.000002480159), so list_rate is preferred when present. GPU sizes state their rate to 12 places (0.000211111111
+// for 0.76 / 3600); see hourlyPrice.
 type price struct {
 	Currency   string `json:"currency"`
 	Unit       string `json:"unit"`
@@ -328,12 +331,13 @@ func listPrice(s sku) (*model.Price, error) {
 }
 
 // hourlyPrice returns the exact price per hour of a size whose catalog rate is rounded, or nil to keep the hourly price
-// listPrice derives from that rate. A size without list_rate (every GPU size) has a rate rounded to 12 places:
-// 0.000211111111 a second is $0.7599999996 an hour, where the pricing page lists $0.76. Its exact rate per second,
+// listPrice derives from that rate. A GPU size has a rate rounded to 12 places: 0.000211111111 a second is $0.7599999996
+// an hour, where the pricing page lists $0.76. Its exact rate per second,
 // monthly_cap / (744 * 3600), seldom terminates as a decimal (0.76 / 3600 = 0.000211111...); the exact hourly price,
 // monthly_cap / 744, can. hourlyPrice returns that price per hour when it terminates, rounds half up to rate at the places
 // rate is stated to, and equals page, the pricing page's hourly price of the size ("" when the page does not list it).
-// 744 hourly charges are no monthly cap.
+// 744 hourly charges are no monthly cap. A size with list_rate, or a droplet size, whose monthly_cap is 672 hourly charges,
+// keeps listPrice's price.
 func hourlyPrice(s sku, page string) *model.Price {
 	if len(s.Prices) != 1 || s.Prices[0].ListRate != "" || s.Prices[0].MonthlyCap == "" {
 		return nil

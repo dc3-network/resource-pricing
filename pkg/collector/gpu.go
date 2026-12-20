@@ -30,8 +30,8 @@ var (
 	gpuMemory = regexp.MustCompile(`(?i)\b[0-9]+\s*GI?B\b`)
 	// gpuNoise is what vendors and providers add to a model: vendor, platform and product line ("HGX", "Tesla", "Instinct",
 	// "Radeon PRO"), marketing ("Tensor Core", "Server Edition", "Generation", "Virtual Workstation") and form factor
-	// ("PCIe", "SXM5", "NVL"), which does not make a different GPU.
-	gpuNoise = regexp.MustCompile(`(?i)\b(nvidia|amd|hgx|tesla|instinct|radeon\s+pro|tensor\s+cores?|server\s+edition|server|generation|virtual\s+workstation|gpus?|pcie|sxm[0-9]*|nvl[0-9]*)\b`)
+	// ("PCIe", "SXM5", "NVL", with the cooling of an air-cooled "SXM6 AC"), which does not make a different GPU.
+	gpuNoise = regexp.MustCompile(`(?i)\b(nvidia|amd|hgx|tesla|instinct|radeon\s+pro|tensor\s+cores?|matrix\s+cores?|server\s+edition|server|generation|virtual\s+workstation|gpus?|pcie|sxm[0-9]*(\s+ac)?|nvl[0-9]*)\b`)
 	// gpuArchitecture names an architecture, which is dropped when a model number remains ("RTX PRO 6000 Blackwell") and
 	// kept when it is all there is ("Rubin").
 	gpuArchitecture = regexp.MustCompile(`(?i)\b(blackwell|hopper|ampere|rubin)\b`)
