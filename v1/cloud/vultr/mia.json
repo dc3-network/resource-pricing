@@ -1498,32 +1498,6 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:mia:voc-g-40c-160gb-768s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.644",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1200",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "mia",
-      "resources": {
-        "memory_gib": 152.587890625,
-        "storage_gb": 768,
-        "vcpu": 40
-      },
-      "sku": "voc-g-40c-160gb-768s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:mia:voc-g-4c-16gb-80s-amd:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
