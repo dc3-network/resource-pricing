@@ -183,6 +183,21 @@ func TestCallerHeadersAreSent(t *testing.T) {
 	}
 }
 
+// TestCallerUserAgentIsSent sends a caller's User-Agent in place of UserAgent.
+func TestCallerUserAgentIsSent(t *testing.T) {
+	var got string
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got = r.Header.Get("User-Agent")
+		_, _ = w.Write([]byte(`{}`))
+	}))
+	defer srv.Close()
+
+	if err := fast().GetJSON(context.Background(), srv.URL, http.Header{"User-Agent": {LinkedUserAgent}}, &struct{}{}); err != nil || got != LinkedUserAgent {
+		t.Fatalf("got %q, %v", got, err)
+	}
+}
+
 // TestRetriesBodyReadFailures cuts the first response off mid-body: the read failure is retried, not returned.
 func TestRetriesBodyReadFailures(t *testing.T) {
 	var calls atomic.Int32

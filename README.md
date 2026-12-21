@@ -17,7 +17,7 @@
 
 # resource-pricing
 
-A public, versioned JSON dataset of **public list prices** for cloud compute (VMs, bare metal, GPU instances, container machines) and server hardware (CPUs, GPUs, servers). Prices are collected from each provider's public sources by scheduled GitHub Actions and served from GitHub Pages. There is no server and no database.
+A public, versioned JSON dataset of **public list prices** for cloud compute (VMs, bare metal, GPU instances, container machines) and server hardware (CPUs, GPUs, servers, SSDs). Prices are collected from each provider's public sources by scheduled GitHub Actions and served from GitHub Pages. There is no server and no database.
 
 - Cloud prices are on-demand, Linux, shared-tenancy list prices: never account-specific or negotiated prices.
 - Amounts are decimal strings in the source currency, excluding tax. There is no currency conversion.
@@ -63,6 +63,15 @@ Every cloud record has a concrete region: a provider that prices an offer once f
 | `vultr` | 36 | 3,146 | 2.1 MB |
 
 Measured 2026-12-17. A full daily collection takes about a minute (63 s measured, 355 MB peak memory).
+
+| Vendor | Source | Records | Size |
+|---|---|---|---|
+| `amd` | `amd-epyc` | 185 | 0.1 MB |
+| `intel` | `intel-ark` | 603 | 0.3 MB |
+| `samsung` | `samsung` | 31 | 0.01 MB |
+| `sandisk` | `sandisk` | 63 | 0.04 MB |
+
+Measured 2026-12-20; `intel-ark` takes about 30 s (43 requests, 96 MB of uncompressed HTML read as a stream), `samsung` about 6 s (9 requests), `sandisk` about 5 s (17 requests).
 
 Regions published here that the DC3 Latency Atlas catalog does not list (compared 2026-12-17), so their records have no Atlas match:
 
@@ -120,6 +129,7 @@ The source registry is [`sources/sources.yaml`](sources/sources.yaml); current h
 
 | Source | Provider | Method | Endpoint |
 |---|---|---|---|
+| `amd-epyc` | AMD EPYC processors | Scrape | AMD's [server processor specifications](https://www.amd.com/en/products/specifications/server-processor.html) page, which embeds every server processor it lists as JSON (one request): every EPYC with its "1kU Pricing" (USD, the price per unit at 1,000 units, published as `LIST_PRICE_TYPE_LIST`), tray OPN and specs. www.amd.com refuses a User-Agent that carries a URL, so the collector's names none |
 | `aws` | Amazon EC2 | Scrape | The [on-demand pricing page](https://aws.amazon.com/ec2/pricing/on-demand/)'s per-location JSON (Linux, shared tenancy, local instance storage), regions and Local Zones; GPUs from the EC2 instance-type documentation, the AWS Batch and Deep Learning AMI guides |
 | `azure` | Microsoft Azure | API | `GET https://prices.azure.com/api/retail/prices`, Linux on-demand virtual machine meters |
 | `cherry` | Cherry Servers | API | `GET https://api.cherryservers.com/v1/plans?currency=EUR` (unauthenticated), bare metal and virtual plans at the hourly price, per region listed |
@@ -127,10 +137,13 @@ The source registry is [`sources/sources.yaml`](sources/sources.yaml); current h
 | `fly` | fly.io | Scrape | [`fly.io/pricing.md`](https://fly.io/pricing.md) (Ashburn prices times region multipliers; additional RAM per GB-hour at the rate per second of the [pricing docs](https://docs.fly.io/about/pricing) times 3600, as the page states it per month only), [`docs.fly.io/reference/regions.md`](https://docs.fly.io/reference/regions.md) |
 | `gcp` | Google Compute Engine | Scrape | The [Compute Engine pricing pages](https://cloud.google.com/products/compute/pricing), which embed every region's on-demand prices (the A series GPU table, a2/a3/a4, only us-central1); GPU memory from the [GPU machine types documentation](https://docs.cloud.google.com/compute/docs/gpus.md.txt) |
 | `hetzner` | Hetzner Cloud | Scrape | The [cloud server category pages](https://www.hetzner.com/cloud/) (server types, specs and the locations each is sold in) and the price list they load, `live_data_prices.json` (hourly and monthly prices per location, net of VAT, in EUR). The pages' prices include the primary IPv4; records price the server alone, as the Cloud API does |
+| `intel-ark` | Intel (hardware) | Scrape | [ARK](https://www.intel.com/content/www/us/en/ark.html): the Xeon series pages its home page links (products), the Recommended Customer Price endpoint its compare page loads, `/libs/apps/intel/support/ark/recommendedCustomerPrice` (100 products a request; a range, the boxed and tray parts' prices, is `amount` to `amount_max`), and the compare page (specs, 100 products a request). Every Xeon processor ARK gives an RCP, in USD; others are left out. ARK's RCP footnote states no purchase quantity, so `quantity_basis` is unset, and neither page states an ordering code, so there is no `mpn` |
 | `latitude` | Latitude.sh | Scrape | The [pricing page](https://www.latitude.sh/pricing)'s embedded bare metal plans, which are the [`GET /plans`](https://www.latitude.sh/docs/api-reference/get-plans) response (the API itself needs a key): hourly prices per country, published in each location (site) the plan lists there, in stock or not. The page states CPU cores only, so `vcpu` is cores times two threads, as every CPU it lists is an AMD EPYC; a plan with another CPU is left out |
 | `linode` | Linode (Akamai Cloud) | API | `GET /v4/linode/types`, `GET /v4/regions/availability` |
 | `oci` | Oracle Cloud Infrastructure | API, Scrape | `GET https://apexapps.oracle.com/pls/apex/cetools/api/v1/products/?currencyCode=USD` (unauthenticated; the prices the [price list](https://www.oracle.com/cloud/price-list/) shows), the same in every region: series priced per OCPU and per GB of memory as per-vCPU, per-GiB and, for Dense I/O, per-GiB local NVMe `COMPONENT` records (sku the shape family, `Standard.E4`); fixed shapes priced per OCPU alone (X7, E2, B1, HPC E5) and GPU shapes (the GPU price times the GPU count, parts from the price list's GPU table) as instances. Specs from the [compute shapes documentation](https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm), regions from the [regions documentation](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm) |
 | `ovh` | OVHcloud Public Cloud | API, Scrape | The order catalog `GET /1.0/order/catalog/public/cloud` (unauthenticated; prices in micro-cents, hourly "consumption" pricings only) of OVH SAS (`ovhSubsidiary=FR`, EUR) for every region outside the US and of OVH US (`api.us.ovhcloud.com`, `ovhSubsidiary=US`, USD) for the US regions, which only OVH US sells; regions per flavor and price from the product catalog embedded in each subsidiary's pricing page ([FR](https://www.ovhcloud.com/fr/public-cloud/prices/), [US](https://us.ovhcloud.com/public-cloud/prices/)), as the catalog lists none |
+| `samsung` | Samsung internal SSDs | Scrape | The US store's [memory sitemap](https://www.samsung.com/us/memory-sitemap.xml) and the product pages it lists under `/us/memory-storage/nvme-ssd/` and `/us/memory-storage/sata-ssd/`: every internal SSD, SATA and NVMe (portable SSDs, memory cards and USB drives are left out). Each page embeds every SKU of its family, so a page is read only for a SKU no page read yet embeds (9 requests). The price is the SKU's `msrpPrice`, which the page labels "Comp. Value" and defines as the Comparable Value, "also referred to as the Manufacturer's Suggested Retail Price, or MSRP" (`LIST_PRICE_TYPE_MSRP`, `quantity_basis` 1, USD), never the store's selling price; a SKU without one is left out. `mpn` is Samsung's model code (`MZ-V9P2T0B/AM`) |
+| `sandisk` | SanDisk (hardware) | API | The SAP Commerce API SanDisk's US store loads, `api.sandisk.com/wdwebservices/v2/us` (unauthenticated): the product search of the store's Internal Drives category (`cat_internal`), the families also in its Solid State (SSD) category that the search prices, then `GET /products/{family}` for each one's part numbers (about 17 requests). Every internal SSD part number with a price, at its regular price (`priceData`, which the product page strikes through next to a sale price; the sale price is never read), USD, `quantity_basis` 1, `LIST_PRICE_TYPE_LIST`; the part number is the `mpn`. Data center SSDs and the WD-branded families are listed unpriced, and Outlet and Recertified parts are left out |
 | `scaleway` | Scaleway | API | The [Product Catalog API](https://www.scaleway.com/en/developers/api/product-catalog/public-catalog/) (v2alpha1, unauthenticated), `GET /product-catalog/v2alpha1/public-catalog/products`, Instances and Elastic Metal servers still sold, per zone, in EUR; GPU Instances, priced per minute, at 60 times that per hour, exactly. Windows Instances, Apple silicon, Dedibox and monthly Elastic Metal prices are left out. GPU memory from the Instance API's `GET /instance/v1/zones/{zone}/products/servers` (unauthenticated) |
 | `upcloud` | UpCloud | Scrape | The public [cost calculator](https://calc.upcloud.com/cloud-servers)'s page data, which embeds the price list of every zone (as the API's `GET /1.3/price` returns it, in euro cents per hour) and the plan list (`GET /1.3/plan`); the API itself needs an account. Prices in EUR; Cloud Server plans capped at 672 hours a month, GPU plans uncapped; spot GPU plans left out. GPU memory from the [GPU Server configurations](https://upcloud.com/docs/products/gpu-servers/configurations/) docs |
 | `vultr` | Vultr | API | `GET /v2/plans`, `GET /v2/plans-metal` (unauthenticated) |
@@ -164,6 +177,14 @@ Every size is taken in the unit its source states, literally: MB is 10^6 bytes, 
 
 The Azure pricing calculator's `ram` carries no unit and its own display strings disagree: its sizes table renders it in GiB ("{0} Gib" under "RAM", and its Spot filter asks for "Min. RAM (GiBs)") while its size drop-down says "GB RAM". It is kept in GiB, as the table states it; it applies only to sizes the documentation lacks.
 
+Hardware `specs` keep each figure as its source states it, with the unit in the key (no conversion). `intel-ark` has `base_frequency_ghz` and `max_turbo_frequency_ghz` ("2.00 GHz" is "2.00"), `cache_mb` ("35 MB Intel® Smart Cache" is "35"), `tdp_w` and `processor_base_power_w`; `cores` and `threads` are counts. A figure stated without a unit (a few Xeon D caches, "10240") is left out.
+
+`amd-epyc` has `cores`, `threads`, `base_clock_ghz` and `boost_clock_ghz` (GHz), `l3_cache_mb` (MB, as AMD labels it), `tdp_w` (AMD's "Default TDP" in W, `155 / 170` where it gives two), `socket` and `series`; the 9006 series, for which AMD states a "Default CPU Power" instead of a TDP, has that string as `default_cpu_power` (`600W (CPU Power Range: 400W-600W)`).
+
+`samsung` has `capacity_tb` or `capacity_gb`, the SKU's Storage attribute in the unit it states ("1 TB" is `capacity_tb` 1, "500GB" `capacity_gb` 500), and `interface` (`NVMe` or `SATA`) and `form_factor` (`M.2` or `2.5 inch`) as the product title states them; the page states no other specification. `model` is Samsung's product name and that capacity as stated (`990 PRO w/ Heatsink 1 TB`, `870 EVO 500GB`), so two SKUs can share a model (the 990 PRO w/ Heatsink's `MZ-V9P1T0CW` and `MZ-V9P1T0GW`); the id is the model code's (`samsung:ssd:mz-v9p1t0cw`).
+
+`sandisk` has `capacity` as the store states it (`1 TB`, `1.92 TB`, `500 GB`; decimal units, as SanDisk defines 1 TB as 10^12 bytes), `endurance_tbw` (its "Endurance (TBW)" in terabytes written, `1,300` is `1300`), and `form_factor`, `interface`, `protocol`, `nand` and `thermal` (heatsink) as stated, several values joined with `, `.
+
 ## Licences
 
 - Code: [AGPL-3.0-or-later](LICENSE).
@@ -177,7 +198,7 @@ The Azure pricing calculator's `ram` carries no unit and its own display strings
 
 1. Add the source to [`sources/sources.yaml`](sources/sources.yaml).
 2. Create `pkg/collector/<source>/`: implement `collector.Collector`, call `collector.Register` in `init`, and import the package from [`pkg/collector/all`](pkg/collector/all/all.go). Keep provider response structs private to the package; emit only `dc3.pricing.v1` messages, with amounts as decimal strings and ids that never depend on response order or fetch time. A record in region `global` is rejected: for a provider that publishes global prices, fetch its region (or availability) list and pass both to `collector.ExpandGlobal`.
-3. Make every request through the shared `collector.HTTPClient`. Never put a URL, header or upstream body into an error. Every daily collector runs at once (up to sixteen), each for at most 20 minutes, and share the client's per-host rate limits, so keep per-run state inside `Collect`.
+3. Make every request through the shared `collector.HTTPClient`. Never put a URL, header or upstream body into an error. Every daily collector runs at once (up to twenty-four), each for at most 20 minutes, and share the client's per-host rate limits, so keep per-run state inside `Collect`.
 4. Record fixtures with `go tool mage fixtures:record <source>` (each file must stay under 1 MB) and add a fixture test in the package that builds its client with `collector.NewReplayClient`. Tests never touch the network. Recording and replay stop after `collector.FixturePages` pages of each listing, so a paginating collector must end its loop when `client.PageCapReached(page)` is true.
 5. Run `go tool mage all`.
 

@@ -20,6 +20,7 @@
 package all
 
 import (
+	_ "github.com/dc3-network/resource-pricing/pkg/collector/amd"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/aws"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/azure"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/cherry"
@@ -27,10 +28,13 @@ import (
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/fly"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/gcp"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/hetzner"
+	_ "github.com/dc3-network/resource-pricing/pkg/collector/intel"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/latitude"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/linode"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/oci"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/ovh"
+	_ "github.com/dc3-network/resource-pricing/pkg/collector/samsung"
+	_ "github.com/dc3-network/resource-pricing/pkg/collector/sandisk"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/scaleway"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/upcloud"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/vultr"

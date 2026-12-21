@@ -139,16 +139,40 @@ func TestCollectReplayEndToEnd(t *testing.T) {
 		t.Fatalf("index: %v %v", ok, err)
 	}
 
-	// Every registered collector has fixtures, so each publishes at least one region file.
-	providers := map[string]bool{}
+	// Every registered collector has fixtures, so each publishes at least one region file (cloud) or its vendor file (hardware).
+	published := map[string]bool{}
 
 	for _, f := range index.GetFiles() {
-		providers[f.GetProvider()] = f.GetRegion() != "" && f.GetPath() == "cloud/"+f.GetProvider()+"/"+f.GetRegion()+".json"
+		cloud := f.GetKind() == model.FileKind_FILE_KIND_CLOUD && f.GetRegion() != "" && f.GetPath() == "cloud/"+f.GetProvider()+"/"+f.GetRegion()+".json"
+		hardware := f.GetKind() == model.FileKind_FILE_KIND_HARDWARE && f.GetRegion() == "" && f.GetPath() == "hardware/"+f.GetProvider()+".json"
+
+		if cloud || hardware {
+			published[f.GetKind().String()+"/"+f.GetProvider()] = true
+		}
 	}
 
-	for _, id := range collector.IDs() {
-		if !providers[id] {
-			t.Errorf("no region files for %s", id)
+	for id, c := range collector.Build(collector.NewHTTPClient()) {
+		if !published[c.Kind().String()+"/"+c.Provider()] {
+			t.Errorf("no data files for %s", id)
+		}
+	}
+
+	// Every manual hardware source publishes its vendor file from manual/, so a file that no longer validates fails here.
+	sources, lErr := collector.LoadSources(root + "/sources/sources.yaml")
+
+	if lErr != nil {
+		t.Fatal(lErr)
+	}
+
+	paths := map[string]bool{}
+
+	for _, f := range index.GetFiles() {
+		paths[f.GetPath()] = f.GetRecords() > 0
+	}
+
+	for _, s := range sources {
+		if s.Method == collector.MethodManual && s.Built() && s.FileKind() == model.FileKind_FILE_KIND_HARDWARE && !paths["hardware/"+s.Provider+".json"] {
+			t.Errorf("no hardware file for manual source %s", s.ID)
 		}
 	}
 
