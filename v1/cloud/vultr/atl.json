@@ -79,6 +79,34 @@
     {
       "attrs": {
         "bare_metal": "true",
+        "cpu_cores": "6",
+        "cpu_model": "E-2286G",
+        "disk_type": "SSD",
+        "invoice_type": "monthly"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "vultr:atl:vbm-6c-32gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.253",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "185",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "memory_gib": 30.517578125,
+        "storage_gb": 1920,
+        "vcpu": 12
+      },
+      "sku": "vbm-6c-32gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
         "cpu_cores": "8",
         "cpu_model": "E-2288G",
         "disk_type": "NVMe",
@@ -388,6 +416,37 @@
         "vcpu": 8
       },
       "sku": "vc2-8c-32gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "hourly",
+        "plan_type": "vdm",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "vultr:atl:vcg-a16-6c-60g-16vram:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.471",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "344",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "A16",
+          "vram_gb": 16
+        },
+        "memory_gib": 57.220458984375,
+        "storage_gb": 350,
+        "vcpu": 6
+      },
+      "sku": "vcg-a16-6c-60g-16vram",
       "source": "vultr"
     },
     {
@@ -2100,6 +2159,32 @@
       "attrs": {
         "invoice_type": "hourly",
         "plan_type": "vx1",
+        "storage_type": "local_and_block_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:atl:vx1-c-48c-96g-2880s:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.35452",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "988.8",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "memory_gib": 91.552734375,
+        "storage_gb": 2880,
+        "vcpu": 48
+      },
+      "sku": "vx1-c-48c-96g-2880s",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "hourly",
+        "plan_type": "vx1",
         "storage_type": "block_storage"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -2430,6 +2515,32 @@
       "attrs": {
         "invoice_type": "hourly",
         "plan_type": "vx1",
+        "storage_type": "local_and_block_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:atl:vx1-g-48c-192g-2880s:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.835",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1339.55",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "memory_gib": 183.10546875,
+        "storage_gb": 2880,
+        "vcpu": 48
+      },
+      "sku": "vx1-g-48c-192g-2880s",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "hourly",
+        "plan_type": "vx1",
         "storage_type": "block_storage"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -2709,6 +2820,32 @@
       "attrs": {
         "invoice_type": "hourly",
         "plan_type": "vx1",
+        "storage_type": "local_and_block_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:atl:vx1-m-32c-256g-1920s:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.543",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1126.39",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "memory_gib": 244.140625,
+        "storage_gb": 1920,
+        "vcpu": 32
+      },
+      "sku": "vx1-m-32c-256g-1920s",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "hourly",
+        "plan_type": "vx1",
         "storage_type": "block_storage"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -2728,6 +2865,32 @@
         "vcpu": 32
       },
       "sku": "vx1-m-32c-256gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "hourly",
+        "plan_type": "vx1",
+        "storage_type": "local_and_block_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:atl:vx1-m-48c-384g-2880s:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.315",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1689.95",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "memory_gib": 366.2109375,
+        "storage_gb": 2880,
+        "vcpu": 48
+      },
+      "sku": "vx1-m-48c-384g-2880s",
       "source": "vultr"
     },
     {

@@ -140,6 +140,32 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:blr:vc2-16c-64gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.438",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "320",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "blr",
+      "resources": {
+        "memory_gib": 61.03515625,
+        "storage_gb": 1280,
+        "vcpu": 16
+      },
+      "sku": "vc2-16c-64gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "vc2",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:blr:vc2-1c-1gb:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
