@@ -1,0 +1,312 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "62",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-strovolos-nic2:CY-DODI-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.085164835165",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-strovolos-nic2",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "storage_gb": 120,
+        "vcpu": 4
+      },
+      "sku": "CY-DODI-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "23",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-strovolos-nic2:CY-DUAL-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.031593406593",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-strovolos-nic2",
+      "resources": {
+        "memory_gib": 1.862645149230957,
+        "storage_gb": 60,
+        "vcpu": 2
+      },
+      "sku": "CY-DUAL-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "33",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-strovolos-nic2:CY-EXTRA-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.04532967033",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-strovolos-nic2",
+      "resources": {
+        "memory_gib": 3.725290298461914,
+        "storage_gb": 80,
+        "vcpu": 2
+      },
+      "sku": "CY-EXTRA-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "NVMe",
+        "price_scope": "global",
+        "stated_price": "151",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-strovolos-nic2:CY-HYPER-PRO-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.207417582418",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-strovolos-nic2",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 350,
+        "vcpu": 12
+      },
+      "sku": "CY-HYPER-PRO-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "12",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-strovolos-nic2:CY-LITE-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.016483516484",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-strovolos-nic2",
+      "resources": {
+        "memory_gib": 0.9313225746154785,
+        "storage_gb": 30,
+        "vcpu": 1
+      },
+      "sku": "CY-LITE-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "NVMe",
+        "price_scope": "global",
+        "stated_price": "127",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-strovolos-nic2:CY-OCTA+-PRO-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.174450549451",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-strovolos-nic2",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 300,
+        "vcpu": 8
+      },
+      "sku": "CY-OCTA+-PRO-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "NVMe",
+        "price_scope": "global",
+        "stated_price": "92",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-strovolos-nic2:CY-OCTA-PRO-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.126373626374",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-strovolos-nic2",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "storage_gb": 200,
+        "vcpu": 8
+      },
+      "sku": "CY-OCTA-PRO-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "42",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-strovolos-nic2:CY-QUAD-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.057692307692",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-strovolos-nic2",
+      "resources": {
+        "memory_gib": 3.725290298461914,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "CY-QUAD-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "8",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-strovolos-nic2:CY-SPLASH-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.010989010989",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-strovolos-nic2",
+      "resources": {
+        "memory_gib": 0.476837158203125,
+        "storage_gb": 20,
+        "vcpu": 1
+      },
+      "sku": "CY-SPLASH-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "NVMe",
+        "price_scope": "global",
+        "stated_price": "233",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-strovolos-nic2:CY-TITAN-PRO-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.320054945055",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-strovolos-nic2",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 1000,
+        "vcpu": 16
+      },
+      "sku": "CY-TITAN-PRO-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "73",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-strovolos-nic2:CY-XE-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.100274725275",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-strovolos-nic2",
+      "resources": {
+        "memory_gib": 5.587935447692871,
+        "storage_gb": 160,
+        "vcpu": 6
+      },
+      "sku": "CY-XE-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "price_scope": "global",
+        "stated_price": "5",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "netshop:cy-strovolos-nic2:additional-ipv4:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.006868131868",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-strovolos-nic2",
+      "sku": "additional-ipv4",
+      "source": "netshop"
+    }
+  ],
+  "provider": "netshop"
+}

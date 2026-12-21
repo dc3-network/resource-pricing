@@ -1,0 +1,906 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "62",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-larnaca-lca1-netshop:CY-DODI-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.085164835165",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "storage_gb": 120,
+        "vcpu": 4
+      },
+      "sku": "CY-DODI-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "23",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-larnaca-lca1-netshop:CY-DUAL-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.031593406593",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 1.862645149230957,
+        "storage_gb": 60,
+        "vcpu": 2
+      },
+      "sku": "CY-DUAL-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "33",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-larnaca-lca1-netshop:CY-EXTRA-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.04532967033",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 3.725290298461914,
+        "storage_gb": 80,
+        "vcpu": 2
+      },
+      "sku": "CY-EXTRA-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "NVMe",
+        "price_scope": "global",
+        "stated_price": "151",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-larnaca-lca1-netshop:CY-HYPER-PRO-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.207417582418",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 350,
+        "vcpu": 12
+      },
+      "sku": "CY-HYPER-PRO-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "12",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-larnaca-lca1-netshop:CY-LITE-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.016483516484",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 0.9313225746154785,
+        "storage_gb": 30,
+        "vcpu": 1
+      },
+      "sku": "CY-LITE-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "NVMe",
+        "price_scope": "global",
+        "stated_price": "127",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-larnaca-lca1-netshop:CY-OCTA+-PRO-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.174450549451",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 300,
+        "vcpu": 8
+      },
+      "sku": "CY-OCTA+-PRO-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "NVMe",
+        "price_scope": "global",
+        "stated_price": "92",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-larnaca-lca1-netshop:CY-OCTA-PRO-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.126373626374",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "storage_gb": 200,
+        "vcpu": 8
+      },
+      "sku": "CY-OCTA-PRO-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "42",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-larnaca-lca1-netshop:CY-QUAD-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.057692307692",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 3.725290298461914,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "CY-QUAD-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "8",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-larnaca-lca1-netshop:CY-SPLASH-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.010989010989",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 0.476837158203125,
+        "storage_gb": 20,
+        "vcpu": 1
+      },
+      "sku": "CY-SPLASH-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "NVMe",
+        "price_scope": "global",
+        "stated_price": "233",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-larnaca-lca1-netshop:CY-TITAN-PRO-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.320054945055",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 1000,
+        "vcpu": 16
+      },
+      "sku": "CY-TITAN-PRO-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "73",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "netshop:cy-larnaca-lca1-netshop:CY-XE-VPS:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.100274725275",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 5.587935447692871,
+        "storage_gb": 160,
+        "vcpu": 6
+      },
+      "sku": "CY-XE-VPS",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "8",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 7261",
+        "disk_type": "Hybrid",
+        "stated_price": "431.75",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-7261-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.593063186813",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 16
+      },
+      "sku": "SA-7261-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "16",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 7313",
+        "disk_type": "Hybrid",
+        "stated_price": "628.96",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-7313-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.863956043956",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 32
+      },
+      "sku": "SA-7313-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "16",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 7371",
+        "disk_type": "Hybrid",
+        "stated_price": "439.45",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-7371-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.60364010989",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 32
+      },
+      "sku": "SA-7371-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "32",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 7542",
+        "disk_type": "Hybrid",
+        "stated_price": "666.48",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-7542-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.915494505495",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 64
+      },
+      "sku": "SA-7542-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "32",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 7543",
+        "disk_type": "Hybrid",
+        "stated_price": "689.21",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-7543-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.946717032967",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 64
+      },
+      "sku": "SA-7543-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "32",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 7551",
+        "disk_type": "Hybrid",
+        "stated_price": "433.58",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-7551-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.595576923077",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 64
+      },
+      "sku": "SA-7551-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "48",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 7642",
+        "disk_type": "Hybrid",
+        "stated_price": "673.81",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-7642-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.925563186813",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 96
+      },
+      "sku": "SA-7642-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "48",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 7643",
+        "disk_type": "Hybrid",
+        "stated_price": "789.8",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-7643-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.08489010989",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 96
+      },
+      "sku": "SA-7643-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "64",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 7742",
+        "disk_type": "Hybrid",
+        "stated_price": "717.81",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-7742-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.986002747253",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 128
+      },
+      "sku": "SA-7742-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "64",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 7763",
+        "disk_type": "Hybrid",
+        "stated_price": "851.4",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-7763-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.169505494505",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 128
+      },
+      "sku": "SA-7763-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "8",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 7F32",
+        "disk_type": "Hybrid",
+        "stated_price": "594",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-7F32-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.815934065934",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 16
+      },
+      "sku": "SA-7F32-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "16",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 7F52",
+        "disk_type": "Hybrid",
+        "stated_price": "637.88",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-7F52-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.876208791209",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 32
+      },
+      "sku": "SA-7F52-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "8",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 9015",
+        "disk_type": "NVMe",
+        "stated_price": "1189.1",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-9015-N:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.633379120879",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 16
+      },
+      "sku": "SA-9015-N",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "16",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 9124",
+        "disk_type": "Hybrid",
+        "stated_price": "1227.6",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-9124-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.686263736264",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 32
+      },
+      "sku": "SA-9124-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "24",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 9274F",
+        "disk_type": "Hybrid",
+        "stated_price": "1418.45",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-9274F-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.94842032967",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 48
+      },
+      "sku": "SA-9274F-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "24",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 9275F",
+        "disk_type": "NVMe",
+        "stated_price": "1511.95",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-9275F-N:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.076854395604",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 48
+      },
+      "sku": "SA-9275F-N",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "32",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 9334",
+        "disk_type": "Hybrid",
+        "stated_price": "1316.7",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-9334-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.808653846154",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 64
+      },
+      "sku": "SA-9334-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "32",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 9355P",
+        "disk_type": "NVMe",
+        "stated_price": "1548.91",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-9355P-N:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.127623626374",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 64
+      },
+      "sku": "SA-9355P-N",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "48",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 9454",
+        "disk_type": "Hybrid",
+        "stated_price": "1408.22",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-9454-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.934368131868",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 96
+      },
+      "sku": "SA-9454-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "64",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 9554",
+        "disk_type": "Hybrid",
+        "stated_price": "1492.26",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-9554-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.049807692308",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 128
+      },
+      "sku": "SA-9554-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "64",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 9575F",
+        "disk_type": "NVMe",
+        "stated_price": "1890.9",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-9575F-N:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.59739010989",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 128
+      },
+      "sku": "SA-9575F-N",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "cpu_cores": "96",
+        "cpu_count": "1",
+        "cpu_model": "AMD EPYC 9654P",
+        "disk_type": "Hybrid",
+        "stated_price": "1501.5",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "netshop:cy-larnaca-lca1-netshop:SA-9654P-H:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.0625",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "resources": {
+        "memory_gib": 59.604644775390625,
+        "vcpu": 192
+      },
+      "sku": "SA-9654P-H",
+      "source": "netshop"
+    },
+    {
+      "attrs": {
+        "price_scope": "global",
+        "stated_price": "5",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "netshop:cy-larnaca-lca1-netshop:additional-ipv4:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.006868131868",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "netshop",
+      "region": "cy-larnaca-lca1-netshop",
+      "sku": "additional-ipv4",
+      "source": "netshop"
+    }
+  ],
+  "provider": "netshop"
+}

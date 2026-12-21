@@ -80,6 +80,34 @@
     {
       "attrs": {
         "bare_metal": "true",
+        "cpu_cores": "64",
+        "cpu_model": "EPYC 9354",
+        "disk_type": "NVMe",
+        "invoice_type": "monthly"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "vultr:lax:vbm-64c-1536gb-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.007",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "2925",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "lax",
+      "resources": {
+        "memory_gib": 1464.84375,
+        "storage_gb": 480,
+        "vcpu": 128
+      },
+      "sku": "vbm-64c-1536gb-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
         "cpu_cores": "6",
         "cpu_model": "EPYC 4245P",
         "disk_type": "NVMe",

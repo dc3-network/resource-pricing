@@ -5,6 +5,30 @@
         "plan_class": "dedicated"
       },
       "class": "RESOURCE_CLASS_VM",
+      "id": "linode:us-iad-2:g6-dedicated-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.432",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "288",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-iad-2",
+      "resources": {
+        "memory_gib": 30.517578125,
+        "storage_gb": 655.36,
+        "vcpu": 16
+      },
+      "sku": "g6-dedicated-16",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
       "id": "linode:us-iad-2:g6-dedicated-2:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -22,6 +46,30 @@
         "vcpu": 2
       },
       "sku": "g6-dedicated-2",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:us-iad-2:g6-dedicated-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.864",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "576",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-iad-2",
+      "resources": {
+        "memory_gib": 61.03515625,
+        "storage_gb": 1310.72,
+        "vcpu": 32
+      },
+      "sku": "g6-dedicated-32",
       "source": "linode"
     },
     {
@@ -502,6 +550,30 @@
         "vcpu": 48
       },
       "sku": "g7-dedicated-96-48",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "highmem"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:us-iad-2:g7-highmem-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.44",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "960",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-iad-2",
+      "resources": {
+        "memory_gib": 286.102294921875,
+        "storage_gb": 348.16,
+        "vcpu": 16
+      },
+      "sku": "g7-highmem-16",
       "source": "linode"
     },
     {

@@ -1,0 +1,317 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "price_scope": "global",
+        "stated_price": "108.00",
+        "stated_unit": "month",
+        "tax_included": "true"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cl8:cy-limassol-cl8:VPS-10:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.148351648352",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cl8",
+      "region": "cy-limassol-cl8",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 250,
+        "vcpu": 8
+      },
+      "sku": "VPS-10",
+      "source": "cl8"
+    },
+    {
+      "attrs": {
+        "price_scope": "global",
+        "stated_price": "135",
+        "stated_unit": "month",
+        "tax_included": "true"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cl8:cy-limassol-cl8:VPS-11:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.18543956044",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cl8",
+      "region": "cy-limassol-cl8",
+      "resources": {
+        "memory_gib": 22.351741790771484,
+        "storage_gb": 300,
+        "vcpu": 8
+      },
+      "sku": "VPS-11",
+      "source": "cl8"
+    },
+    {
+      "attrs": {
+        "price_scope": "global",
+        "stated_price": "155",
+        "stated_unit": "month",
+        "tax_included": "true"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cl8:cy-limassol-cl8:VPS-12:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.212912087912",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cl8",
+      "region": "cy-limassol-cl8",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 350,
+        "vcpu": 8
+      },
+      "sku": "VPS-12",
+      "source": "cl8"
+    },
+    {
+      "attrs": {
+        "price_scope": "global",
+        "stated_price": "9.50",
+        "stated_unit": "month",
+        "tax_included": "true"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cl8:cy-limassol-cl8:VPS-1:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.013049450549",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cl8",
+      "region": "cy-limassol-cl8",
+      "resources": {
+        "memory_gib": 0.9313225746154785,
+        "storage_gb": 20,
+        "vcpu": 1
+      },
+      "sku": "VPS-1",
+      "source": "cl8"
+    },
+    {
+      "attrs": {
+        "price_scope": "global",
+        "stated_price": "12.50",
+        "stated_unit": "month",
+        "tax_included": "true"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cl8:cy-limassol-cl8:VPS-2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.01717032967",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cl8",
+      "region": "cy-limassol-cl8",
+      "resources": {
+        "memory_gib": 1.862645149230957,
+        "storage_gb": 40,
+        "vcpu": 1
+      },
+      "sku": "VPS-2",
+      "source": "cl8"
+    },
+    {
+      "attrs": {
+        "price_scope": "global",
+        "stated_price": "19.00",
+        "stated_unit": "month",
+        "tax_included": "true"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cl8:cy-limassol-cl8:VPS-3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.026098901099",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cl8",
+      "region": "cy-limassol-cl8",
+      "resources": {
+        "memory_gib": 1.862645149230957,
+        "storage_gb": 60,
+        "vcpu": 2
+      },
+      "sku": "VPS-3",
+      "source": "cl8"
+    },
+    {
+      "attrs": {
+        "price_scope": "global",
+        "stated_price": "24",
+        "stated_unit": "month",
+        "tax_included": "true"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cl8:cy-limassol-cl8:VPS-4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.032967032967",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cl8",
+      "region": "cy-limassol-cl8",
+      "resources": {
+        "memory_gib": 3.725290298461914,
+        "storage_gb": 80,
+        "vcpu": 2
+      },
+      "sku": "VPS-4",
+      "source": "cl8"
+    },
+    {
+      "attrs": {
+        "price_scope": "global",
+        "stated_price": "32",
+        "stated_unit": "month",
+        "tax_included": "true"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cl8:cy-limassol-cl8:VPS-5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.043956043956",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cl8",
+      "region": "cy-limassol-cl8",
+      "resources": {
+        "memory_gib": 5.587935447692871,
+        "storage_gb": 80,
+        "vcpu": 2
+      },
+      "sku": "VPS-5",
+      "source": "cl8"
+    },
+    {
+      "attrs": {
+        "price_scope": "global",
+        "stated_price": "44",
+        "stated_unit": "month",
+        "tax_included": "true"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cl8:cy-limassol-cl8:VPS-6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.06043956044",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cl8",
+      "region": "cy-limassol-cl8",
+      "resources": {
+        "memory_gib": 5.587935447692871,
+        "storage_gb": 100,
+        "vcpu": 4
+      },
+      "sku": "VPS-6",
+      "source": "cl8"
+    },
+    {
+      "attrs": {
+        "price_scope": "global",
+        "stated_price": "54",
+        "stated_unit": "month",
+        "tax_included": "true"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cl8:cy-limassol-cl8:VPS-7:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.074175824176",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cl8",
+      "region": "cy-limassol-cl8",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "storage_gb": 120,
+        "vcpu": 4
+      },
+      "sku": "VPS-7",
+      "source": "cl8"
+    },
+    {
+      "attrs": {
+        "price_scope": "global",
+        "stated_price": "68",
+        "stated_unit": "month",
+        "tax_included": "true"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cl8:cy-limassol-cl8:VPS-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.093406593407",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cl8",
+      "region": "cy-limassol-cl8",
+      "resources": {
+        "memory_gib": 7.450580596923828,
+        "storage_gb": 160,
+        "vcpu": 6
+      },
+      "sku": "VPS-8",
+      "source": "cl8"
+    },
+    {
+      "attrs": {
+        "price_scope": "global",
+        "stated_price": "83",
+        "stated_unit": "month",
+        "tax_included": "true"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "cl8:cy-limassol-cl8:VPS-9:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.114010989011",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cl8",
+      "region": "cy-limassol-cl8",
+      "resources": {
+        "memory_gib": 11.175870895385742,
+        "storage_gb": 200,
+        "vcpu": 6
+      },
+      "sku": "VPS-9",
+      "source": "cl8"
+    }
+  ],
+  "provider": "cl8"
+}

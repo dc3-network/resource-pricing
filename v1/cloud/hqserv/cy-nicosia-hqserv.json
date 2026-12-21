@@ -1,0 +1,118 @@
+{
+  "offers": [
+    {
+      "attrs": {
+        "cpu": "2× Intel Xeon E5-2690 v4",
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "204",
+        "stated_unit": "month",
+        "tax_included": "true"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "hqserv:cy-nicosia-hqserv:2x-Intel-Xeon-E5-2690-v4:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.28021978022",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hqserv",
+      "region": "cy-nicosia-hqserv",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 1000,
+        "vcpu": 28
+      },
+      "sku": "2x-Intel-Xeon-E5-2690-v4",
+      "source": "hqserv"
+    },
+    {
+      "attrs": {
+        "cpu": "2× Intel Xeon Gold 5120",
+        "cpu_threads": "56",
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "340",
+        "stated_unit": "month",
+        "tax_included": "true"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "hqserv:cy-nicosia-hqserv:2x-Intel-Xeon-Gold-5120:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.467032967033",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hqserv",
+      "region": "cy-nicosia-hqserv",
+      "resources": {
+        "memory_gib": 119.20928955078125,
+        "storage_gb": 1600,
+        "vcpu": 28
+      },
+      "sku": "2x-Intel-Xeon-Gold-5120",
+      "source": "hqserv"
+    },
+    {
+      "attrs": {
+        "cpu": "Intel Xeon E5-2637 v3",
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "150",
+        "stated_unit": "month",
+        "tax_included": "true"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "hqserv:cy-nicosia-hqserv:Intel-Xeon-E5-2637-v3:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.206043956044",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hqserv",
+      "region": "cy-nicosia-hqserv",
+      "resources": {
+        "memory_gib": 29.802322387695312,
+        "storage_gb": 500,
+        "vcpu": 4
+      },
+      "sku": "Intel-Xeon-E5-2637-v3",
+      "source": "hqserv"
+    },
+    {
+      "attrs": {
+        "cpu": "Intel Xeon E5-2690",
+        "disk_type": "SSD",
+        "price_scope": "global",
+        "stated_price": "110",
+        "stated_unit": "month",
+        "tax_included": "true"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "hqserv:cy-nicosia-hqserv:Intel-Xeon-E5-2690:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.151098901099",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hqserv",
+      "region": "cy-nicosia-hqserv",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "storage_gb": 240,
+        "vcpu": 8
+      },
+      "sku": "Intel-Xeon-E5-2690",
+      "source": "hqserv"
+    }
+  ],
+  "provider": "hqserv"
+}
