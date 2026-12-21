@@ -287,7 +287,7 @@ func (r *run) collectTimed(ctx context.Context, c collector.Collector, queued ti
 		outcome = Classify(cErr)
 	}
 
-	r.cfg.Log.Info("source collected", "source", c.ID(), "outcome", outcome, "queued", queued.Round(time.Millisecond), "duration", time.Since(start).Round(time.Millisecond), "requests", n.Requests, "retries", n.Retries, "http_429", n.Throttled, "http_5xx", n.ServerErrors, "bytes", n.Bytes, "limiter_wait", n.LimiterWait.Round(time.Millisecond), "backoff_wait", n.BackoffWait.Round(time.Millisecond))
+	r.cfg.Log.Info("source collected", "source", c.ID(), "outcome", outcome, "queued", queued.Round(time.Millisecond), "duration", time.Since(start).Round(time.Millisecond), "requests", n.Requests, "retries", n.Retries, "http_429", n.Throttled, "http_429_hosts", n.ThrottledHosts, "http_5xx", n.ServerErrors, "bytes", n.Bytes, "limiter_wait", n.LimiterWait.Round(time.Millisecond), "backoff_wait", n.BackoffWait.Round(time.Millisecond))
 
 	return res, cErr
 }

@@ -465,3 +465,11 @@ func TestCollectSkipsOtherPages(t *testing.T) {
 		t.Fatalf("got %v", cErr)
 	}
 }
+
+func TestBareMetal(t *testing.T) {
+	for sku, want := range map[string]bool{"c3-standard-192-metal": true, "z4m-highmem-192-metal-cd": true, "c4-standard-288-lssd-metal": true, "c3-standard-192": false, "metallic-1": false, "n2-standard-2": false} {
+		if bareMetal(sku) != want {
+			t.Errorf("bareMetal(%q) = %v", sku, !want)
+		}
+	}
+}
