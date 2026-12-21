@@ -5,30 +5,6 @@
         "plan_class": "dedicated"
       },
       "class": "RESOURCE_CLASS_VM",
-      "id": "linode:us-iad-2:g6-dedicated-16:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.432",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "288",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "linode",
-      "region": "us-iad-2",
-      "resources": {
-        "memory_gib": 30.517578125,
-        "storage_gb": 655.36,
-        "vcpu": 16
-      },
-      "sku": "g6-dedicated-16",
-      "source": "linode"
-    },
-    {
-      "attrs": {
-        "plan_class": "dedicated"
-      },
-      "class": "RESOURCE_CLASS_VM",
       "id": "linode:us-iad-2:g6-dedicated-2:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -46,30 +22,6 @@
         "vcpu": 2
       },
       "sku": "g6-dedicated-2",
-      "source": "linode"
-    },
-    {
-      "attrs": {
-        "plan_class": "dedicated"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "linode:us-iad-2:g6-dedicated-32:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.864",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "576",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "linode",
-      "region": "us-iad-2",
-      "resources": {
-        "memory_gib": 61.03515625,
-        "storage_gb": 1310.72,
-        "vcpu": 32
-      },
-      "sku": "g6-dedicated-32",
       "source": "linode"
     },
     {
@@ -550,30 +502,6 @@
         "vcpu": 48
       },
       "sku": "g7-dedicated-96-48",
-      "source": "linode"
-    },
-    {
-      "attrs": {
-        "plan_class": "highmem"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "linode:us-iad-2:g7-highmem-16:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.44",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "960",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "linode",
-      "region": "us-iad-2",
-      "resources": {
-        "memory_gib": 286.102294921875,
-        "storage_gb": 348.16,
-        "vcpu": 16
-      },
-      "sku": "g7-highmem-16",
       "source": "linode"
     },
     {
@@ -1253,6 +1181,61 @@
         "vcpu": 48
       },
       "sku": "g8-dedicated-96-48",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "free_allowance": "Older plans include transfer that scales based on plan family and size, from 0-20 TB per month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "linode:us-iad-2:network_transfer:on_demand:egress_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.005",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "linode",
+      "region": "us-iad-2",
+      "sku": "network_transfer",
+      "source": "linode"
+    },
+    {
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "linode:us-iad-2:reserved-ipv4:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0068",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-iad-2",
+      "sku": "reserved-ipv4",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "linode:us-iad-2:volume:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.00015",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "0.1",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-iad-2",
+      "sku": "volume",
       "source": "linode"
     }
   ],

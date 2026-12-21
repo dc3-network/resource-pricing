@@ -198,6 +198,62 @@
     },
     {
       "attrs": {
+        "plan_class": "gpu"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "linode:us-sea:g2-gpu-rtx4000a4-m:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.57",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-sea",
+      "resources": {
+        "gpu": {
+          "count": 4,
+          "model": "RTX 4000 Ada",
+          "vram_gb": 20
+        },
+        "memory_gib": 186.920166015625,
+        "storage_gb": 2097.152,
+        "vcpu": 48
+      },
+      "sku": "g2-gpu-rtx4000a4-m",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "gpu"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "linode:us-sea:g2-gpu-rtx4000a4-s:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.96",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-sea",
+      "resources": {
+        "gpu": {
+          "count": 4,
+          "model": "RTX 4000 Ada",
+          "vram_gb": 20
+        },
+        "memory_gib": 122.0703125,
+        "storage_gb": 2097.152,
+        "vcpu": 32
+      },
+      "sku": "g2-gpu-rtx4000a4-s",
+      "source": "linode"
+    },
+    {
+      "attrs": {
         "plan_class": "dedicated"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -1176,6 +1232,61 @@
         "vcpu": 2
       },
       "sku": "g8-dedicated-8-2",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "free_allowance": "Older plans include transfer that scales based on plan family and size, from 0-20 TB per month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "linode:us-sea:network_transfer:on_demand:egress_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.005",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "linode",
+      "region": "us-sea",
+      "sku": "network_transfer",
+      "source": "linode"
+    },
+    {
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "linode:us-sea:reserved-ipv4:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0068",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-sea",
+      "sku": "reserved-ipv4",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "linode:us-sea:volume:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.00015",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "0.1",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-sea",
+      "sku": "volume",
       "source": "linode"
     }
   ],

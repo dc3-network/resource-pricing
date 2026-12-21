@@ -2,6 +2,28 @@
   "offers": [
     {
       "attrs": {
+        "catalog_sku": "1-DR-DROPL-BANDW",
+        "free_allowance": "Each Droplet plan includes an amount of free outbound data transfer",
+        "price_scope": "global",
+        "price_source": "catalog"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "digitalocean:ric1:bandwidth:on_demand:egress_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.01",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "digitalocean",
+      "region": "ric1",
+      "sku": "bandwidth",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
         "catalog_sku": "1-DR-DROPL-00218",
         "cpu_option": "premiumIntel",
         "cpu_type": "dedicated",
@@ -3848,6 +3870,29 @@
     },
     {
       "attrs": {
+        "catalog_sku": "1-NW-0FLIP-00RES",
+        "charged_when": "reserved but not assigned to a Droplet",
+        "price_scope": "global",
+        "price_source": "catalog"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "digitalocean:ric1:reserved-ipv4:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.00744",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "5",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "ric1",
+      "sku": "reserved-ipv4",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
         "catalog_sku": "1-DR-DROPL-00230",
         "cpu_option": "premiumIntel",
         "cpu_type": "shared",
@@ -5893,6 +5938,29 @@
         "vcpu": 8
       },
       "sku": "so1_5-8vcpu-64gb-intel",
+      "source": "digitalocean"
+    },
+    {
+      "attrs": {
+        "catalog_sku": "1-SP-BLOCK-VOLUM",
+        "price_scope": "global",
+        "price_source": "catalog",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "digitalocean:ric1:standard-volumes:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.00015",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "0.1",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "digitalocean",
+      "region": "ric1",
+      "sku": "standard-volumes",
       "source": "digitalocean"
     }
   ],

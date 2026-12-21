@@ -2,6 +2,27 @@
   "offers": [
     {
       "attrs": {
+        "price_scope": "global",
+        "stated_price": "3",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "vultr:syd:reserved-ip:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.004120879121",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "syd",
+      "sku": "reserved-ip",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
         "bare_metal": "true",
         "cpu_cores": "24",
         "cpu_model": "EPYC 7443P",

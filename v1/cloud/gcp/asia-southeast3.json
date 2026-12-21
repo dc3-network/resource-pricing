@@ -2416,6 +2416,576 @@
     },
     {
       "attrs": {
+        "free_allowance": "Both static and ephemeral IP addresses assigned to standard VM instances are offered with a free tier. This free usage is limited to one hour per month per account.",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "gcp:asia-southeast3:external-ip:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.005",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "external-ip",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "gcp:asia-southeast3:hyperdisk-balanced-high-availability:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000230137",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "hyperdisk-balanced-high-availability",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "gcp:asia-southeast3:hyperdisk-balanced:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000115068",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "hyperdisk-balanced",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "gcp:asia-southeast3:hyperdisk-extreme:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000179795",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "hyperdisk-extreme",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "gcp:asia-southeast3:hyperdisk-ml:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000115068",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "hyperdisk-ml",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "gcp:asia-southeast3:hyperdisk-throughput:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000007192",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "hyperdisk-throughput",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "Asia Excl Korea, Indonesia",
+        "network_tier": "premium",
+        "tier_from_gib": "0",
+        "tier_to_gib": "1024"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-asia-excl-korea-indonesia:on_demand:egress_gib.from-0gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.12",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-asia-excl-korea-indonesia",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "Asia Excl Korea, Indonesia",
+        "network_tier": "premium",
+        "tier_from_gib": "10240"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-asia-excl-korea-indonesia:on_demand:egress_gib.from-10240gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.085",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-asia-excl-korea-indonesia",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "Asia Excl Korea, Indonesia",
+        "network_tier": "premium",
+        "tier_from_gib": "1024",
+        "tier_to_gib": "10240"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-asia-excl-korea-indonesia:on_demand:egress_gib.from-1024gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.11",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-asia-excl-korea-indonesia",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "Australia, Indonesia, Korea, South America, Saudi Arabia",
+        "network_tier": "premium",
+        "tier_from_gib": "0",
+        "tier_to_gib": "1024"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-australia-indonesia-korea-south-america-saudi-arabia:on_demand:egress_gib.from-0gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.19",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-australia-indonesia-korea-south-america-saudi-arabia",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "Australia, Indonesia, Korea, South America, Saudi Arabia",
+        "network_tier": "premium",
+        "tier_from_gib": "10240"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-australia-indonesia-korea-south-america-saudi-arabia:on_demand:egress_gib.from-10240gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.15",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-australia-indonesia-korea-south-america-saudi-arabia",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "Australia, Indonesia, Korea, South America, Saudi Arabia",
+        "network_tier": "premium",
+        "tier_from_gib": "1024",
+        "tier_to_gib": "10240"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-australia-indonesia-korea-south-america-saudi-arabia:on_demand:egress_gib.from-1024gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.18",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-australia-indonesia-korea-south-america-saudi-arabia",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "China destinations (excluding Hong Kong)",
+        "network_tier": "premium",
+        "tier_from_gib": "0",
+        "tier_to_gib": "1024"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-china-destinations-excluding-hong-kong:on_demand:egress_gib.from-0gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.23",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-china-destinations-excluding-hong-kong",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "China destinations (excluding Hong Kong)",
+        "network_tier": "premium",
+        "tier_from_gib": "10240"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-china-destinations-excluding-hong-kong:on_demand:egress_gib.from-10240gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.2",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-china-destinations-excluding-hong-kong",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "China destinations (excluding Hong Kong)",
+        "network_tier": "premium",
+        "tier_from_gib": "1024",
+        "tier_to_gib": "10240"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-china-destinations-excluding-hong-kong:on_demand:egress_gib.from-1024gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.22",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-china-destinations-excluding-hong-kong",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "Europe",
+        "network_tier": "premium",
+        "tier_from_gib": "0",
+        "tier_to_gib": "1024"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-europe:on_demand:egress_gib.from-0gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.12",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-europe",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "Europe",
+        "network_tier": "premium",
+        "tier_from_gib": "10240"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-europe:on_demand:egress_gib.from-10240gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.085",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-europe",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "Europe",
+        "network_tier": "premium",
+        "tier_from_gib": "1024",
+        "tier_to_gib": "10240"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-europe:on_demand:egress_gib.from-1024gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.11",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-europe",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "Middle East excl Saudi Arabia, Africa",
+        "network_tier": "premium",
+        "tier_from_gib": "0",
+        "tier_to_gib": "1024"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-middle-east-excl-saudi-arabia-africa:on_demand:egress_gib.from-0gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.15",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-middle-east-excl-saudi-arabia-africa",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "Middle East excl Saudi Arabia, Africa",
+        "network_tier": "premium",
+        "tier_from_gib": "10240"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-middle-east-excl-saudi-arabia-africa:on_demand:egress_gib.from-10240gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.11",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-middle-east-excl-saudi-arabia-africa",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "Middle East excl Saudi Arabia, Africa",
+        "network_tier": "premium",
+        "tier_from_gib": "1024",
+        "tier_to_gib": "10240"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-middle-east-excl-saudi-arabia-africa:on_demand:egress_gib.from-1024gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.13",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-middle-east-excl-saudi-arabia-africa",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "North America",
+        "network_tier": "premium",
+        "tier_from_gib": "0",
+        "tier_to_gib": "1024"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-north-america:on_demand:egress_gib.from-0gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.12",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-north-america",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "North America",
+        "network_tier": "premium",
+        "tier_from_gib": "10240"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-north-america:on_demand:egress_gib.from-10240gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.085",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-north-america",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "destination": "North America",
+        "network_tier": "premium",
+        "tier_from_gib": "1024",
+        "tier_to_gib": "10240"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-premium-north-america:on_demand:egress_gib.from-1024gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.11",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-premium-north-america",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "free_allowance": "First 200 GiB per month free (per account, across all regions)",
+        "network_tier": "standard",
+        "tier_from_gib": "10240",
+        "tier_to_gib": "153600"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-standard:on_demand:egress_gib.from-10240gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.075",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-standard",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "free_allowance": "First 200 GiB per month free (per account, across all regions)",
+        "network_tier": "standard",
+        "tier_from_gib": "153600"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-standard:on_demand:egress_gib.from-153600gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.07",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-standard",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "free_allowance": "First 200 GiB per month free (per account, across all regions)",
+        "network_tier": "standard",
+        "tier_from_gib": "200",
+        "tier_to_gib": "10240"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "gcp:asia-southeast3:internet-standard:on_demand:egress_gib.from-200gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.11",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "internet-standard",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
         "category": "memory-optimized"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -3594,6 +4164,140 @@
         "vcpu": 8
       },
       "sku": "n4-standard-8",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "gcp:asia-southeast3:pd-balanced:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000143836",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "pd-balanced",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "gcp:asia-southeast3:pd-extreme:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000179795",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "pd-extreme",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "gcp:asia-southeast3:pd-ssd:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000244521",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "pd-ssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "free_allowance": "0 gibibyte month to 30 gibibyte month, per 1 month / account",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "gcp:asia-southeast3:pd-standard:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000057534",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "pd-standard",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "gcp:asia-southeast3:regional-pd-balanced:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000287671",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "regional-pd-balanced",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "gcp:asia-southeast3:regional-pd-ssd:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000489041",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "regional-pd-ssd",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "gcp:asia-southeast3:regional-pd-standard:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000115068",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "asia-southeast3",
+      "sku": "regional-pd-standard",
       "source": "gcp"
     }
   ],

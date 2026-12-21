@@ -7479,6 +7479,48 @@
     },
     {
       "attrs": {
+        "stated_price": "0.12",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "aws:ap-southeast-2:gp2:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000176990411",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2",
+      "sku": "gp2",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.096",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "aws:ap-southeast-2:gp3:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000141592328",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2",
+      "sku": "gp3",
+      "source": "aws"
+    },
+    {
+      "attrs": {
         "instance_family": "GPU instance",
         "os": "linux",
         "tenancy": "shared"
@@ -9830,6 +9872,139 @@
         "vcpu": 4
       },
       "sku": "inf2.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "free_allowance": "100 GB per month, aggregated across all AWS services and Regions",
+        "stated_price": "0.114",
+        "stated_unit": "GB",
+        "tier_from_gib": "0",
+        "tier_to_gib": "9536.7431640625"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "aws:ap-southeast-2:internet:on_demand:egress_gib.from-0gb",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.122406567936",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2",
+      "sku": "internet",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "free_allowance": "100 GB per month, aggregated across all AWS services and Regions",
+        "stated_price": "0.098",
+        "stated_unit": "GB",
+        "tier_from_gib": "9536.7431640625",
+        "tier_to_gib": "47683.7158203125"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "aws:ap-southeast-2:internet:on_demand:egress_gib.from-10240gb",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.105226698752",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2",
+      "sku": "internet",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "free_allowance": "100 GB per month, aggregated across all AWS services and Regions",
+        "stated_price": "0.092",
+        "stated_unit": "GB",
+        "tier_from_gib": "143051.1474609375"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "aws:ap-southeast-2:internet:on_demand:egress_gib.from-153600gb",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.098784247808",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2",
+      "sku": "internet",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "free_allowance": "100 GB per month, aggregated across all AWS services and Regions",
+        "stated_price": "0.094",
+        "stated_unit": "GB",
+        "tier_from_gib": "47683.7158203125",
+        "tier_to_gib": "143051.1474609375"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "aws:ap-southeast-2:internet:on_demand:egress_gib.from-51200gb",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.100931731456",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2",
+      "sku": "internet",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.138",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "aws:ap-southeast-2:io1:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000203538972",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2",
+      "sku": "io1",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.138",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "aws:ap-southeast-2:io2:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000203538972",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2",
+      "sku": "io2",
       "source": "aws"
     },
     {
@@ -16200,6 +16375,22 @@
       "source": "aws"
     },
     {
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "aws:ap-southeast-2:public-ipv4:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.005",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2",
+      "sku": "public-ipv4",
+      "source": "aws"
+    },
+    {
       "attrs": {
         "instance_family": "Memory optimized",
         "os": "linux",
@@ -21614,6 +21805,69 @@
         "vcpu": 4
       },
       "sku": "r8id.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.018",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "aws:ap-southeast-2:sc1:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000026548562",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2",
+      "sku": "sc1",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.054",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "aws:ap-southeast-2:st1:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000079645685",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2",
+      "sku": "st1",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.08",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "aws:ap-southeast-2:standard:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000117993607",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-southeast-2",
+      "sku": "standard",
       "source": "aws"
     },
     {

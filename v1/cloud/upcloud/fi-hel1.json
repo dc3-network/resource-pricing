@@ -3791,6 +3791,79 @@
       },
       "sku": "STARTER-4xCPU-8GB",
       "source": "upcloud"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "upcloud:fi-hel1:hdd:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000139",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "upcloud",
+      "region": "fi-hel1",
+      "sku": "hdd",
+      "source": "upcloud"
+    },
+    {
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "upcloud:fi-hel1:ipv4_address:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.004812",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "upcloud",
+      "region": "fi-hel1",
+      "sku": "ipv4_address",
+      "source": "upcloud"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "upcloud:fi-hel1:maxiops:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.00031",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "upcloud",
+      "region": "fi-hel1",
+      "sku": "maxiops",
+      "source": "upcloud"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "upcloud:fi-hel1:standard:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000159",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "upcloud",
+      "region": "fi-hel1",
+      "sku": "standard",
+      "source": "upcloud"
     }
   ],
   "provider": "upcloud"

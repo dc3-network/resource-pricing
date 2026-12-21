@@ -95,6 +95,89 @@
       },
       "sku": "b3-8",
       "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "public-ip",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "ovh:eu-north-lz-cph-a:publicip.ip:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0027",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-north-lz-cph-a",
+      "sku": "publicip.ip",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "block-storage",
+        "storage_type": "block",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "ovh:eu-north-lz-cph-a:volume.classic:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000059",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-north-lz-cph-a",
+      "sku": "volume.classic",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "block-storage",
+        "storage_type": "block",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "ovh:eu-north-lz-cph-a:volume.high-speed-gen2:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000119",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-north-lz-cph-a",
+      "sku": "volume.high-speed-gen2",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "block-storage",
+        "storage_type": "block",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "ovh:eu-north-lz-cph-a:volume.high-speed:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000119",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "eu-north-lz-cph-a",
+      "sku": "volume.high-speed",
+      "source": "ovh"
     }
   ],
   "provider": "ovh"

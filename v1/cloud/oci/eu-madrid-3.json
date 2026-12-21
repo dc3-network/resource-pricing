@@ -3,6 +3,87 @@
     {
       "attrs": {
         "bare_metal": "true",
+        "composed": "true",
+        "composed_from": "oci:eu-madrid-3:DenseIO.E4:on_demand:vcpu,oci:eu-madrid-3:DenseIO.E4:on_demand:memory_gib,oci:eu-madrid-3:DenseIO.E4:on_demand:storage_gib",
+        "ocpus": "128",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:eu-madrid-3:BM.DenseIO.E4.128:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "9.60128",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "eu-madrid-3",
+      "resources": {
+        "memory_gib": 1907.3486328125,
+        "storage_gb": 54400,
+        "vcpu": 256
+      },
+      "sku": "BM.DenseIO.E4.128",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "composed": "true",
+        "composed_from": "oci:eu-madrid-3:DenseIO.E5:on_demand:vcpu,oci:eu-madrid-3:DenseIO.E5:on_demand:memory_gib,oci:eu-madrid-3:DenseIO.E5:on_demand:storage_gib",
+        "ocpus": "128",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:eu-madrid-3:BM.DenseIO.E5.128:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "11.90592",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "eu-madrid-3",
+      "resources": {
+        "memory_gib": 1430.511474609375,
+        "storage_gb": 81600,
+        "vcpu": 256
+      },
+      "sku": "BM.DenseIO.E5.128",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "composed": "true",
+        "composed_from": "oci:eu-madrid-3:DenseIO.E6.Ax:on_demand:vcpu,oci:eu-madrid-3:DenseIO.E6.Ax:on_demand:memory_gib,oci:eu-madrid-3:DenseIO.E6.Ax:on_demand:storage_gib",
+        "ocpus": "192",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:eu-madrid-3:BM.DenseIO.E6.Ax.192:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "34.50288",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "eu-madrid-3",
+      "resources": {
+        "memory_gib": 2145.7672119140625,
+        "storage_gb": 81600,
+        "vcpu": 384
+      },
+      "sku": "BM.DenseIO.E6.Ax.192",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
         "ocpus": "52",
         "part_number": "B88515",
         "price_scope": "global"
@@ -533,6 +614,113 @@
     {
       "attrs": {
         "bare_metal": "true",
+        "composed": "true",
+        "composed_from": "oci:eu-madrid-3:Optimized3:on_demand:vcpu,oci:eu-madrid-3:Optimized3:on_demand:memory_gib",
+        "ocpus": "36",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:eu-madrid-3:BM.Optimized3.36:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.712",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "eu-madrid-3",
+      "resources": {
+        "memory_gib": 476.837158203125,
+        "storage_gb": 3840,
+        "vcpu": 72
+      },
+      "sku": "BM.Optimized3.36",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "composed": "true",
+        "composed_from": "oci:eu-madrid-3:Standard.A1:on_demand:vcpu,oci:eu-madrid-3:Standard.A1:on_demand:memory_gib",
+        "ocpus": "160",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:eu-madrid-3:BM.Standard.A1.160:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.136",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "eu-madrid-3",
+      "resources": {
+        "memory_gib": 953.67431640625,
+        "vcpu": 160
+      },
+      "sku": "BM.Standard.A1.160",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "composed": "true",
+        "composed_from": "oci:eu-madrid-3:Standard.A4:on_demand:vcpu,oci:eu-madrid-3:Standard.A4:on_demand:memory_gib",
+        "ocpus": "48",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:eu-madrid-3:BM.Standard.A4.48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.736",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "eu-madrid-3",
+      "resources": {
+        "memory_gib": 715.2557373046875,
+        "storage_gb": 3840,
+        "vcpu": 96
+      },
+      "sku": "BM.Standard.A4.48",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "composed": "true",
+        "composed_from": "oci:eu-madrid-3:Standard.A4.Ax:on_demand:vcpu,oci:eu-madrid-3:Standard.A4.Ax:on_demand:memory_gib",
+        "ocpus": "48",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:eu-madrid-3:BM.Standard.A4.Ax.48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "7.3632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "eu-madrid-3",
+      "resources": {
+        "memory_gib": 715.2557373046875,
+        "storage_gb": 3840,
+        "vcpu": 96
+      },
+      "sku": "BM.Standard.A4.Ax.48",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
         "ocpus": "44",
         "part_number": "B91119",
         "price_scope": "global"
@@ -583,6 +771,138 @@
     {
       "attrs": {
         "bare_metal": "true",
+        "composed": "true",
+        "composed_from": "oci:eu-madrid-3:Standard.E3:on_demand:vcpu,oci:eu-madrid-3:Standard.E3:on_demand:memory_gib",
+        "ocpus": "128",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:eu-madrid-3:BM.Standard.E3.128:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.272",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "eu-madrid-3",
+      "resources": {
+        "memory_gib": 1907.3486328125,
+        "vcpu": 256
+      },
+      "sku": "BM.Standard.E3.128",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "composed": "true",
+        "composed_from": "oci:eu-madrid-3:Standard.E4:on_demand:vcpu,oci:eu-madrid-3:Standard.E4:on_demand:memory_gib",
+        "ocpus": "128",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:eu-madrid-3:BM.Standard.E4.128:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "6.272",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "eu-madrid-3",
+      "resources": {
+        "memory_gib": 1907.3486328125,
+        "vcpu": 256
+      },
+      "sku": "BM.Standard.E4.128",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "composed": "true",
+        "composed_from": "oci:eu-madrid-3:Standard.E5:on_demand:vcpu,oci:eu-madrid-3:Standard.E5:on_demand:memory_gib",
+        "ocpus": "192",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:eu-madrid-3:BM.Standard.E5.192:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "10.368",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "eu-madrid-3",
+      "resources": {
+        "memory_gib": 2145.7672119140625,
+        "vcpu": 384
+      },
+      "sku": "BM.Standard.E5.192",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "composed": "true",
+        "composed_from": "oci:eu-madrid-3:Standard.E6:on_demand:vcpu,oci:eu-madrid-3:Standard.E6:on_demand:memory_gib",
+        "ocpus": "256",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:eu-madrid-3:BM.Standard.E6.256:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "13.824",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "eu-madrid-3",
+      "resources": {
+        "memory_gib": 2861.02294921875,
+        "storage_gb": 1920,
+        "vcpu": 512
+      },
+      "sku": "BM.Standard.E6.256",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "composed": "true",
+        "composed_from": "oci:eu-madrid-3:Standard.E6.Ax:on_demand:vcpu,oci:eu-madrid-3:Standard.E6.Ax:on_demand:memory_gib",
+        "ocpus": "192",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:eu-madrid-3:BM.Standard.E6.Ax.192:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "19.2384",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "eu-madrid-3",
+      "resources": {
+        "memory_gib": 1430.511474609375,
+        "storage_gb": 1920,
+        "vcpu": 384
+      },
+      "sku": "BM.Standard.E6.Ax.192",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
         "ocpus": "52",
         "part_number": "B88513",
         "price_scope": "global"
@@ -603,6 +923,58 @@
         "vcpu": 104
       },
       "sku": "BM.Standard2.52",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "composed": "true",
+        "composed_from": "oci:eu-madrid-3:Standard3:on_demand:vcpu,oci:eu-madrid-3:Standard3:on_demand:memory_gib",
+        "ocpus": "64",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:eu-madrid-3:BM.Standard3.64:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.096",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "eu-madrid-3",
+      "resources": {
+        "memory_gib": 953.67431640625,
+        "vcpu": 128
+      },
+      "sku": "BM.Standard3.64",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "composed": "true",
+        "composed_from": "oci:eu-madrid-3:Standard4.Ax:on_demand:vcpu,oci:eu-madrid-3:Standard4.Ax:on_demand:memory_gib",
+        "ocpus": "120",
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "oci:eu-madrid-3:BM.Standard4.Ax.120:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "14.5608",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "eu-madrid-3",
+      "resources": {
+        "memory_gib": 1072.8836059570312,
+        "vcpu": 240
+      },
+      "sku": "BM.Standard4.Ax.120",
       "source": "oci"
     },
     {
@@ -632,6 +1004,7 @@
         "part_number": "B93123",
         "price_scope": "global",
         "shapes": "BM.DenseIO.E4.128,VM.DenseIO.E4.Flex",
+        "storage_type": "local",
         "tb_price": "0.0612"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -699,6 +1072,7 @@
         "part_number": "B98204",
         "price_scope": "global",
         "shapes": "BM.DenseIO.E5.128,VM.DenseIO.E5.Flex",
+        "storage_type": "local",
         "tb_price": "0.0612"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -766,6 +1140,7 @@
         "part_number": "B112558",
         "price_scope": "global",
         "shapes": "BM.DenseIO.E6.Ax.192,VM.DenseIO.E6.Ax.Flex",
+        "storage_type": "local",
         "tb_price": "0.1433"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -1959,6 +2334,53 @@
         "vcpu": 16
       },
       "sku": "VM.Standard2.8",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "part_number": "B91961",
+        "price_scope": "global",
+        "stated_price": "0.0255",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "oci:eu-madrid-3:block-volume:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000037610462",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "oci",
+      "region": "eu-madrid-3",
+      "sku": "block-volume",
+      "source": "oci"
+    },
+    {
+      "attrs": {
+        "free_allowance": "10240 GB per month",
+        "origin": "North America, Europe, and UK",
+        "part_number": "B88327",
+        "stated_price": "0.0085",
+        "stated_unit": "GB",
+        "tier_from_gib": "9536.7431640625"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "oci:eu-madrid-3:internet:on_demand:egress_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.009126805504",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "oci",
+      "region": "eu-madrid-3",
+      "sku": "internet",
       "source": "oci"
     }
   ],

@@ -2,6 +2,27 @@
   "offers": [
     {
       "attrs": {
+        "price_scope": "global",
+        "stated_price": "3",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "vultr:del:reserved-ip:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.004120879121",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "del",
+      "sku": "reserved-ip",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
         "bare_metal": "true",
         "cpu_cores": "8",
         "cpu_model": "E-2388G",
@@ -467,6 +488,32 @@
         "vcpu": 8
       },
       "sku": "vhf-8c-32gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "vhp",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:del:vhp-12c-24gb-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.197",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "144",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "del",
+      "resources": {
+        "memory_gib": 22.88818359375,
+        "storage_gb": 500,
+        "vcpu": 12
+      },
+      "sku": "vhp-12c-24gb-amd",
       "source": "vultr"
     },
     {

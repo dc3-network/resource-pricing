@@ -350,6 +350,68 @@
       },
       "sku": "cpx62",
       "source": "hetzner"
+    },
+    {
+      "attrs": {
+        "price_scope": "global"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "hetzner:sin:primary-ipv4:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0008",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "0.5",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hetzner",
+      "region": "sin",
+      "sku": "primary-ipv4",
+      "source": "hetzner"
+    },
+    {
+      "attrs": {
+        "free_allowance": "at least 0.5 TB per server",
+        "stated_price": "7.40",
+        "stated_unit": "TB"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "hetzner:sin:traffic:on_demand:egress_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0079456894976",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "hetzner",
+      "region": "sin",
+      "sku": "traffic",
+      "source": "hetzner"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.0572",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "hetzner:sin:volume:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000084365429",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "hetzner",
+      "region": "sin",
+      "sku": "volume",
+      "source": "hetzner"
     }
   ],
   "provider": "hetzner"

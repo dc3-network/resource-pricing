@@ -21,6 +21,93 @@
     },
     {
       "attrs": {
+        "price_scope": "global",
+        "stated_price": "2.00",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "fly:ams:dedicated-ipv4:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.002747252747",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "ams",
+      "sku": "dedicated-ipv4",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "destination": "Africa and India",
+        "price_scope": "global",
+        "stated_price": "0.12",
+        "stated_unit": "GB"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "fly:ams:internet-africa-india:on_demand:egress_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.12884901888",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "fly",
+      "region": "ams",
+      "sku": "internet-africa-india",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "destination": "Asia Pacific, Oceania and South America",
+        "price_scope": "global",
+        "stated_price": "0.04",
+        "stated_unit": "GB"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "fly:ams:internet-asia-pacific-oceania-south-america:on_demand:egress_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.04294967296",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "fly",
+      "region": "ams",
+      "sku": "internet-asia-pacific-oceania-south-america",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "destination": "North America and Europe",
+        "price_scope": "global",
+        "stated_price": "0.02",
+        "stated_unit": "GB"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "fly:ams:internet-north-america-europe:on_demand:egress_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.02147483648",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "fly",
+      "region": "ams",
+      "sku": "internet-north-america-europe",
+      "source": "fly"
+    },
+    {
+      "attrs": {
         "cpu_kind": "performance",
         "region_multiplier": "1.038"
       },
@@ -339,6 +426,28 @@
         "vcpu": 8
       },
       "sku": "shared-cpu-8x-2048mb",
+      "source": "fly"
+    },
+    {
+      "attrs": {
+        "price_scope": "global",
+        "stated_price": "0.15",
+        "stated_unit": "GB-month",
+        "storage_type": "local"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "fly:ams:volume:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000221238013",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "fly",
+      "region": "ams",
+      "sku": "volume",
       "source": "fly"
     }
   ],

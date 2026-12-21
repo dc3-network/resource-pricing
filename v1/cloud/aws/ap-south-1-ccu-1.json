@@ -108,6 +108,123 @@
     },
     {
       "attrs": {
+        "location_type": "local_zone",
+        "stated_price": "0.205",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "aws:ap-south-1-ccu-1:gp2:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000302358618",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-south-1-ccu-1",
+      "sku": "gp2",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "free_allowance": "100 GB per month, aggregated across all AWS services and Regions",
+        "location_type": "local_zone",
+        "stated_price": "0.1093",
+        "stated_unit": "GB",
+        "tier_from_gib": "0",
+        "tier_to_gib": "9536.7431640625"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "aws:ap-south-1-ccu-1:internet:on_demand:egress_gib.from-0gb",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.1173599813632",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "aws",
+      "region": "ap-south-1-ccu-1",
+      "sku": "internet",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "free_allowance": "100 GB per month, aggregated across all AWS services and Regions",
+        "location_type": "local_zone",
+        "stated_price": "0.085",
+        "stated_unit": "GB",
+        "tier_from_gib": "9536.7431640625",
+        "tier_to_gib": "47683.7158203125"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "aws:ap-south-1-ccu-1:internet:on_demand:egress_gib.from-10240gb",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.09126805504",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "aws",
+      "region": "ap-south-1-ccu-1",
+      "sku": "internet",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "free_allowance": "100 GB per month, aggregated across all AWS services and Regions",
+        "location_type": "local_zone",
+        "stated_price": "0.08",
+        "stated_unit": "GB",
+        "tier_from_gib": "143051.1474609375"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "aws:ap-south-1-ccu-1:internet:on_demand:egress_gib.from-153600gb",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.08589934592",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "aws",
+      "region": "ap-south-1-ccu-1",
+      "sku": "internet",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "free_allowance": "100 GB per month, aggregated across all AWS services and Regions",
+        "location_type": "local_zone",
+        "stated_price": "0.082",
+        "stated_unit": "GB",
+        "tier_from_gib": "47683.7158203125",
+        "tier_to_gib": "143051.1474609375"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "aws:ap-south-1-ccu-1:internet:on_demand:egress_gib.from-51200gb",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.088046829568",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "aws",
+      "region": "ap-south-1-ccu-1",
+      "sku": "internet",
+      "source": "aws"
+    },
+    {
+      "attrs": {
         "instance_family": "General purpose",
         "location_type": "local_zone",
         "os": "linux",
@@ -179,6 +296,25 @@
         "vcpu": 16
       },
       "sku": "m5.4xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "location_type": "local_zone"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "aws:ap-south-1-ccu-1:public-ipv4:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.005",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-south-1-ccu-1",
+      "sku": "public-ipv4",
       "source": "aws"
     },
     {

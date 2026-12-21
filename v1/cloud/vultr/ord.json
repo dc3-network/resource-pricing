@@ -2,6 +2,27 @@
   "offers": [
     {
       "attrs": {
+        "price_scope": "global",
+        "stated_price": "3",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "vultr:ord:reserved-ip:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.004120879121",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "ord",
+      "sku": "reserved-ip",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
         "bare_metal": "true",
         "cpu_cores": "24",
         "cpu_model": "EPYC 7443P",
@@ -429,6 +450,37 @@
         "vcpu": 8
       },
       "sku": "vc2-8c-32gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "hourly",
+        "plan_type": "vdm",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "vultr:ord:vcg-a16-12c-120g-32vram:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.942",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "688",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "ord",
+      "resources": {
+        "gpu": {
+          "count": 2,
+          "model": "A16",
+          "vram_gb": 16
+        },
+        "memory_gib": 114.44091796875,
+        "storage_gb": 700,
+        "vcpu": 12
+      },
+      "sku": "vcg-a16-12c-120g-32vram",
       "source": "vultr"
     },
     {

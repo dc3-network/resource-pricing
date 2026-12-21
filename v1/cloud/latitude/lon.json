@@ -2,6 +2,27 @@
   "offers": [
     {
       "attrs": {
+        "price_scope": "global",
+        "stated_price": "4",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "component": "COMPONENT_IPV4",
+      "id": "latitude:lon:additional-ip:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.005494505495",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "latitude",
+      "region": "lon",
+      "sku": "additional-ip",
+      "source": "latitude"
+    },
+    {
+      "attrs": {
         "bare_metal": "true",
         "country": "United Kingdom",
         "cpu_cores": "96",
@@ -26,6 +47,27 @@
         "vcpu": 192
       },
       "sku": "c4-metal-large",
+      "source": "latitude"
+    },
+    {
+      "attrs": {
+        "price_scope": "global",
+        "stated_price": "4",
+        "stated_unit": "month"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "component": "COMPONENT_IPV4",
+      "id": "latitude:lon:elastic-ip:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.005494505495",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "latitude",
+      "region": "lon",
+      "sku": "elastic-ip",
       "source": "latitude"
     },
     {
@@ -110,6 +152,28 @@
         "vcpu": 24
       },
       "sku": "f4-metal-small",
+      "source": "latitude"
+    },
+    {
+      "attrs": {
+        "free_allowance": "20TB per server per month",
+        "price_scope": "global",
+        "stated_price": "0.01",
+        "stated_unit": "GB"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "latitude:lon:internet:on_demand:egress_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.01073741824",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "latitude",
+      "region": "lon",
+      "sku": "internet",
       "source": "latitude"
     },
     {

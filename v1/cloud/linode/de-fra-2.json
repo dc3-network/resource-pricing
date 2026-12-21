@@ -1672,6 +1672,61 @@
       },
       "sku": "g8-dedicated-96-48",
       "source": "linode"
+    },
+    {
+      "attrs": {
+        "free_allowance": "Older plans include transfer that scales based on plan family and size, from 0-20 TB per month"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "linode:de-fra-2:network_transfer:on_demand:egress_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.005",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "linode",
+      "region": "de-fra-2",
+      "sku": "network_transfer",
+      "source": "linode"
+    },
+    {
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "linode:de-fra-2:reserved-ipv4:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0068",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "de-fra-2",
+      "sku": "reserved-ipv4",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "linode:de-fra-2:volume:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.00015",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "0.1",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "de-fra-2",
+      "sku": "volume",
+      "source": "linode"
     }
   ],
   "provider": "linode"

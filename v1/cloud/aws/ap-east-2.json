@@ -2004,6 +2004,48 @@
     },
     {
       "attrs": {
+        "stated_price": "0.108",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "aws:ap-east-2:gp2:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000159291369",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-east-2",
+      "sku": "gp2",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.0864",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "aws:ap-east-2:gp3:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000127433096",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-east-2",
+      "sku": "gp3",
+      "source": "aws"
+    },
+    {
+      "attrs": {
         "instance_family": "Storage optimized",
         "os": "linux",
         "tenancy": "shared"
@@ -2450,6 +2492,139 @@
         "vcpu": 4
       },
       "sku": "i4i.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "free_allowance": "100 GB per month, aggregated across all AWS services and Regions",
+        "stated_price": "0.1083",
+        "stated_unit": "GB",
+        "tier_from_gib": "0",
+        "tier_to_gib": "9536.7431640625"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "aws:ap-east-2:internet:on_demand:egress_gib.from-0gb",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.1162862395392",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "aws",
+      "region": "ap-east-2",
+      "sku": "internet",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "free_allowance": "100 GB per month, aggregated across all AWS services and Regions",
+        "stated_price": "0.08455",
+        "stated_unit": "GB",
+        "tier_from_gib": "9536.7431640625",
+        "tier_to_gib": "47683.7158203125"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "aws:ap-east-2:internet:on_demand:egress_gib.from-10240gb",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0907848712192",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "aws",
+      "region": "ap-east-2",
+      "sku": "internet",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "free_allowance": "100 GB per month, aggregated across all AWS services and Regions",
+        "stated_price": "0.0798",
+        "stated_unit": "GB",
+        "tier_from_gib": "143051.1474609375"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "aws:ap-east-2:internet:on_demand:egress_gib.from-153600gb",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0856845975552",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "aws",
+      "region": "ap-east-2",
+      "sku": "internet",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "free_allowance": "100 GB per month, aggregated across all AWS services and Regions",
+        "stated_price": "0.0817",
+        "stated_unit": "GB",
+        "tier_from_gib": "47683.7158203125",
+        "tier_to_gib": "143051.1474609375"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "aws:ap-east-2:internet:on_demand:egress_gib.from-51200gb",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0877247070208",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "aws",
+      "region": "ap-east-2",
+      "sku": "internet",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.1278",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "aws:ap-east-2:io1:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000188494787",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-east-2",
+      "sku": "io1",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.1278",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "aws:ap-east-2:io2:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000188494787",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-east-2",
+      "sku": "io2",
       "source": "aws"
     },
     {
@@ -4473,6 +4648,22 @@
       "source": "aws"
     },
     {
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "aws:ap-east-2:public-ipv4:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.005",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-east-2",
+      "sku": "public-ipv4",
+      "source": "aws"
+    },
+    {
       "attrs": {
         "instance_family": "Memory optimized",
         "os": "linux",
@@ -6397,6 +6588,69 @@
         "vcpu": 4
       },
       "sku": "r8gd.xlarge",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.0162",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "aws:ap-east-2:sc1:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000023893705",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-east-2",
+      "sku": "sc1",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.0486",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "aws:ap-east-2:st1:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000071681116",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-east-2",
+      "sku": "st1",
+      "source": "aws"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.072",
+        "stated_unit": "GB-month",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "aws:ap-east-2:standard:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000106194246",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "aws",
+      "region": "ap-east-2",
+      "sku": "standard",
       "source": "aws"
     },
     {

@@ -1091,6 +1091,50 @@
       },
       "sku": "STANDARD3-X8C-32G",
       "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.000177",
+        "stated_unit": "GB-hour",
+        "status": "general_availability",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "scaleway:it-mil-3:volume-low-latency-15k:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000190052302848",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-3",
+      "sku": "volume-low-latency-15k",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.000129999",
+        "stated_unit": "GB-hour",
+        "status": "general_availability",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "scaleway:it-mil-3:volume-low-latency-5k:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000139585363378176",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "it-mil-3",
+      "sku": "volume-low-latency-5k",
+      "source": "scaleway"
     }
   ],
   "provider": "scaleway"

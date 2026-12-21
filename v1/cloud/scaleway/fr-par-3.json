@@ -1117,6 +1117,110 @@
       },
       "sku": "PRO2-XXS",
       "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "component": "COMPONENT_IPV4",
+      "id": "scaleway:fr-par-3:bare-metal-flexible-ipv4:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.005",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "sku": "bare-metal-flexible-ipv4",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.000177",
+        "stated_unit": "GB-hour",
+        "status": "general_availability",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "scaleway:fr-par-3:volume-low-latency-15k:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000190052302848",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "sku": "volume-low-latency-15k",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.000129999",
+        "stated_unit": "GB-hour",
+        "status": "general_availability",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "scaleway:fr-par-3:volume-low-latency-5k:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000139585363378176",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "sku": "volume-low-latency-5k",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "stated_price": "0.000129999",
+        "stated_unit": "GB-hour",
+        "status": "end_of_growth",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "scaleway:fr-par-3:volume-ssd:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000139585363378176",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "sku": "volume-ssd",
+      "source": "scaleway"
+    },
+    {
+      "attrs": {
+        "status": "general_availability"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "scaleway:fr-par-3:zonal-flexible-ipv4:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.005",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "scaleway",
+      "region": "fr-par-3",
+      "sku": "zonal-flexible-ipv4",
+      "source": "scaleway"
     }
   ],
   "provider": "scaleway"

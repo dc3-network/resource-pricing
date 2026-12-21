@@ -1105,6 +1105,43 @@
       "source": "cherry"
     },
     {
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "cherry:us-chicago:floating-ip:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.003",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "cherry",
+      "region": "us-chicago",
+      "sku": "floating-ip",
+      "source": "cherry"
+    },
+    {
+      "attrs": {
+        "free_allowance": "included with each plan",
+        "stated_price": "0.50",
+        "stated_unit": "TB"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "cherry:us-chicago:internet:on_demand:egress_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000536870912",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "cherry",
+      "region": "us-chicago",
+      "sku": "internet",
+      "source": "cherry"
+    },
+    {
       "attrs": {
         "category": "heavyweight",
         "cpu_cores": "32",

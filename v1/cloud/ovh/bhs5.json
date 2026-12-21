@@ -770,6 +770,26 @@
     },
     {
       "attrs": {
+        "category": "floating-ips-standard",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "ovh:bhs5:floatingip.floatingip:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0027",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "bhs5",
+      "sku": "floatingip.floatingip",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
         "category": "iops",
         "subsidiary": "FR"
       },
@@ -838,6 +858,26 @@
         "vcpu": 16
       },
       "sku": "i1-90",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "public-ip",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "ovh:bhs5:publicip.ip:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0027",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "bhs5",
+      "sku": "publicip.ip",
       "source": "ovh"
     },
     {
@@ -1474,6 +1514,69 @@
         "vcpu": 30
       },
       "sku": "t2-le-90",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "block-storage",
+        "storage_type": "block",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "ovh:bhs5:volume.classic:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000059",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "bhs5",
+      "sku": "volume.classic",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "block-storage",
+        "storage_type": "block",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "ovh:bhs5:volume.high-speed-gen2:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000119",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "bhs5",
+      "sku": "volume.high-speed-gen2",
+      "source": "ovh"
+    },
+    {
+      "attrs": {
+        "category": "block-storage",
+        "storage_type": "block",
+        "subsidiary": "FR"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "ovh:bhs5:volume.high-speed:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000119",
+        "currency": "EUR",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "ovh",
+      "region": "bhs5",
+      "sku": "volume.high-speed",
       "source": "ovh"
     }
   ],
