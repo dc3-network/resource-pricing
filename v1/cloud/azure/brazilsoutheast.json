@@ -112,6 +112,27 @@
     },
     {
       "attrs": {
+        "meter": "Premium LRS Provisioned Capacity",
+        "product": "Azure Premium SSD v2",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "azure:brazilsoutheast:PremiumV2_LRS:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000253",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "brazilsoutheast",
+      "sku": "PremiumV2_LRS",
+      "source": "azure"
+    },
+    {
+      "attrs": {
         "product": "Virtual Machines Av2 Series"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -20502,6 +20523,27 @@
         "vcpu": 8
       },
       "sku": "Standard_M8ms",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "meter": "Ultra LRS Provisioned Capacity",
+        "product": "Ultra Disks",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "azure:brazilsoutheast:UltraSSD_LRS:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000164",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "brazilsoutheast",
+      "sku": "UltraSSD_LRS",
       "source": "azure"
     }
   ],

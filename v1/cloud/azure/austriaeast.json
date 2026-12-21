@@ -2,6 +2,27 @@
   "offers": [
     {
       "attrs": {
+        "meter": "Premium LRS Provisioned Capacity",
+        "product": "Azure Premium SSD v2",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "azure:austriaeast:PremiumV2_LRS:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.00013",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "austriaeast",
+      "sku": "PremiumV2_LRS",
+      "source": "azure"
+    },
+    {
+      "attrs": {
         "product": "Virtual Machines Av2 Series"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -18984,6 +19005,168 @@
         "vcpu": 96
       },
       "sku": "Standard_M96s_2_v3",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "meter": "Ultra LRS Provisioned Capacity",
+        "product": "Ultra Disks",
+        "storage_type": "block"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_STORAGE_GIB",
+      "id": "azure:austriaeast:UltraSSD_LRS:on_demand:storage_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.000213",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "austriaeast",
+      "sku": "UltraSSD_LRS",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "meter": "Standard Data Transfer Out",
+        "product": "Bandwidth - Routing Preference: Internet",
+        "stated_price": "0.08",
+        "stated_unit": "1 GB"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "azure:austriaeast:routing-internet:on_demand:egress_gib",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.08589934592",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "azure",
+      "region": "austriaeast",
+      "sku": "routing-internet",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "free_allowance": "100 GB per month",
+        "meter": "Standard Data Transfer Out",
+        "product": "Rtn Preference: MGN",
+        "stated_price": "0.087",
+        "stated_unit": "1 GB",
+        "tier_from_gib": "93.132257461548",
+        "tier_to_gib": "9625.21880865097"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "azure:austriaeast:routing-microsoft:on_demand:egress_gib.from-100gb",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.093415538688",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "azure",
+      "region": "austriaeast",
+      "sku": "routing-microsoft",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "free_allowance": "100 GB per month",
+        "meter": "Standard Data Transfer Out",
+        "product": "Rtn Preference: MGN",
+        "stated_price": "0.083",
+        "stated_unit": "1 GB",
+        "tier_from_gib": "9625.21880865097",
+        "tier_to_gib": "47772.19146490097"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "azure:austriaeast:routing-microsoft:on_demand:egress_gib.from-10335gb",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.089120571392",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "azure",
+      "region": "austriaeast",
+      "sku": "routing-microsoft",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "free_allowance": "100 GB per month",
+        "meter": "Standard Data Transfer Out",
+        "product": "Rtn Preference: MGN",
+        "stated_price": "0.05",
+        "stated_unit": "1 GB",
+        "tier_from_gib": "143139.62310552597"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "azure:austriaeast:routing-microsoft:on_demand:egress_gib.from-153695gb",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.0536870912",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "azure",
+      "region": "austriaeast",
+      "sku": "routing-microsoft",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "free_allowance": "100 GB per month",
+        "meter": "Standard Data Transfer Out",
+        "product": "Rtn Preference: MGN",
+        "stated_price": "0.07",
+        "stated_unit": "1 GB",
+        "tier_from_gib": "47772.19146490097",
+        "tier_to_gib": "143139.62310552597"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_EGRESS_GIB",
+      "id": "azure:austriaeast:routing-microsoft:on_demand:egress_gib.from-51295gb",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.07516192768",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_GIB"
+      },
+      "provider": "azure",
+      "region": "austriaeast",
+      "sku": "routing-microsoft",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "meter": "Standard IPv4 Static Public IP",
+        "product": "IP Addresses"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "component": "COMPONENT_IPV4",
+      "id": "azure:austriaeast:standard-public-ipv4:on_demand:ipv4",
+      "kind": "OFFER_KIND_COMPONENT",
+      "price": {
+        "amount": "0.005",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "austriaeast",
+      "sku": "standard-public-ipv4",
       "source": "azure"
     }
   ],
