@@ -61,7 +61,7 @@ func TestCollectFixtures(t *testing.T) {
 		t.Fatalf("%d offers, %d distinct, %d regions", len(res.Offers), len(byID), len(regions))
 	}
 
-	vm, gpu := model.ResourceClass_RESOURCE_CLASS_VM, model.ResourceClass_RESOURCE_CLASS_GPU
+	vm, gpu, metal := model.ResourceClass_RESOURCE_CLASS_VM, model.ResourceClass_RESOURCE_CLASS_GPU, model.ResourceClass_RESOURCE_CLASS_BAREMETAL
 	cases := []struct {
 		id, amount string
 		class      model.ResourceClass
@@ -75,6 +75,8 @@ func TestCollectFixtures(t *testing.T) {
 		{"gcp:us-central1:f1-micro:on_demand", "0.0076", vm, &model.Resources{Vcpu: 0.2, MemoryGib: 0.6}},
 		// from the first table of its page, kept for every region
 		{"gcp:asia-northeast2:c4-standard-2:on_demand", "0.12439532", vm, &model.Resources{Vcpu: 2, MemoryGib: 7}},
+		// a bare metal machine type
+		{"gcp:us-central1:c3-standard-192-metal:on_demand", "9.677184", metal, &model.Resources{Vcpu: 192, MemoryGib: 768}},
 		{"gcp:us-central1:m3-ultramem-32:on_demand", "6.0912", vm, &model.Resources{Vcpu: 32, MemoryGib: 976}},
 		{"gcp:us-central1:z3-highmem-14-standardlssd:on_demand", "1.769304123", vm, &model.Resources{Vcpu: 14, MemoryGib: 112, StorageGb: 3221.225472}},
 		// memory in the unit stated: c4n's bare "90" under "Memory" in GB as Google's machine type documentation gives it, m4n's

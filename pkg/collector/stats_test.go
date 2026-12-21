@@ -37,7 +37,7 @@ func TestStatsCountRequestsRetriesAndBytes(t *testing.T) {
 
 	got := stats.Snapshot()
 
-	if got.Requests != 3 || got.Retries != 2 || got.Throttled != 1 || got.ServerErrors != 1 || got.Bytes != int64(len(body)) {
+	if got.Requests != 3 || got.Retries != 2 || got.Throttled != 1 || got.ServerErrors != 1 || got.ThrottledHosts != "127.0.0.1:1" || got.Bytes != int64(len(body)) {
 		t.Fatalf("got %+v", got)
 	}
 

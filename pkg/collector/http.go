@@ -258,7 +258,7 @@ func (c *HTTPClient) try(ctx context.Context, rawURL string, header http.Header)
 		return resp, 0, nil
 	}
 
-	stats.status(resp.StatusCode)
+	stats.status(resp.StatusCode, req.URL.Hostname())
 
 	// Upstream error bodies are drained and discarded, never stored.
 	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 1<<20))

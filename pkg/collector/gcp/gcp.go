@@ -31,6 +31,7 @@ import (
 	"net/http"
 	"regexp"
 	"slices"
+	"strings"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
 	"github.com/dc3-network/resource-pricing/pkg/model"
@@ -390,6 +391,12 @@ func (ds *dataset) result(docs map[string]gpuDoc) ([]*model.CloudOffer, error) {
 	return out, nil
 }
 
+// bareMetal reports whether a machine type is a bare metal one: Google names them with a "metal" segment
+// (c3-standard-192-metal, z4m-highmem-192-metal-cd).
+func bareMetal(sku string) bool {
+	return slices.Contains(strings.Split(sku, "-"), "metal")
+}
+
 func instanceOffer(category string, in instance) *model.CloudOffer {
 	o := &model.CloudOffer{
 		Id:        provider + ":" + in.region + ":" + in.sku + ":on_demand",
@@ -402,6 +409,10 @@ func instanceOffer(category string, in instance) *model.CloudOffer {
 		Pricing:   &model.CloudOffer_Price{Price: &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: currency, Amount: in.amount}},
 		Attrs:     map[string]string{"category": category},
 		Source:    ID,
+	}
+
+	if bareMetal(in.sku) {
+		o.Class = model.ResourceClass_RESOURCE_CLASS_BAREMETAL
 	}
 
 	if !in.gpu {
