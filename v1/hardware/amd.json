@@ -1,0 +1,4444 @@
+{
+  "prices": [
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-4124p",
+      "model": "EPYC 4124P",
+      "mpn": "100-000001570",
+      "price": {
+        "amount": "149",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.8",
+        "boost_clock_ghz": "5.1",
+        "cores": "4",
+        "l3_cache_mb": "16",
+        "series": "EPYC 4004 Series",
+        "socket": "AM5",
+        "tdp_w": "65",
+        "threads": "8"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-4244p",
+      "model": "EPYC 4244P",
+      "mpn": "100-000001480",
+      "price": {
+        "amount": "229",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.8",
+        "boost_clock_ghz": "5.1",
+        "cores": "6",
+        "l3_cache_mb": "32",
+        "series": "EPYC 4004 Series",
+        "socket": "AM5",
+        "tdp_w": "65",
+        "threads": "12"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-4245p",
+      "model": "EPYC 4245P",
+      "mpn": "100-000001555",
+      "price": {
+        "amount": "239",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.9",
+        "boost_clock_ghz": "5.4",
+        "cores": "6",
+        "l3_cache_mb": "32",
+        "series": "EPYC 4005 Series",
+        "socket": "AM5",
+        "tdp_w": "65",
+        "threads": "12"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-4344p",
+      "model": "EPYC 4344P",
+      "mpn": "100-000001479",
+      "price": {
+        "amount": "329",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.8",
+        "boost_clock_ghz": "5.3",
+        "cores": "8",
+        "l3_cache_mb": "32",
+        "series": "EPYC 4004 Series",
+        "socket": "AM5",
+        "tdp_w": "65",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-4345p",
+      "model": "EPYC 4345P",
+      "mpn": "100-000001556",
+      "price": {
+        "amount": "329",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.8",
+        "boost_clock_ghz": "5.5",
+        "cores": "8",
+        "l3_cache_mb": "32",
+        "series": "EPYC 4005 Series",
+        "socket": "AM5",
+        "tdp_w": "65",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-4364p",
+      "model": "EPYC 4364P",
+      "mpn": "100-000001477",
+      "price": {
+        "amount": "399",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "4.5",
+        "boost_clock_ghz": "5.4",
+        "cores": "8",
+        "l3_cache_mb": "32",
+        "series": "EPYC 4004 Series",
+        "socket": "AM5",
+        "tdp_w": "105",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-4464p",
+      "model": "EPYC 4464P",
+      "mpn": "100-000001478",
+      "price": {
+        "amount": "429",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.7",
+        "boost_clock_ghz": "5.4",
+        "cores": "12",
+        "l3_cache_mb": "64",
+        "series": "EPYC 4004 Series",
+        "socket": "AM5",
+        "tdp_w": "65",
+        "threads": "24"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-4465p",
+      "model": "EPYC 4465P",
+      "mpn": "100-000001558",
+      "price": {
+        "amount": "399",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.4",
+        "boost_clock_ghz": "5.4",
+        "cores": "12",
+        "l3_cache_mb": "64",
+        "series": "EPYC 4005 Series",
+        "socket": "AM5",
+        "tdp_w": "65",
+        "threads": "24"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-4484px",
+      "model": "EPYC 4484PX",
+      "mpn": "100-000001482",
+      "price": {
+        "amount": "599",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "4.4",
+        "boost_clock_ghz": "5.6",
+        "cores": "12",
+        "l3_cache_mb": "128",
+        "series": "EPYC 4004 Series",
+        "socket": "AM5",
+        "tdp_w": "120",
+        "threads": "24"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-4545p",
+      "model": "EPYC 4545P",
+      "mpn": "100-000001764",
+      "price": {
+        "amount": "549",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3",
+        "boost_clock_ghz": "5.4",
+        "cores": "16",
+        "l3_cache_mb": "64",
+        "series": "EPYC 4005 Series",
+        "socket": "AM5",
+        "tdp_w": "65",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-4564p",
+      "model": "EPYC 4564P",
+      "mpn": "100-000001476",
+      "price": {
+        "amount": "699",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "4.5",
+        "boost_clock_ghz": "5.7",
+        "cores": "16",
+        "l3_cache_mb": "64",
+        "series": "EPYC 4004 Series",
+        "socket": "AM5",
+        "tdp_w": "170",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-4565p",
+      "model": "EPYC 4565P",
+      "mpn": "100-000001559",
+      "price": {
+        "amount": "589",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "4.3",
+        "boost_clock_ghz": "5.7",
+        "cores": "16",
+        "l3_cache_mb": "64",
+        "series": "EPYC 4005 Series",
+        "socket": "AM5",
+        "tdp_w": "170",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-4584px",
+      "model": "EPYC 4584PX",
+      "mpn": "100-000001481",
+      "price": {
+        "amount": "699",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "4.2",
+        "boost_clock_ghz": "5.7",
+        "cores": "16",
+        "l3_cache_mb": "128",
+        "series": "EPYC 4004 Series",
+        "socket": "AM5",
+        "tdp_w": "120",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-4585px",
+      "model": "EPYC 4585PX",
+      "mpn": "100-000001561",
+      "price": {
+        "amount": "699",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "4.3",
+        "boost_clock_ghz": "5.7",
+        "cores": "16",
+        "l3_cache_mb": "128",
+        "series": "EPYC 4005 Series",
+        "socket": "AM5",
+        "tdp_w": "170",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7203",
+      "model": "EPYC 7203",
+      "mpn": "100-000001286",
+      "price": {
+        "amount": "348",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.8",
+        "boost_clock_ghz": "3.4",
+        "cores": "8",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "120",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7203p",
+      "model": "EPYC 7203P",
+      "mpn": "100-000001287",
+      "price": {
+        "amount": "338",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.8",
+        "boost_clock_ghz": "3.4",
+        "cores": "8",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "120",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7232p",
+      "model": "EPYC 7232P",
+      "mpn": "100-000000081",
+      "price": {
+        "amount": "338",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.1",
+        "boost_clock_ghz": "3.2",
+        "cores": "8",
+        "l3_cache_mb": "32",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "120",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7251",
+      "model": "EPYC 7251",
+      "mpn": "PS7251BFV8SAF",
+      "price": {
+        "amount": "400",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.1",
+        "boost_clock_ghz": "2.9",
+        "cores": "8",
+        "l3_cache_mb": "32",
+        "series": "EPYC 7001 Series",
+        "socket": "SP3",
+        "tdp_w": "120",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7252",
+      "model": "EPYC 7252",
+      "mpn": "100-000000080",
+      "price": {
+        "amount": "348",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.1",
+        "boost_clock_ghz": "3.2",
+        "cores": "8",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "120",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7261",
+      "model": "EPYC 7261",
+      "mpn": "PS7261BEV8RAF",
+      "price": {
+        "amount": "570",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.5",
+        "boost_clock_ghz": "2.9",
+        "cores": "8",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7001 Series",
+        "socket": "SP3",
+        "tdp_w": "155 / 170",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7262",
+      "model": "EPYC 7262",
+      "mpn": "100-000000041",
+      "price": {
+        "amount": "505",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.2",
+        "boost_clock_ghz": "3.4",
+        "cores": "8",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "155",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7272",
+      "model": "EPYC 7272",
+      "mpn": "100-000000079",
+      "price": {
+        "amount": "549",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.9",
+        "boost_clock_ghz": "3.2",
+        "cores": "12",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "120",
+        "threads": "24"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7281",
+      "model": "EPYC 7281",
+      "mpn": "PS7281BEVGAAF",
+      "price": {
+        "amount": "580",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.1",
+        "boost_clock_ghz": "2.7",
+        "cores": "16",
+        "l3_cache_mb": "32",
+        "series": "EPYC 7001 Series",
+        "socket": "SP3",
+        "tdp_w": "155 / 170",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7282",
+      "model": "EPYC 7282",
+      "mpn": "100-000000078",
+      "price": {
+        "amount": "604",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.8",
+        "boost_clock_ghz": "3.2",
+        "cores": "16",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "120",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-72f3",
+      "model": "EPYC 72F3",
+      "mpn": "100-000000327",
+      "price": {
+        "amount": "2468",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.7",
+        "boost_clock_ghz": "4.1",
+        "cores": "8",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "180",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7301",
+      "model": "EPYC 7301",
+      "mpn": "PS7301BEVGPAF",
+      "price": {
+        "amount": "740",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.2",
+        "boost_clock_ghz": "2.7",
+        "cores": "16",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7001 Series",
+        "socket": "SP3",
+        "tdp_w": "155 / 170",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7302",
+      "model": "EPYC 7302",
+      "mpn": "100-000000043",
+      "price": {
+        "amount": "978",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3",
+        "boost_clock_ghz": "3.3",
+        "cores": "16",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "155",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7302p",
+      "model": "EPYC 7302P",
+      "mpn": "100-000000049",
+      "price": {
+        "amount": "825",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3",
+        "boost_clock_ghz": "3.3",
+        "cores": "16",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "155",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7303",
+      "model": "EPYC 7303",
+      "mpn": "100-000001288",
+      "price": {
+        "amount": "604",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.4",
+        "boost_clock_ghz": "3.4",
+        "cores": "16",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "130",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7303p",
+      "model": "EPYC 7303P",
+      "mpn": "100-000001289",
+      "price": {
+        "amount": "594",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.4",
+        "boost_clock_ghz": "3.4",
+        "cores": "16",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "130",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7313",
+      "model": "EPYC 7313",
+      "mpn": "100-000000329",
+      "price": {
+        "amount": "1083",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3",
+        "boost_clock_ghz": "3.7",
+        "cores": "16",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "155",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7313p",
+      "model": "EPYC 7313P",
+      "mpn": "100-000000339",
+      "price": {
+        "amount": "913",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3",
+        "boost_clock_ghz": "3.7",
+        "cores": "16",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "155",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7343",
+      "model": "EPYC 7343",
+      "mpn": "100-000000338",
+      "price": {
+        "amount": "1565",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.2",
+        "boost_clock_ghz": "3.9",
+        "cores": "16",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "190",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7351",
+      "model": "EPYC 7351",
+      "mpn": "PS7351BEVGPAF",
+      "price": {
+        "amount": "890",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.4",
+        "boost_clock_ghz": "2.9",
+        "cores": "16",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7001 Series",
+        "socket": "SP3",
+        "tdp_w": "155 / 170",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7351p",
+      "model": "EPYC 7351P",
+      "mpn": "PS735PBEVGPAF",
+      "price": {
+        "amount": "660",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.4",
+        "boost_clock_ghz": "2.9",
+        "cores": "16",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7001 Series",
+        "socket": "SP3",
+        "tdp_w": "155 / 170",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7352",
+      "model": "EPYC 7352",
+      "mpn": "100-000000077",
+      "price": {
+        "amount": "1080",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.3",
+        "boost_clock_ghz": "3.2",
+        "cores": "24",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "155",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7371",
+      "model": "EPYC 7371",
+      "price": {
+        "amount": "1550",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.1",
+        "boost_clock_ghz": "3.8",
+        "cores": "16",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7001 Series",
+        "socket": "SP3",
+        "tdp_w": "200",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7373x",
+      "model": "EPYC 7373X",
+      "mpn": "100-000000508",
+      "price": {
+        "amount": "4185",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.05",
+        "boost_clock_ghz": "3.8",
+        "cores": "16",
+        "l3_cache_mb": "768",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "240",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-73f3",
+      "model": "EPYC 73F3",
+      "mpn": "100-000000321",
+      "price": {
+        "amount": "3521",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.5",
+        "boost_clock_ghz": "4",
+        "cores": "16",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "240",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7401",
+      "model": "EPYC 7401",
+      "mpn": "PS7401BEVHCAF",
+      "price": {
+        "amount": "1620",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "3",
+        "cores": "24",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7001 Series",
+        "socket": "SP3",
+        "tdp_w": "155 / 170",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7401p",
+      "model": "EPYC 7401P",
+      "mpn": "PS740PBEVHCAF",
+      "price": {
+        "amount": "920",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "3",
+        "cores": "24",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7001 Series",
+        "socket": "SP3",
+        "tdp_w": "155 / 170",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7402",
+      "model": "EPYC 7402",
+      "mpn": "100-000000046",
+      "price": {
+        "amount": "1783",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.8",
+        "boost_clock_ghz": "3.35",
+        "cores": "24",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "180",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7402p",
+      "model": "EPYC 7402P",
+      "mpn": "100-000000048",
+      "price": {
+        "amount": "1250",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.8",
+        "boost_clock_ghz": "3.35",
+        "cores": "24",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "180",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7413",
+      "model": "EPYC 7413",
+      "mpn": "100-000000323",
+      "price": {
+        "amount": "1825",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.65",
+        "boost_clock_ghz": "3.6",
+        "cores": "24",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "180",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7443",
+      "model": "EPYC 7443",
+      "mpn": "100-000000340",
+      "price": {
+        "amount": "2010",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.85",
+        "boost_clock_ghz": "4",
+        "cores": "24",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "200",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7443p",
+      "model": "EPYC 7443P",
+      "mpn": "100-000000342",
+      "price": {
+        "amount": "1337",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.85",
+        "boost_clock_ghz": "4",
+        "cores": "24",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "200",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7451",
+      "model": "EPYC 7451",
+      "mpn": "PS7451BDVHCAF",
+      "price": {
+        "amount": "1880",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.3",
+        "boost_clock_ghz": "3.2",
+        "cores": "24",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7001 Series",
+        "socket": "SP3",
+        "tdp_w": "180",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7452",
+      "model": "EPYC 7452",
+      "mpn": "100-000000057",
+      "price": {
+        "amount": "2025",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.35",
+        "boost_clock_ghz": "3.35",
+        "cores": "32",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "155",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7453",
+      "model": "EPYC 7453",
+      "mpn": "100-000000319",
+      "price": {
+        "amount": "1570",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.75",
+        "boost_clock_ghz": "3.45",
+        "cores": "28",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "225",
+        "threads": "56"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7473x",
+      "model": "EPYC 7473X",
+      "mpn": "100-000000507",
+      "price": {
+        "amount": "3900",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.8",
+        "boost_clock_ghz": "3.7",
+        "cores": "24",
+        "l3_cache_mb": "768",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "240",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-74f3",
+      "model": "EPYC 74F3",
+      "mpn": "100-000000317",
+      "price": {
+        "amount": "2900",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.2",
+        "boost_clock_ghz": "4",
+        "cores": "24",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "240",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7501",
+      "model": "EPYC 7501",
+      "mpn": "PS7501BEVIHAF",
+      "price": {
+        "amount": "2870",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "3",
+        "cores": "32",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7001 Series",
+        "socket": "SP3",
+        "tdp_w": "155 / 170",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7502",
+      "model": "EPYC 7502",
+      "mpn": "100-000000054",
+      "price": {
+        "amount": "2600",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.5",
+        "boost_clock_ghz": "3.35",
+        "cores": "32",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "180",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7502p",
+      "model": "EPYC 7502P",
+      "mpn": "100-000000045",
+      "price": {
+        "amount": "2300",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.5",
+        "boost_clock_ghz": "3.35",
+        "cores": "32",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "180",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7513",
+      "model": "EPYC 7513",
+      "mpn": "100-000000334",
+      "price": {
+        "amount": "2840",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.6",
+        "boost_clock_ghz": "3.65",
+        "cores": "32",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "200",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7532",
+      "model": "EPYC 7532",
+      "mpn": "100-000000136",
+      "price": {
+        "amount": "2380",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.4",
+        "boost_clock_ghz": "3.3",
+        "cores": "32",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "200",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7542",
+      "model": "EPYC 7542",
+      "mpn": "100-000000075",
+      "price": {
+        "amount": "3400",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.9",
+        "boost_clock_ghz": "3.4",
+        "cores": "32",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "225",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7543",
+      "model": "EPYC 7543",
+      "mpn": "100-000000345",
+      "price": {
+        "amount": "3761",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.8",
+        "boost_clock_ghz": "3.7",
+        "cores": "32",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "225",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7543p",
+      "model": "EPYC 7543P",
+      "mpn": "100-000000341",
+      "price": {
+        "amount": "2730",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.8",
+        "boost_clock_ghz": "3.7",
+        "cores": "32",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "225",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7551",
+      "model": "EPYC 7551",
+      "mpn": "PS7551BDVIHAF",
+      "price": {
+        "amount": "2660",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "3",
+        "cores": "32",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7001 Series",
+        "socket": "SP3",
+        "tdp_w": "180",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7551p",
+      "model": "EPYC 7551P",
+      "mpn": "PS755PBDVIHAF",
+      "price": {
+        "amount": "1830",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "3",
+        "cores": "32",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7001 Series",
+        "socket": "SP3",
+        "tdp_w": "180",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7552",
+      "model": "EPYC 7552",
+      "mpn": "100-000000076",
+      "price": {
+        "amount": "4025",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.2",
+        "boost_clock_ghz": "3.3",
+        "cores": "48",
+        "l3_cache_mb": "192",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "200",
+        "threads": "96"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7573x",
+      "model": "EPYC 7573X",
+      "mpn": "100-000000506",
+      "price": {
+        "amount": "5590",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.8",
+        "boost_clock_ghz": "3.6",
+        "cores": "32",
+        "l3_cache_mb": "768",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "280",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-75f3",
+      "model": "EPYC 75F3",
+      "mpn": "100-000000313",
+      "price": {
+        "amount": "4860",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.95",
+        "boost_clock_ghz": "4",
+        "cores": "32",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "280",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7601",
+      "model": "EPYC 7601",
+      "mpn": "PS7601BDVIHAF",
+      "price": {
+        "amount": "3270",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.2",
+        "boost_clock_ghz": "3.2",
+        "cores": "32",
+        "l3_cache_mb": "64",
+        "series": "EPYC 7001 Series",
+        "socket": "SP3",
+        "tdp_w": "180",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7642",
+      "model": "EPYC 7642",
+      "mpn": "100-000000074",
+      "price": {
+        "amount": "4775",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.3",
+        "boost_clock_ghz": "3.3",
+        "cores": "48",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "225",
+        "threads": "96"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7643",
+      "model": "EPYC 7643",
+      "mpn": "100-000000326",
+      "price": {
+        "amount": "4995",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.3",
+        "boost_clock_ghz": "3.6",
+        "cores": "48",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "225",
+        "threads": "96"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7643p",
+      "model": "EPYC 7643P",
+      "mpn": "100-000001285",
+      "price": {
+        "amount": "2722",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.3",
+        "boost_clock_ghz": "3.6",
+        "cores": "48",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "225",
+        "threads": "96"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7662",
+      "model": "EPYC 7662",
+      "mpn": "100-000000137",
+      "price": {
+        "amount": "6150",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "3.3",
+        "cores": "64",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "225",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7663",
+      "model": "EPYC 7663",
+      "mpn": "100-000000318",
+      "price": {
+        "amount": "6366",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "3.5",
+        "cores": "56",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "240",
+        "threads": "112"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7663p",
+      "model": "EPYC 7663P",
+      "mpn": "100-000001284",
+      "price": {
+        "amount": "3139",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "3.5",
+        "cores": "56",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "240",
+        "threads": "112"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7702",
+      "model": "EPYC 7702",
+      "mpn": "100-000000038",
+      "price": {
+        "amount": "6450",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "3.35",
+        "cores": "64",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "200",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7702p",
+      "model": "EPYC 7702P",
+      "mpn": "100-000000047",
+      "price": {
+        "amount": "4425",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "3.35",
+        "cores": "64",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "200",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7713",
+      "model": "EPYC 7713",
+      "mpn": "100-000000344",
+      "price": {
+        "amount": "7060",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "3.67",
+        "cores": "64",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "225",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7713p",
+      "model": "EPYC 7713P",
+      "mpn": "100-000000337",
+      "price": {
+        "amount": "5010",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "3.67",
+        "cores": "64",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "225",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7742",
+      "model": "EPYC 7742",
+      "mpn": "100-000000053",
+      "price": {
+        "amount": "6950",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.25",
+        "boost_clock_ghz": "3.4",
+        "cores": "64",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "225",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7763",
+      "model": "EPYC 7763",
+      "mpn": "100-000000312",
+      "price": {
+        "amount": "7890",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.45",
+        "boost_clock_ghz": "3.5",
+        "cores": "64",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "280",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7773x",
+      "model": "EPYC 7773X",
+      "mpn": "100-000000504",
+      "price": {
+        "amount": "8800",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.2",
+        "boost_clock_ghz": "3.5",
+        "cores": "64",
+        "l3_cache_mb": "768",
+        "series": "EPYC 7003 Series",
+        "socket": "SP3",
+        "tdp_w": "280",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7f32",
+      "model": "EPYC 7F32",
+      "mpn": "100-000000139",
+      "price": {
+        "amount": "2100",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.7",
+        "boost_clock_ghz": "3.9",
+        "cores": "8",
+        "l3_cache_mb": "128",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "180",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7f52",
+      "model": "EPYC 7F52",
+      "mpn": "100-000000140",
+      "price": {
+        "amount": "3100",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.5",
+        "boost_clock_ghz": "3.9",
+        "cores": "16",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "240",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7f72",
+      "model": "EPYC 7F72",
+      "mpn": "100-000000141",
+      "price": {
+        "amount": "2450",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.2",
+        "boost_clock_ghz": "3.7",
+        "cores": "24",
+        "l3_cache_mb": "192",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "240",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-7h12",
+      "model": "EPYC 7H12",
+      "mpn": "100-000000055",
+      "price": {
+        "amount": "7250",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.6",
+        "boost_clock_ghz": "3.3",
+        "cores": "64",
+        "l3_cache_mb": "256",
+        "series": "EPYC 7002 Series",
+        "socket": "SP3",
+        "tdp_w": "280",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8024p",
+      "model": "EPYC 8024P",
+      "mpn": "100-000001136",
+      "price": {
+        "amount": "409",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.4",
+        "boost_clock_ghz": "3",
+        "cores": "8",
+        "l3_cache_mb": "32",
+        "series": "EPYC 8004 Series",
+        "socket": "SP6",
+        "tdp_w": "90",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8024pn",
+      "model": "EPYC 8024PN",
+      "mpn": "100-000001170",
+      "price": {
+        "amount": "525",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.05",
+        "boost_clock_ghz": "3",
+        "cores": "8",
+        "l3_cache_mb": "32",
+        "series": "EPYC 8004 Series",
+        "socket": "SP6",
+        "tdp_w": "80",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8025p",
+      "model": "EPYC 8025P",
+      "mpn": "100-000002163",
+      "price": {
+        "amount": "529",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.9",
+        "boost_clock_ghz": "4.5",
+        "cores": "8",
+        "l3_cache_mb": "64",
+        "series": "EPYC 8005 Series",
+        "socket": "SP6",
+        "tdp_w": "95",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8124p",
+      "model": "EPYC 8124P",
+      "mpn": "100-000001135",
+      "price": {
+        "amount": "639",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.45",
+        "boost_clock_ghz": "3",
+        "cores": "16",
+        "l3_cache_mb": "64",
+        "series": "EPYC 8004 Series",
+        "socket": "SP6",
+        "tdp_w": "125",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8124pn",
+      "model": "EPYC 8124PN",
+      "mpn": "100-000001166",
+      "price": {
+        "amount": "790",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "3",
+        "cores": "16",
+        "l3_cache_mb": "64",
+        "series": "EPYC 8004 Series",
+        "socket": "SP6",
+        "tdp_w": "100",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8125p",
+      "model": "EPYC 8125P",
+      "mpn": "100-000002162",
+      "price": {
+        "amount": "799",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.65",
+        "boost_clock_ghz": "4.5",
+        "cores": "16",
+        "l3_cache_mb": "128",
+        "series": "EPYC 8005 Series",
+        "socket": "SP6",
+        "tdp_w": "125",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8224p",
+      "model": "EPYC 8224P",
+      "mpn": "100-000001134",
+      "price": {
+        "amount": "855",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.55",
+        "boost_clock_ghz": "3",
+        "cores": "24",
+        "l3_cache_mb": "64",
+        "series": "EPYC 8004 Series",
+        "socket": "SP6",
+        "tdp_w": "160",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8224pn",
+      "model": "EPYC 8224PN",
+      "mpn": "100-000001164",
+      "price": {
+        "amount": "1015",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "3",
+        "cores": "24",
+        "l3_cache_mb": "64",
+        "series": "EPYC 8004 Series",
+        "socket": "SP6",
+        "tdp_w": "120",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8225p",
+      "model": "EPYC 8225P",
+      "mpn": "100-000002161",
+      "price": {
+        "amount": "1079",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.95",
+        "boost_clock_ghz": "4.5",
+        "cores": "24",
+        "l3_cache_mb": "128",
+        "series": "EPYC 8005 Series",
+        "socket": "SP6",
+        "tdp_w": "160",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8324p",
+      "model": "EPYC 8324P",
+      "mpn": "100-000001133",
+      "price": {
+        "amount": "1895",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.65",
+        "boost_clock_ghz": "3",
+        "cores": "32",
+        "l3_cache_mb": "128",
+        "series": "EPYC 8004 Series",
+        "socket": "SP6",
+        "tdp_w": "180",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8324pn",
+      "model": "EPYC 8324PN",
+      "mpn": "100-000001162",
+      "price": {
+        "amount": "2125",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.05",
+        "boost_clock_ghz": "3",
+        "cores": "32",
+        "l3_cache_mb": "128",
+        "series": "EPYC 8004 Series",
+        "socket": "SP6",
+        "tdp_w": "130",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8325p",
+      "model": "EPYC 8325P",
+      "mpn": "100-000002160",
+      "price": {
+        "amount": "2299",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.7",
+        "boost_clock_ghz": "4.5",
+        "cores": "32",
+        "l3_cache_mb": "256",
+        "series": "EPYC 8005 Series",
+        "socket": "SP6",
+        "tdp_w": "175",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8434p",
+      "model": "EPYC 8434P",
+      "mpn": "100-000000877",
+      "price": {
+        "amount": "2700",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.5",
+        "boost_clock_ghz": "3.1",
+        "cores": "48",
+        "l3_cache_mb": "128",
+        "series": "EPYC 8004 Series",
+        "socket": "SP6",
+        "tdp_w": "200",
+        "threads": "96"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8434pn",
+      "model": "EPYC 8434PN",
+      "mpn": "100-000001174",
+      "price": {
+        "amount": "3150",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "3",
+        "cores": "48",
+        "l3_cache_mb": "128",
+        "series": "EPYC 8004 Series",
+        "socket": "SP6",
+        "tdp_w": "155",
+        "threads": "96"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8435p",
+      "model": "EPYC 8435P",
+      "mpn": "100-000002159",
+      "price": {
+        "amount": "3099",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.45",
+        "boost_clock_ghz": "4.5",
+        "cores": "48",
+        "l3_cache_mb": "256",
+        "series": "EPYC 8005 Series",
+        "socket": "SP6",
+        "tdp_w": "200",
+        "threads": "96"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8534p",
+      "model": "EPYC 8534P",
+      "mpn": "100-000000875",
+      "price": {
+        "amount": "4950",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.3",
+        "boost_clock_ghz": "3.1",
+        "cores": "64",
+        "l3_cache_mb": "128",
+        "series": "EPYC 8004 Series",
+        "socket": "SP6",
+        "tdp_w": "200",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8534pn",
+      "model": "EPYC 8534PN",
+      "mpn": "100-000001172",
+      "price": {
+        "amount": "5450",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "3.1",
+        "cores": "64",
+        "l3_cache_mb": "128",
+        "series": "EPYC 8004 Series",
+        "socket": "SP6",
+        "tdp_w": "175",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8535p",
+      "model": "EPYC 8535P",
+      "mpn": "100-000002158",
+      "price": {
+        "amount": "5499",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2",
+        "boost_clock_ghz": "4.5",
+        "cores": "64",
+        "l3_cache_mb": "256",
+        "series": "EPYC 8005 Series",
+        "socket": "SP6",
+        "tdp_w": "210",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-8635p",
+      "model": "EPYC 8635P",
+      "mpn": "100-000002157",
+      "price": {
+        "amount": "5799",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "1.6",
+        "boost_clock_ghz": "4.5",
+        "cores": "84",
+        "l3_cache_mb": "384",
+        "series": "EPYC 8005 Series",
+        "socket": "SP6",
+        "tdp_w": "225",
+        "threads": "168"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9015",
+      "model": "EPYC 9015",
+      "mpn": "100-000001553",
+      "price": {
+        "amount": "527",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.6",
+        "boost_clock_ghz": "4.1",
+        "cores": "8",
+        "l3_cache_mb": "64",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "125",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9016",
+      "model": "EPYC 9016",
+      "mpn": "100-000001671",
+      "price": {
+        "amount": "700",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.05",
+        "boost_clock_ghz": "4.8",
+        "cores": "8",
+        "default_cpu_power": "130W (CPU Power Range: 130W-220W)",
+        "l3_cache_mb": "48",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "16"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9115",
+      "model": "EPYC 9115",
+      "mpn": "100-000001552",
+      "price": {
+        "amount": "726",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.6",
+        "boost_clock_ghz": "4.1",
+        "cores": "16",
+        "l3_cache_mb": "64",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "125",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9116",
+      "model": "EPYC 9116",
+      "mpn": "100-000001665",
+      "price": {
+        "amount": "1200",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.85",
+        "boost_clock_ghz": "4.8",
+        "cores": "16",
+        "default_cpu_power": "160W (CPU Power Range: 130W-220W)",
+        "l3_cache_mb": "48",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9124",
+      "model": "EPYC 9124",
+      "mpn": "100-000000802",
+      "price": {
+        "amount": "1083",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3",
+        "boost_clock_ghz": "3.7",
+        "cores": "16",
+        "l3_cache_mb": "64",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "200",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9135",
+      "model": "EPYC 9135",
+      "mpn": "100-000001150",
+      "price": {
+        "amount": "1214",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.65",
+        "boost_clock_ghz": "4.3",
+        "cores": "16",
+        "l3_cache_mb": "64",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "200",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9174f",
+      "model": "EPYC 9174F",
+      "mpn": "100-000000796",
+      "price": {
+        "amount": "3927",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "4.1",
+        "boost_clock_ghz": "4.4",
+        "cores": "16",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "320",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9175f",
+      "model": "EPYC 9175F",
+      "mpn": "100-000001145",
+      "price": {
+        "amount": "3703",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "4.2",
+        "boost_clock_ghz": "5",
+        "cores": "16",
+        "l3_cache_mb": "512",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "320",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9176f",
+      "model": "EPYC 9176F",
+      "mpn": "100-000001664",
+      "price": {
+        "amount": "3787",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.9",
+        "boost_clock_ghz": "5.3",
+        "cores": "16",
+        "default_cpu_power": "200W (CPU Power Range: 200W-400W)",
+        "l3_cache_mb": "192",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9184x",
+      "model": "EPYC 9184X",
+      "mpn": "100-000001255",
+      "price": {
+        "amount": "4928",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.55",
+        "boost_clock_ghz": "4.2",
+        "cores": "16",
+        "l3_cache_mb": "768",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "320",
+        "threads": "32"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9224",
+      "model": "EPYC 9224",
+      "mpn": "100-000000939",
+      "price": {
+        "amount": "1825",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.5",
+        "boost_clock_ghz": "3.7",
+        "cores": "24",
+        "l3_cache_mb": "64",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "200",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9254",
+      "model": "EPYC 9254",
+      "mpn": "100-000000480",
+      "price": {
+        "amount": "2299",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.9",
+        "boost_clock_ghz": "4.15",
+        "cores": "24",
+        "l3_cache_mb": "128",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "200",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9255",
+      "model": "EPYC 9255",
+      "mpn": "100-000000694",
+      "price": {
+        "amount": "2495",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.2",
+        "boost_clock_ghz": "4.3",
+        "cores": "24",
+        "l3_cache_mb": "128",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "200",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9256",
+      "model": "EPYC 9256",
+      "mpn": "100-000001669",
+      "price": {
+        "amount": "2501",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.85",
+        "boost_clock_ghz": "4.8",
+        "cores": "24",
+        "default_cpu_power": "190W (CPU Power Range: 130W-220W)",
+        "l3_cache_mb": "96",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9274f",
+      "model": "EPYC 9274F",
+      "mpn": "100-000000794",
+      "price": {
+        "amount": "3060",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "4.05",
+        "boost_clock_ghz": "4.3",
+        "cores": "24",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "320",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9275f",
+      "model": "EPYC 9275F",
+      "mpn": "100-000001144",
+      "price": {
+        "amount": "3439",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "4.1",
+        "boost_clock_ghz": "4.8",
+        "cores": "24",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "320",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9276f",
+      "model": "EPYC 9276F",
+      "mpn": "100-000002100",
+      "price": {
+        "amount": "3512",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.8",
+        "boost_clock_ghz": "5.3",
+        "cores": "24",
+        "default_cpu_power": "230W (CPU Power Range: 200W-400W)",
+        "l3_cache_mb": "96",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "48"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9334",
+      "model": "EPYC 9334",
+      "mpn": "100-000000800",
+      "price": {
+        "amount": "2990",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.7",
+        "boost_clock_ghz": "3.9",
+        "cores": "32",
+        "l3_cache_mb": "128",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "210",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9335",
+      "model": "EPYC 9335",
+      "mpn": "100-000001149",
+      "price": {
+        "amount": "3178",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3",
+        "boost_clock_ghz": "4.4",
+        "cores": "32",
+        "l3_cache_mb": "128",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "210",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9336",
+      "model": "EPYC 9336",
+      "mpn": "100-000001265",
+      "price": {
+        "amount": "3320",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.15",
+        "boost_clock_ghz": "4.1",
+        "cores": "32",
+        "default_cpu_power": "195W (CPU Power Range: 130W-220W)",
+        "l3_cache_mb": "128",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9354",
+      "model": "EPYC 9354",
+      "mpn": "100-000000798",
+      "price": {
+        "amount": "3420",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.25",
+        "boost_clock_ghz": "3.8",
+        "cores": "32",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "280",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9354p",
+      "model": "EPYC 9354P",
+      "mpn": "100-000000805",
+      "price": {
+        "amount": "2730",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.25",
+        "boost_clock_ghz": "3.8",
+        "cores": "32",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "280",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9355",
+      "model": "EPYC 9355",
+      "mpn": "100-000001148",
+      "price": {
+        "amount": "3694",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.55",
+        "boost_clock_ghz": "4.4",
+        "cores": "32",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "280",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9355p",
+      "model": "EPYC 9355P",
+      "mpn": "100-000001521",
+      "price": {
+        "amount": "2598",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.55",
+        "boost_clock_ghz": "4.4",
+        "cores": "32",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "280",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9356",
+      "model": "EPYC 9356",
+      "mpn": "100-000001667",
+      "price": {
+        "amount": "3789",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.6",
+        "boost_clock_ghz": "4.8",
+        "cores": "32",
+        "default_cpu_power": "250W (CPU Power Range: 155W-300W)",
+        "l3_cache_mb": "192",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9356p",
+      "model": "EPYC 9356P",
+      "mpn": "100-000001891",
+      "price": {
+        "amount": "2795",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.6",
+        "boost_clock_ghz": "4.8",
+        "cores": "32",
+        "default_cpu_power": "250W (CPU Power Range: 155W-300W)",
+        "l3_cache_mb": "192",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9365",
+      "model": "EPYC 9365",
+      "mpn": "100-000001448",
+      "price": {
+        "amount": "3788",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.4",
+        "boost_clock_ghz": "4.3",
+        "cores": "36",
+        "l3_cache_mb": "192",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "300",
+        "threads": "72"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9374f",
+      "model": "EPYC 9374F",
+      "mpn": "100-000000792",
+      "price": {
+        "amount": "4297",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.85",
+        "boost_clock_ghz": "4.3",
+        "cores": "32",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "320",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9375f",
+      "model": "EPYC 9375F",
+      "mpn": "100-000001197",
+      "price": {
+        "amount": "4753",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.8",
+        "boost_clock_ghz": "4.8",
+        "cores": "32",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "320",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9376f",
+      "model": "EPYC 9376F",
+      "mpn": "100-000001663",
+      "price": {
+        "amount": "4849",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.8",
+        "boost_clock_ghz": "5.3",
+        "cores": "32",
+        "default_cpu_power": "285W (CPU Power Range: 200W-400W)",
+        "l3_cache_mb": "192",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9384x",
+      "model": "EPYC 9384X",
+      "mpn": "100-000001256",
+      "price": {
+        "amount": "5529",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.1",
+        "boost_clock_ghz": "3.9",
+        "cores": "32",
+        "l3_cache_mb": "768",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "320",
+        "threads": "64"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9454",
+      "model": "EPYC 9454",
+      "mpn": "100-000000478",
+      "price": {
+        "amount": "4872",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.75",
+        "boost_clock_ghz": "3.8",
+        "cores": "48",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "290",
+        "threads": "96"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9454p",
+      "model": "EPYC 9454P",
+      "mpn": "100-000000873",
+      "price": {
+        "amount": "4245",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.75",
+        "boost_clock_ghz": "3.8",
+        "cores": "48",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "290",
+        "threads": "96"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9455",
+      "model": "EPYC 9455",
+      "mpn": "100-000001542",
+      "price": {
+        "amount": "4959",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.15",
+        "boost_clock_ghz": "4.4",
+        "cores": "48",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "300",
+        "threads": "96"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9455p",
+      "model": "EPYC 9455P",
+      "mpn": "100-000001563",
+      "price": {
+        "amount": "4366",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.15",
+        "boost_clock_ghz": "4.4",
+        "cores": "48",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "300",
+        "threads": "96"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9456",
+      "model": "EPYC 9456",
+      "mpn": "100-000001666",
+      "price": {
+        "amount": "5252",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.2",
+        "boost_clock_ghz": "4.1",
+        "cores": "48",
+        "default_cpu_power": "265W (CPU Power Range: 155W-300W)",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "96"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9456p",
+      "model": "EPYC 9456P",
+      "mpn": "100-000001890",
+      "price": {
+        "amount": "4628",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.2",
+        "boost_clock_ghz": "4.1",
+        "cores": "48",
+        "default_cpu_power": "265W (CPU Power Range: 155W-300W)",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "96"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9474f",
+      "model": "EPYC 9474F",
+      "mpn": "100-000000788",
+      "price": {
+        "amount": "5727",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.6",
+        "boost_clock_ghz": "4.1",
+        "cores": "48",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "360",
+        "threads": "96"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9475f",
+      "model": "EPYC 9475F",
+      "mpn": "100-000001143",
+      "price": {
+        "amount": "6539",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.65",
+        "boost_clock_ghz": "4.8",
+        "cores": "48",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "400",
+        "threads": "96"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9476f",
+      "model": "EPYC 9476F",
+      "mpn": "100-000002099",
+      "price": {
+        "amount": "6695",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.65",
+        "boost_clock_ghz": "5.3",
+        "cores": "48",
+        "default_cpu_power": "330W (CPU Power Range: 200W-400W)",
+        "l3_cache_mb": "192",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "96"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9526",
+      "model": "EPYC 9526",
+      "mpn": "100-000001264",
+      "price": {
+        "amount": "7123",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.75",
+        "boost_clock_ghz": "4.1",
+        "cores": "64",
+        "default_cpu_power": "220W (CPU Power Range: 130W-220W)",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9534",
+      "model": "EPYC 9534",
+      "mpn": "100-000000799",
+      "price": {
+        "amount": "7250",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.45",
+        "boost_clock_ghz": "3.7",
+        "cores": "64",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "280",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9535",
+      "model": "EPYC 9535",
+      "mpn": "100-000001147",
+      "price": {
+        "amount": "7439",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.4",
+        "boost_clock_ghz": "4.3",
+        "cores": "64",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "300",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9536",
+      "model": "EPYC 9536",
+      "mpn": "100-000001263",
+      "price": {
+        "amount": "7837",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.25",
+        "boost_clock_ghz": "4.1",
+        "cores": "64",
+        "default_cpu_power": "300W (CPU Power Range: 155W-300W)",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9536p",
+      "model": "EPYC 9536P",
+      "mpn": "100-000002105",
+      "price": {
+        "amount": "6595",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.25",
+        "boost_clock_ghz": "4.1",
+        "cores": "64",
+        "default_cpu_power": "300W (CPU Power Range: 155W-300W)",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9554",
+      "model": "EPYC 9554",
+      "mpn": "100-000000790",
+      "price": {
+        "amount": "7934",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.1",
+        "boost_clock_ghz": "3.75",
+        "cores": "64",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "360",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9554p",
+      "model": "EPYC 9554P",
+      "mpn": "100-000000804",
+      "price": {
+        "amount": "5951",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.1",
+        "boost_clock_ghz": "3.75",
+        "cores": "64",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "360",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9555",
+      "model": "EPYC 9555",
+      "mpn": "100-000001142",
+      "price": {
+        "amount": "7973",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.2",
+        "boost_clock_ghz": "4.4",
+        "cores": "64",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "360",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9555p",
+      "model": "EPYC 9555P",
+      "mpn": "100-000001523",
+      "price": {
+        "amount": "6130",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.2",
+        "boost_clock_ghz": "4.4",
+        "cores": "64",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "360",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9556",
+      "model": "EPYC 9556",
+      "mpn": "100-000001647",
+      "price": {
+        "amount": "8008",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.6",
+        "boost_clock_ghz": "5.1",
+        "cores": "64",
+        "default_cpu_power": "400W (CPU Power Range: 220W-400W)",
+        "l3_cache_mb": "192",
+        "series": "EPYC 9006 Series",
+        "socket": "SP7",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9565",
+      "model": "EPYC 9565",
+      "mpn": "100-000001447",
+      "price": {
+        "amount": "8233",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.15",
+        "boost_clock_ghz": "4.3",
+        "cores": "72",
+        "l3_cache_mb": "384",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "400",
+        "threads": "144"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9575f",
+      "model": "EPYC 9575F",
+      "mpn": "100-000001554",
+      "price": {
+        "amount": "9238",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.3",
+        "boost_clock_ghz": "5",
+        "cores": "64",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "400",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9576f",
+      "model": "EPYC 9576F",
+      "mpn": "100-000001661",
+      "price": {
+        "amount": "9431",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.55",
+        "boost_clock_ghz": "5.3",
+        "cores": "64",
+        "default_cpu_power": "400W (CPU Power Range: 200W-400W)",
+        "l3_cache_mb": "384",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9586f",
+      "model": "EPYC 9586F",
+      "mpn": "100-000001645",
+      "price": {
+        "amount": "9701",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "4.05",
+        "boost_clock_ghz": "5.3",
+        "cores": "64",
+        "default_cpu_power": "500W (CPU Power Range: 400W-600W)",
+        "l3_cache_mb": "384",
+        "series": "EPYC 9006 Series",
+        "socket": "SP7",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9634",
+      "model": "EPYC 9634",
+      "mpn": "100-000000797",
+      "price": {
+        "amount": "7951",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.25",
+        "boost_clock_ghz": "3.7",
+        "cores": "84",
+        "l3_cache_mb": "384",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "290",
+        "threads": "168"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9645",
+      "model": "EPYC 9645",
+      "mpn": "100-000001461",
+      "price": {
+        "amount": "8495",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.3",
+        "boost_clock_ghz": "3.7",
+        "cores": "96",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "320",
+        "threads": "192"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9646",
+      "model": "EPYC 9646",
+      "mpn": "100-000001262",
+      "price": {
+        "amount": "8904",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.8",
+        "boost_clock_ghz": "4.1",
+        "cores": "96",
+        "default_cpu_power": "300W (CPU Power Range: 155W-300W)",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "192"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9646p",
+      "model": "EPYC 9646P",
+      "mpn": "100-000001896",
+      "price": {
+        "amount": "8001",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.8",
+        "boost_clock_ghz": "4.1",
+        "cores": "96",
+        "default_cpu_power": "300W (CPU Power Range: 155W-300W)",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "192"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9654",
+      "model": "EPYC 9654",
+      "mpn": "100-000000789",
+      "price": {
+        "amount": "8452",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.4",
+        "boost_clock_ghz": "3.7",
+        "cores": "96",
+        "l3_cache_mb": "384",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "360",
+        "threads": "192"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9654p",
+      "model": "EPYC 9654P",
+      "mpn": "100-000000803",
+      "price": {
+        "amount": "7272",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.4",
+        "boost_clock_ghz": "3.7",
+        "cores": "96",
+        "l3_cache_mb": "384",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "360",
+        "threads": "192"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9655",
+      "model": "EPYC 9655",
+      "mpn": "100-000000674",
+      "price": {
+        "amount": "8999",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.6",
+        "boost_clock_ghz": "4.5",
+        "cores": "96",
+        "l3_cache_mb": "384",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "400",
+        "threads": "192"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9655p",
+      "model": "EPYC 9655P",
+      "mpn": "100-000001522",
+      "price": {
+        "amount": "7958",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.6",
+        "boost_clock_ghz": "4.5",
+        "cores": "96",
+        "l3_cache_mb": "384",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "400",
+        "threads": "192"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9656",
+      "model": "EPYC 9656",
+      "mpn": "100-000001048",
+      "price": {
+        "amount": "9713",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.85",
+        "boost_clock_ghz": "4.1",
+        "cores": "96",
+        "default_cpu_power": "400W (CPU Power Range: 220W-400W)",
+        "l3_cache_mb": "512",
+        "series": "EPYC 9006 Series",
+        "socket": "SP7",
+        "threads": "192"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9676f",
+      "model": "EPYC 9676F",
+      "mpn": "100-000001660",
+      "price": {
+        "amount": "10116",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.1",
+        "boost_clock_ghz": "5.3",
+        "cores": "96",
+        "default_cpu_power": "400W (CPU Power Range: 200W-400W)",
+        "l3_cache_mb": "384",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "192"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9684x",
+      "model": "EPYC 9684X",
+      "mpn": "100-000001254",
+      "price": {
+        "amount": "14756",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.55",
+        "boost_clock_ghz": "3.7",
+        "cores": "96",
+        "l3_cache_mb": "1152",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "400",
+        "threads": "192"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9686f",
+      "model": "EPYC 9686F",
+      "mpn": "100-000001644",
+      "price": {
+        "amount": "11434",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "4.05",
+        "boost_clock_ghz": "5.3",
+        "cores": "96",
+        "default_cpu_power": "600W (CPU Power Range: 400W-600W)",
+        "l3_cache_mb": "384",
+        "series": "EPYC 9006 Series",
+        "socket": "SP7",
+        "threads": "192"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9726n",
+      "model": "EPYC 9726N",
+      "mpn": "100-000001892",
+      "price": {
+        "amount": "11169",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.15",
+        "boost_clock_ghz": "4.1",
+        "cores": "128",
+        "default_cpu_power": "280W",
+        "l3_cache_mb": "512",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "256"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9734",
+      "model": "EPYC 9734",
+      "mpn": "100-000001235",
+      "price": {
+        "amount": "9600",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.2",
+        "boost_clock_ghz": "3",
+        "cores": "112",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "340",
+        "threads": "224"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9736",
+      "model": "EPYC 9736",
+      "mpn": "100-000002103",
+      "price": {
+        "amount": "10639",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.7",
+        "boost_clock_ghz": "4.1",
+        "cores": "128",
+        "default_cpu_power": "360W (CPU Power Range: 200W-400W)",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "256"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9736p",
+      "model": "EPYC 9736P",
+      "mpn": "100-000002104",
+      "price": {
+        "amount": "9989",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.7",
+        "boost_clock_ghz": "4.1",
+        "cores": "128",
+        "default_cpu_power": "360W (CPU Power Range: 200W-400W)",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "256"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9745",
+      "model": "EPYC 9745",
+      "mpn": "100-000001460",
+      "price": {
+        "amount": "10588",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.4",
+        "boost_clock_ghz": "3.7",
+        "cores": "128",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "400",
+        "threads": "256"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9746",
+      "model": "EPYC 9746",
+      "mpn": "100-000001261",
+      "price": {
+        "amount": "11679",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.9",
+        "boost_clock_ghz": "4.1",
+        "cores": "128",
+        "default_cpu_power": "400W (CPU Power Range: 200W-400W)",
+        "l3_cache_mb": "512",
+        "series": "EPYC 9006 Series",
+        "socket": "SP8",
+        "threads": "256"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9754",
+      "model": "EPYC 9754",
+      "mpn": "100-000001234",
+      "price": {
+        "amount": "10631",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.25",
+        "boost_clock_ghz": "3.1",
+        "cores": "128",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "360",
+        "threads": "256"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9754s",
+      "model": "EPYC 9754S",
+      "mpn": "100-000001371",
+      "price": {
+        "amount": "10200",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.25",
+        "boost_clock_ghz": "3.1",
+        "cores": "128",
+        "l3_cache_mb": "256",
+        "series": "EPYC 9004 Series",
+        "socket": "SP5",
+        "tdp_w": "360",
+        "threads": "128"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9755",
+      "model": "EPYC 9755",
+      "mpn": "100-000001443",
+      "price": {
+        "amount": "10931",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.7",
+        "boost_clock_ghz": "4.1",
+        "cores": "128",
+        "l3_cache_mb": "512",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "500",
+        "threads": "256"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9756",
+      "model": "EPYC 9756",
+      "mpn": "100-000001046",
+      "price": {
+        "amount": "12498",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.2",
+        "boost_clock_ghz": "4.1",
+        "cores": "128",
+        "default_cpu_power": "500W (CPU Power Range: 320W-500W)",
+        "l3_cache_mb": "512",
+        "series": "EPYC 9006 Series",
+        "socket": "SP7",
+        "threads": "256"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9825",
+      "model": "EPYC 9825",
+      "mpn": "100-000000837",
+      "price": {
+        "amount": "11053",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.2",
+        "boost_clock_ghz": "3.7",
+        "cores": "144",
+        "l3_cache_mb": "384",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "390",
+        "threads": "288"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9845",
+      "model": "EPYC 9845",
+      "mpn": "100-000001458",
+      "price": {
+        "amount": "11411",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.1",
+        "boost_clock_ghz": "3.7",
+        "cores": "160",
+        "l3_cache_mb": "320",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "390",
+        "threads": "320"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9846",
+      "model": "EPYC 9846",
+      "mpn": "100-000001044",
+      "price": {
+        "amount": "13114",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.9",
+        "boost_clock_ghz": "4.1",
+        "cores": "168",
+        "default_cpu_power": "500W (CPU Power Range: 320W-500W)",
+        "l3_cache_mb": "768",
+        "series": "EPYC 9006 Series",
+        "socket": "SP7",
+        "threads": "336"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9956",
+      "model": "EPYC 9956",
+      "mpn": "100-000002332",
+      "price": {
+        "amount": "14904",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "1.7",
+        "boost_clock_ghz": "4.1",
+        "cores": "256",
+        "default_cpu_power": "400W (CPU Power Range: 400W-600W)",
+        "l3_cache_mb": "1024",
+        "series": "EPYC 9006 Series",
+        "socket": "SP7",
+        "threads": "512"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9965",
+      "model": "EPYC 9965",
+      "mpn": "100-000000976",
+      "price": {
+        "amount": "11988",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.25",
+        "boost_clock_ghz": "3.7",
+        "cores": "192",
+        "l3_cache_mb": "384",
+        "series": "EPYC 9005 Series",
+        "socket": "SP5",
+        "tdp_w": "500",
+        "threads": "384"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9966",
+      "model": "EPYC 9966",
+      "mpn": "100-000002189",
+      "price": {
+        "amount": "14079",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.05",
+        "boost_clock_ghz": "4.1",
+        "cores": "192",
+        "default_cpu_power": "600W (CPU Power Range: 400W-600W)",
+        "l3_cache_mb": "768",
+        "series": "EPYC 9006 Series",
+        "socket": "SP7",
+        "threads": "384"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9996",
+      "model": "EPYC 9996",
+      "mpn": "100-000001041",
+      "price": {
+        "amount": "14904",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "2.55",
+        "boost_clock_ghz": "4.1",
+        "cores": "256",
+        "default_cpu_power": "600W (CPU Power Range: 400W-600W)",
+        "l3_cache_mb": "1024",
+        "series": "EPYC 9006 Series",
+        "socket": "SP7",
+        "threads": "512"
+      },
+      "vendor": "amd"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_CPU",
+      "id": "amd:cpu:epyc-9g76",
+      "model": "EPYC 9G76",
+      "mpn": "100-000002120",
+      "price": {
+        "amount": "11622",
+        "currency": "USD",
+        "quantity_basis": 1000,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "amd-epyc",
+      "specs": {
+        "base_clock_ghz": "3.65",
+        "boost_clock_ghz": "5.3",
+        "cores": "96",
+        "default_cpu_power": "500W (CPU Power Range: 320W-500W)",
+        "l3_cache_mb": "384",
+        "series": "EPYC 9006 Series",
+        "socket": "SP7",
+        "threads": "192"
+      },
+      "vendor": "amd"
+    }
+  ],
+  "vendor": "amd"
+}

@@ -2447,31 +2447,6 @@
       "attrs": {
         "invoice_type": "hourly",
         "plan_type": "vx1",
-        "storage_type": "block_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:nrt:vx1-g-64c-256g:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.92",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1401.6",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "nrt",
-      "resources": {
-        "memory_gib": 244.140625,
-        "vcpu": 64
-      },
-      "sku": "vx1-g-64c-256g",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "hourly",
-        "plan_type": "vx1",
         "storage_type": "local_and_block_storage"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -2593,31 +2568,6 @@
         "vcpu": 2
       },
       "sku": "vx1-m-2c-16g",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "hourly",
-        "plan_type": "vx1",
-        "storage_type": "block_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:nrt:vx1-m-32c-256gb:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.28",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "934.4",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "nrt",
-      "resources": {
-        "memory_gib": 244.140625,
-        "vcpu": 32
-      },
-      "sku": "vx1-m-32c-256gb",
       "source": "vultr"
     },
     {

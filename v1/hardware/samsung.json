@@ -1,0 +1,594 @@
+{
+  "prices": [
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-77e1t0b-am",
+      "model": "870 EVO 1 TB",
+      "mpn": "MZ-77E1T0B/AM",
+      "price": {
+        "amount": "414.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "1",
+        "form_factor": "2.5 inch",
+        "interface": "SATA"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-77e250b-am",
+      "model": "870 EVO 250 GB",
+      "mpn": "MZ-77E250B/AM",
+      "price": {
+        "amount": "64.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_gb": "250",
+        "form_factor": "2.5 inch",
+        "interface": "SATA"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-77e2t0b-am",
+      "model": "870 EVO 2 TB",
+      "mpn": "MZ-77E2T0B/AM",
+      "price": {
+        "amount": "879.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "2",
+        "form_factor": "2.5 inch",
+        "interface": "SATA"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-77e4t0b-am",
+      "model": "870 EVO 4 TB",
+      "mpn": "MZ-77E4T0B/AM",
+      "price": {
+        "amount": "1759.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "4",
+        "form_factor": "2.5 inch",
+        "interface": "SATA"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-77e500b-am",
+      "model": "870 EVO 500GB",
+      "mpn": "MZ-77E500B/AM",
+      "price": {
+        "amount": "299.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_gb": "500",
+        "form_factor": "2.5 inch",
+        "interface": "SATA"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-77e8t0b-am",
+      "model": "870 EVO 8 TB",
+      "mpn": "MZ-77E8T0B/AM",
+      "price": {
+        "amount": "3519.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "8",
+        "form_factor": "2.5 inch",
+        "interface": "SATA"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v8p1t0b-am",
+      "model": "980 PRO 1 TB",
+      "mpn": "MZ-V8P1T0B/AM",
+      "price": {
+        "amount": "154.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "1",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v8p2t0b-am",
+      "model": "980 PRO 2 TB",
+      "mpn": "MZ-V8P2T0B/AM",
+      "price": {
+        "amount": "129.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "2",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v9e1t0b-am",
+      "model": "990 EVO 1 TB",
+      "mpn": "MZ-V9E1T0B/AM",
+      "price": {
+        "amount": "149.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "1",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v9e2t0b-am",
+      "model": "990 EVO 2 TB",
+      "mpn": "MZ-V9E2T0B/AM",
+      "price": {
+        "amount": "209.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "2",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v9p1t0b-am",
+      "model": "990 PRO 1 TB",
+      "mpn": "MZ-V9P1T0B/AM",
+      "price": {
+        "amount": "319.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "1",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v9p1t0cw",
+      "model": "990 PRO w/ Heatsink 1 TB",
+      "mpn": "MZ-V9P1T0CW",
+      "price": {
+        "amount": "339.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "1",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v9p1t0gw",
+      "model": "990 PRO w/ Heatsink 1 TB",
+      "mpn": "MZ-V9P1T0GW",
+      "price": {
+        "amount": "174.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "1",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v9p2t0b-am",
+      "model": "990 PRO 2 TB",
+      "mpn": "MZ-V9P2T0B/AM",
+      "price": {
+        "amount": "639.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "2",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v9p2t0cw",
+      "model": "990 PRO w/ Heatsink 2 TB",
+      "mpn": "MZ-V9P2T0CW",
+      "price": {
+        "amount": "669.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "2",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v9p2t0gw",
+      "model": "990 PRO w/ Heatsink 2 TB",
+      "mpn": "MZ-V9P2T0GW",
+      "price": {
+        "amount": "209.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "2",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v9p4t0b-am",
+      "model": "990 PRO 4 TB",
+      "mpn": "MZ-V9P4T0B/AM",
+      "price": {
+        "amount": "799.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "4",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v9p4t0cw",
+      "model": "990 PRO w/ Heatsink 4 TB",
+      "mpn": "MZ-V9P4T0CW",
+      "price": {
+        "amount": "1139.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "4",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v9s1t0b-am",
+      "model": "990 EVO Plus 1 TB",
+      "mpn": "MZ-V9S1T0B/AM",
+      "price": {
+        "amount": "289.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "1",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v9s2t0b-am",
+      "model": "990 EVO Plus 2 TB",
+      "mpn": "MZ-V9S2T0B/AM",
+      "price": {
+        "amount": "579.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "2",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v9s4t0b-am",
+      "model": "990 EVO Plus 4 TB",
+      "mpn": "MZ-V9S4T0B/AM",
+      "price": {
+        "amount": "1049.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "4",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v9v1t0b-am",
+      "model": "990 1 TB",
+      "mpn": "MZ-V9V1T0B/AM",
+      "price": {
+        "amount": "229.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "1",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-v9v2t0b-am",
+      "model": "990 2 TB",
+      "mpn": "MZ-V9V2T0B/AM",
+      "price": {
+        "amount": "529.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "2",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-vap1t0b-am",
+      "model": "9100 PRO 1 TB",
+      "mpn": "MZ-VAP1T0B/AM",
+      "price": {
+        "amount": "339.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "1",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-vap1t0cw",
+      "model": "9100 PRO w/ Heatsink 1 TB",
+      "mpn": "MZ-VAP1T0CW",
+      "price": {
+        "amount": "359.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "1",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-vap2t0b-am",
+      "model": "9100 PRO 2 TB",
+      "mpn": "MZ-VAP2T0B/AM",
+      "price": {
+        "amount": "679.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "2",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-vap2t0cw",
+      "model": "9100 PRO w/ Heatsink 2 TB",
+      "mpn": "MZ-VAP2T0CW",
+      "price": {
+        "amount": "709.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "2",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-vap4t0b-am",
+      "model": "9100 PRO 4 TB",
+      "mpn": "MZ-VAP4T0B/AM",
+      "price": {
+        "amount": "1359.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "4",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-vap4t0cw",
+      "model": "9100 PRO w/ Heatsink 4 TB",
+      "mpn": "MZ-VAP4T0CW",
+      "price": {
+        "amount": "1399.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "4",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-vap8t0b-am",
+      "model": "9100 PRO 8 TB",
+      "mpn": "MZ-VAP8T0B/AM",
+      "price": {
+        "amount": "2719.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "8",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "samsung:ssd:mz-vap8t0cw",
+      "model": "9100 PRO w/ Heatsink 8 TB",
+      "mpn": "MZ-VAP8T0CW",
+      "price": {
+        "amount": "2769.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_MSRP"
+      },
+      "source": "samsung",
+      "specs": {
+        "capacity_tb": "8",
+        "form_factor": "M.2",
+        "interface": "NVMe"
+      },
+      "vendor": "samsung"
+    }
+  ],
+  "vendor": "samsung"
+}

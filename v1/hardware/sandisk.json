@@ -1,0 +1,1327 @@
+{
+  "prices": [
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsg71200tan-000g0",
+      "model": "SANDISK Optimus GX 7100X SSD for ROG Xbox Ally (X) and PC - 2TB",
+      "mpn": "SDSG71200TAN-000G0",
+      "price": {
+        "amount": "524.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "2 TB",
+        "endurance_tbw": "1200",
+        "form_factor": "M.2 2280",
+        "interface": "PCIe 4.0 x4"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsg71400tan-000g0",
+      "model": "SANDISK Optimus GX 7100X SSD for ROG Xbox Ally (X) and PC - 4TB",
+      "mpn": "SDSG71400TAN-000G0",
+      "price": {
+        "amount": "1124.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "4 TB",
+        "endurance_tbw": "2400",
+        "form_factor": "M.2 2280",
+        "interface": "PCIe 4.0 x4"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsg81100tah-000e0",
+      "model": "SANDISK Optimus GX PRO 850P NVMe SSD for PS5 consoles - 1TB",
+      "mpn": "SDSG81100TAH-000E0",
+      "price": {
+        "amount": "387.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "1 TB",
+        "endurance_tbw": "600",
+        "form_factor": "M.2 2280"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsg81200tah-000e0",
+      "model": "SANDISK Optimus GX PRO 850P NVMe SSD for PS5 consoles - 2TB",
+      "mpn": "SDSG81200TAH-000E0",
+      "price": {
+        "amount": "624.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "2 TB",
+        "endurance_tbw": "1200",
+        "form_factor": "M.2 2280"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsg81400tah-000e0",
+      "model": "SANDISK Optimus GX PRO 850P NVMe SSD for PS5 consoles - 4TB",
+      "mpn": "SDSG81400TAH-000E0",
+      "price": {
+        "amount": "1212.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "4 TB",
+        "endurance_tbw": "2400",
+        "form_factor": "M.2 2280"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsg81800tah-000e0",
+      "model": "SANDISK Optimus GX PRO 850P NVMe SSD for PS5 consoles - 8TB",
+      "mpn": "SDSG81800TAH-000E0",
+      "price": {
+        "amount": "2399.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "8 TB",
+        "endurance_tbw": "4800",
+        "form_factor": "M.2 2280"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsnp2192tan-000e0",
+      "model": "SANDISK NAS 800 NVMe SSD - 1.92TB",
+      "mpn": "SDSNP2192TAN-000E0",
+      "price": {
+        "amount": "699.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "1.92 TB",
+        "endurance_tbw": "3500",
+        "form_factor": "M.2 2280"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsnp2384tan-000e0",
+      "model": "SANDISK NAS 800 NVMe SSD - 3.84TB",
+      "mpn": "SDSNP2384TAN-000E0",
+      "price": {
+        "amount": "1374.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "3.84 TB",
+        "endurance_tbw": "7000",
+        "form_factor": "M.2 2280"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsnp2768tan-000e0",
+      "model": "SANDISK NAS 800 NVMe SSD - 7.68TB",
+      "mpn": "SDSNP2768TAN-000E0",
+      "price": {
+        "amount": "2749.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "7.68 TB",
+        "endurance_tbw": "14000",
+        "form_factor": "M.2 2280"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsnp2960gan-000e0",
+      "model": "SANDISK NAS 800 NVMe SSD - 960GB",
+      "mpn": "SDSNP2960GAN-000E0",
+      "price": {
+        "amount": "387.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "960 GB",
+        "endurance_tbw": "1750",
+        "form_factor": "M.2 2280"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsns2100tab-000g0",
+      "model": "SANDISK NAS 600 SATA SSD - 1TB",
+      "mpn": "SDSNS2100TAB-000G0",
+      "price": {
+        "amount": "349.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "1 TB",
+        "endurance_tbw": "600",
+        "form_factor": "2.5-Inch(7mm)",
+        "interface": "SATA III 6 Gb/s"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsns2200tab-000g0",
+      "model": "SANDISK NAS 600 SATA SSD - 2TB",
+      "mpn": "SDSNS2200TAB-000G0",
+      "price": {
+        "amount": "624.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "2 TB",
+        "endurance_tbw": "1300",
+        "form_factor": "2.5-Inch(7mm)",
+        "interface": "SATA III 6 Gb/s"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsns2400tab-000g0",
+      "model": "SANDISK NAS 600 SATA SSD - 4TB",
+      "mpn": "SDSNS2400TAB-000G0",
+      "price": {
+        "amount": "1249.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "4 TB",
+        "endurance_tbw": "2500",
+        "form_factor": "2.5-Inch(7mm)",
+        "interface": "SATA III 6 Gb/s"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsns2500gab-000g0",
+      "model": "SANDISK NAS 600 SATA SSD - 500GB",
+      "mpn": "SDSNS2500GAB-000G0",
+      "price": {
+        "amount": "224.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "500 GB",
+        "endurance_tbw": "350",
+        "form_factor": "2.5-Inch(7mm)",
+        "interface": "SATA III 6 Gb/s"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp51100tan-000e0",
+      "model": "SANDISK Optimus 5100 NVMe SSD - 1TB",
+      "mpn": "SDSP51100TAN-000E0",
+      "price": {
+        "amount": "249.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "1 TB",
+        "form_factor": "M.2 2280",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk QLC 3D NAND, Sandisk 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp51200tan-000e0",
+      "model": "SANDISK Optimus 5100 NVMe SSD - 2TB",
+      "mpn": "SDSP51200TAN-000E0",
+      "price": {
+        "amount": "437.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "2 TB",
+        "form_factor": "M.2 2280",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk QLC 3D NAND, Sandisk 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp51400tan-000e0",
+      "model": "SANDISK Optimus 5100 NVMe SSD - 4TB",
+      "mpn": "SDSP51400TAN-000E0",
+      "price": {
+        "amount": "749.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "4 TB",
+        "form_factor": "M.2 2280",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk QLC 3D NAND, Sandisk 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp51500gan-000e0",
+      "model": "SANDISK Optimus 5100 NVMe SSD - 500GB",
+      "mpn": "SDSP51500GAN-000E0",
+      "price": {
+        "amount": "137.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "500 GB",
+        "form_factor": "M.2 2280",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk QLC 3D NAND, Sandisk 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp71100tan-000e0",
+      "model": "SANDISK Optimus GX 7100 NVMe SSD - 1TB",
+      "mpn": "SDSP71100TAN-000E0",
+      "price": {
+        "amount": "287.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "1 TB",
+        "endurance_tbw": "600",
+        "form_factor": "M.2 2280 S3-M",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp71100tat-000e0",
+      "model": "SANDISK Optimus GX 7100M NVMe SSD - 1TB",
+      "mpn": "SDSP71100TAT-000E0",
+      "price": {
+        "amount": "287.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "1 TB",
+        "endurance_tbw": "600",
+        "form_factor": "M.2 2230",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp71200tan-000e0",
+      "model": "SANDISK Optimus GX 7100 NVMe SSD - 2TB",
+      "mpn": "SDSP71200TAN-000E0",
+      "price": {
+        "amount": "462.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "2 TB",
+        "endurance_tbw": "1200",
+        "form_factor": "M.2 2280 S3-M",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp71200tat-000e0",
+      "model": "SANDISK Optimus GX 7100M NVMe SSD - 2TB",
+      "mpn": "SDSP71200TAT-000E0",
+      "price": {
+        "amount": "474.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "2 TB",
+        "endurance_tbw": "1200",
+        "form_factor": "M.2 2230",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp71400tan-000e0",
+      "model": "SANDISK Optimus GX 7100 NVMe SSD - 4TB",
+      "mpn": "SDSP71400TAN-000E0",
+      "price": {
+        "amount": "999.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "4 TB",
+        "endurance_tbw": "2400",
+        "form_factor": "M.2 2280 S3-M",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp71500gan-000e0",
+      "model": "SANDISK Optimus GX 7100 NVMe SSD - 500GB",
+      "mpn": "SDSP71500GAN-000E0",
+      "price": {
+        "amount": "149.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "500 GB",
+        "endurance_tbw": "300",
+        "form_factor": "M.2 2280 S3-M",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp81100tah-000e0",
+      "model": "SANDISK Optimus GX PRO 850X NVMe SSD with Heatsink - 1TB",
+      "mpn": "SDSP81100TAH-000E0",
+      "price": {
+        "amount": "349.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "1 TB",
+        "endurance_tbw": "600",
+        "form_factor": "M.2 2280 S3-M",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk TLC 3D NAND, Sandisk 3D NAND",
+        "protocol": "NVMe",
+        "thermal": "With Heatsink"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp81100tan-000e0",
+      "model": "SANDISK Optimus GX PRO 850X NVMe SSD without Heatsink - 1TB",
+      "mpn": "SDSP81100TAN-000E0",
+      "price": {
+        "amount": "312.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "1 TB",
+        "endurance_tbw": "600",
+        "form_factor": "M.2 2280 S3-M",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk TLC 3D NAND, Sandisk 3D NAND",
+        "protocol": "NVMe",
+        "thermal": "Without Heatsink"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp81200tah-000e0",
+      "model": "SANDISK Optimus GX PRO 850X NVMe SSD with Heatsink - 2TB",
+      "mpn": "SDSP81200TAH-000E0",
+      "price": {
+        "amount": "562.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "2 TB",
+        "endurance_tbw": "1200",
+        "form_factor": "M.2 2280 S3-M",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk TLC 3D NAND, Sandisk 3D NAND",
+        "protocol": "NVMe",
+        "thermal": "With Heatsink"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp81200tan-000e0",
+      "model": "SANDISK Optimus GX PRO 850X NVMe SSD without Heatsink - 2TB",
+      "mpn": "SDSP81200TAN-000E0",
+      "price": {
+        "amount": "524.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "2 TB",
+        "endurance_tbw": "1200",
+        "form_factor": "M.2 2280 S3-M",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk TLC 3D NAND, Sandisk 3D NAND",
+        "protocol": "NVMe",
+        "thermal": "Without Heatsink"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp81400tah-000e0",
+      "model": "SANDISK Optimus GX PRO 850X NVMe SSD with Heatsink - 4TB",
+      "mpn": "SDSP81400TAH-000E0",
+      "price": {
+        "amount": "1099.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "4 TB",
+        "endurance_tbw": "2400",
+        "form_factor": "M.2 2280 D5-M",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk TLC 3D NAND, Sandisk 3D NAND",
+        "protocol": "NVMe",
+        "thermal": "With Heatsink"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp81400tan-000e0",
+      "model": "SANDISK Optimus GX PRO 850X NVMe SSD without Heatsink - 4TB",
+      "mpn": "SDSP81400TAN-000E0",
+      "price": {
+        "amount": "1062.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "4 TB",
+        "endurance_tbw": "2400",
+        "form_factor": "M.2 2280 D5-M",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk TLC 3D NAND, Sandisk 3D NAND",
+        "protocol": "NVMe",
+        "thermal": "Without Heatsink"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp81800tah-000e0",
+      "model": "SANDISK Optimus GX PRO 850X NVMe SSD with Heatsink - 8TB",
+      "mpn": "SDSP81800TAH-000E0",
+      "price": {
+        "amount": "2187.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "8 TB",
+        "endurance_tbw": "4800",
+        "form_factor": "M.2 2280 D5-M",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk TLC 3D NAND, Sandisk 3D NAND",
+        "protocol": "NVMe",
+        "thermal": "With Heatsink"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp81800tan-000e0",
+      "model": "SANDISK Optimus GX PRO 850X NVMe SSD without Heatsink - 8TB",
+      "mpn": "SDSP81800TAN-000E0",
+      "price": {
+        "amount": "2124.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "8 TB",
+        "endurance_tbw": "4800",
+        "form_factor": "M.2 2280 D5-M",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk TLC 3D NAND, Sandisk 3D NAND",
+        "protocol": "NVMe",
+        "thermal": "Without Heatsink"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp82100tah-000e0",
+      "model": "SANDISK Optimus GX PRO 8100 NVMe SSD - with Heatsink - 1TB",
+      "mpn": "SDSP82100TAH-000E0",
+      "price": {
+        "amount": "349.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "1 TB",
+        "endurance_tbw": "600",
+        "form_factor": "M.2 2280 S3-M",
+        "interface": "PCIe 5.0 x 4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe",
+        "thermal": "With Heatsink"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp82100tan-000e0",
+      "model": "SANDISK Optimus GX PRO 8100 NVMe SSD - without Heatsink - 1TB",
+      "mpn": "SDSP82100TAN-000E0",
+      "price": {
+        "amount": "312.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "1 TB",
+        "endurance_tbw": "600",
+        "form_factor": "M.2 2280 S3-M",
+        "interface": "PCIe 5.0 x 4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe",
+        "thermal": "Without Heatsink"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp82200tah-000e0",
+      "model": "SANDISK Optimus GX PRO 8100 NVMe SSD - with Heatsink - 2TB",
+      "mpn": "SDSP82200TAH-000E0",
+      "price": {
+        "amount": "624.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "2 TB",
+        "endurance_tbw": "1200",
+        "form_factor": "M.2 2280 S3-M",
+        "interface": "PCIe 5.0 x 4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe",
+        "thermal": "With Heatsink"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp82200tan-000e0",
+      "model": "SANDISK Optimus GX PRO 8100 NVMe SSD - without Heatsink - 2TB",
+      "mpn": "SDSP82200TAN-000E0",
+      "price": {
+        "amount": "574.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "2 TB",
+        "endurance_tbw": "1200",
+        "form_factor": "M.2 2280 S3-M",
+        "interface": "PCIe 5.0 x 4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe",
+        "thermal": "Without Heatsink"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp82400tah-000e0",
+      "model": "SANDISK Optimus GX PRO 8100 NVMe SSD - with Heatsink - 4TB",
+      "mpn": "SDSP82400TAH-000E0",
+      "price": {
+        "amount": "1249.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "4 TB",
+        "endurance_tbw": "2400",
+        "form_factor": "M.2 2280 S3-M",
+        "interface": "PCIe 5.0 x 4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe",
+        "thermal": "With Heatsink"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp82400tan-000e0",
+      "model": "SANDISK Optimus GX PRO 8100 NVMe SSD - without Heatsink - 4TB",
+      "mpn": "SDSP82400TAN-000E0",
+      "price": {
+        "amount": "1187.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "4 TB",
+        "endurance_tbw": "2400",
+        "form_factor": "M.2 2280 S3-M",
+        "interface": "PCIe 5.0 x 4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe",
+        "thermal": "Without Heatsink"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp82800tah-000e0",
+      "model": "SANDISK Optimus GX PRO 8100 NVMe SSD - with Heatsink - 8TB",
+      "mpn": "SDSP82800TAH-000E0",
+      "price": {
+        "amount": "2562.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "8 TB",
+        "endurance_tbw": "4800",
+        "form_factor": "M.2 2280 D5-M",
+        "interface": "PCIe 5.0 x 4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe",
+        "thermal": "With Heatsink"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdsp82800tan-000e0",
+      "model": "SANDISK Optimus GX PRO 8100 NVMe SSD - without Heatsink - 8TB",
+      "mpn": "SDSP82800TAN-000E0",
+      "price": {
+        "amount": "2499.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "8 TB",
+        "endurance_tbw": "4800",
+        "form_factor": "M.2 2280 D5-M",
+        "interface": "PCIe 5.0 x 4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe",
+        "thermal": "Without Heatsink"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdss31100tbb-000g0",
+      "model": "SANDISK 320 SATA SSD - 1TB",
+      "mpn": "SDSS31100TBB-000G0",
+      "price": {
+        "amount": "239.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "1 TB",
+        "form_factor": "2.5-Inch(7mm)",
+        "interface": "SATA, SATA 6Gb/s"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdss31200tbb-000g0",
+      "model": "SANDISK 320 SATA SSD - 2TB",
+      "mpn": "SDSS31200TBB-000G0",
+      "price": {
+        "amount": "439.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "2 TB",
+        "form_factor": "2.5-Inch(7mm)",
+        "interface": "SATA, SATA 6Gb/s"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdss31250gbb-000g0",
+      "model": "SANDISK 320 SATA SSD - 250GB",
+      "mpn": "SDSS31250GBB-000G0",
+      "price": {
+        "amount": "89.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "250 GB",
+        "form_factor": "2.5-Inch(7mm)",
+        "interface": "SATA, SATA 6Gb/s"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdss31500gbb-000g0",
+      "model": "SANDISK 320 SATA SSD - 500GB",
+      "mpn": "SDSS31500GBB-000G0",
+      "price": {
+        "amount": "119.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "500 GB",
+        "form_factor": "2.5-Inch(7mm)",
+        "interface": "SATA, SATA 6Gb/s"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdss51100tab-000g0",
+      "model": "SANDISK 520 SATA SSD - 1TB",
+      "mpn": "SDSS51100TAB-000G0",
+      "price": {
+        "amount": "229.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "1 TB",
+        "endurance_tbw": "400",
+        "form_factor": "2.5-Inch(7mm)",
+        "interface": "SATA, SATA 6Gb/s"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdss51200tab-000g0",
+      "model": "SANDISK 520 SATA SSD - 2TB",
+      "mpn": "SDSS51200TAB-000G0",
+      "price": {
+        "amount": "449.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "2 TB",
+        "endurance_tbw": "700",
+        "form_factor": "2.5-Inch(7mm)",
+        "interface": "SATA, SATA 6Gb/s"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdss51400tab-000g0",
+      "model": "SANDISK 520 SATA SSD - 4TB",
+      "mpn": "SDSS51400TAB-000G0",
+      "price": {
+        "amount": "899.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "4 TB",
+        "endurance_tbw": "1000",
+        "form_factor": "2.5-Inch(7mm)",
+        "interface": "SATA, SATA 6Gb/s"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdss51500gab-000g0",
+      "model": "SANDISK 520 SATA SSD - 500GB",
+      "mpn": "SDSS51500GAB-000G0",
+      "price": {
+        "amount": "137.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "500 GB",
+        "endurance_tbw": "300",
+        "form_factor": "2.5-Inch(7mm)",
+        "interface": "SATA, SATA 6Gb/s"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdssda-1t00-g28",
+      "model": "SanDisk SSD Plus 1TB",
+      "mpn": "SDSSDA-1T00-G28",
+      "price": {
+        "amount": "294.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "1 TB",
+        "form_factor": "2.5-Inch",
+        "interface": "SATA",
+        "nand": "Sandisk 3D NAND",
+        "protocol": "SATA"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdssda-250g-g28",
+      "model": "SanDisk SSD Plus 250GB",
+      "mpn": "SDSSDA-250G-G28",
+      "price": {
+        "amount": "94.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "250 GB",
+        "form_factor": "2.5-Inch",
+        "interface": "SATA",
+        "nand": "Sandisk 3D NAND",
+        "protocol": "SATA"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdssda-2t00-g28",
+      "model": "SanDisk SSD Plus 2TB",
+      "mpn": "SDSSDA-2T00-G28",
+      "price": {
+        "amount": "574.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "2 TB",
+        "form_factor": "2.5-Inch",
+        "interface": "SATA",
+        "nand": "Sandisk 3D NAND",
+        "protocol": "SATA"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdssda-500g-g28",
+      "model": "SanDisk SSD Plus 500GB",
+      "mpn": "SDSSDA-500G-G28",
+      "price": {
+        "amount": "159.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "500 GB",
+        "form_factor": "2.5-Inch",
+        "interface": "SATA",
+        "nand": "Sandisk 3D NAND",
+        "protocol": "SATA"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdssda3n-1t00-g26",
+      "model": "SanDisk SSD Plus NVMe - 1TB",
+      "mpn": "SDSSDA3N-1T00-G26",
+      "price": {
+        "amount": "287.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "1 TB",
+        "form_factor": "M.2 2280",
+        "interface": "PCIe 3.0 x 4",
+        "nand": "Sandisk QLC 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdssda3n-250g-g26",
+      "model": "SanDisk SSD Plus NVMe - 250GB",
+      "mpn": "SDSSDA3N-250G-G26",
+      "price": {
+        "amount": "92.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "250 GB",
+        "form_factor": "M.2 2280",
+        "interface": "PCIe 3.0 x 4",
+        "nand": "Sandisk QLC 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdssda3n-2t00-g26",
+      "model": "SanDisk SSD Plus NVMe - 2TB",
+      "mpn": "SDSSDA3N-2T00-G26",
+      "price": {
+        "amount": "562.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "2 TB",
+        "form_factor": "M.2 2280",
+        "interface": "PCIe 3.0 x 4",
+        "nand": "Sandisk QLC 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdssda3n-500g-g26",
+      "model": "SanDisk SSD Plus NVMe - 500GB",
+      "mpn": "SDSSDA3N-500G-G26",
+      "price": {
+        "amount": "149.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "500 GB",
+        "form_factor": "M.2 2280",
+        "interface": "PCIe 3.0 x 4",
+        "nand": "Sandisk QLC 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdssdh3-1t00-g27",
+      "model": "SanDisk Ultra 3D SSD - 1TB",
+      "mpn": "SDSSDH3-1T00-G27",
+      "price": {
+        "amount": "313.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "1 TB",
+        "endurance_tbw": "400",
+        "form_factor": "2.5-Inch(7mm)"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdssdh3-2t00-g27",
+      "model": "SanDisk Ultra 3D SSD - 2TB",
+      "mpn": "SDSSDH3-2T00-G27",
+      "price": {
+        "amount": "499.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "2 TB",
+        "endurance_tbw": "700",
+        "form_factor": "2.5-Inch(7mm)"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdssdh3-4t00-g27",
+      "model": "SanDisk Ultra 3D SSD - 4TB",
+      "mpn": "SDSSDH3-4T00-G27",
+      "price": {
+        "amount": "1255.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "4 TB",
+        "endurance_tbw": "1000",
+        "form_factor": "2.5-Inch(7mm)"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdssdh3-500g-g27",
+      "model": "SanDisk Ultra 3D SSD - 500GB",
+      "mpn": "SDSSDH3-500G-G27",
+      "price": {
+        "amount": "164.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "500 GB",
+        "endurance_tbw": "300",
+        "form_factor": "2.5-Inch(7mm)"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdssdx3n-1t00-g26",
+      "model": "SanDisk Extreme M.2 NVMe SSD - 1TB",
+      "mpn": "SDSSDX3N-1T00-G26",
+      "price": {
+        "amount": "224.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "1 TB",
+        "endurance_tbw": "600",
+        "form_factor": "M.2 2280",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdssdx3n-2t00-g26",
+      "model": "SanDisk Extreme M.2 NVMe SSD - 2TB",
+      "mpn": "SDSSDX3N-2T00-G26",
+      "price": {
+        "amount": "412.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "2 TB",
+        "endurance_tbw": "1200",
+        "form_factor": "M.2 2280",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    },
+    {
+      "category": "HARDWARE_CATEGORY_SSD",
+      "id": "sandisk:ssd:sdssdx3n-500g-g26",
+      "model": "SanDisk Extreme M.2 NVMe SSD - 500GB",
+      "mpn": "SDSSDX3N-500G-G26",
+      "price": {
+        "amount": "170.99",
+        "currency": "USD",
+        "quantity_basis": 1,
+        "type": "LIST_PRICE_TYPE_LIST"
+      },
+      "source": "sandisk",
+      "specs": {
+        "capacity": "500 GB",
+        "endurance_tbw": "300",
+        "form_factor": "M.2 2280",
+        "interface": "PCIe 4.0 x4",
+        "nand": "Sandisk 3D NAND, Sandisk TLC 3D NAND",
+        "protocol": "NVMe"
+      },
+      "vendor": "sandisk"
+    }
+  ],
+  "vendor": "sandisk"
+}
