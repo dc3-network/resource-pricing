@@ -41,6 +41,7 @@ func TestCollectFixtures(t *testing.T) {
 
 	byID := map[string]*model.CloudOffer{}
 	regions := map[string]bool{}
+	parts := map[model.Component]int{}
 
 	for _, o := range res.Offers {
 		if byID[o.GetId()] != nil {
@@ -51,6 +52,12 @@ func TestCollectFixtures(t *testing.T) {
 		regions[o.GetRegion()] = true
 		r := o.GetResources()
 
+		if o.GetKind() == model.OfferKind_OFFER_KIND_COMPONENT {
+			parts[o.GetComponent()]++
+
+			continue
+		}
+
 		if r.GetVcpu() <= 0 || r.GetMemoryGib() <= 0 || o.GetKind() != model.OfferKind_OFFER_KIND_INSTANCE || strings.Contains(o.GetSku(), "SPOT") {
 			t.Fatalf("%s: %v", o.GetId(), o)
 		}
@@ -60,9 +67,14 @@ func TestCollectFixtures(t *testing.T) {
 		}
 	}
 
-	// Today: 152 on-demand plans in 16 zones, less the 16 Developer and Starter plans se-pit1 does not offer.
+	// Today: 152 on-demand plans in 16 zones, less the 16 Developer and Starter plans se-pit1 does not offer, and in each zone
+	// 3 storage tiers and an IPv4 address.
 	if len(byID) < minOffers || len(byID) > 5000 || len(regions) < minZones {
 		t.Fatalf("%d offers in %d regions", len(byID), len(regions))
+	}
+
+	if parts[model.Component_COMPONENT_STORAGE_GIB] != 3*len(regions) || parts[model.Component_COMPONENT_IPV4] != len(regions) || len(parts) != 2 {
+		t.Fatalf("components: %v", parts)
 	}
 
 	cases := []struct {
@@ -114,6 +126,64 @@ func TestCollectFixtures(t *testing.T) {
 
 	if tier := byID["upcloud:de-fra1:DEV-1xCPU-1GB-10GB:on_demand"].GetAttrs()["storage_tier"]; tier != "standard" {
 		t.Errorf("storage_tier: got %q", tier)
+	}
+}
+
+// TestCollectComponents publishes the recorded Block Storage tiers and IPv4 address price as the price list states them, in
+// EUR per GiB, or per address, per hour.
+func TestCollectComponents(t *testing.T) {
+	res, cErr := New(collector.NewReplayClient(fixtures)).Collect(context.Background())
+
+	if cErr != nil {
+		t.Fatal(cErr)
+	}
+
+	byID := map[string]*model.CloudOffer{}
+
+	for _, o := range res.Offers {
+		byID[o.GetId()] = o
+
+		if o.GetComponent() == model.Component_COMPONENT_EGRESS_GIB {
+			t.Errorf("egress: %s", o.GetId())
+		}
+	}
+
+	storage, ipv4 := model.Component_COMPONENT_STORAGE_GIB, model.Component_COMPONENT_IPV4
+	cases := []struct {
+		id, amount  string
+		component   model.Component
+		storageType string
+	}{
+		// 0.031 cents per GiB per hour
+		{"upcloud:de-fra1:maxiops:on_demand:storage_gib", "0.00031", storage, "block"},
+		{"upcloud:se-pit1:standard:on_demand:storage_gib", "0.000159", storage, "block"},
+		// Archive, which the API calls hdd
+		{"upcloud:us-nyc1:hdd:on_demand:storage_gib", "0.000139", storage, "block"},
+		// 0.4812 cents per address per hour
+		{"upcloud:sg-sin1:ipv4_address:on_demand:ipv4", "0.004812", ipv4, ""},
+	}
+
+	for _, c := range cases {
+		o := byID[c.id]
+
+		if o == nil {
+			t.Errorf("missing %s", c.id)
+
+			continue
+		}
+
+		p := o.GetPrice()
+
+		if p.GetAmount() != c.amount || p.GetMonthlyCap() != "" || p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR || p.GetCurrency() != "EUR" || o.GetKind() != model.OfferKind_OFFER_KIND_COMPONENT || o.GetComponent() != c.component || o.GetClass() != model.ResourceClass_RESOURCE_CLASS_VM || o.GetResources() != nil || o.GetAttrs()["storage_type"] != c.storageType {
+			t.Errorf("%s: got %v", c.id, o)
+		}
+	}
+
+	// Backups and templates are not block storage.
+	for _, id := range []string{"upcloud:de-fra1:backup:on_demand:storage_gib", "upcloud:de-fra1:template:on_demand:storage_gib"} {
+		if byID[id] != nil {
+			t.Errorf("emitted %s", id)
+		}
 	}
 }
 

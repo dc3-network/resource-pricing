@@ -51,20 +51,19 @@ type published struct {
 	counts map[string]int
 }
 
-// load reads the files src publishes: its vendor file, or one file per region of its cloud provider.
+// load reads the files src publishes: its vendor or publisher file, or one file per region of its cloud provider.
 // An unreadable file contributes no records.
 func load(dataDir string, src collector.Source) published {
 	p := published{counts: map[string]int{}}
 
-	if src.FileKind() == model.FileKind_FILE_KIND_HARDWARE {
-		f := &model.HardwarePriceFile{}
-		rel := store.HardwarePath(src.Provider)
+	if rel := singleFile(src); rel != "" {
+		f, _ := store.MessageFor(strings.TrimPrefix(rel, store.Version+"/"))
 
 		if ok, lErr := store.Load(dataDir, rel, f); ok {
 			p.paths = append(p.paths, rel)
 
 			if lErr == nil {
-				p.records = store.HardwareRecords(f)
+				p.records = store.Records(f)
 				p.counts[rel] = len(p.records)
 			}
 		}
@@ -148,16 +147,28 @@ func (r *run) keep(src collector.Source, st *model.SourceStatus) error {
 	return nil
 }
 
-// publishedPaths lists the files src may have in the data tree: its vendor file, whether or not it exists, or the region files
-// of its cloud provider. An unreadable provider directory is treated like an empty one.
+// publishedPaths lists the files src may have in the data tree: its vendor or publisher file, whether or not it exists, or the
+// region files of its cloud provider. An unreadable provider directory is treated like an empty one.
 func publishedPaths(dataDir string, src collector.Source) []string {
-	if src.FileKind() == model.FileKind_FILE_KIND_HARDWARE {
-		return []string{store.HardwarePath(src.Provider)}
+	if rel := singleFile(src); rel != "" {
+		return []string{rel}
 	}
 
 	regions, _ := store.CloudPaths(dataDir, src.Provider)
 
 	return regions
+}
+
+// singleFile is the one data file of a hardware or FX source; "" for a cloud source, which has one file per region.
+func singleFile(src collector.Source) string {
+	switch src.FileKind() {
+	case model.FileKind_FILE_KIND_HARDWARE:
+		return store.HardwarePath(src.Provider)
+	case model.FileKind_FILE_KIND_FX:
+		return store.FxPath(src.Provider)
+	}
+
+	return ""
 }
 
 // unselected settles a source this run does not collect (another cadence, or --source names another source). Its status is
@@ -207,9 +218,19 @@ func removeUnpublished(cfg Config) error {
 	return nil
 }
 
-// encode sorts the collected records by id and encodes them as the data files of src: its vendor file, or one file per
-// region of its cloud provider. Offers keep their id order within each region.
+// encode sorts the collected records by id and encodes them as the data files of src: its vendor or publisher file, or one
+// file per region of its cloud provider. Offers keep their id order within each region.
 func encode(src collector.Source, res *collector.Result) ([]dataFile, []*model.Record, error) {
+	if src.FileKind() == model.FileKind_FILE_KIND_FX {
+		f := &model.FxRateFile{Publisher: src.Provider, Base: res.Rates.GetBase(), Date: res.Rates.GetDate(), Rates: res.Rates.GetRates()}
+		slices.SortFunc(f.Rates, func(a *model.FxRate, b *model.FxRate) int {
+			return strings.Compare(a.GetId(), b.GetId())
+		})
+		df, mErr := marshal(store.FxPath(src.Provider), f, len(f.GetRates()))
+
+		return []dataFile{df}, store.FxRecords(f), mErr
+	}
+
 	if src.FileKind() == model.FileKind_FILE_KIND_HARDWARE {
 		slices.SortFunc(res.Prices, func(a *model.HardwarePrice, b *model.HardwarePrice) int {
 			return strings.Compare(a.GetId(), b.GetId())

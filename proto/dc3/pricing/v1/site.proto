@@ -21,6 +21,7 @@ syntax = "proto3";
 package dc3.pricing.v1;
 
 import "dc3/pricing/v1/cloud.proto";
+import "dc3/pricing/v1/fx.proto";
 import "dc3/pricing/v1/hardware.proto";
 import "google/protobuf/timestamp.proto";
 
@@ -33,6 +34,8 @@ enum FileKind {
   FILE_KIND_HARDWARE = 2;
   // A day's change set: changes/<yyyy>/<yyyy-mm-dd>.json.
   FILE_KIND_CHANGES = 3;
+  // A publisher's FX reference rates: fx/<publisher>.json.
+  FILE_KIND_FX = 4;
 }
 
 // Health of one source.
@@ -74,9 +77,9 @@ message IndexFile {
   // Path relative to /v1/.
   string path = 1;
   FileKind kind = 2;
-  // Provider (cloud) or vendor (hardware); unset for changes files.
+  // Provider (cloud), vendor (hardware) or publisher (fx); unset for changes files.
   string provider = 3;
-  // Records (cloud and hardware files) or changes (changes files) in the file.
+  // Records (cloud, hardware and fx files) or changes (changes files) in the file.
   int32 records = 4;
   uint32 bytes = 5;
   // Lowercase hex SHA-256 of the file.
@@ -132,5 +135,6 @@ message Record {
   oneof record {
     CloudOffer offer = 1;
     HardwarePrice hardware = 2;
+    FxRate fx = 3;
   }
 }

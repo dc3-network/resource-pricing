@@ -96,6 +96,24 @@ func TestLoadSourcesRejects(t *testing.T) {
 	}
 }
 
+// TestFxSource maps kind fx to FX files owned by fx/<publisher>, which a cloud source of the same provider id does not write.
+func TestFxSource(t *testing.T) {
+	fx := strings.ReplaceAll(strings.ReplaceAll(strings.ReplaceAll(goodSource, "kind: cloud", "kind: fx"), "id: %s", "id: a-fx"), "%s", "a")
+	got, lErr := LoadSources(writeSources(t, strings.ReplaceAll(goodSource, "%s", "a")+fx))
+
+	if lErr != nil {
+		t.Fatal(lErr)
+	}
+
+	if got[1].ID != "a-fx" || got[1].FileKind() != model.FileKind_FILE_KIND_FX || got[1].Owner() != "fx/a" || !Owners(got)["fx/a"] {
+		t.Fatalf("got %+v", got[1])
+	}
+
+	if _, err := LoadSources(writeSources(t, fx+strings.ReplaceAll(fx, "id: a-fx", "id: b-fx"))); err == nil {
+		t.Error("two fx sources writing one file accepted")
+	}
+}
+
 func TestBuilt(t *testing.T) {
 	if (Source{Enabled: false, Redistribute: RedistributeYes}).Built() || (Source{Enabled: true, Redistribute: RedistributeNo}).Built() || !(Source{Enabled: true, Redistribute: RedistributeUnknown}).Built() {
 		t.Fatal("Built misclassified a source")

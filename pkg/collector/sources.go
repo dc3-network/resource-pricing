@@ -74,6 +74,8 @@ func (s Source) FileKind() model.FileKind {
 		return model.FileKind_FILE_KIND_CLOUD
 	case "hardware":
 		return model.FileKind_FILE_KIND_HARDWARE
+	case "fx":
+		return model.FileKind_FILE_KIND_FX
 	}
 
 	return model.FileKind_FILE_KIND_UNSPECIFIED
@@ -90,12 +92,12 @@ func (s Source) Publishes() bool {
 	return s.Redistribute != RedistributeNo
 }
 
-// Owner is the data-tree owner (store.Owner) of the source's files: cloud/<provider> or hardware/<vendor>.
+// Owner is the data-tree owner (store.Owner) of the source's files: cloud/<provider>, hardware/<vendor> or fx/<publisher>.
 func (s Source) Owner() string {
 	return s.Kind + "/" + s.Provider
 }
 
-// Owners returns the owners of the files that sources may publish. Any other provider or vendor file is no source's.
+// Owners returns the owners of the files that sources may publish. Any other provider, vendor or publisher file is no source's.
 func Owners(sources []Source) map[string]bool {
 	out := map[string]bool{}
 
@@ -134,7 +136,7 @@ func LoadSources(path string) ([]Source, error) {
 		case s.ID == "" || seen[s.ID]:
 			return nil, ErrSourcesInvalid.WithVars("missing or duplicate id " + s.ID)
 		case s.FileKind() == model.FileKind_FILE_KIND_UNSPECIFIED:
-			return nil, ErrSourcesInvalid.WithVars(s.ID + ": kind must be cloud or hardware")
+			return nil, ErrSourcesInvalid.WithVars(s.ID + ": kind must be cloud, hardware or fx")
 		case s.Provider == "":
 			return nil, ErrSourcesInvalid.WithVars(s.ID + ": provider is empty")
 		case !slices.Contains([]string{MethodAPI, MethodScrape, MethodManual}, s.Method):

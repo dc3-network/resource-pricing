@@ -53,16 +53,45 @@ func HardwareRecords(f *model.HardwarePriceFile) []*model.Record {
 	return out
 }
 
+// FxRecords wraps the rates of f as records.
+func FxRecords(f *model.FxRateFile) []*model.Record {
+	out := make([]*model.Record, 0, len(f.GetRates()))
+
+	for _, r := range f.GetRates() {
+		out = append(out, &model.Record{Record: &model.Record_Fx{Fx: r}})
+	}
+
+	return out
+}
+
+// Records wraps the records of a cloud, hardware or FX file; any other message has none.
+func Records(m proto.Message) []*model.Record {
+	switch f := m.(type) {
+	case *model.CloudOfferFile:
+		return CloudRecords(f)
+	case *model.HardwarePriceFile:
+		return HardwareRecords(f)
+	case *model.FxRateFile:
+		return FxRecords(f)
+	}
+
+	return nil
+}
+
 // RecordID returns the id of the wrapped record.
 func RecordID(r *model.Record) string {
 	if o := r.GetOffer(); o != nil {
 		return o.GetId()
 	}
 
+	if x := r.GetFx(); x != nil {
+		return x.GetId()
+	}
+
 	return r.GetHardware().GetId()
 }
 
-// RecordAmount returns the headline amount of the wrapped record: the price amount, or the market median.
+// RecordAmount returns the headline amount of the wrapped record: the price amount, the market median, or the FX rate.
 func RecordAmount(r *model.Record) string {
 	if o := r.GetOffer(); o != nil {
 		if m := o.GetMarket(); m != nil {
@@ -70,6 +99,10 @@ func RecordAmount(r *model.Record) string {
 		}
 
 		return o.GetPrice().GetAmount()
+	}
+
+	if x := r.GetFx(); x != nil {
+		return x.GetRate()
 	}
 
 	return r.GetHardware().GetPrice().GetAmount()

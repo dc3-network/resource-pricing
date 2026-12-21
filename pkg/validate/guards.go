@@ -24,6 +24,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/dc3-network/resource-pricing/pkg/decimal"
 	"github.com/dc3-network/resource-pricing/pkg/model"
@@ -52,6 +53,8 @@ const (
 var (
 	idPattern       = regexp.MustCompile(`^([a-z0-9-]+):([a-z0-9-]+):([^:\s]+):(on_demand|spot|reserved|market)(:[a-z0-9_.-]+)?$`)
 	currencyPattern = regexp.MustCompile(`^[A-Z]{3}$`)
+	// fxIDPattern is an FX rate id: <publisher>:<base>:<currency>, the codes lowercase.
+	fxIDPattern = regexp.MustCompile(`^([a-z0-9-]+):([a-z]{3}):([a-z]{3})$`)
 )
 
 // GuardError is a rejected data file. Class and Note are safe to publish; Detail is for logs only.
@@ -125,7 +128,7 @@ func cloudOffer(o *model.CloudOffer) string {
 	}
 
 	if p := o.GetPrice(); p != nil {
-		return price(p, m[4])
+		return price(p, m[4], o.GetComponent())
 	}
 
 	if a := o.GetMarket(); a != nil {
@@ -143,14 +146,18 @@ func gpuSet(g *model.Gpu) bool {
 	return g.GetCount() > 0
 }
 
-func price(p *model.Price, idModel string) string {
+// price checks a price; part is the offer's component. Egress is priced per GiB transferred, which no hour divides; every
+// other price is per hour.
+func price(p *model.Price, idModel string, part model.Component) string {
 	switch {
 	case p.GetModel() == model.PricingModel_PRICING_MODEL_UNSPECIFIED:
 		return "price.model is unspecified"
 	case idModel != strings.ToLower(strings.TrimPrefix(p.GetModel().String(), "PRICING_MODEL_")):
 		return "id model segment differs from price.model"
-	case p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR:
-		return "price.unit is not PRICE_UNIT_HOUR; every cloud price is per hour"
+	case part == model.Component_COMPONENT_EGRESS_GIB && p.GetUnit() != model.PriceUnit_PRICE_UNIT_GIB:
+		return "price.unit is not PRICE_UNIT_GIB; egress is priced per GiB"
+	case part != model.Component_COMPONENT_EGRESS_GIB && p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR:
+		return "price.unit is not PRICE_UNIT_HOUR; every cloud price but egress is per hour"
 	case !currencyPattern.MatchString(p.GetCurrency()):
 		return "price.currency is not an ISO 4217 code"
 	case !amount(p.GetAmount()):
@@ -219,6 +226,57 @@ func HardwareFile(f *model.HardwarePriceFile) error {
 	}
 
 	return nil
+}
+
+// FxFile checks the structural rules of an FX file that the JSON Schema cannot express: an ISO 4217 base and reference date,
+// and rates sorted and unique by an id built from the publisher, base and currency, each a positive canonical decimal.
+func FxFile(f *model.FxRateFile) error {
+	base := f.GetBase()
+
+	switch {
+	case len(f.GetRates()) == 0:
+		return guard(ClassNoRecords, f.GetPublisher())
+	case !currencyPattern.MatchString(base):
+		return guard(ClassRecord, f.GetPublisher()+": base is not an ISO 4217 code")
+	case !date(f.GetDate()):
+		return guard(ClassRecord, f.GetPublisher()+": date is not YYYY-MM-DD")
+	}
+
+	seen := make(map[string]bool, len(f.GetRates()))
+
+	for i, r := range f.GetRates() {
+		m := fxIDPattern.FindStringSubmatch(r.GetId())
+
+		switch {
+		case seen[r.GetId()]:
+			return guard(ClassRecord, "duplicate id "+r.GetId())
+		case i > 0 && f.GetRates()[i-1].GetId() > r.GetId():
+			return guard(ClassRecord, "rates not sorted by id at "+r.GetId())
+		case m == nil:
+			return guard(ClassRecord, r.GetId()+": id does not match <publisher>:<base>:<currency>")
+		case m[1] != f.GetPublisher() || m[2] != strings.ToLower(base) || m[3] != strings.ToLower(r.GetCurrency()):
+			return guard(ClassRecord, r.GetId()+": id segments differ from publisher, base or currency")
+		case !currencyPattern.MatchString(r.GetCurrency()):
+			return guard(ClassRecord, r.GetId()+": currency is not an ISO 4217 code")
+		case r.GetCurrency() == base:
+			return guard(ClassRecord, r.GetId()+": currency is the base")
+		case !amount(r.GetRate()):
+			return guard(ClassRecord, r.GetId()+": rate is not a positive canonical decimal")
+		case r.GetSource() == "":
+			return guard(ClassRecord, r.GetId()+": source is empty")
+		}
+
+		seen[r.GetId()] = true
+	}
+
+	return nil
+}
+
+// date reports whether s is a calendar date written YYYY-MM-DD.
+func date(s string) bool {
+	_, pErr := time.Parse(time.DateOnly, s)
+
+	return pErr == nil
 }
 
 // FileSize rejects a data file over MaxFileBytes.

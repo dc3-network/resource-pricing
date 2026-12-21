@@ -26,7 +26,8 @@
 // regions needs a project and credentials, so availability comes from the product catalog the pricing page embeds, which
 // lists per flavor and OS the regions of each price. A page price group selects the catalog's hourly pricing of the flavor
 // at that price: the base "b3-8.consumption", or a variant for a group of regions ("b3-8.consumption.LZ.EU", ".3AZ") or one
-// region (".US-EAST-LZ-DAL-A"). The amount is the catalog's, exact in micro-cents.
+// region (".US-EAST-LZ-DAL-A"). The amount is the catalog's, exact in micro-cents. Block storage, IPv4 addresses and
+// outgoing traffic are priced the same way, as components (see components.go).
 package ovh
 
 import (
@@ -69,20 +70,27 @@ var (
 	planCode   = regexp.MustCompile(`^[a-z0-9][a-z0-9.-]*$`)
 )
 
-// subsidiary is an OVHcloud subsidiary: its catalog, its pricing page, the currency its catalog must state, and floors.
+// subsidiary is an OVHcloud subsidiary: its catalog, its pricing page, the currency its catalog must state, and floors,
+// of which minVolumes, minAddresses and minEgress count component records (see components.go).
 type subsidiary struct {
-	code        string
-	currency    string
-	catalogURL  string
-	pageURL     string
-	minFlavors  int
-	minListings int
-	minRegions  int
+	code         string
+	currency     string
+	catalogURL   string
+	pageURL      string
+	minFlavors   int
+	minListings  int
+	minRegions   int
+	minVolumes   int
+	minAddresses int
+	minEgress    int
 }
 
+// The component floors, from today's counts: the FR page prices 3 volume types in 39, 39 and 38 regions (116 records), the
+// public IPv4 in 40 regions and the floating IPv4 in 20 (60), and outgoing traffic in the 3 Asia-Pacific regions; the US
+// page prices 3 volume types in 15 regions (45), but neither address at a price its catalog has, and no traffic.
 var subsidiaries = []subsidiary{
-	{code: "FR", currency: "EUR", catalogURL: frAPI + catalogPath + "FR", pageURL: "https://www.ovhcloud.com/fr/public-cloud/prices/", minFlavors: 70, minListings: 50, minRegions: 25},
-	{code: "US", currency: "USD", catalogURL: usAPI + catalogPath + "US", pageURL: "https://us.ovhcloud.com/public-cloud/prices/", minFlavors: 35, minListings: 30, minRegions: 10},
+	{code: "FR", currency: "EUR", catalogURL: frAPI + catalogPath + "FR", pageURL: "https://www.ovhcloud.com/fr/public-cloud/prices/", minFlavors: 70, minListings: 50, minRegions: 25, minVolumes: 80, minAddresses: 40, minEgress: 2},
+	{code: "US", currency: "USD", catalogURL: usAPI + catalogPath + "US", pageURL: "https://us.ovhcloud.com/public-cloud/prices/", minFlavors: 35, minListings: 30, minRegions: 10, minVolumes: 30},
 }
 
 func init() {
@@ -105,13 +113,14 @@ func (c *Collector) Provider() string           { return provider }
 func (c *Collector) Cadence() collector.Cadence { return collector.Daily }
 func (c *Collector) RequiredEnv() []string      { return nil }
 
-// Collect emits one on-demand Linux record per flavor and region a subsidiary's pricing page lists it in. A region is
-// published from the first subsidiary that lists it, and a flavor listed twice in a region keeps its first listing. Either
-// subsidiary failing fails the whole source.
+// Collect emits one on-demand Linux record per flavor and region a subsidiary's pricing page lists it in, and the
+// component records of components.go. A region is published from the first subsidiary that lists it, and a flavor or
+// component listed twice in a region keeps its first listing. Either subsidiary failing fails the whole source.
 func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	var out []*model.CloudOffer
 
 	owners, seen := map[string]string{}, map[string]bool{}
+	instances := 0
 
 	for _, s := range subsidiaries {
 		offers, oErr := c.collect(ctx, s)
@@ -127,6 +136,10 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 
 			seen[o.GetId()] = true
 			out = append(out, o)
+
+			if o.GetKind() == model.OfferKind_OFFER_KIND_INSTANCE {
+				instances++
+			}
 		}
 
 		for _, o := range offers {
@@ -136,14 +149,14 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		}
 	}
 
-	if len(out) < minOffers {
+	if instances < minOffers {
 		return nil, collector.Fail(collector.ClassFormat)
 	}
 
 	return &collector.Result{Offers: out}, nil
 }
 
-// collect fetches one subsidiary's catalog and pricing page and builds its offers.
+// collect fetches one subsidiary's catalog and pricing page and builds its instance and component offers.
 func (c *Collector) collect(ctx context.Context, s subsidiary) ([]*model.CloudOffer, error) {
 	var cat catalog
 
@@ -157,13 +170,25 @@ func (c *Collector) collect(ctx context.Context, s subsidiary) ([]*model.CloudOf
 		return nil, gErr
 	}
 
-	listings, pErr := parsePage(body)
+	listings, parts, pErr := parsePage(body)
 
 	if pErr != nil {
 		return nil, pErr
 	}
 
-	return s.offers(&cat, listings)
+	offers, oErr := s.offers(&cat, listings)
+
+	if oErr != nil {
+		return nil, oErr
+	}
+
+	components, cErr := s.components(&cat, parts)
+
+	if cErr != nil {
+		return nil, cErr
+	}
+
+	return append(offers, components...), nil
 }
 
 // offers builds a subsidiary's offers, one per flavor and region of each Linux price group of the page, priced by the
@@ -235,29 +260,21 @@ func (s subsidiary) group(l listing, g pagePrice, addons []addon) ([]*model.Clou
 		return nil, nil
 	}
 
-	amt, aErr := amount(a.hourly())
+	amt, aErr := amount(a.rate())
 
 	if aErr != nil {
 		return nil, aErr
 	}
 
-	var out []*model.CloudOffer
+	regions, rErr := g.regions()
 
-	seen := map[string]bool{}
+	if rErr != nil {
+		return nil, rErr
+	}
 
-	for _, raw := range g.Regions {
-		region := strings.ToLower(raw)
+	out := make([]*model.CloudOffer, 0, len(regions))
 
-		if !regionCode.MatchString(region) {
-			return nil, collector.Fail(collector.ClassFormat)
-		}
-
-		if seen[region] {
-			continue
-		}
-
-		seen[region] = true
-
+	for _, region := range regions {
 		out = append(out, &model.CloudOffer{
 			Id:        provider + ":" + region + ":" + l.PlanCode + ":on_demand",
 			Provider:  provider,
@@ -275,20 +292,43 @@ func (s subsidiary) group(l listing, g pagePrice, addons []addon) ([]*model.Clou
 	return out, nil
 }
 
-// priced returns the hourly pricing of flavor code at price, in micro-cents: the base pricing ("b3-8.consumption"), else
-// the matching variant first by planCode. Variants at one price differ only in name and the regions they are sold in,
-// which the page gives.
+// regions returns the group's regions lowercased, each once, failing with format_changed when one cannot be part of an id.
+func (p pagePrice) regions() ([]string, error) {
+	out := make([]string, 0, len(p.Regions))
+	seen := map[string]bool{}
+
+	for _, raw := range p.Regions {
+		region := strings.ToLower(raw)
+
+		if !regionCode.MatchString(region) {
+			return nil, collector.Fail(collector.ClassFormat)
+		}
+
+		if seen[region] {
+			continue
+		}
+
+		seen[region] = true
+		out = append(out, region)
+	}
+
+	return out, nil
+}
+
+// priced returns the hourly pricing of code at price, in micro-cents: the base pricing ("b3-8.consumption",
+// "publicip.ip.hour.consumption"), else the matching variant first by planCode. Variants at one price differ only in name
+// and the regions they are sold in, which the page gives.
 func priced(addons []addon, code string, price int64) (addon, bool) {
 	var best addon
 
 	found := false
 
 	for _, a := range addons {
-		if a.hourly() != price {
+		if a.rate() != price {
 			continue
 		}
 
-		if a.PlanCode == code+consumption {
+		if base, variant := baseCode(a.PlanCode); base == code && variant == "" {
 			return a, true
 		}
 
@@ -300,8 +340,8 @@ func priced(addons []addon, code string, price int64) (addon, bool) {
 	return best, found
 }
 
-// TrimFixture keeps only what the collector reads: the catalog's currency and hourly Linux flavor addons, and the compute
-// category of a pricing page's product catalog.
+// TrimFixture keeps only what the collector reads: the catalog's currency, hourly Linux flavor addons and component addons,
+// and the compute and component categories of a pricing page's product catalog.
 func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) {
 	if strings.HasPrefix(req.URL.Path, "/1.0/order/catalog/") {
 		return trimCatalog(body)

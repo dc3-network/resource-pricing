@@ -31,10 +31,13 @@ import (
 
 // The Product Catalog API (v2alpha1, unauthenticated) lists every product Scaleway sells, a page at a time:
 // {"products":[product, ...], "total_count":n}, the page numbered from 1 (page 0 is a 400), product_types repeated to
-// select types. The reference gives page_size no maximum; pages of 500 keep each response, and fixture, near 0.5 MB.
+// select types. The reference gives page_size no maximum; pages of 500 keep each response, and fixture, near 0.5 MB. The
+// address products have no product type, so the components are read from the listing of every type (see components.go),
+// fetched in pages of allPageSize: today's 5,833 products, 4.2 MB, in one response.
 const (
-	catalogURL = "https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products"
-	pageSize   = 500
+	catalogURL  = "https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products"
+	pageSize    = 500
+	allPageSize = 10_000
 	// maxPages is a safety limit far above today's 4 pages.
 	maxPages = 50
 	// nanosPerUnit is the scale of google.type.Money's nanos.
@@ -92,6 +95,12 @@ type properties struct {
 	Hardware     *hardware     `json:"hardware"`
 	Instance     *instance     `json:"instance"`
 	ElasticMetal *elasticMetal `json:"elastic_metal"`
+	BlockStorage *blockStorage `json:"block_storage"`
+}
+
+// blockStorage holds a Block Storage product's properties: volume is set for a volume type, snapshot for snapshots.
+type blockStorage struct {
+	Volume *struct{} `json:"volume"`
 }
 
 type instance struct {
@@ -135,15 +144,30 @@ func (h *hardware) gpuCount() int32 {
 	return max(h.GPU.Count, 0)
 }
 
-// fetchProducts returns every Instance and Elastic Metal product, failing with format_changed when a page lacks total_count
-// or the listing ends short of it, and with parse_error when it does not end within maxPages.
+// fetchProducts returns every Instance and Elastic Metal product (see fetchCatalog).
 func fetchProducts(ctx context.Context, client *collector.HTTPClient) ([]product, error) {
+	return fetchCatalog(ctx, client, productTypes, pageSize)
+}
+
+// fetchAll returns every product of every type (see fetchCatalog).
+func fetchAll(ctx context.Context, client *collector.HTTPClient) ([]product, error) {
+	return fetchCatalog(ctx, client, nil, allPageSize)
+}
+
+// fetchCatalog returns every product of types, or of every type when types is empty, in pages of size, failing with
+// format_changed when a page lacks total_count or the listing ends short of it, and with parse_error when it does not end
+// within maxPages.
+func fetchCatalog(ctx context.Context, client *collector.HTTPClient, types []string, size int) ([]product, error) {
 	var out []product
 
 	for n := 1; n <= maxPages; n++ {
 		var p catalogPage
 
-		q := url.Values{"page": {strconv.Itoa(n)}, "page_size": {strconv.Itoa(pageSize)}, "product_types": productTypes}
+		q := url.Values{"page": {strconv.Itoa(n)}, "page_size": {strconv.Itoa(size)}}
+
+		if len(types) > 0 {
+			q["product_types"] = types
+		}
 
 		if err := client.GetJSON(ctx, catalogURL+"?"+q.Encode(), nil, &p); err != nil {
 			return nil, err
@@ -179,11 +203,12 @@ func hourlyPrice(m money, u unitOfMeasure) (*model.Price, error) {
 		return nil, collector.Fail(collector.ClassFormat)
 	}
 
-	if m.Nanos <= -nanosPerUnit || m.Nanos >= nanosPerUnit {
-		return nil, collector.Fail(collector.ClassParse)
+	amount, vErr := value(m)
+
+	if vErr != nil {
+		return nil, vErr
 	}
 
-	amount := new(big.Rat).SetFrac(new(big.Int).Add(new(big.Int).Mul(big.NewInt(m.Units), big.NewInt(nanosPerUnit)), big.NewInt(m.Nanos)), big.NewInt(nanosPerUnit))
 	amount.Mul(amount, big.NewRat(factor, u.Size))
 
 	if amount.Sign() <= 0 {
@@ -197,4 +222,13 @@ func hourlyPrice(m money, u unitOfMeasure) (*model.Price, error) {
 	}
 
 	return collector.OnDemandPrice(hourly, "", m.CurrencyCode)
+}
+
+// value returns a money amount exactly, failing with parse_error when its nanos are out of range.
+func value(m money) (*big.Rat, error) {
+	if m.Nanos <= -nanosPerUnit || m.Nanos >= nanosPerUnit {
+		return nil, collector.Fail(collector.ClassParse)
+	}
+
+	return new(big.Rat).SetFrac(new(big.Int).Add(new(big.Int).Mul(big.NewInt(m.Units), big.NewInt(nanosPerUnit)), big.NewInt(m.Nanos)), big.NewInt(nanosPerUnit)), nil
 }

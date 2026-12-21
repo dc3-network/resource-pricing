@@ -19,6 +19,7 @@
 package collector
 
 import (
+	"math/big"
 	"testing"
 
 	"github.com/dc3-network/resource-pricing/pkg/model"
@@ -63,5 +64,29 @@ func TestOnDemandPrice(t *testing.T) {
 
 	if _, gErr := OnDemandPrice("1/2", "", "USD"); gErr == nil || gErr.Error() != ClassParse {
 		t.Fatalf("bad amount: %v", gErr)
+	}
+}
+
+func TestMonthlyToHourly(t *testing.T) {
+	if MonthHours != 728 {
+		t.Fatalf("MonthHours = %d, want 52 weeks of 168 hours over 12 months, 728", MonthHours)
+	}
+
+	cases := map[string]string{
+		// 0.08 / 728 = 0.000109890109890...
+		"0.08": "0.00010989011",
+		// 7.28 / 728 terminates
+		"7.28": "0.01",
+		"3.64": "0.005",
+		// 0.5 / 728 = 0.000686813186813...
+		"0.5": "0.000686813187",
+	}
+
+	for monthly, want := range cases {
+		r, _ := new(big.Rat).SetString(monthly)
+
+		if got := MonthlyToHourly(r); got != want {
+			t.Errorf("MonthlyToHourly(%s) = %q, want %q", monthly, got, want)
+		}
 	}
 }

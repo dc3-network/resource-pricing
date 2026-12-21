@@ -1,0 +1,30 @@
+{
+  "$id": "dc3.pricing.v1.FxRate.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One reference exchange rate.",
+  "properties": {
+    "currency": {
+      "default": "",
+      "description": "ISO 4217 code; never the base.",
+      "type": "string"
+    },
+    "id": {
+      "default": "",
+      "description": "Stable identifier: \u003cpublisher\u003e:\u003cbase\u003e:\u003ccurrency\u003e, lowercase.",
+      "type": "string"
+    },
+    "rate": {
+      "default": "",
+      "description": "Units of currency per one unit of base, as published, as a decimal string.",
+      "type": "string"
+    },
+    "source": {
+      "default": "",
+      "description": "Source registry id that produced the record (sources/sources.yaml).",
+      "type": "string"
+    }
+  },
+  "title": "Fx Rate",
+  "type": "object"
+}

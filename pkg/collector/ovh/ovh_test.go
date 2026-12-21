@@ -87,7 +87,15 @@ func TestCollectFixtures(t *testing.T) {
 		byID[o.GetId()] = o
 		r, p := o.GetResources(), o.GetPrice()
 
-		if r.GetVcpu() <= 0 || r.GetMemoryGib() <= 0 || o.GetRegion() != strings.ToLower(o.GetRegion()) || p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR || p.GetModel() != model.PricingModel_PRICING_MODEL_ON_DEMAND {
+		if o.GetRegion() != strings.ToLower(o.GetRegion()) || p.GetModel() != model.PricingModel_PRICING_MODEL_ON_DEMAND {
+			t.Fatalf("%s: %v", o.GetId(), o)
+		}
+
+		if o.GetKind() == model.OfferKind_OFFER_KIND_COMPONENT {
+			continue
+		}
+
+		if r.GetVcpu() <= 0 || r.GetMemoryGib() <= 0 || p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR {
 			t.Fatalf("%s: %v", o.GetId(), o)
 		}
 
@@ -156,6 +164,88 @@ func TestCollectFixtures(t *testing.T) {
 	for _, o := range byID {
 		if o.GetSku() == "rubin-nvl8" || o.GetSku() == "image" {
 			t.Errorf("non-instance emitted: %s", o.GetId())
+		}
+	}
+}
+
+// TestCollectComponents publishes the recorded block storage, IPv4 and egress prices as the catalog states them.
+func TestCollectComponents(t *testing.T) {
+	res, cErr := New(collector.NewReplayClient(fixtures)).Collect(context.Background())
+
+	if cErr != nil {
+		t.Fatal(cErr)
+	}
+
+	byID := map[string]*model.CloudOffer{}
+	counts := map[model.Component]int{}
+
+	for _, o := range res.Offers {
+		if o.GetKind() != model.OfferKind_OFFER_KIND_COMPONENT {
+			continue
+		}
+
+		byID[o.GetId()] = o
+		counts[o.GetComponent()]++
+
+		if o.GetClass() != model.ResourceClass_RESOURCE_CLASS_VM || o.GetResources() != nil {
+			t.Fatalf("%s: %v", o.GetId(), o)
+		}
+	}
+
+	// 164 volumes, 60 addresses and 3 egress records today.
+	storage, ipv4, egress := model.Component_COMPONENT_STORAGE_GIB, model.Component_COMPONENT_IPV4, model.Component_COMPONENT_EGRESS_GIB
+
+	if counts[storage] < 110 || counts[storage] > 300 || counts[ipv4] < 40 || counts[ipv4] > 150 || counts[egress] < 2 || counts[egress] > 20 {
+		t.Fatalf("components: %v", counts)
+	}
+
+	hour, gib := model.PriceUnit_PRICE_UNIT_HOUR, model.PriceUnit_PRICE_UNIT_GIB
+	cases := []struct {
+		id, amount, currency string
+		unit                 model.PriceUnit
+		component            model.Component
+		attrs                map[string]string
+	}{
+		// 5900 micro-cents per GiB per hour ("GiB*h")
+		{"ovh:gra11:volume.classic:on_demand:storage_gib", "0.000059", "EUR", hour, storage, map[string]string{attrCategory: "block-storage", attrSubsidiary: "FR", attrStorageType: "block"}},
+		// the page lists Local Zones in the base price group
+		{"ovh:eu-west-lz-bru-a:volume.high-speed-gen2:on_demand:storage_gib", "0.000119", "EUR", hour, storage, nil},
+		{"ovh:us-east-va-1:volume.high-speed:on_demand:storage_gib", "0.000132", "USD", hour, storage, map[string]string{attrSubsidiary: "US"}},
+		// 270000 micro-cents, "price for one hour"
+		{"ovh:gra11:publicip.ip:on_demand:ipv4", "0.0027", "EUR", hour, ipv4, map[string]string{attrCategory: "public-ip"}},
+		{"ovh:gra11:floatingip.floatingip:on_demand:ipv4", "0.0027", "EUR", hour, ipv4, map[string]string{attrCategory: "floating-ips-standard"}},
+		// 1000000 micro-cents per GiB from 1025 GiB, the first 1024 priced 0; Mumbai from the page's group with Singapore
+		{"ovh:sgp1:bandwidth_instance_out:on_demand:egress_gib", "0.01", "EUR", gib, egress, map[string]string{attrFreeAllowance: "1024 GiB", attrCategory: "instance-public-traffic"}},
+		{"ovh:ap-south-mum-1:bandwidth_instance_out:on_demand:egress_gib", "0.01", "EUR", gib, egress, map[string]string{attrFreeAllowance: "1024 GiB"}},
+	}
+
+	for _, c := range cases {
+		o := byID[c.id]
+
+		if o == nil {
+			t.Errorf("missing %s", c.id)
+
+			continue
+		}
+
+		p := o.GetPrice()
+
+		if p.GetAmount() != c.amount || p.GetCurrency() != c.currency || p.GetUnit() != c.unit || o.GetComponent() != c.component {
+			t.Errorf("%s: got %v", c.id, o)
+		}
+
+		for k, v := range c.attrs {
+			if o.GetAttrs()[k] != v {
+				t.Errorf("%s: attr %s = %q", c.id, k, o.GetAttrs()[k])
+			}
+		}
+	}
+
+	// Traffic the page shows as included is not published as a zero, nor are the US addresses, whose page price (0.00319)
+	// no catalog pricing has.
+	for _, id := range []string{"ovh:gra11:bandwidth_instance_out:on_demand:egress_gib", "ovh:us-east-va-1:publicip.ip:on_demand:ipv4", "ovh:gra11:bandwidth_instance_in:on_demand:egress_gib"} {
+		if byID[id] != nil {
+			t.Errorf("emitted %s", id)
 		}
 	}
 }

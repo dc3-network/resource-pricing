@@ -18,6 +18,7 @@
 
 // Package azure collects Linux on-demand virtual machine prices from the unauthenticated Azure Retail Prices API, with the
 // vCPUs, memory and GPUs of each size from Microsoft's public documentation (see docs.go). Sizes without specs are left out.
+// Block storage, internet egress and public IPv4 component prices come from the same API (see components.go).
 package azure
 
 import (
@@ -95,6 +96,7 @@ type page struct {
 type item struct {
 	CurrencyCode         string      `json:"currencyCode"`
 	RetailPrice          json.Number `json:"retailPrice"`
+	TierMinimumUnits     json.Number `json:"tierMinimumUnits"`
 	ArmRegionName        string      `json:"armRegionName"`
 	ArmSkuName           string      `json:"armSkuName"`
 	ProductName          string      `json:"productName"`
@@ -119,13 +121,14 @@ type candidate struct {
 	offer *model.CloudOffer
 }
 
-// Collect pages through the price list while it reads the specs, since they come from other hosts. The first failure
-// cancels the other request chain and is the one returned.
+// Collect pages through the VM price list while it reads the specs, since they come from other hosts, and the components'
+// price list (see components.go). The first failure cancels the other request chains and is the one returned.
 func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	runCtx, cancel := context.WithCancel(ctx)
 	defer cancel()
 
 	var offers []*model.CloudOffer
+	var rows []item
 	var sizes *specs
 	var first error
 	var once sync.Once
@@ -162,6 +165,18 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		sizes = s
 	})
 
+	wg.Go(func() {
+		r, cErr := c.componentRows(runCtx)
+
+		if cErr != nil {
+			fail(cErr)
+
+			return
+		}
+
+		rows = r
+	})
+
 	wg.Wait()
 
 	if first != nil {
@@ -174,83 +189,109 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		return nil, rErr
 	}
 
-	return &collector.Result{Offers: withSpecs}, nil
+	parts, pErr := components(rows, regionsOf(offers), time.Now().UTC().Format(time.RFC3339))
+
+	if pErr != nil {
+		return nil, pErr
+	}
+
+	return &collector.Result{Offers: append(withSpecs, parts...)}, nil
 }
 
-// prices pages through the price list and returns one offer per id, with global rows resolved by collector.ExpandGlobal.
-// Pages are read in order, as a sequential walk of the next-page links would, but fetched fetchWidth at a time: page n's link
-// is page 1's with its $skip offset scaled by n, and each page's own next link must be the one predicted. Up to fetchWidth-1
-// requests past the last page are made and dropped.
+// prices pages through the VM price list and returns one offer per id, with global rows resolved by collector.ExpandGlobal.
 func (c *Collector) prices(ctx context.Context) ([]*model.CloudOffer, error) {
 	now := time.Now().UTC().Format(time.RFC3339)
 	byID := map[string]candidate{}
-	var first page
 
-	if err := c.client.GetJSON(ctx, firstPage(), nil, &first); err != nil {
+	if err := c.walk(ctx, firstPage(), func(p page) error { return addRows(p, byID, now) }); err != nil {
 		return nil, err
 	}
 
-	if err := addRows(first, byID, now); err != nil {
-		return nil, err
+	offers := make([]*model.CloudOffer, 0, len(byID))
+
+	for _, cand := range byID {
+		offers = append(offers, cand.offer)
+	}
+
+	// The VM price list itself is Azure's region list: every region that sells a virtual machine appears in it.
+	return collector.ExpandGlobal(offers, regionsOf(offers)), nil
+}
+
+// regionsOf returns the sorted regions of offers, without Global.
+func regionsOf(offers []*model.CloudOffer) []string {
+	regions := map[string]bool{}
+
+	for _, o := range offers {
+		if r := o.GetRegion(); r != collector.Global {
+			regions[r] = true
+		}
+	}
+
+	return slices.Sorted(maps.Keys(regions))
+}
+
+// walk pages through a listing from its first page's URL and hands each page to add, in order. Pages are read in order, as a
+// sequential walk of the next-page links would, but fetched fetchWidth at a time: page n's link is page 1's with its $skip
+// offset scaled by n, and each page's own next link must be the one predicted. Up to fetchWidth-1 requests past the last page
+// are made and dropped.
+func (c *Collector) walk(ctx context.Context, firstURL string, add func(p page) error) error {
+	var first page
+
+	if err := c.client.GetJSON(ctx, firstURL, nil, &first); err != nil {
+		return err
+	}
+
+	if err := add(first); err != nil {
+		return err
 	}
 
 	next, lErr := nextPage(first.NextPageLink)
 
 	if lErr != nil {
-		return nil, lErr
+		return lErr
 	}
 
-	if next != "" && !c.client.PageCapReached(1) {
-		pageURL, pErr := pager(next)
-
-		if pErr != nil {
-			return nil, pErr
-		}
-
-		ended := false
-
-		// Index i is page i+2 (1-based).
-		oErr := collector.Ordered(ctx, c.client.PageLimit(maxPages)-1, fetchWidth, func(pageCtx context.Context, i int) (page, error) {
-			var p page
-			gErr := c.client.GetJSON(pageCtx, pageURL(i+1), nil, &p)
-
-			return p, gErr
-		}, func(i int, p page) (bool, error) {
-			if err := addRows(p, byID, now); err != nil {
-				return false, err
-			}
-
-			if p.NextPageLink != "" && p.NextPageLink != pageURL(i+2) {
-				return false, collector.Fail(collector.ClassFormat)
-			}
-
-			ended = p.NextPageLink == "" || c.client.PageCapReached(i+2)
-
-			return ended, nil
-		})
-
-		if oErr != nil {
-			return nil, oErr
-		}
-
-		if !ended {
-			return nil, collector.Fail(collector.ClassParse)
-		}
+	if next == "" || c.client.PageCapReached(1) {
+		return nil
 	}
 
-	offers := make([]*model.CloudOffer, 0, len(byID))
-	regions := map[string]bool{}
+	pageURL, pErr := pager(next)
 
-	for _, cand := range byID {
-		offers = append(offers, cand.offer)
-
-		if r := cand.offer.GetRegion(); r != collector.Global {
-			regions[r] = true
-		}
+	if pErr != nil {
+		return pErr
 	}
 
-	// The VM price list itself is Azure's region list: every region that sells a virtual machine appears in it.
-	return collector.ExpandGlobal(offers, slices.Sorted(maps.Keys(regions))), nil
+	ended := false
+
+	// Index i is page i+2 (1-based).
+	oErr := collector.Ordered(ctx, c.client.PageLimit(maxPages)-1, fetchWidth, func(pageCtx context.Context, i int) (page, error) {
+		var p page
+		gErr := c.client.GetJSON(pageCtx, pageURL(i+1), nil, &p)
+
+		return p, gErr
+	}, func(i int, p page) (bool, error) {
+		if err := add(p); err != nil {
+			return false, err
+		}
+
+		if p.NextPageLink != "" && p.NextPageLink != pageURL(i+2) {
+			return false, collector.Fail(collector.ClassFormat)
+		}
+
+		ended = p.NextPageLink == "" || c.client.PageCapReached(i+2)
+
+		return ended, nil
+	})
+
+	if oErr != nil {
+		return oErr
+	}
+
+	if !ended {
+		return collector.Fail(collector.ClassParse)
+	}
+
+	return nil
 }
 
 // addRows keeps the preferred row of each offer id in byID.
@@ -268,7 +309,7 @@ func addRows(p page, byID map[string]candidate, now string) error {
 
 		cand := candidate{it: it, offer: o}
 
-		if prev, seen := byID[o.GetId()]; seen && !preferred(cand, prev, now) {
+		if prev, seen := byID[o.GetId()]; seen && !preferred(cand.it, prev.it, now) {
 			continue
 		}
 
@@ -374,28 +415,28 @@ func offer(it item) (*model.CloudOffer, error) {
 	return o, nil
 }
 
-// preferred reports whether a should replace b, a candidate for the same offer id. The order is total, so the kept row never
+// preferred reports whether row a should replace row b, a row for the same record. The order is total, so the kept row never
 // depends on row order: a primary meter region first, then the latest price in effect at now (RFC 3339, as the API spells dates)
-// or else the earliest future one, then the lower amount, then the product name.
-func preferred(a candidate, b candidate, now string) bool {
-	aStart, bStart := a.it.EffectiveStartDate, b.it.EffectiveStartDate
+// or else the earliest future one, then the lower amount, then the product name. Both amounts parse: rows are compared only
+// after their conversion read them.
+func preferred(a item, b item, now string) bool {
+	aStart, bStart := a.EffectiveStartDate, b.EffectiveStartDate
 
 	switch {
-	case a.it.IsPrimaryMeterRegion != b.it.IsPrimaryMeterRegion:
-		return a.it.IsPrimaryMeterRegion
+	case a.IsPrimaryMeterRegion != b.IsPrimaryMeterRegion:
+		return a.IsPrimaryMeterRegion
 	case (aStart <= now) != (bStart <= now):
 		return aStart <= now
 	case aStart != bStart:
 		return (aStart > bStart) == (aStart <= now)
 	}
 
-	// Amounts were normalized by offer, so they parse.
-	aAmount, _ := decimal.Parse(a.offer.GetPrice().GetAmount())
-	bAmount, _ := decimal.Parse(b.offer.GetPrice().GetAmount())
+	aAmount, _ := decimal.Parse(a.RetailPrice.String())
+	bAmount, _ := decimal.Parse(b.RetailPrice.String())
 
 	if c := aAmount.Cmp(bAmount); c != 0 {
 		return c < 0
 	}
 
-	return a.it.ProductName < b.it.ProductName
+	return a.ProductName < b.ProductName
 }

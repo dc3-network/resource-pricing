@@ -49,6 +49,8 @@ const (
 	FileKind_FILE_KIND_HARDWARE    FileKind = 2
 	// A day's change set: changes/<yyyy>/<yyyy-mm-dd>.json.
 	FileKind_FILE_KIND_CHANGES FileKind = 3
+	// A publisher's FX reference rates: fx/<publisher>.json.
+	FileKind_FILE_KIND_FX FileKind = 4
 )
 
 // Enum value maps for FileKind.
@@ -58,12 +60,14 @@ var (
 		1: "FILE_KIND_CLOUD",
 		2: "FILE_KIND_HARDWARE",
 		3: "FILE_KIND_CHANGES",
+		4: "FILE_KIND_FX",
 	}
 	FileKind_value = map[string]int32{
 		"FILE_KIND_UNSPECIFIED": 0,
 		"FILE_KIND_CLOUD":       1,
 		"FILE_KIND_HARDWARE":    2,
 		"FILE_KIND_CHANGES":     3,
+		"FILE_KIND_FX":          4,
 	}
 )
 
@@ -296,9 +300,9 @@ type IndexFile struct {
 	// Path relative to /v1/.
 	Path string   `protobuf:"bytes,1,opt,name=path,proto3" json:"path,omitempty"`
 	Kind FileKind `protobuf:"varint,2,opt,name=kind,proto3,enum=dc3.pricing.v1.FileKind" json:"kind,omitempty"`
-	// Provider (cloud) or vendor (hardware); unset for changes files.
+	// Provider (cloud), vendor (hardware) or publisher (fx); unset for changes files.
 	Provider string `protobuf:"bytes,3,opt,name=provider,proto3" json:"provider,omitempty"`
-	// Records (cloud and hardware files) or changes (changes files) in the file.
+	// Records (cloud, hardware and fx files) or changes (changes files) in the file.
 	Records int32  `protobuf:"varint,4,opt,name=records,proto3" json:"records,omitempty"`
 	Bytes   uint32 `protobuf:"varint,5,opt,name=bytes,proto3" json:"bytes,omitempty"`
 	// Lowercase hex SHA-256 of the file.
@@ -674,6 +678,7 @@ type Record struct {
 	//
 	//	*Record_Offer
 	//	*Record_Hardware
+	//	*Record_Fx
 	Record        isRecord_Record `protobuf_oneof:"record"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -734,6 +739,15 @@ func (x *Record) GetHardware() *HardwarePrice {
 	return nil
 }
 
+func (x *Record) GetFx() *FxRate {
+	if x != nil {
+		if x, ok := x.Record.(*Record_Fx); ok {
+			return x.Fx
+		}
+	}
+	return nil
+}
+
 type isRecord_Record interface {
 	isRecord_Record()
 }
@@ -746,15 +760,21 @@ type Record_Hardware struct {
 	Hardware *HardwarePrice `protobuf:"bytes,2,opt,name=hardware,proto3,oneof"`
 }
 
+type Record_Fx struct {
+	Fx *FxRate `protobuf:"bytes,3,opt,name=fx,proto3,oneof"`
+}
+
 func (*Record_Offer) isRecord_Record() {}
 
 func (*Record_Hardware) isRecord_Record() {}
+
+func (*Record_Fx) isRecord_Record() {}
 
 var File_dc3_pricing_v1_site_proto protoreflect.FileDescriptor
 
 const file_dc3_pricing_v1_site_proto_rawDesc = "" +
 	"\n" +
-	"\x19dc3/pricing/v1/site.proto\x12\x0edc3.pricing.v1\x1a\x1adc3/pricing/v1/cloud.proto\x1a\x1ddc3/pricing/v1/hardware.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xda\x01\n" +
+	"\x19dc3/pricing/v1/site.proto\x12\x0edc3.pricing.v1\x1a\x1adc3/pricing/v1/cloud.proto\x1a\x17dc3/pricing/v1/fx.proto\x1a\x1ddc3/pricing/v1/hardware.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xda\x01\n" +
 	"\x05Index\x12%\n" +
 	"\x0eschema_version\x18\x01 \x01(\tR\rschemaVersion\x12=\n" +
 	"\fgenerated_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\vgeneratedAt\x12\x18\n" +
@@ -787,16 +807,18 @@ const file_dc3_pricing_v1_site_proto_rawDesc = "" +
 	"\x06change\x18\x02 \x01(\x0e2\x1a.dc3.pricing.v1.ChangeTypeR\x06change\x12(\n" +
 	"\x03old\x18\x03 \x01(\v2\x16.dc3.pricing.v1.RecordR\x03old\x12(\n" +
 	"\x03new\x18\x04 \x01(\v2\x16.dc3.pricing.v1.RecordR\x03new\x12(\n" +
-	"\x10large_price_move\x18\x05 \x01(\bR\x0elargePriceMove\"\x83\x01\n" +
+	"\x10large_price_move\x18\x05 \x01(\bR\x0elargePriceMove\"\xad\x01\n" +
 	"\x06Record\x122\n" +
 	"\x05offer\x18\x01 \x01(\v2\x1a.dc3.pricing.v1.CloudOfferH\x00R\x05offer\x12;\n" +
-	"\bhardware\x18\x02 \x01(\v2\x1d.dc3.pricing.v1.HardwarePriceH\x00R\bhardwareB\b\n" +
-	"\x06record*i\n" +
+	"\bhardware\x18\x02 \x01(\v2\x1d.dc3.pricing.v1.HardwarePriceH\x00R\bhardware\x12(\n" +
+	"\x02fx\x18\x03 \x01(\v2\x16.dc3.pricing.v1.FxRateH\x00R\x02fxB\b\n" +
+	"\x06record*{\n" +
 	"\bFileKind\x12\x19\n" +
 	"\x15FILE_KIND_UNSPECIFIED\x10\x00\x12\x13\n" +
 	"\x0fFILE_KIND_CLOUD\x10\x01\x12\x16\n" +
 	"\x12FILE_KIND_HARDWARE\x10\x02\x12\x15\n" +
-	"\x11FILE_KIND_CHANGES\x10\x03*\xb5\x01\n" +
+	"\x11FILE_KIND_CHANGES\x10\x03\x12\x10\n" +
+	"\fFILE_KIND_FX\x10\x04*\xb5\x01\n" +
 	"\vSourceState\x12\x1c\n" +
 	"\x18SOURCE_STATE_UNSPECIFIED\x10\x00\x12\x13\n" +
 	"\x0fSOURCE_STATE_OK\x10\x01\x12\x16\n" +
@@ -839,6 +861,7 @@ var file_dc3_pricing_v1_site_proto_goTypes = []any{
 	(*timestamppb.Timestamp)(nil), // 10: google.protobuf.Timestamp
 	(*CloudOffer)(nil),            // 11: dc3.pricing.v1.CloudOffer
 	(*HardwarePrice)(nil),         // 12: dc3.pricing.v1.HardwarePrice
+	(*FxRate)(nil),                // 13: dc3.pricing.v1.FxRate
 }
 var file_dc3_pricing_v1_site_proto_depIdxs = []int32{
 	10, // 0: dc3.pricing.v1.Index.generated_at:type_name -> google.protobuf.Timestamp
@@ -854,11 +877,12 @@ var file_dc3_pricing_v1_site_proto_depIdxs = []int32{
 	9,  // 10: dc3.pricing.v1.Change.new:type_name -> dc3.pricing.v1.Record
 	11, // 11: dc3.pricing.v1.Record.offer:type_name -> dc3.pricing.v1.CloudOffer
 	12, // 12: dc3.pricing.v1.Record.hardware:type_name -> dc3.pricing.v1.HardwarePrice
-	13, // [13:13] is the sub-list for method output_type
-	13, // [13:13] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	13, // 13: dc3.pricing.v1.Record.fx:type_name -> dc3.pricing.v1.FxRate
+	14, // [14:14] is the sub-list for method output_type
+	14, // [14:14] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_dc3_pricing_v1_site_proto_init() }
@@ -867,10 +891,12 @@ func file_dc3_pricing_v1_site_proto_init() {
 		return
 	}
 	file_dc3_pricing_v1_cloud_proto_init()
+	file_dc3_pricing_v1_fx_proto_init()
 	file_dc3_pricing_v1_hardware_proto_init()
 	file_dc3_pricing_v1_site_proto_msgTypes[6].OneofWrappers = []any{
 		(*Record_Offer)(nil),
 		(*Record_Hardware)(nil),
+		(*Record_Fx)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{

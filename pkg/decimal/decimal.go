@@ -81,6 +81,22 @@ func Format(r *big.Rat, src string) (string, error) {
 	return "", ErrScale.WithVars(maxScale, src)
 }
 
+// Round rounds r half away from zero to scale fractional digits and returns it in normalized form.
+func Round(r *big.Rat, scale int) string {
+	unit := new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(scale)), nil)
+	scaled := new(big.Rat).Mul(r, new(big.Rat).SetInt(unit))
+	q, rem := new(big.Int).QuoRem(scaled.Num(), scaled.Denom(), new(big.Int))
+
+	if new(big.Int).Mul(new(big.Int).Abs(rem), big.NewInt(2)).Cmp(scaled.Denom()) >= 0 {
+		q.Add(q, big.NewInt(int64(scaled.Sign())))
+	}
+
+	// a terminating decimal of at most scale places always formats
+	s, _ := Format(new(big.Rat).SetFrac(q, unit), "")
+
+	return s
+}
+
 // Canonical reports whether s is already in the form Normalize returns, the only form published amounts take.
 func Canonical(s string) bool {
 	n, nErr := Normalize(s)

@@ -19,7 +19,7 @@
 'use strict';
 
 // Validates published data files against the published JSON Schema, independently of the Go code that wrote them: every file
-// index.json lists (cloud, hardware and changes files) must match its schema and the size and SHA-256 the index gives, and in
+// index.json lists (cloud, hardware, fx and changes files) must match its schema and the size and SHA-256 the index gives, and in
 // --dir mode every data file on disk must be listed in the index.
 //
 //   node validate.mjs --dir <site directory>

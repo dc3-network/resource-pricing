@@ -29,7 +29,12 @@
 // and the bare metal BM.Standard.E4.128 share the E4 prices). These are published as COMPONENT records per vCPU, per GiB of
 // memory and, for dense I/O series, per GiB of local NVMe storage, under the series' shape family as sku ("Standard.E4").
 // Series priced per OCPU alone (memory included) and GPU shapes, priced per GPU, are published as INSTANCE records per fixed
-// shape, with the shape's specs from the documentation.
+// shape, with the shape's specs from the documentation. A fixed shape of a series priced per component (BM.Standard.E4.128)
+// is published as an INSTANCE composed from those components: its OCPUs, GB of memory and TB of local NVMe at the prices
+// stated for each.
+//
+// Block volume capacity, priced per GB-month, and internet egress, priced per GB beyond a free monthly allowance by the
+// group of regions the data leaves from, are COMPONENT records from the same products API. OCI prices no public IP address.
 package oci
 
 import (
@@ -44,6 +49,7 @@ import (
 	"github.com/dc3-network/resource-pricing/pkg/collector"
 	"github.com/dc3-network/resource-pricing/pkg/decimal"
 	"github.com/dc3-network/resource-pricing/pkg/model"
+	"google.golang.org/protobuf/proto"
 )
 
 const (
@@ -75,7 +81,34 @@ const (
 	minShapes   = 50
 	minRegions  = 35
 	minCoverage = 0.9
+	// minComposed: the 14 fixed shapes of the series priced per component (bare metal shapes, every one) are composed today.
+	minComposed = 12
 )
+
+// Parts priced apart from a shape. blockPart is "Storage - Block Volume - Storage", the capacity of a block or boot volume
+// per GB-month; its performance, "Block Volume Performance Units" per GB-month (none at the lower cost level), is a separate
+// charge, not published.
+const (
+	blockPart = "B91961"
+	blockSKU  = "block-volume"
+	egressSKU = "internet"
+)
+
+// egressGroup is an outbound data transfer part and the regions it prices: those whose identifier starts with one of
+// prefixes. The parts name their regions by area ("North America, Europe, and UK", "APAC, Japan, and South America",
+// "Middle East and Africa"), and a region identifier's first segment names its area, as the regions page's locations
+// confirm: us, ca and mx are in North America, eu in Europe, uk the UK, ap Asia-Pacific (Japan included), sa South
+// America, me and il the Middle East and af Africa.
+type egressGroup struct {
+	part     string
+	prefixes []string
+}
+
+var egressGroups = []egressGroup{
+	{part: "B88327", prefixes: []string{"us", "ca", "mx", "eu", "uk"}},
+	{part: "B93455", prefixes: []string{"ap", "sa"}},
+	{part: "B93456", prefixes: []string{"me", "il", "af"}},
+}
 
 // The products API's metric names (case-insensitive) of the parts read, which state the unit each part is priced in.
 var (
@@ -83,6 +116,11 @@ var (
 	memoryMetric = regexp.MustCompile(`(?i)^Gigabytes? Per Hour$`)
 	nvmeMetric   = regexp.MustCompile(`(?i)^NVMe Terabyte Per Hour$`)
 	gpuMetric    = regexp.MustCompile(`(?i)^GPU Per Hour$`)
+	blockMetric  = regexp.MustCompile(`(?i)^Gigabyte Storage Capacity Per Month$`)
+	egressMetric = regexp.MustCompile(`(?i)^Gigabyte Outbound Data Transfer Per Month$`)
+	// egressOrigin is the group of regions an outbound data transfer part prices, as its display name states it
+	// ("Outbound Data Transfer - Originating in Middle East and Africa").
+	egressOrigin = regexp.MustCompile(`(?i)^Outbound Data Transfer - Originating in (.+)$`)
 	// gpuCount is the count before the GPUs of a price list GPUs cell ("8x NVIDIA H100 80GB", "8 x NVIDIA RTX PRO 6000 96GB").
 	gpuCount = regexp.MustCompile(`(?i)^([0-9]+)\s*x\s*(.+)$`)
 	// gpuMemory is the memory of one GPU in a GPUs cell, in GB as the cell states it ("80GB", "192 GB").
@@ -233,26 +271,51 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		return nil, pErr
 	}
 
-	offers, oErr := build(p.Items, gpus, shapes)
+	parts := catalog(p.Items)
+	offers, oErr := build(parts, gpus, shapes)
 
 	if oErr != nil {
 		return nil, oErr
 	}
 
-	return &collector.Result{Offers: collector.ExpandGlobal(offers, regions)}, nil
-}
+	transfer, eErr := egress(parts, regions)
 
-// build prices every series and GPU shape in region collector.Global, failing with format_changed when fewer than
-// minCoverage of the series or of the GPU shapes resolve to records.
-func build(items []product, gpus []gpuRow, shapes map[string]shape) ([]*model.CloudOffer, error) {
-	parts := map[string]product{}
-
-	for _, it := range items {
-		parts[it.PartNumber] = it
+	if eErr != nil {
+		return nil, eErr
 	}
 
+	return &collector.Result{Offers: regional(collector.ExpandGlobal(append(offers, transfer...), regions))}, nil
+}
+
+// catalog keys the parts by part number.
+func catalog(items []product) map[string]product {
+	out := map[string]product{}
+
+	for _, it := range items {
+		out[it.PartNumber] = it
+	}
+
+	return out
+}
+
+// regional names in each composed record's composed_from the components of its own region: a composed shape is built in
+// region collector.Global from global component ids, which collector.ExpandGlobal replaces in the record's id alone.
+func regional(offers []*model.CloudOffer) []*model.CloudOffer {
+	for _, o := range offers {
+		if from, ok := o.GetAttrs()[attrComposedFrom]; ok {
+			o.Attrs[attrComposedFrom] = strings.ReplaceAll(from, provider+":"+collector.Global+":", provider+":"+o.GetRegion()+":")
+		}
+	}
+
+	return offers
+}
+
+// build prices every series, GPU shape and block volumes in region collector.Global, failing with format_changed when
+// fewer than minCoverage of the series or of the GPU shapes resolve to records or fewer than minComposed shapes are
+// composed.
+func build(parts map[string]product, gpus []gpuRow, shapes map[string]shape) ([]*model.CloudOffer, error) {
 	var out []*model.CloudOffer
-	resolved := 0
+	resolved, composed := 0, 0
 
 	for _, s := range allSeries {
 		offers, oErr := s.offers(parts, shapes)
@@ -265,10 +328,16 @@ func build(items []product, gpus []gpuRow, shapes map[string]shape) ([]*model.Cl
 			resolved++
 		}
 
+		for _, o := range offers {
+			if o.GetAttrs()[attrComposed] == "true" {
+				composed++
+			}
+		}
+
 		out = append(out, offers...)
 	}
 
-	if float64(resolved) < minCoverage*float64(len(allSeries)) {
+	if float64(resolved) < minCoverage*float64(len(allSeries)) || composed < minComposed {
 		return nil, collector.Fail(collector.ClassFormat)
 	}
 
@@ -278,7 +347,145 @@ func build(items []product, gpus []gpuRow, shapes map[string]shape) ([]*model.Cl
 		return nil, gErr
 	}
 
-	return append(out, gpuOffers...), nil
+	volume, vErr := blockVolume(parts)
+
+	if vErr != nil {
+		return nil, vErr
+	}
+
+	return append(append(out, gpuOffers...), volume), nil
+}
+
+// blockVolume returns the COMPONENT record of block volume capacity, its price per GB-month per GiB per hour, failing with
+// format_changed when the part is missing or priced in another unit.
+func blockVolume(parts map[string]product) (*model.CloudOffer, error) {
+	p, ok := parts[blockPart]
+
+	if !ok {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
+	stated, rErr := rate(p, blockMetric)
+
+	if rErr != nil {
+		return nil, rErr
+	}
+
+	statedPrice, fErr := format(stated)
+
+	if fErr != nil {
+		return nil, fErr
+	}
+
+	// A GiB is 1.073741824 GB, and a month collector.MonthHours hours.
+	amount := collector.MonthlyToHourly(new(big.Rat).Mul(stated, big.NewRat(int64(collector.GiB), int64(collector.GB))))
+	attrs := map[string]string{"part_number": blockPart, attrStorageType: "block", attrStatedPrice: statedPrice, attrStatedUnit: "GB-month"}
+
+	return componentRecord(collector.Global, blockSKU, "storage_gib", model.Component_COMPONENT_STORAGE_GIB, price(amount), attrs), nil
+}
+
+// egress returns the internet egress COMPONENT record of each region: the price per GB of its group's part, per GiB,
+// beyond the part's free monthly allowance. A region of no group has none. It fails with format_changed when a part is
+// missing, is priced in another unit or other than a free tier followed by a price, or fewer than minCoverage of the
+// regions belong to a group.
+func egress(parts map[string]product, regions []string) ([]*model.CloudOffer, error) {
+	byPrefix := map[string]*model.CloudOffer{}
+
+	for _, g := range egressGroups {
+		o, oErr := egressPart(parts, g.part)
+
+		if oErr != nil {
+			return nil, oErr
+		}
+
+		for _, prefix := range g.prefixes {
+			byPrefix[prefix] = o
+		}
+	}
+
+	var out []*model.CloudOffer
+
+	for _, region := range regions {
+		prefix, _, _ := strings.Cut(region, "-")
+		o, ok := byPrefix[prefix]
+
+		if !ok {
+			continue
+		}
+
+		c := proto.CloneOf(o)
+		c.Region, c.Id = region, strings.Replace(o.GetId(), ":"+collector.Global+":", ":"+region+":", 1)
+		out = append(out, c)
+	}
+
+	if float64(len(out)) < minCoverage*float64(len(regions)) {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
+	return out, nil
+}
+
+// egressPart returns the egress record, in region collector.Global, of an outbound data transfer part, with the group of
+// regions it prices as origin.
+func egressPart(parts map[string]product, number string) (*model.CloudOffer, error) {
+	p, ok := parts[number]
+	origin := collector.FirstSubmatch(egressOrigin, strings.TrimSpace(p.DisplayName))
+
+	if !ok || origin == "" {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
+	stated, rErr := rate(p, egressMetric)
+
+	if rErr != nil {
+		return nil, rErr
+	}
+
+	// Usage is in GB per month, and the priced tier starts where the free one ends. A GiB is 1.073741824 GB.
+	free, gib := paidFrom(p), big.NewRat(int64(collector.GiB), int64(collector.GB))
+	amount, aErr := format(new(big.Rat).Mul(stated, gib))
+	statedPrice, sErr := format(stated)
+
+	if aErr != nil || sErr != nil {
+		return nil, collector.Fail(collector.ClassParse)
+	}
+
+	attrs := map[string]string{"part_number": number, "origin": origin, attrStatedPrice: statedPrice, attrStatedUnit: "GB"}
+
+	if free.Sign() > 0 {
+		from, fErr := format(new(big.Rat).Quo(free, gib))
+		allowance, lErr := format(free)
+
+		if fErr != nil || lErr != nil {
+			return nil, collector.Fail(collector.ClassParse)
+		}
+
+		attrs["tier_from_gib"], attrs["free_allowance"] = from, allowance+" GB per month"
+	}
+
+	transfer := &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_GIB, Currency: currency, Amount: amount}
+
+	return componentRecord(collector.Global, egressSKU, "egress_gib", model.Component_COMPONENT_EGRESS_GIB, transfer, attrs), nil
+}
+
+// paidFrom is where the priced tier of a part rate accepts starts: the greatest lower bound of its USD tiers, 0 when it has
+// none.
+func paidFrom(p product) *big.Rat {
+	out := new(big.Rat)
+
+	for _, l := range p.Localizations {
+		if l.CurrencyCode != currency {
+			continue
+		}
+
+		for _, t := range l.Prices {
+			if r := ratOrZero(t.RangeMin); r.Cmp(out) > 0 {
+				out = r
+			}
+		}
+	}
+
+	return out
 }
 
 // offers returns the records of a series: COMPONENT records when it prices memory apart, else an INSTANCE record per fixed
@@ -338,7 +545,8 @@ func (s series) offers(parts map[string]product, shapes map[string]shape) ([]*mo
 		names = append(names, m.name)
 	}
 
-	out := make([]*model.CloudOffer, 0, len(priced))
+	out := make([]*model.CloudOffer, 0, len(priced)+len(members))
+	ids := make([]string, 0, len(priced))
 
 	for _, u := range priced {
 		o, cErr := component(s.family, u, strings.Join(names, ","))
@@ -348,9 +556,62 @@ func (s series) offers(parts map[string]product, shapes map[string]shape) ([]*mo
 		}
 
 		out = append(out, o)
+		ids = append(ids, o.GetId())
+	}
+
+	composed, cErr := s.composed(priced, strings.Join(ids, ","), members)
+
+	if cErr != nil {
+		return nil, cErr
+	}
+
+	return append(out, composed...), nil
+}
+
+// composed prices each fixed shape of a series priced per component, whose resources are fixed ("The OCPU and memory
+// resources are fixed for bare metal instances"): its OCPUs, GB of memory and, for dense I/O, TB of local NVMe as the
+// documentation states them, times the stated price of each, exactly. A shape whose local disk does not parse, and a dense
+// I/O shape without one, is left out.
+func (s series) composed(priced []unitPrice, from string, members []shape) ([]*model.CloudOffer, error) {
+	var out []*model.CloudOffer
+
+	for _, sh := range members {
+		if !sh.fixed || !sh.storageKnown || (s.nvme != "" && sh.storageGB <= 0) {
+			continue
+		}
+
+		// Local NVMe is priced per TB, 1,000 GB.
+		units := map[model.Component]*big.Rat{
+			model.Component_COMPONENT_VCPU:        exact(sh.ocpus),
+			model.Component_COMPONENT_MEMORY_GIB:  exact(sh.memoryGB),
+			model.Component_COMPONENT_STORAGE_GIB: new(big.Rat).Quo(exact(sh.storageGB), big.NewRat(int64(collector.TB/collector.GB), 1)),
+		}
+
+		amount := new(big.Rat)
+
+		for _, u := range priced {
+			amount.Add(amount, new(big.Rat).Mul(u.stated, units[u.component]))
+		}
+
+		res := &model.Resources{Vcpu: sh.ocpus * float64(s.vcpus), MemoryGib: collector.GB.GiB(sh.memoryGB), StorageGb: sh.storageGB}
+		o, iErr := instance(sh, amount, res, map[string]string{attrComposed: "true", attrComposedFrom: from})
+
+		if iErr != nil {
+			return nil, iErr
+		}
+
+		out = append(out, o)
 	}
 
 	return out, nil
+}
+
+// exact is a documented figure as the decimal its float64 prints as: the documentation states OCPUs, memory and disk as
+// decimals ("27.2 TB" is 27200 GB, exactly as storage computes it).
+func exact(f float64) *big.Rat {
+	r, _ := new(big.Rat).SetString(strconv.FormatFloat(f, 'f', -1, 64))
+
+	return r
 }
 
 // unitPrice is a component of a series: the part's price per unit as stated and the factor that converts it to the
@@ -573,19 +834,39 @@ func component(family string, u unitPrice, shapes string) (*model.CloudOffer, er
 		attrs[u.attrKey] = u.attrValue
 	}
 
+	// The only storage a series prices is its shapes' local NVMe.
+	if u.component == model.Component_COMPONENT_STORAGE_GIB {
+		attrs[attrStorageType] = "local"
+	}
+
+	return componentRecord(collector.Global, family, u.qualifier, u.component, price(amount), attrs), nil
+}
+
+// componentRecord builds a COMPONENT record, of RESOURCE_CLASS_VM: every component prices VM and bare metal shapes.
+func componentRecord(region string, sku string, qualifier string, resource model.Component, p *model.Price, attrs map[string]string) *model.CloudOffer {
 	return &model.CloudOffer{
-		Id:        provider + ":" + collector.Global + ":" + family + ":on_demand:" + u.qualifier,
+		Id:        provider + ":" + region + ":" + sku + ":on_demand:" + qualifier,
 		Provider:  provider,
-		Region:    collector.Global,
-		Sku:       family,
+		Region:    region,
+		Sku:       sku,
 		Kind:      model.OfferKind_OFFER_KIND_COMPONENT,
 		Class:     model.ResourceClass_RESOURCE_CLASS_VM,
-		Component: u.component,
-		Pricing:   &model.CloudOffer_Price{Price: price(amount)},
+		Component: resource,
+		Pricing:   &model.CloudOffer_Price{Price: p},
 		Attrs:     attrs,
 		Source:    ID,
-	}, nil
+	}
 }
+
+// Attributes of the component conventions: a storage component's type, the price and unit the provider states a converted
+// amount in, and a composed instance's mark and component ids.
+const (
+	attrStorageType  = "storage_type"
+	attrStatedPrice  = "stated_price"
+	attrStatedUnit   = "stated_unit"
+	attrComposed     = "composed"
+	attrComposedFrom = "composed_from"
+)
 
 // statedAttrs name the attribute of a component's price as the products API states it, per OCPU, GB or TB.
 var statedAttrs = map[model.Component]string{model.Component_COMPONENT_VCPU: "ocpu_price", model.Component_COMPONENT_MEMORY_GIB: "gb_price", model.Component_COMPONENT_STORAGE_GIB: "tb_price"}

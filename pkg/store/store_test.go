@@ -170,11 +170,11 @@ func TestPathsAndMessages(t *testing.T) {
 		t.Fatalf("ChangesPath uses local date: %s", got)
 	}
 
-	if HardwarePath("intel") != "v1/hardware/intel.json" {
-		t.Fatal(HardwarePath("intel"))
+	if HardwarePath("intel") != "v1/hardware/intel.json" || FxPath("ecb") != "v1/fx/ecb.json" {
+		t.Fatal(HardwarePath("intel"), FxPath("ecb"))
 	}
 
-	kinds := map[string]model.FileKind{"cloud/a.json": model.FileKind_FILE_KIND_CLOUD, "cloud/aws/us-east-1.json": model.FileKind_FILE_KIND_CLOUD, "hardware/b.json": model.FileKind_FILE_KIND_HARDWARE, "changes/2026/2026-01-01.json": model.FileKind_FILE_KIND_CHANGES}
+	kinds := map[string]model.FileKind{"cloud/a.json": model.FileKind_FILE_KIND_CLOUD, "cloud/aws/us-east-1.json": model.FileKind_FILE_KIND_CLOUD, "hardware/b.json": model.FileKind_FILE_KIND_HARDWARE, "fx/ecb.json": model.FileKind_FILE_KIND_FX, "changes/2026/2026-01-01.json": model.FileKind_FILE_KIND_CHANGES}
 
 	for rel, want := range kinds {
 		if m, k := MessageFor(rel); m == nil || k != want {
@@ -214,14 +214,19 @@ func TestWalkData(t *testing.T) {
 func TestRecordHelpers(t *testing.T) {
 	market := &model.Record{Record: &model.Record_Offer{Offer: &model.CloudOffer{Id: "m", Pricing: &model.CloudOffer_Market{Market: &model.MarketAggregate{Median: "2.5"}}}}}
 	hw := HardwareRecords(&model.HardwarePriceFile{Prices: []*model.HardwarePrice{{Id: "intel:cpu:x", Price: &model.ListPrice{Amount: "100"}}}})
+	fx := Records(&model.FxRateFile{Rates: []*model.FxRate{{Id: "ecb:eur:usd", Rate: "1.0704"}}})
 
-	if RecordAmount(market) != "2.5" || RecordID(hw[0]) != "intel:cpu:x" || RecordAmount(hw[0]) != "100" {
+	if RecordAmount(market) != "2.5" || RecordID(hw[0]) != "intel:cpu:x" || RecordAmount(hw[0]) != "100" || len(fx) != 1 || RecordID(fx[0]) != "ecb:eur:usd" || RecordAmount(fx[0]) != "1.0704" {
 		t.Fatal("record helpers")
+	}
+
+	if len(Records(&model.ChangeSet{})) != 0 || len(Records(&model.HardwarePriceFile{Prices: []*model.HardwarePrice{{}}})) != 1 {
+		t.Fatal("Records")
 	}
 }
 
 func TestOwners(t *testing.T) {
-	for rel, want := range map[string]string{"cloud/aws/us-east-1.json": "cloud/aws", "hardware/intel.json": "hardware/intel", "changes/2026/2026-01-01.json": "", "LICENSE": ""} {
+	for rel, want := range map[string]string{"cloud/aws/us-east-1.json": "cloud/aws", "hardware/intel.json": "hardware/intel", "fx/ecb.json": "fx/ecb", "changes/2026/2026-01-01.json": "", "LICENSE": ""} {
 		if got := Owner(rel); got != want {
 			t.Errorf("Owner(%q) = %q; want %q", rel, got, want)
 		}
@@ -233,7 +238,7 @@ func TestOwners(t *testing.T) {
 		t.Fatalf("empty tree: %v %v", owners, err)
 	}
 
-	for _, rel := range []string{"v1/cloud/aws/r1.json", "v1/cloud/aws/r2.json", "v1/cloud/gcp/r1.json", "v1/hardware/intel.json", "v1/hardware/.tmp-x", "v1/changes/2026/2026-01-01.json"} {
+	for _, rel := range []string{"v1/cloud/aws/r1.json", "v1/cloud/aws/r2.json", "v1/cloud/gcp/r1.json", "v1/hardware/intel.json", "v1/hardware/.tmp-x", "v1/fx/ecb.json", "v1/fx/old", "v1/changes/2026/2026-01-01.json"} {
 		if err := WriteBytes(root, rel, []byte("{}\n")); err != nil {
 			t.Fatal(err)
 		}
@@ -241,11 +246,11 @@ func TestOwners(t *testing.T) {
 
 	owners, oErr := Owners(root)
 
-	if oErr != nil || strings.Join(owners, ",") != "cloud/aws,cloud/gcp,hardware/intel" {
+	if oErr != nil || strings.Join(owners, ",") != "cloud/aws,cloud/gcp,hardware/intel,fx/ecb" {
 		t.Fatalf("owners %v %v", owners, oErr)
 	}
 
-	for _, o := range []string{"cloud/aws", "hardware/intel"} {
+	for _, o := range []string{"cloud/aws", "hardware/intel", "fx/ecb"} {
 		if err := RemoveOwner(root, o); err != nil {
 			t.Fatal(err)
 		}

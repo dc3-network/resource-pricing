@@ -35,6 +35,7 @@ import (
 const (
 	fixtures      = "../../../testdata/scaleway"
 	catalogPage1  = catalogURL + "?page=1&page_size=500&product_types=instance&product_types=elastic_metal"
+	allPage1      = catalogURL + "?page=1&page_size=10000"
 	serversFrPar2 = serversURL + "fr-par-2/products/servers?page=1&per_page=100"
 )
 
@@ -65,6 +66,7 @@ func TestCollectFixtures(t *testing.T) {
 
 	byID := map[string]*model.CloudOffer{}
 	regions := map[string]bool{}
+	parts := map[model.Component]int{}
 
 	for _, o := range res.Offers {
 		if byID[o.GetId()] != nil {
@@ -74,6 +76,12 @@ func TestCollectFixtures(t *testing.T) {
 		byID[o.GetId()] = o
 		regions[o.GetRegion()] = true
 		r, p := o.GetResources(), o.GetPrice()
+
+		if o.GetKind() == model.OfferKind_OFFER_KIND_COMPONENT {
+			parts[o.GetComponent()]++
+
+			continue
+		}
 
 		if r.GetVcpu() <= 0 || r.GetMemoryGib() <= 0 || p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR || p.GetCurrency() != "EUR" {
 			t.Fatalf("%s: resources %v price %v", o.GetId(), r, p)
@@ -86,6 +94,51 @@ func TestCollectFixtures(t *testing.T) {
 
 	if len(byID) < 900 || len(byID) > 5000 || len(regions) != 12 {
 		t.Fatalf("%d offers in %d regions", len(byID), len(regions))
+	}
+
+	// Today: 33 volume records (3 types) and 19 address records (2 products).
+	if parts[model.Component_COMPONENT_STORAGE_GIB] < minVolumes || parts[model.Component_COMPONENT_STORAGE_GIB] > 100 || parts[model.Component_COMPONENT_IPV4] < 2*minAddresses || parts[model.Component_COMPONENT_IPV4] > 60 || len(parts) != 2 {
+		t.Fatalf("components %v", parts)
+	}
+
+	components := []struct {
+		id, amount, stated string
+		part               model.Component
+		class              model.ResourceClass
+	}{
+		// 0.000129999 per GB-hour is 0.000129999 * 1.073741824 per GiB-hour, exactly.
+		{"scaleway:fr-par-1:volume-low-latency-5k:on_demand:storage_gib", "0.000139585363378176", "0.000129999", model.Component_COMPONENT_STORAGE_GIB, model.ResourceClass_RESOURCE_CLASS_VM},
+		{"scaleway:it-mil-2:volume-low-latency-15k:on_demand:storage_gib", "0.000190052302848", "0.000177", model.Component_COMPONENT_STORAGE_GIB, model.ResourceClass_RESOURCE_CLASS_VM},
+		// Sold at end_of_growth, still sold.
+		{"scaleway:pl-waw-3:volume-ssd:on_demand:storage_gib", "0.000139585363378176", "0.000129999", model.Component_COMPONENT_STORAGE_GIB, model.ResourceClass_RESOURCE_CLASS_VM},
+		// Per address per hour, as stated.
+		{"scaleway:nl-ams-2:zonal-flexible-ipv4:on_demand:ipv4", "0.005", "", model.Component_COMPONENT_IPV4, model.ResourceClass_RESOURCE_CLASS_VM},
+		{"scaleway:fr-par-2:bare-metal-flexible-ipv4:on_demand:ipv4", "0.005", "", model.Component_COMPONENT_IPV4, model.ResourceClass_RESOURCE_CLASS_BAREMETAL},
+	}
+
+	for _, c := range components {
+		o := byID[c.id]
+
+		if o == nil {
+			t.Errorf("missing %s", c.id)
+
+			continue
+		}
+
+		p, a := o.GetPrice(), o.GetAttrs()
+		storage := c.part == model.Component_COMPONENT_STORAGE_GIB
+
+		if o.GetKind() != model.OfferKind_OFFER_KIND_COMPONENT || o.GetComponent() != c.part || o.GetClass() != c.class || p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR || p.GetAmount() != c.amount || p.GetCurrency() != "EUR" || a["stated_price"] != c.stated || (a["stated_unit"] == "GB-hour") != storage || (a["storage_type"] == "block") != storage {
+			t.Errorf("%s: got %v", c.id, o)
+		}
+	}
+
+	// Snapshots, local and scratch volumes, retired volume types, the free IPv6 addresses and the Regional Flexible IPv4
+	// produce no records.
+	for _, id := range []string{"scaleway:fr-par-1:snapshot:on_demand:storage_gib", "scaleway:fr-par-1:performance-block-storage---ssd:on_demand:storage_gib", "scaleway:fr-par-1:zonal-flexible-ipv6:on_demand:ipv4"} {
+		if byID[id] != nil {
+			t.Errorf("dropped product emitted: %s", id)
+		}
 	}
 
 	cases := []struct {
@@ -158,7 +211,9 @@ func TestFormatChecks(t *testing.T) {
 	cases := map[string]map[string]string{
 		"catalog empty":         {catalogPage1: `{"products": [], "total_count": 0}`},
 		"catalog without total": {catalogPage1: `{"products": []}`},
-		"server types too few":  {serversFrPar2: `{"servers": {"L4-1-24G": {"gpu": 1, "gpu_info": {"gpu_memory": 25769803776}}}}`},
+		// The listing of every type no longer holds the volume types and address products.
+		"components gone":      {allPage1: `{"products": [], "total_count": 0}`},
+		"server types too few": {serversFrPar2: `{"servers": {"L4-1-24G": {"gpu": 1, "gpu_info": {"gpu_memory": 25769803776}}}}`},
 	}
 
 	for name, bodies := range cases {
@@ -202,7 +257,7 @@ func catalogOf(t *testing.T, n int) string {
 func TestProductFloor(t *testing.T) {
 	res, cErr := New(override(t, map[string]string{catalogPage1: catalogOf(t, minProducts)})).Collect(context.Background())
 
-	if cErr != nil || len(res.Offers) != 592 {
+	if cErr != nil || len(res.Offers) != 644 {
 		t.Fatalf("at the floor: %v", cErr)
 	}
 

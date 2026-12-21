@@ -35,8 +35,16 @@ import (
 // (span.flag-text, "NBG1"), the traffic it includes ("20 TB") and, in div.detail-price, a ho-price-container whose location
 // attribute lists the box's locations ("NBG1,HEL1") and whose product-key names the price-list products the price adds up
 // ("CLOUD_132+CLOUD_21": the server type and the primary IPv4 every server is created with by default). Its visually hidden
-// text states that sum per month, net: "€ 5.99 per month, excl. VAT". A type Hetzner cannot currently deliver has the
-// class not-available.
+// text states that sum per month, net: "€ 5.99 per month, excl. VAT". A box's traffic popover holds a tooltip stating the
+// traffic its location's servers include at least and the price of each additional TB, in a ho-price-container naming that
+// price-list product and the location it is priced for ("ALL" or "SIN"): "Cloud servers located in the EU include at least
+// 20 TB of included traffic. For each additional TB at EU-Central locations we charge € 1.00 per hour, excl. VAT." (the
+// container renders the price-list field it reads, hourly, as "per hour"; the price is per TB). A type Hetzner cannot
+// currently deliver has the class not-available.
+//
+// The block storage page (www.hetzner.com/cloud/block-storage/) prices Volumes in a ho-block-storage-calculator whose
+// product-key names the price-list product and whose description states its price per GB per month, net: "... SSD block
+// storage for € 0.0572, excl. VAT GB / per month." (the price list holds it in the field it calls hourly).
 const (
 	classRow         = "cloud-matrix-product"
 	classUnavailable = "not-available"
@@ -51,7 +59,10 @@ const (
 	classTraffic     = "traffic-info-amount"
 	classDetailPrice = "detail-price"
 	classHidden      = "visually-hidden"
+	classPopover     = "traffic-popover"
+	classTooltip     = "tooltip-text"
 	priceElement     = "ho-price-container"
+	volumeElement    = "ho-block-storage-calculator"
 )
 
 var (
@@ -61,6 +72,10 @@ var (
 	netMonthly = regexp.MustCompile(`^€\s*([0-9][0-9,]*(?:\.[0-9]+)?) per month, excl\. VAT$`)
 	// location is a datacenter location as the page writes it: NBG1, HEL1, ASH.
 	location = regexp.MustCompile(`^[A-Z]+[0-9]*$`)
+	// overageText is a traffic tooltip: the TB its servers include at least, and the net price in EUR of each additional TB.
+	overageText = regexp.MustCompile(`^Cloud servers .+ include at least ([0-9]+(?:\.[0-9]+)?) TB of included traffic\. For each additional TB at .+ we charge €\s*([0-9]+(?:\.[0-9]+)?)(?: per hour)?, excl\. VAT ?\.$`)
+	// volumeText ends the block storage calculator's description: the net price in EUR per GB per month.
+	volumeText = regexp.MustCompile(`€\s*([0-9]+(?:\.[0-9]+)?), excl\. VAT GB / per month\.$`)
 )
 
 // serverType is one row of a category page, as the page states it.
@@ -77,12 +92,29 @@ type serverType struct {
 }
 
 // box is a row's group of locations sold at one price: the locations, the price-list products its price adds up, the
-// stated net monthly sum in EUR and the included traffic.
+// stated net monthly sum in EUR, the included traffic and, when its tooltip states it, the price of additional traffic.
 type box struct {
 	locations []string
 	products  []string
 	monthly   string
 	traffic   string
+	overage   *overage
+}
+
+// overage is a traffic tooltip as the page states it: the price-list product of each additional TB, the location it is
+// priced for ("ALL" or a datacenter), its net price in EUR and the TB the location's servers include at least.
+type overage struct {
+	product  string
+	location string
+	amount   string
+	included string
+}
+
+// volume is the block storage page's Volumes price as it states it: the price-list product and its net price in EUR per GB
+// per month.
+type volume struct {
+	product string
+	amount  string
 }
 
 // parseHTML parses a page, failing with decode_error when it is not HTML.
@@ -209,7 +241,59 @@ func readBox(n *html.Node) (box, bool) {
 		}
 	}
 
+	if popover := find(n, classPopover); popover != nil {
+		o, ok := readOverage(popover)
+
+		if !ok {
+			return b, false
+		}
+
+		b.overage = &o
+	}
+
 	return b, len(b.locations) > 0 && slices.Equal(priced, b.locations) && !slices.Contains(b.products, "") && b.monthly != ""
+}
+
+// readOverage reads a traffic popover, reporting false when its tooltip does not state the included traffic and the net
+// price in EUR of an additional TB, of one price-list product.
+func readOverage(n *html.Node) (overage, bool) {
+	tip := find(n, classTooltip)
+	price := element(tip, priceElement)
+	m := overageText.FindStringSubmatch(text(tip))
+	o := overage{product: attr(price, "product-key"), location: attr(price, "location")}
+
+	if m == nil || o.product == "" || strings.Contains(o.product, "+") || o.location == "" {
+		return o, false
+	}
+
+	o.included, o.amount = m[1], m[2]
+
+	return o, true
+}
+
+// volumePrice returns the Volumes price of the block storage page, failing with format_changed when the page has no
+// calculator or it does not state a net price in EUR per GB per month of one price-list product.
+func volumePrice(page []byte) (volume, error) {
+	doc, pErr := parseHTML(page)
+
+	if pErr != nil {
+		return volume{}, pErr
+	}
+
+	calc := element(doc, volumeElement)
+	description, dErr := parseHTML([]byte(attr(calc, "description")))
+
+	if dErr != nil {
+		return volume{}, dErr
+	}
+
+	v := volume{product: attr(calc, "product-key"), amount: collector.FirstSubmatch(volumeText, text(description))}
+
+	if v.product == "" || strings.Contains(v.product, "+") || v.amount == "" {
+		return volume{}, collector.Fail(collector.ClassFormat)
+	}
+
+	return v, nil
 }
 
 // find returns the first descendant of n (or n) with class, or nil.
@@ -277,8 +361,8 @@ func text(n *html.Node) string {
 	return strings.Join(strings.Fields(b.String()), " ")
 }
 
-// trimPage keeps what the collector reads of a page: the category links of the overview page and the rows of a category
-// page, in the shape categories and serverTypes parse.
+// trimPage keeps what the collector reads of a page: the category links of the overview page, the rows of a category page
+// and the calculator of the block storage page, in the shape categories, serverTypes and volumePrice parse.
 func trimPage(page []byte) ([]byte, error) {
 	doc, pErr := html.Parse(bytes.NewReader(page))
 
@@ -293,7 +377,9 @@ func trimPage(page []byte) ([]byte, error) {
 	for n := range doc.Descendants() {
 		link := n.Type == html.ElementNode && n.DataAtom == atom.A && categoryLink.MatchString(attr(n, "href"))
 
-		if !link && !hasClass(n, classRow) {
+		calculator := n.Type == html.ElementNode && n.Data == volumeElement
+
+		if !link && !calculator && !hasClass(n, classRow) {
 			continue
 		}
 

@@ -83,6 +83,12 @@ func TestCollectFixtures(t *testing.T) {
 
 		byID[o.GetId()] = o
 		inRegion[o.GetRegion()] = true
+
+		// Components are checked by TestComponentFixtures.
+		if o.GetKind() == model.OfferKind_OFFER_KIND_COMPONENT {
+			continue
+		}
+
 		r := o.GetResources()
 
 		if r.GetVcpu() <= 0 || r.GetMemoryGib() <= 0 || r.GetStorageGb() <= 0 || (o.GetClass() == model.ResourceClass_RESOURCE_CLASS_GPU) != (r.GetGpu().GetCount() > 0) {
@@ -111,8 +117,9 @@ func TestCollectFixtures(t *testing.T) {
 	}
 
 	// A size comes from one source: the catalog's 138 droplet and 11 GPU sizes (1,850 records), then the pages' 129 v5 and 25
-	// other sizes the catalog lacks (1,146 records), each in the regions its plan type and CPU option are offered in.
-	if len(res.Offers) != 2996 {
+	// other sizes the catalog lacks (1,146 records), each in the regions its plan type and CPU option are offered in; then
+	// three components in each of the 16 regions.
+	if len(res.Offers) != 2996+3*16 {
 		t.Fatalf("%d offers", len(res.Offers))
 	}
 

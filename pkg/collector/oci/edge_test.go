@@ -336,6 +336,7 @@ func TestBuildCoverage(t *testing.T) {
 		}
 	}
 
+	items = append(items, part(blockPart, "Gigabyte Storage Capacity Per Month", "0.0255"))
 	shapes := map[string]shape{}
 
 	for _, s := range allSeries {
@@ -346,15 +347,175 @@ func TestBuildCoverage(t *testing.T) {
 		}
 
 		name += "." + s.family + ".8"
-		shapes[strings.ToLower(name)] = shape{name: name, fixed: true, ocpus: 8, memoryGB: 64, storageKnown: true}
+		shapes[strings.ToLower(name)] = shape{name: name, fixed: true, ocpus: 8, memoryGB: 64, storageGB: 6800, storageKnown: true}
 	}
 
-	if _, bErr := build(items, nil, shapes); bErr != nil {
-		t.Fatalf("baseline: %v", bErr)
+	got, bErr := build(catalog(items), nil, shapes)
+
+	if bErr != nil || len(got) != 33+8+15+1 {
+		t.Fatalf("baseline: %d %v", len(got), bErr)
 	}
 
-	if _, bErr := build(items[5:], nil, shapes); bErr == nil || bErr.Error() != collector.ClassFormat {
+	if _, bErr := build(catalog(items[5:]), nil, shapes); bErr == nil || bErr.Error() != collector.ClassFormat {
 		t.Fatalf("three series missing: %v", bErr)
+	}
+
+	// Every series resolves, but too few shapes are composed: dense I/O shapes without a disk and shapes whose disk does not
+	// parse are left out.
+	for _, s := range allSeries {
+		if s.memory != "" && !strings.HasPrefix(s.family, "Standard.E") {
+			sh := shapes[strings.ToLower("BM."+s.family+".8")]
+			sh.storageGB, sh.storageKnown = 0, s.nvme != ""
+			shapes[strings.ToLower(sh.name)] = sh
+		}
+	}
+
+	if _, bErr := build(catalog(items), nil, shapes); bErr == nil || bErr.Error() != collector.ClassFormat {
+		t.Fatalf("few composed: %v", bErr)
+	}
+}
+
+func TestComposed(t *testing.T) {
+	parts := map[string]product{
+		"O": part("O", "OCPU Per Hour", "0.0255"),
+		"M": part("M", "Gigabyte Per Hour", "0.0017"),
+		"N": part("N", "NVMe Terabyte Per Hour", "0.0612"),
+	}
+	shapes := map[string]shape{
+		"bm.denseio.e9.128":   {name: "BM.DenseIO.E9.128", fixed: true, ocpus: 128, memoryGB: 1536, storageGB: 81600, storageKnown: true},
+		"bm.denseio.e9.64":    {name: "BM.DenseIO.E9.64", fixed: true, ocpus: 64, memoryGB: 768, storageKnown: true},
+		"bm.denseio.e9.32":    {name: "BM.DenseIO.E9.32", fixed: true, ocpus: 32, memoryGB: 384, storageGB: 6800},
+		"vm.denseio.e9.flex":  {name: "VM.DenseIO.E9.Flex"},
+		"bm.standard.e9.192":  {name: "BM.Standard.E9.192", fixed: true, ocpus: 192, memoryGB: 2304, storageKnown: true},
+		"vm.standard.e9.flex": {name: "VM.Standard.E9.Flex"},
+	}
+
+	dense, dErr := series{family: "DenseIO.E9", ocpu: "O", memory: "M", nvme: "N", vcpus: 2}.offers(parts, shapes)
+
+	// 3 components and the one dense I/O shape with a known NVMe disk: 128 x 0.0255 + 1536 x 0.0017 + 81.6 x 0.0612, exactly
+	if dErr != nil || len(dense) != 4 {
+		t.Fatalf("dense: %v %v", dense, dErr)
+	}
+
+	c := dense[3]
+	want := "oci:global:DenseIO.E9:on_demand:vcpu,oci:global:DenseIO.E9:on_demand:memory_gib,oci:global:DenseIO.E9:on_demand:storage_gib"
+
+	if c.GetSku() != "BM.DenseIO.E9.128" || c.GetKind() != model.OfferKind_OFFER_KIND_INSTANCE || c.GetClass() != model.ResourceClass_RESOURCE_CLASS_BAREMETAL || c.GetPrice().GetAmount() != "10.86912" || c.GetAttrs()["composed"] != "true" || c.GetAttrs()["composed_from"] != want || c.GetResources().GetVcpu() != 256 || c.GetResources().GetStorageGb() != 81600 {
+		t.Fatalf("composed: %v", c)
+	}
+
+	// Without an NVMe price only OCPUs and memory are priced (192 x 0.0255 + 2304 x 0.0017); flexible shapes are never composed.
+	standard, sErr := series{family: "Standard.E9", ocpu: "O", memory: "M", vcpus: 2}.offers(parts, shapes)
+
+	if sErr != nil || len(standard) != 3 || standard[2].GetPrice().GetAmount() != "8.8128" || standard[2].GetResources().GetStorageGb() != 0 {
+		t.Fatalf("standard: %v %v", standard, sErr)
+	}
+
+	// Each region's record names its own region's components.
+	expanded := regional(collector.ExpandGlobal([]*model.CloudOffer{c}, []string{"us-ashburn-1", "eu-frankfurt-1"}))
+
+	if got := expanded[1].GetAttrs()["composed_from"]; got != strings.ReplaceAll(want, "global", "eu-frankfurt-1") || c.GetAttrs()["composed_from"] != want {
+		t.Fatalf("regional: %q", got)
+	}
+}
+
+// egressProduct is an outbound data transfer part of a free tier up to free GB and value beyond.
+func egressProduct(number, origin, free, value string) product {
+	p := part(number, "Gigabyte Outbound Data Transfer Per Month", "0")
+	p.DisplayName = "Outbound Data Transfer - Originating in " + origin
+	p.Localizations[0].Prices = []tier{{Model: payAsYouGo, Value: "0", RangeMin: num("0")}, {Model: payAsYouGo, Value: json.Number(value), RangeMin: num(free)}}
+
+	return p
+}
+
+func egressParts() map[string]product {
+	return map[string]product{
+		"B88327": egressProduct("B88327", "North America, Europe, and UK", "10240", "0.0085"),
+		"B93455": egressProduct("B93455", "APAC, Japan, and South America", "10240", "0.025"),
+		"B93456": egressProduct("B93456", "Middle East and Africa", "10240", "0.05"),
+	}
+}
+
+func TestEgress(t *testing.T) {
+	regions := []string{"us-ashburn-1", "mx-queretaro-1", "uk-london-1", "eu-frankfurt-1", "ap-tokyo-1", "sa-saopaulo-1", "il-jerusalem-1", "me-dubai-1", "af-johannesburg-1", "ca-toronto-1"}
+	got, eErr := egress(egressParts(), regions)
+
+	if eErr != nil || len(got) != len(regions) {
+		t.Fatalf("%v %v", got, eErr)
+	}
+
+	amounts := map[string]string{}
+
+	for _, o := range got {
+		amounts[o.GetRegion()] = o.GetPrice().GetAmount()
+	}
+
+	if amounts["mx-queretaro-1"] != "0.009126805504" || amounts["uk-london-1"] != "0.009126805504" || amounts["sa-saopaulo-1"] != "0.0268435456" || amounts["il-jerusalem-1"] != "0.0536870912" || amounts["af-johannesburg-1"] != "0.0536870912" {
+		t.Errorf("amounts: %v", amounts)
+	}
+
+	a := got[0]
+
+	if a.GetId() != "oci:us-ashburn-1:internet:on_demand:egress_gib" || a.GetPrice().GetUnit() != model.PriceUnit_PRICE_UNIT_GIB || a.GetAttrs()["tier_from_gib"] != "9536.7431640625" || a.GetAttrs()["free_allowance"] != "10240 GB per month" || a.GetAttrs()[collector.AttrPriceScope] != "" {
+		t.Errorf("ashburn: %v", a)
+	}
+
+	// A price without a free tier has no tier bounds.
+	parts := egressParts()
+	parts["B88327"] = func() product {
+		p := part("B88327", "Gigabyte Outbound Data Transfer Per Month", "0.0085")
+		p.DisplayName = "Outbound Data Transfer - Originating in North America, Europe, and UK"
+
+		return p
+	}()
+
+	if flat, fErr := egress(parts, regions[:1]); fErr != nil || flat[0].GetAttrs()["tier_from_gib"] != "" || flat[0].GetAttrs()["free_allowance"] != "" {
+		t.Errorf("no free tier: %v %v", flat, fErr)
+	}
+
+	// A region of an area no part names has no egress record, unless too many do.
+	if some, sErr := egress(egressParts(), append(regions, "xx-new-1")); sErr != nil || len(some) != len(regions) {
+		t.Errorf("unknown area: %v %v", some, sErr)
+	}
+
+	cases := map[string]func(map[string]product){
+		"part missing":              func(p map[string]product) { delete(p, "B93456") },
+		"origin not stated":         func(p map[string]product) { p["B93455"] = egressProduct("B93455", "", "10240", "0.025") },
+		"renamed":                   func(p map[string]product) { x := p["B93455"]; x.DisplayName = "Data Egress - APAC"; p["B93455"] = x },
+		"metric per hour":           func(p map[string]product) { x := p["B88327"]; x.MetricName = "Gigabyte Per Hour"; p["B88327"] = x },
+		"free beyond the allowance": func(p map[string]product) { p["B88327"] = egressProduct("B88327", "North America", "10240", "0") },
+	}
+
+	for name, change := range cases {
+		p := egressParts()
+		change(p)
+
+		if _, err := egress(p, regions); err == nil || err.Error() != collector.ClassFormat {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+
+	if _, cErr := egress(egressParts(), append(regions[:8:8], "xx-new-1", "yy-new-1")); cErr == nil || cErr.Error() != collector.ClassFormat {
+		t.Errorf("coverage: %v", cErr)
+	}
+}
+
+func TestBlockVolume(t *testing.T) {
+	o, bErr := blockVolume(map[string]product{blockPart: part(blockPart, "Gigabyte Storage Capacity Per Month", "0.0255")})
+
+	if bErr != nil || o.GetId() != "oci:global:block-volume:on_demand:storage_gib" || o.GetPrice().GetAmount() != "0.000037610462" || o.GetAttrs()["storage_type"] != "block" || o.GetAttrs()["stated_unit"] != "GB-month" {
+		t.Fatalf("%v %v", o, bErr)
+	}
+
+	for name, parts := range map[string]map[string]product{
+		"missing":         {},
+		"performance":     {blockPart: part(blockPart, "Performance Units Per Gigabyte Per Month", "0.0017")},
+		"free":            {blockPart: part(blockPart, "Gigabyte Storage Capacity Per Month", "0")},
+		"priced per hour": {blockPart: part(blockPart, "Gigabyte Storage Capacity Per Hour", "0.0255")},
+	} {
+		if _, err := blockVolume(parts); err == nil || err.Error() != collector.ClassFormat {
+			t.Errorf("%s: %v", name, err)
+		}
 	}
 }
 

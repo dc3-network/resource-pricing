@@ -109,7 +109,8 @@ func TestCollectFixtures(t *testing.T) {
 
 		byID[o.GetId()] = o
 
-		if r := o.GetResources(); r.GetVcpu() <= 0 || r.GetMemoryGib() <= 0 || o.GetRegion() == collector.Global {
+		// Components have no resources; TestReservedIPFixtures checks them.
+		if r := o.GetResources(); (o.GetKind() == model.OfferKind_OFFER_KIND_INSTANCE && (r.GetVcpu() <= 0 || r.GetMemoryGib() <= 0)) || o.GetRegion() == collector.Global {
 			t.Fatalf("%s: resources %v region %s", o.GetId(), r, o.GetRegion())
 		}
 	}

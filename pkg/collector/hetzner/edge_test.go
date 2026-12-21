@@ -30,6 +30,8 @@ import (
 	"testing"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
+	"github.com/dc3-network/resource-pricing/pkg/model"
+	"golang.org/x/net/html"
 )
 
 const pricesFile = fixtures + "/www.hetzner.com__resources_app_data_app_live_data_prices.json.json"
@@ -88,6 +90,26 @@ func boxHTML(locations []string, key string, hidden string, traffic string) stri
 	return `<div class="location-box text-caption-2 box-1"><div class="location-details"><span class="location-label">eu-central</span>` + flags.String() + `</div><div class="location-data"><div class="traffic-info"><span class="traffic-info-amount">` + traffic + `</span></div><div class="detail-price"><ho-localization-provider><ho-price-container location="` + strings.Join(locations, ",") + `" product-key="` + key + `"><span class="visually-hidden">` + hidden + `</span></ho-price-container></ho-localization-provider></div></div></div>`
 }
 
+// popoverHTML is a box's traffic popover as the category pages render it.
+func popoverHTML(key string, location string, hidden string) string {
+	return `<div class="custom-popover traffic-popover"><button type="button" class="link-collapse"></button><div class="tooltip-text"><span>Cloud servers located in the EU include at least 20 TB of included traffic. For each additional TB at EU-Central locations we charge <span class='no-wrap'><ho-localization-provider><ho-price-container class="text-price" product-key="` + key + `" price-type="hourly" decimals="2"  location=` + location + `><span class="visually-hidden">` + hidden + `</span></ho-price-container></ho-localization-provider></span>.</span></div></div>`
+}
+
+// withPopover returns a box with a traffic popover after its included traffic.
+func withPopover(box string, popover string) string {
+	return strings.Replace(box, `</span></div><div class="detail-price">`, `</span>`+popover+`</div><div class="detail-price">`, 1)
+}
+
+// calculatorHTML is the block storage page's Volumes calculator; description is its unescaped HTML.
+func calculatorHTML(key string, description string) string {
+	return `<ho-localization-provider><ho-block-storage-calculator headline="VOLUMES" description="` + html.EscapeString(description) + `" product-key="` + key + `" price-type="hourly"></ho-block-storage-calculator></ho-localization-provider>`
+}
+
+// volumeDescription is the calculator's description with a hidden price.
+func volumeDescription(hidden string) string {
+	return `<p>Expand your cloud instance with high-availability SSD block storage for <ho-localization-provider><ho-price-container class="text-price" product-key="CLOUD_23" price-type="hourly" decimals="4"  ><span class="visually-hidden">` + hidden + `</span></ho-price-container></ho-localization-provider> GB / per month.</p>`
+}
+
 // rowHTML is a server type row as the category pages render it; an empty ram leaves the RAM cell out.
 func rowHTML(name string, ram string, boxes ...string) string {
 	cell := ""
@@ -142,6 +164,62 @@ func TestServerTypes(t *testing.T) {
 	// A page without rows, such as load-balancer, has no server types.
 	if got, err := serverTypes([]byte(pageHTML("<p>Load Balancer</p>")), "load-balancer"); err != nil || len(got) != 0 {
 		t.Errorf("no rows: %v %v", got, err)
+	}
+}
+
+// TestOverage reads a box's traffic popover, and fails the page on one that does not state the price of an additional TB.
+func TestOverage(t *testing.T) {
+	eu := boxHTML([]string{"NBG1", "HEL1"}, "CLOUD_132+CLOUD_21", "€ 5.99 per month, excl. VAT", "20 TB")
+	got, sErr := serverTypes([]byte(pageHTML(rowHTML("CX23", "4 GB", withPopover(eu, popoverHTML("CLOUD_66", "ALL", "€ 1.00 per hour, excl. VAT"))))), "x")
+
+	if sErr != nil || len(got) != 1 || got[0].boxes[0].overage == nil || *got[0].boxes[0].overage != (overage{product: "CLOUD_66", location: "ALL", amount: "1.00", included: "20"}) {
+		t.Fatalf("got %+v %v", got, sErr)
+	}
+
+	// The price as a later page may render it, without the price list's field name.
+	if got, err := serverTypes([]byte(pageHTML(rowHTML("CX23", "4 GB", withPopover(eu, popoverHTML("CLOUD_66", "SIN", "€ 7.40, excl. VAT"))))), "x"); err != nil || got[0].boxes[0].overage.amount != "7.40" || got[0].boxes[0].overage.location != "SIN" {
+		t.Fatalf("without per hour: %+v %v", got, err)
+	}
+
+	bad := map[string]string{
+		"no product":          popoverHTML("", "ALL", "€ 1.00 per hour, excl. VAT"),
+		"two products":        popoverHTML("CLOUD_66+CLOUD_21", "ALL", "€ 1.00 per hour, excl. VAT"),
+		"no location":         popoverHTML("CLOUD_66", `""`, "€ 1.00 per hour, excl. VAT"),
+		"price including VAT": popoverHTML("CLOUD_66", "ALL", "€ 1.19 per hour, incl. VAT"),
+		"another currency":    popoverHTML("CLOUD_66", "ALL", "$ 1.20 per hour, excl. VAT"),
+		"another unit":        strings.Replace(popoverHTML("CLOUD_66", "ALL", "€ 1.00 per hour, excl. VAT"), "additional TB", "additional GB", 1),
+		"no included traffic": strings.Replace(popoverHTML("CLOUD_66", "ALL", "€ 1.00 per hour, excl. VAT"), "at least 20 TB", "20 TB", 1),
+	}
+
+	for name, p := range bad {
+		if _, err := serverTypes([]byte(pageHTML(rowHTML("CX23", "4 GB", withPopover(eu, p)))), "x"); err == nil || err.Error() != collector.ClassFormat {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+}
+
+// TestVolumePrice reads the Volumes calculator, and fails with format_changed when it does not state a net price per GB
+// per month of one product.
+func TestVolumePrice(t *testing.T) {
+	v, vErr := volumePrice([]byte(pageHTML(calculatorHTML("CLOUD_23", volumeDescription("€ 0.0572, excl. VAT")))))
+
+	if vErr != nil || v != (volume{product: "CLOUD_23", amount: "0.0572"}) {
+		t.Fatalf("got %+v %v", v, vErr)
+	}
+
+	bad := map[string]string{
+		"no calculator":       pageHTML("<p>Volumes</p>"),
+		"no product":          pageHTML(calculatorHTML("", volumeDescription("€ 0.0572, excl. VAT"))),
+		"two products":        pageHTML(calculatorHTML("CLOUD_23+CLOUD_24", volumeDescription("€ 0.0572, excl. VAT"))),
+		"price including VAT": pageHTML(calculatorHTML("CLOUD_23", volumeDescription("€ 0.0681, incl. VAT"))),
+		"another currency":    pageHTML(calculatorHTML("CLOUD_23", volumeDescription("$ 0.0767, excl. VAT"))),
+		"another unit":        pageHTML(calculatorHTML("CLOUD_23", strings.Replace(volumeDescription("€ 0.0572, excl. VAT"), "GB / per month", "GB / per hour", 1))),
+	}
+
+	for name, page := range bad {
+		if _, err := volumePrice([]byte(page)); err == nil || err.Error() != collector.ClassFormat {
+			t.Errorf("%s: %v", name, err)
+		}
 	}
 }
 
@@ -300,6 +378,114 @@ func TestOffersFormatChecks(t *testing.T) {
 	}
 }
 
+// componentTypes returns n server types each sold in the given locations, with a traffic tooltip, and a price list that
+// also prices Volumes (0.0572 for all locations) and traffic (1.00 for all locations, 7.40 in SIN).
+func componentTypes(n int, locations []string) ([]serverType, priceList) {
+	types, prices := fakeTypes(n, locations)
+	prices.Products["VOL"] = product{Locations: []productLocation{eur(allLocations, true, "0.0572", "")}}
+	prices.Products["TRAFFIC"] = product{Locations: []productLocation{eur(allLocations, true, "1.000000", ""), eur("SIN", true, "7.400000", "")}}
+
+	for i := range types {
+		types[i].boxes[0].overage = &overage{product: "TRAFFIC", location: allLocations, amount: "1.00", included: "20"}
+	}
+
+	return types, prices
+}
+
+// TestComponents emits Volumes, traffic and the primary IPv4 once per location, and fails with format_changed when a
+// price does not resolve or disagrees, or a location lacks a component.
+func TestComponents(t *testing.T) {
+	four := []string{"A1", "B1", "C1", "D1"}
+	vol := volume{product: "VOL", amount: "0.0572"}
+	types, prices := componentTypes(3, four)
+	got, cErr := components(types, vol, prices)
+
+	if cErr != nil || len(got) != 12 {
+		t.Fatalf("got %d %v", len(got), cErr)
+	}
+
+	byID := map[string]*model.CloudOffer{}
+
+	for _, o := range got {
+		byID[o.GetId()] = o
+	}
+
+	if p := byID["hetzner:b1:volume:on_demand:storage_gib"].GetPrice(); p.GetAmount() != "0.000084365429" || p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR {
+		t.Errorf("volume %v", p)
+	}
+
+	if p := byID["hetzner:b1:traffic:on_demand:egress_gib"].GetPrice(); p.GetAmount() != "0.001073741824" || p.GetUnit() != model.PriceUnit_PRICE_UNIT_GIB {
+		t.Errorf("traffic %v", p)
+	}
+
+	if o := byID["hetzner:b1:primary-ipv4:on_demand:ipv4"]; o.GetPrice().GetAmount() != "0.0008" || o.GetPrice().GetMonthlyCap() != "0.5" || o.GetAttrs()[collector.AttrPriceScope] != collector.Global {
+		t.Errorf("ipv4 %v", o)
+	}
+
+	// A location with a price of its own, which a tooltip for that location states.
+	sin, sinPrices := componentTypes(1, []string{"SIN"})
+	sin[0].boxes[0].overage = &overage{product: "TRAFFIC", location: "SIN", amount: "7.40", included: "0.5"}
+	sinParts, sinErr := components(sin, vol, sinPrices)
+
+	if sinErr != nil || len(sinParts) != 3 || sinParts[1].GetPrice().GetAmount() != "0.0079456894976" || sinParts[1].GetAttrs()[collector.AttrPriceScope] != "" || sinParts[1].GetAttrs()["free_allowance"] != "at least 0.5 TB per server" {
+		t.Fatalf("sin: %v %v", sinParts, sinErr)
+	}
+
+	cases := map[string]func(ts []serverType, pl priceList) volume{
+		"volume unpriced":          func(ts []serverType, pl priceList) volume { return volume{product: "X", amount: "0.0572"} },
+		"volume price disagrees":   func(ts []serverType, pl priceList) volume { return volume{product: "VOL", amount: "0.0440"} },
+		"volume price not decimal": func(ts []serverType, pl priceList) volume { return volume{product: "VOL", amount: "0,0572"} },
+		"traffic unpriced": func(ts []serverType, pl priceList) volume {
+			ts[0].boxes[0].overage = &overage{product: "X", location: allLocations, amount: "1.00", included: "20"}
+
+			return vol
+		},
+		"traffic price disagrees": func(ts []serverType, pl priceList) volume {
+			ts[0].boxes[0].overage = &overage{product: "TRAFFIC", location: allLocations, amount: "1.20", included: "20"}
+
+			return vol
+		},
+		"traffic priced for another location": func(ts []serverType, pl priceList) volume {
+			ts[0].boxes[0].overage = &overage{product: "TRAFFIC", location: "SIN", amount: "1.00", included: "20"}
+
+			return vol
+		},
+		"boxes of a location disagree": func(ts []serverType, pl priceList) volume {
+			ts[1].boxes[0].overage = &overage{product: "TRAFFIC", location: allLocations, amount: "1.00", included: "1"}
+
+			return vol
+		},
+		"location without traffic": func(ts []serverType, pl priceList) volume {
+			for i := range ts {
+				ts[i].boxes[0].overage = nil
+			}
+
+			return vol
+		},
+		"location without IPv4": func(ts []serverType, pl priceList) volume {
+			for i := range ts {
+				ts[i].boxes[0].products = ts[i].boxes[0].products[:1]
+			}
+
+			return vol
+		},
+		"IPv4 without an hourly price": func(ts []serverType, pl priceList) volume {
+			pl.Products["IPV4"] = product{Locations: []productLocation{eur(allLocations, true, "0", "0.5")}}
+
+			return vol
+		},
+	}
+
+	for name, edit := range cases {
+		bad, badPrices := componentTypes(3, four)
+		v := edit(bad, badPrices)
+
+		if _, err := components(bad, v, badPrices); err == nil || err.Error() != collector.ClassFormat {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+}
+
 func TestPlausible(t *testing.T) {
 	cases := map[[2]int]bool{{3, 20}: true, {2, 26}: false, {3, 19}: false}
 
@@ -317,7 +503,11 @@ func TestCollectFormatChecks(t *testing.T) {
 		"category page without rows":      {overviewURL + "general-purpose/": pageHTML("<p>General Purpose</p>")},
 		"row that does not parse":         {overviewURL + "cost-optimized/": pageHTML(rowHTML("CX23", "", boxHTML([]string{"NBG1"}, "CLOUD_132+CLOUD_21", "€ 5.99 per month, excl. VAT", "20 TB")))},
 		// The primary IPv4 is no longer the 0.50 the pages add to the server price.
-		"page price disagrees": {pricesURL: editPrices(t, func(p map[string]product) { p["CLOUD_21"].Locations[0].Prices.Monthly["EUR"] = "0.60" })},
+		"page price disagrees":                  {pricesURL: editPrices(t, func(p map[string]product) { p["CLOUD_21"].Locations[0].Prices.Monthly["EUR"] = "0.60" })},
+		"block storage page without calculator": {storageURL: pageHTML("<p>Volumes</p>")},
+		// The block storage page states 0.0572 per GB-month; the tooltips 1.00 per TB.
+		"volume price disagrees":  {pricesURL: editPrices(t, func(p map[string]product) { p["CLOUD_23"].Locations[0].Prices.Hourly["EUR"] = "0.0440" })},
+		"traffic price disagrees": {pricesURL: editPrices(t, func(p map[string]product) { p["CLOUD_66"].Locations[0].Prices.Hourly["EUR"] = "1.200000" })},
 		// The page sells CCX63 in SIN, which the price list no longer prices.
 		"location unpriced": {pricesURL: editPrices(t, func(p map[string]product) {
 			c := p["CLOUD_152"]
@@ -352,6 +542,14 @@ func TestTrimFixture(t *testing.T) {
 
 	if !slices.Equal(slugs, []string{"cost-optimized"}) || rErr != nil || len(rows) != 1 || rows[0].boxes[0].monthly != "5.99" {
 		t.Fatalf("trimmed page parses to %v %v %v", slugs, rows, rErr)
+	}
+
+	storageReq, _ := http.NewRequest(http.MethodGet, storageURL, nil)
+	storage, sErr := c.TrimFixture(storageReq, []byte(pageHTML(`<main><h2>Additional storage</h2>`+calculatorHTML("CLOUD_23", volumeDescription("€ 0.0572, excl. VAT"))+`</main>`)))
+	v, vErr := volumePrice(storage)
+
+	if sErr != nil || strings.Contains(string(storage), "<h2>") || vErr != nil || v.amount != "0.0572" {
+		t.Fatalf("trimmed block storage page: %s %v %v", storage, sErr, vErr)
 	}
 
 	pricesReq, _ := http.NewRequest(http.MethodGet, pricesURL, nil)

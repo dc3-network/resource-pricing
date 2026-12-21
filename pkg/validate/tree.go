@@ -26,7 +26,7 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
-// DataTree validates every data file under root against its schema and, for cloud and hardware files, the structural guards
+// DataTree validates every data file under root against its schema and, for cloud, hardware and FX files, the structural guards
 // and, unless owners is nil, that a source in the registry publishes it (see Owned). It calls report for each invalid file and
 // returns how many there were.
 func DataTree(root string, schemas *Schemas, owners map[string]bool, report func(rel string, problem error)) int {
@@ -55,7 +55,7 @@ func DataTree(root string, schemas *Schemas, owners map[string]bool, report func
 	return invalid
 }
 
-// Owned rejects a provider or vendor file whose owner (store.Owner) is not in owners, the owners of the registry's publishable
+// Owned rejects a provider, vendor or publisher file whose owner (store.Owner) is not in owners, the owners of the registry's publishable
 // sources (collector.Owners): a source removed from the registry or marked redistribute: no. A nil owners accepts every file.
 func Owned(rel string, owners map[string]bool) error {
 	if o := store.Owner(rel); owners != nil && o != "" && !owners[o] {
@@ -120,6 +120,14 @@ func Decode(schemas *Schemas, rel string, b []byte) (proto.Message, error) {
 		}
 	case *model.HardwarePriceFile:
 		if err := HardwareFile(f); err != nil {
+			return nil, err
+		}
+	case *model.FxRateFile:
+		if rel != "fx/"+f.GetPublisher()+".json" {
+			return nil, guard(ClassRecord, rel+": an FX file must be fx/<publisher>.json")
+		}
+
+		if err := FxFile(f); err != nil {
 			return nil, err
 		}
 	}

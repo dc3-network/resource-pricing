@@ -27,6 +27,7 @@
 // Prices are in euro cents per hour: the payload's currency table gives EUR the rate 0.01, and the Developer plan the docs
 // announce as "Starting at just €3 per month" is priced 0.4464, which over UpCloud's 672-hour month is 299.98 cents. The
 // payload's USD prices are the EUR prices converted at a daily exchange rate, so EUR, UpCloud's own currency, is published.
+// Block Storage and IPv4 addresses come from the same price list (see components.go).
 package upcloud
 
 import (
@@ -311,8 +312,9 @@ func parseVRAM(md string) (map[string]float64, error) {
 	return out, nil
 }
 
-// buildOffers prices every on-demand plan in every public zone. It fails with format_changed when too few records result or
-// fewer than minCoverage of the priced on-demand plans have usable specs.
+// buildOffers prices every on-demand plan in every public zone, and the zone's components (see components.go). It fails
+// with format_changed when too few plan or component records result or fewer than minCoverage of the priced on-demand plans
+// have usable specs.
 func buildOffers(pr *prices, plans []plan, vram map[string]float64) ([]*model.CloudOffer, error) {
 	public := map[string]bool{}
 
@@ -326,7 +328,7 @@ func buildOffers(pr *prices, plans []plan, vram map[string]float64) ([]*model.Cl
 		byName[p.Name] = p
 	}
 
-	var out []*model.CloudOffer
+	var out, parts []*model.CloudOffer
 	priced, resolved := map[string]bool{}, map[string]bool{}
 	zones := map[string]bool{}
 
@@ -368,13 +370,21 @@ func buildOffers(pr *prices, plans []plan, vram map[string]float64) ([]*model.Cl
 				resolved[name] = true
 			}
 		}
+
+		zoneParts, cErr := components(region, list)
+
+		if cErr != nil {
+			return nil, cErr
+		}
+
+		parts = append(parts, zoneParts...)
 	}
 
-	if len(zones) < minZones || len(out) < minOffers || float64(len(resolved)) < minCoverage*float64(len(priced)) {
+	if len(zones) < minZones || len(out) < minOffers || float64(len(resolved)) < minCoverage*float64(len(priced)) || !enoughParts(parts) {
 		return nil, collector.Fail(collector.ClassFormat)
 	}
 
-	return out, nil
+	return append(out, parts...), nil
 }
 
 // zoneName returns the zone of a price list, failing with parse_error when it has no zone code.
@@ -485,8 +495,8 @@ func hourly(cents string, capped bool) (*model.Price, error) {
 	return collector.OnDemandPrice(amount, monthly, currency)
 }
 
-// TrimFixture keeps only what the collector reads of the calculator page: the EUR plan prices of each zone, the zones, the
-// currency table and the plan list, as one payload chunk. The documentation page is recorded whole.
+// TrimFixture keeps only what the collector reads of the calculator page: the EUR plan and component prices of each zone,
+// the zones, the currency table and the plan list, as one payload chunk. The documentation page is recorded whole.
 func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) {
 	if req.URL.Host != calculatorHost {
 		return body, nil
@@ -519,7 +529,7 @@ func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) 
 		kept := map[string]json.RawMessage{"name": list["name"]}
 
 		for k, v := range list {
-			if strings.HasPrefix(k, planKey) {
+			if strings.HasPrefix(k, planKey) || isPartKey(k) {
 				kept[k] = v
 			}
 		}

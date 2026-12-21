@@ -1,0 +1,48 @@
+// resource-pricing: a public dataset of cloud and hardware list prices.
+// Copyright (C) 2026 DC3 Network Inc.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+syntax = "proto3";
+
+package dc3.pricing.v1;
+
+option go_package = "github.com/dc3-network/resource-pricing/pkg/model;model";
+
+// One published FX reference file: /v1/fx/<publisher>.json. Reference data only: prices in other files stay in their source
+// currency and are never converted.
+message FxRateFile {
+  // Provider id of the publisher (e.g. ecb).
+  string publisher = 1;
+  // ISO 4217 code of the currency each rate prices one unit of.
+  string base = 2;
+  // Reference date as the publisher states it, YYYY-MM-DD: upstream data, not a fetch time.
+  string date = 3;
+  // Rates sorted by id.
+  repeated FxRate rates = 4;
+}
+
+// One reference exchange rate.
+message FxRate {
+  // Stable identifier: <publisher>:<base>:<currency>, lowercase.
+  string id = 1;
+  // ISO 4217 code; never the base.
+  string currency = 2;
+  // Units of currency per one unit of base, as published, as a decimal string.
+  string rate = 3;
+  // Source registry id that produced the record (sources/sources.yaml).
+  string source = 4;
+}

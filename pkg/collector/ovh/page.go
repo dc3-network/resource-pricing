@@ -22,8 +22,10 @@ import (
 	"bytes"
 	"encoding/json"
 	"math"
+	"strings"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
+	"github.com/dc3-network/resource-pricing/pkg/model"
 )
 
 const (
@@ -37,6 +39,18 @@ const (
 // instanceCategories are the compute categories that hold instance flavors, and whether they are metal. The others
 // (private-image-catalog, instance-backup) price storage.
 var instanceCategories = map[string]bool{"virtual-machine-instances": false, "cloud-gpu": false, "metal": true}
+
+// partCategories are the categories whose products are components sold apart from an instance, by the top category they
+// are under, with the component each prices: the block storage volume types (not the volume backups and snapshots the page
+// lists beside them), the public and the floating IPv4 address, and the instances' public traffic, whose outgoing product
+// (egressSuffix) is internet egress.
+var partCategories = map[string]map[string]model.Component{
+	"storage": {"block-storage": model.Component_COMPONENT_STORAGE_GIB},
+	"network": {"public-ip": model.Component_COMPONENT_IPV4, "floating-ips-standard": model.Component_COMPONENT_IPV4, "instance-public-traffic": model.Component_COMPONENT_EGRESS_GIB},
+}
+
+// egressSuffix ends the planCode of outgoing public traffic, "bandwidth_instance_out"; incoming is "bandwidth_instance_in".
+const egressSuffix = "_out"
 
 // bootstrap is the pricing page's product catalog: a tree of categories whose products are priced per region group.
 type bootstrap struct {
@@ -75,20 +89,37 @@ type listing struct {
 	metal    bool
 }
 
-// parsePage returns the instance flavors of a pricing page, failing with format_changed when the page embeds no product
-// catalog or its compute category lacks an instance category, and with decode_error when the catalog is not JSON.
-func parsePage(body []byte) ([]listing, error) {
+// part is a page product sold apart from an instance, with the category that lists it and the component it prices.
+type part struct {
+	product
+	category  string
+	component model.Component
+}
+
+// parsePage returns the instance flavors and the components of a pricing page, failing with format_changed when the page
+// embeds no product catalog or lacks an instance or component category, and with decode_error when the catalog is not JSON.
+func parsePage(body []byte) ([]listing, []part, error) {
 	b, bErr := pageCatalog(body)
 
 	if bErr != nil {
-		return nil, bErr
+		return nil, nil, bErr
 	}
 
 	var out []listing
+	var parts []part
 
-	found := map[string]bool{}
+	found, foundParts := map[string]bool{}, map[string]bool{}
+	wantParts := 0
+
+	for _, ids := range partCategories {
+		wantParts += len(ids)
+	}
 
 	for _, top := range b.ProductCatalog.Categories {
+		if ids, ok := partCategories[top.ID]; ok {
+			parts = append(parts, top.parts(ids, foundParts)...)
+		}
+
 		if top.ID != computeCategory {
 			continue
 		}
@@ -105,11 +136,33 @@ func parsePage(body []byte) ([]listing, error) {
 		}
 	}
 
-	if len(found) != len(instanceCategories) {
-		return nil, collector.Fail(collector.ClassFormat)
+	if len(found) != len(instanceCategories) || len(foundParts) != wantParts {
+		return nil, nil, collector.Fail(collector.ClassFormat)
 	}
 
-	return out, nil
+	return out, parts, nil
+}
+
+// parts returns the products of the categories under c (c included) that ids lists, each with its component, recording
+// in found the ids it meets. Of the public traffic, only the outgoing product is kept.
+func (c category) parts(ids map[string]model.Component, found map[string]bool) []part {
+	var out []part
+
+	if component, ok := ids[c.ID]; ok {
+		found[c.ID] = true
+
+		for _, p := range c.Products {
+			if component != model.Component_COMPONENT_EGRESS_GIB || strings.HasSuffix(p.PlanCode, egressSuffix) {
+				out = append(out, part{product: p, category: c.ID, component: component})
+			}
+		}
+	}
+
+	for _, sub := range c.Categories {
+		out = append(out, sub.parts(ids, found)...)
+	}
+
+	return out
 }
 
 // pageCatalog decodes the product catalog the page embeds.
@@ -152,7 +205,8 @@ func (p pagePrice) microCents() int64 {
 	return int64(math.Round(p.Prices.Hour.Price * 1e8))
 }
 
-// trimPage keeps what the collector reads: the compute category of the embedded product catalog.
+// trimPage keeps what the collector reads: the compute category of the embedded product catalog, and the component
+// categories with the categories above them.
 func trimPage(body []byte) ([]byte, error) {
 	b, bErr := pageCatalog(body)
 
@@ -166,6 +220,10 @@ func trimPage(body []byte) ([]byte, error) {
 		if c.ID == computeCategory {
 			kept.ProductCatalog.Categories = append(kept.ProductCatalog.Categories, c)
 		}
+
+		if ids, ok := partCategories[c.ID]; ok {
+			kept.ProductCatalog.Categories = append(kept.ProductCatalog.Categories, c.prune(ids))
+		}
 	}
 
 	j, mErr := json.Marshal(kept)
@@ -175,4 +233,21 @@ func trimPage(body []byte) ([]byte, error) {
 	}
 
 	return []byte("<script>" + bootstrapMarker + string(j) + ";</script>\n"), nil
+}
+
+// prune returns c with only the categories under it that ids lists, whole, and the categories leading to them.
+func (c category) prune(ids map[string]model.Component) category {
+	if _, ok := ids[c.ID]; ok {
+		return c
+	}
+
+	kept := category{ID: c.ID}
+
+	for _, sub := range c.Categories {
+		if p := sub.prune(ids); p.Products != nil || p.Categories != nil {
+			kept.Categories = append(kept.Categories, p)
+		}
+	}
+
+	return kept
 }

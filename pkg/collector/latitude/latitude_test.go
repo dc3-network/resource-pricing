@@ -22,6 +22,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -79,13 +80,57 @@ func TestCollectFixtures(t *testing.T) {
 
 		byID[o.GetId()] = o
 
-		if r := o.GetResources(); r.GetVcpu() <= 0 || r.GetMemoryGib() <= 0 || o.GetRegion() == collector.Global || o.GetPrice().GetMonthlyCap() != "" {
-			t.Fatalf("%s: resources %v region %s price %v", o.GetId(), r, o.GetRegion(), o.GetPrice())
+		if o.GetRegion() == collector.Global || o.GetPrice().GetMonthlyCap() != "" {
+			t.Fatalf("%s: region %s price %v", o.GetId(), o.GetRegion(), o.GetPrice())
+		}
+
+		if r := o.GetResources(); o.GetKind() == model.OfferKind_OFFER_KIND_INSTANCE && (r.GetVcpu() <= 0 || r.GetMemoryGib() <= 0) {
+			t.Fatalf("%s: resources %v", o.GetId(), r)
 		}
 	}
 
-	if len(byID) < minOffers || len(byID) > 1000 {
+	// Today: 261 instances, block storage in 5 locations, and egress and two IPv4 products in 26 (Elastic IP in 25).
+	if len(byID) < minOffers+50 || len(byID) > 1000 {
 		t.Fatalf("%d offers", len(byID))
+	}
+
+	components := []struct {
+		id, amount string
+		part       model.Component
+		unit       model.PriceUnit
+		attrs      map[string]string
+	}{
+		// $0.08 per GB-month is 0.08589934592 per GiB-month, over 728 hours, rounded once to 12 places
+		{"latitude:nyc:volume-high-performance:on_demand:storage_gib", "0.000117993607", model.Component_COMPONENT_STORAGE_GIB, model.PriceUnit_PRICE_UNIT_HOUR, map[string]string{"storage_type": "block", "stated_price": "0.08", "stated_unit": "GB-month", "country": "United States"}},
+		{"latitude:tyo4:volume-high-performance:on_demand:storage_gib", "0.000117993607", model.Component_COMPONENT_STORAGE_GIB, model.PriceUnit_PRICE_UNIT_HOUR, map[string]string{"storage_type": "block", "stated_price": "0.08", "stated_unit": "GB-month", "country": "Japan"}},
+		// the overage per GB, per GiB exactly, in every location
+		{"latitude:sao:internet:on_demand:egress_gib", "0.01073741824", model.Component_COMPONENT_EGRESS_GIB, model.PriceUnit_PRICE_UNIT_GIB, map[string]string{"stated_price": "0.01", "stated_unit": "GB", "free_allowance": "20TB per server per month", "price_scope": "global"}},
+		// $4 a month over 728 hours, rounded half up
+		{"latitude:fra:additional-ip:on_demand:ipv4", "0.005494505495", model.Component_COMPONENT_IPV4, model.PriceUnit_PRICE_UNIT_HOUR, map[string]string{"stated_price": "4", "stated_unit": "month", "price_scope": "global"}},
+		{"latitude:sao2:elastic-ip:on_demand:ipv4", "0.005494505495", model.Component_COMPONENT_IPV4, model.PriceUnit_PRICE_UNIT_HOUR, map[string]string{"stated_price": "4", "stated_unit": "month", "price_scope": "global"}},
+	}
+
+	for _, c := range components {
+		o := byID[c.id]
+
+		if o == nil {
+			t.Errorf("missing %s", c.id)
+
+			continue
+		}
+
+		p := o.GetPrice()
+
+		if p.GetAmount() != c.amount || p.GetUnit() != c.unit || p.GetCurrency() != "USD" || o.GetKind() != model.OfferKind_OFFER_KIND_COMPONENT || o.GetComponent() != c.part || o.GetClass() != model.ResourceClass_RESOURCE_CLASS_BAREMETAL || o.GetResources() != nil || !maps.Equal(o.GetAttrs(), c.attrs) {
+			t.Errorf("%s: got %v", c.id, o)
+		}
+	}
+
+	// The Elastic IPs docs exclude São Paulo (SAO); block storage is sold only where a volume plan lists it.
+	for _, id := range []string{"latitude:sao:elastic-ip:on_demand:ipv4", "latitude:ash:volume-high-performance:on_demand:storage_gib", "latitude:ams:management-ip:on_demand:ipv4"} {
+		if byID[id] != nil {
+			t.Errorf("unexpected %s", id)
+		}
 	}
 
 	cases := []struct {
@@ -173,12 +218,14 @@ func TestFormatChecks(t *testing.T) {
 	}
 
 	// A page of plausible plans in the same shape collects.
-	if res, cErr := New(override(t, rscPage(map[string]any{"plansData": map[string]any{"servers": fakePlans(20, 0, 30)}}))).Collect(context.Background()); cErr != nil || len(res.Offers) != 600 {
+	// The recorded component pages add block storage in 5 locations and egress and two IPv4 products in each of the 30.
+	if res, cErr := New(override(t, rscPage(map[string]any{"plansData": map[string]any{"servers": fakePlans(20, 0, 30)}}))).Collect(context.Background()); cErr != nil || len(res.Offers) != 600+5+3*30 {
 		t.Fatalf("baseline: %v", cErr)
 	}
 }
 
-// TestTrimFixture keeps the payload scripts the collector reads, so the recorded page trims to itself.
+// TestTrimFixture keeps the payload scripts the collector reads, so the recorded page trims to itself, and leaves the other
+// pages whole.
 func TestTrimFixture(t *testing.T) {
 	b, rErr := os.ReadFile(pricingFile)
 
@@ -186,9 +233,16 @@ func TestTrimFixture(t *testing.T) {
 		t.Fatal(rErr)
 	}
 
-	trimmed, tErr := (&Collector{}).TrimFixture(nil, b)
+	req, _ := http.NewRequest(http.MethodGet, pricingURL, nil)
+	trimmed, tErr := (&Collector{}).TrimFixture(req, b)
 
 	if tErr != nil || !bytes.Equal(trimmed, b) {
 		t.Fatalf("trimmed fixture changed: %v", tErr)
+	}
+
+	storage, _ := http.NewRequest(http.MethodGet, storageURL, nil)
+
+	if kept, kErr := (&Collector{}).TrimFixture(storage, []byte("<table></table>")); kErr != nil || string(kept) != "<table></table>" {
+		t.Fatalf("storage page: %q %v", kept, kErr)
 	}
 }

@@ -35,14 +35,20 @@ func TestCollectFixtures(t *testing.T) {
 	}
 
 	byID := map[string]*model.CloudOffer{}
+	instances := 0
 
 	for _, o := range res.Offers {
 		byID[o.GetId()] = o
+
+		if o.GetKind() == model.OfferKind_OFFER_KIND_INSTANCE {
+			instances++
+		}
 	}
 
-	// The recorded pages hold 5,000 rows: three are unpriced and 162 are sizes without specs.
-	if len(byID) != 4835 || len(res.Offers) != len(byID) {
-		t.Fatalf("%d offers, %d distinct", len(res.Offers), len(byID))
+	// The recorded pages hold 5,000 rows: three are unpriced and 162 are sizes without specs. The rest are components (see
+	// TestCollectComponentFixtures).
+	if instances != 4835 || len(res.Offers) != len(byID) {
+		t.Fatalf("%d instances, %d offers, %d distinct", instances, len(res.Offers), len(byID))
 	}
 
 	cases := []struct {
@@ -86,7 +92,7 @@ func TestCollectFixtures(t *testing.T) {
 	}
 
 	for _, o := range res.Offers {
-		if o.GetResources().GetVcpu() <= 0 || o.GetResources().GetMemoryGib() <= 0 {
+		if o.GetKind() == model.OfferKind_OFFER_KIND_INSTANCE && (o.GetResources().GetVcpu() <= 0 || o.GetResources().GetMemoryGib() <= 0) {
 			t.Fatalf("offer without resources: %v", o)
 		}
 	}

@@ -13,7 +13,7 @@
   "properties": {
     "amount": {
       "default": "",
-      "description": "Price per hour of the offer; for a component offer, per unit of the component per hour (e.g. per GiB of memory per hour).",
+      "description": "Price per hour of the offer; for a component offer, per unit of the component per hour (e.g. per GiB of memory per hour),\n or per GiB transferred for egress. A price stated per month is divided by 728 hours (52 weeks over 12 months).",
       "type": "string"
     },
     "currency": {
@@ -72,7 +72,7 @@
         }
       ],
       "default": 0,
-      "description": "Always PRICE_UNIT_HOUR: every cloud price is per hour.",
+      "description": "PRICE_UNIT_HOUR, but PRICE_UNIT_GIB for an egress component: every cloud price but egress is per hour.",
       "title": "Price Unit"
     }
   },

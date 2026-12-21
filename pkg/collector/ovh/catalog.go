@@ -34,10 +34,18 @@ const (
 	// "b3-8.consumption.3AZ", "b3-8.consumption.LZ.EU" or "b3-8.consumption.US-EAST-LZ-DAL-A". "b3-8.monthly.postpaid" is
 	// the monthly commitment, left out.
 	consumption = ".consumption"
-	// hourlyPrices is the description of an hourly pricing; the US catalog gives it interval unit "none".
+	// hourlyPrices is the description of an hourly pricing; the US catalog gives it interval unit "none". The addresses'
+	// hourly pricings are described as hourPrice.
 	hourlyPrices = "hourly prices"
-	windows      = "windows"
+	hourPrice    = "price for one hour"
+	// hourSuffix ends the planCode an address's hourly addon prices: "publicip.ip.hour.consumption" prices "publicip.ip".
+	hourSuffix = ".hour"
+	windows    = "windows"
 )
+
+// partPrefixes start the planCodes of the addons that price the components the pricing pages list (block storage
+// volumes, public and floating IPv4 addresses, outgoing public traffic), which trimCatalog keeps.
+var partPrefixes = []string{"volume.", "publicip.", "floatingip.", "bandwidth_instance_out."}
 
 // microCents is how many units of a catalog price make one unit of currency: the API schema (order.catalog.public.Pricing)
 // documents price as "Price, in micro-cents", so b3-8's 5120000 is 0.0512 EUR, as the pricing page shows it.
@@ -57,10 +65,13 @@ type addon struct {
 	PlanCode string    `json:"planCode"`
 	Pricings []pricing `json:"pricings"`
 	Blobs    struct {
-		Technical *technical `json:"technical,omitempty"`
+		Commercial *commercial `json:"commercial,omitempty"`
+		Technical  *technical  `json:"technical,omitempty"`
 	} `json:"blobs"`
 }
 
+// pricing is one of an addon's pricings. Tiered pricings apply from their quantity's min: outgoing traffic in Singapore and
+// Sydney is priced 0 from 1 to 1024 (GiB) and 1000000 from 1025.
 type pricing struct {
 	Capacities   []string `json:"capacities"`
 	Commitment   int64    `json:"commitment"`
@@ -68,7 +79,20 @@ type pricing struct {
 	Interval     int64    `json:"interval"`
 	IntervalUnit string   `json:"intervalUnit"`
 	Price        int64    `json:"price"`
+	Quantity     quantity `json:"quantity"`
 	Type         string   `json:"type"`
+}
+
+type quantity struct {
+	Min int64 `json:"min,omitempty"`
+}
+
+// commercial is an addon's commercial blob, of which the collector reads the unit its price is per: "GiB*h" for a volume
+// (per GiB per hour), "GiB" for traffic; the addresses state none.
+type commercial struct {
+	Price struct {
+		Unit string `json:"unit,omitempty"`
+	} `json:"price"`
 }
 
 // technical is a flavor's specs. The API schema states the unit of a size beside it: memory "Size of the RAM in Gb" unless
@@ -109,18 +133,65 @@ type gpuSpec struct {
 	Memory size   `json:"memory"`
 }
 
-// hourly returns the addon's on-demand price per hour in micro-cents, or 0 when it has none: a consumption pricing
-// described as hourly, without commitment, per one hour (the FR catalog) or with interval unit "none" (the US catalog).
+// hourly returns the addon's on-demand price per hour in micro-cents, or 0 when it has none: its first paid pricing
+// described as hourly, as every instance flavor's is.
 func (a addon) hourly() int64 {
-	for _, p := range a.Pricings {
-		perHour := (p.IntervalUnit == "hour" && p.Interval == 1) || p.IntervalUnit == "none"
-
-		if p.Type == "consumption" && p.Description == hourlyPrices && p.Commitment == 0 && perHour && p.Price > 0 {
+	for _, p := range a.paid() {
+		if p.Description == hourlyPrices {
 			return p.Price
 		}
 	}
 
 	return 0
+}
+
+// rate returns the addon's on-demand price in micro-cents (per hour, or per unit consumed in the hour), or 0 when it has
+// none: its first paid pricing, the hourly price of a flavor.
+func (a addon) rate() int64 {
+	if p := a.paid(); len(p) > 0 {
+		return p[0].Price
+	}
+
+	return 0
+}
+
+// paid returns the addon's positive on-demand pricings: consumption pricings described as hourly (or, for an address, as
+// the price for one hour), without commitment, per one hour (the FR catalog's flavors) or with interval unit "none" (the
+// US catalog's flavors, and every component).
+func (a addon) paid() []pricing {
+	var out []pricing
+
+	for _, p := range a.Pricings {
+		perHour := (p.IntervalUnit == "hour" && p.Interval == 1) || p.IntervalUnit == "none"
+
+		if p.Type == "consumption" && (p.Description == hourlyPrices || p.Description == hourPrice) && p.Commitment == 0 && perHour && p.Price > 0 {
+			out = append(out, p)
+		}
+	}
+
+	return out
+}
+
+// unit is the unit the addon's commercial blob states its price per, "" when it states none.
+func (a addon) unit() string {
+	if a.Blobs.Commercial == nil {
+		return ""
+	}
+
+	return a.Blobs.Commercial.Price.Unit
+}
+
+// isPart reports whether the addon is the paid hourly pricing of a component the pricing pages list.
+func (a addon) isPart() bool {
+	return strings.Contains(a.PlanCode, consumption) && a.rate() > 0 && slices.ContainsFunc(partPrefixes, func(p string) bool { return strings.HasPrefix(a.PlanCode, p) })
+}
+
+// baseCode returns the planCode an hourly addon prices and its variant, "" for the base pricing: "b3-8.consumption.LZ.EU"
+// prices b3-8 in variant LZ.EU, "publicip.ip.hour.consumption" prices publicip.ip.
+func baseCode(code string) (string, string) {
+	base, variant, _ := strings.Cut(code, consumption)
+
+	return strings.TrimSuffix(base, hourSuffix), strings.TrimPrefix(variant, ".")
 }
 
 // isFlavor reports whether the addon is the hourly, Linux pricing of an instance flavor with specs.
@@ -139,7 +210,23 @@ func (c *catalog) flavors() map[string][]addon {
 			continue
 		}
 
-		base, _, _ := strings.Cut(a.PlanCode, consumption)
+		base, _ := baseCode(a.PlanCode)
+		out[base] = append(out[base], a)
+	}
+
+	return out
+}
+
+// parts indexes the catalog's component addons by the planCode they price (see baseCode).
+func (c *catalog) parts() map[string][]addon {
+	out := map[string][]addon{}
+
+	for _, a := range c.Addons {
+		if !a.isPart() {
+			continue
+		}
+
+		base, _ := baseCode(a.PlanCode)
 		out[base] = append(out[base], a)
 	}
 
@@ -225,7 +312,7 @@ func unitOf(sizeUnit string) (collector.Unit, bool) {
 	return collector.ParseUnit(sizeUnit)
 }
 
-// trimCatalog keeps the catalog's locale and its hourly Linux flavor addons.
+// trimCatalog keeps the catalog's locale, its hourly Linux flavor addons and its component addons.
 func trimCatalog(body []byte) ([]byte, error) {
 	var c catalog
 
@@ -233,7 +320,7 @@ func trimCatalog(body []byte) ([]byte, error) {
 		return nil, err
 	}
 
-	c.Addons = slices.DeleteFunc(c.Addons, func(a addon) bool { return !a.isFlavor() })
+	c.Addons = slices.DeleteFunc(c.Addons, func(a addon) bool { return !a.isFlavor() && !a.isPart() })
 
 	return json.Marshal(c)
 }

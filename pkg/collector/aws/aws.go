@@ -19,7 +19,8 @@
 // Package aws collects Linux on-demand EC2 instance prices from the public, unauthenticated JSON the EC2 On-Demand pricing
 // page loads: one file per location, with each instance type's hourly price, vCPUs, memory and local storage. The GPUs of GPU instances
 // come from the EC2 instance type documentation and, for types it lacks, the AWS Batch and Deep Learning AMI guides (see
-// docs.go); GPU instances none of them describe are left out.
+// docs.go); GPU instances none of them describe are left out. EBS volume, internet egress and public IPv4 prices come from
+// the price maps the pricing pages load (see components.go).
 package aws
 
 import (
@@ -48,7 +49,7 @@ const (
 	provider     = "aws"
 	host         = "b0.p.awsstatic.com"
 	plan         = "ec2-ondemand-without-sec-sel"
-	planURL      = "https://" + host + "/pricing/2.0/meteredUnitMaps/ec2/USD/current/" + plan + "/"
+	planURL      = mapsURL + "ec2/" + currency + "/current/" + plan + "/"
 	metadataURL  = planURL + "metadata.json"
 	locationsURL = "https://" + host + "/locations/1.0/aws/current/locations.json"
 	currency     = "USD"
@@ -155,7 +156,8 @@ type row struct {
 	LicenseModel    string `json:"License Model"`
 }
 
-// Collect reads the instance type documentation, then every region and Local Zone file in region code order.
+// Collect reads the instance type documentation and the component price maps, then every region and Local Zone file in
+// region code order, adding each location's component records to its instances.
 func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	accels, aErr := c.fetchDocs(ctx)
 
@@ -169,10 +171,17 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		return nil, lErr
 	}
 
+	cm, mErr := c.fetchComponents(ctx)
+
+	if mErr != nil {
+		return nil, mErr
+	}
+
 	offers := []*model.CloudOffer{}
 	seen := map[string]bool{}
 	types := map[string]bool{}
 	total, capped := tally{}, false
+	parts := componentCounts{}
 
 	for i, loc := range locs {
 		got, t, fErr := c.locationOffers(ctx, loc, accels)
@@ -182,17 +191,29 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		}
 
 		for _, o := range got {
+			types[o.GetSku()] = true
+		}
+
+		comps, n, cErr := cm.components(loc)
+
+		if cErr != nil {
+			return nil, cErr
+		}
+
+		got = append(got, comps...)
+
+		for _, o := range got {
 			if seen[o.GetId()] {
 				return nil, collector.Fail(collector.ClassFormat)
 			}
 
 			seen[o.GetId()] = true
-			types[o.GetSku()] = true
 		}
 
 		offers = append(offers, got...)
 		total.rows += t.rows
 		total.oddStorage += t.oddStorage
+		parts = parts.add(n)
 
 		if c.client.PageCapReached(i + 1) {
 			capped = i+1 < len(locs)
@@ -201,7 +222,11 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		}
 	}
 
-	if err := checkTotals(len(offers), len(types), total, capped); err != nil {
+	if err := checkTotals(len(offers)-parts.total(), len(types), total, capped); err != nil {
+		return nil, err
+	}
+
+	if err := checkComponents(parts, capped); err != nil {
 		return nil, err
 	}
 
@@ -402,9 +427,14 @@ func offer(r row, loc location, accels map[string]accelerator) (*model.CloudOffe
 	return o, nil
 }
 
-// TrimFixture keeps only what the collector reads, so the location files fit in fixtures: the manifest and each row's read
-// fields, without the page's display sets. The documentation and the location indexes are recorded as they are.
+// TrimFixture keeps only what the collector reads, so the location files and price maps fit in fixtures: the manifest and
+// each row's read fields, without the page's display sets, and each price map's read rows. The documentation and the
+// location indexes are recorded as they are.
 func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) {
+	if read := mapSpecFor(req); read != nil {
+		return trimMap(body, read)
+	}
+
 	if req.URL.Host != host || !strings.HasSuffix(req.URL.Path, "/"+osSelector+"/index.json") {
 		return body, nil
 	}

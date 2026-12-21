@@ -24,7 +24,7 @@ regions vary — see https://docs.fly.io/reference/regions.
 
 For trying Fly.io and small side projects.
 
-- Up to 3 Machines and 3 Sprites
+- 3 Machines, 3 Sprites
 - 1 user
 - A Developer Managed Postgres database, paid from the $5
 - At $5, you move to Developer and keep running
@@ -39,7 +39,7 @@ Sign up: https://fly.io/app/sign-up/?plan=free
 For shipping real apps, billed only for what you use.
 
 - Everything in Free, with no cap on spend
-- Up to 100 Machines and 100 Sprites
+- 100 Machines, 100 running Sprites
 - Invite your whole team
 - Partner databases and extensions
 - Community support, additional support available for purchase
@@ -55,7 +55,7 @@ For companies running production, with support included.
 
 - Everything in Developer
 - Standard support, included
-- Up to 2,500 Machines and 2,500 Sprites
+- 2,500 Machines, 2,500 running Sprites
 - 8 CPU / 8 GB remote builders
 - Usage over $150 billed as you go
 

@@ -367,11 +367,15 @@ func TestRegionOwnership(t *testing.T) {
 	}
 }
 
-// TestTrimFixture keeps the catalog's hourly Linux flavors and the page's compute category, and both still parse.
+// TestTrimFixture keeps the catalog's hourly Linux flavors and components and the page's compute and component categories,
+// and both still parse.
 func TestTrimFixture(t *testing.T) {
 	c := recordedCatalog(t, fr)
+	parts := len(c.parts())
 	monthly := addon{PlanCode: "b3-8.monthly.postpaid", Pricings: []pricing{{Description: "monthly prices", Interval: 1, IntervalUnit: "month", Price: 1, Type: "consumption"}}}
-	c.Addons = append(c.Addons, monthly, addon{PlanCode: "databases.mysql.consumption"})
+	monthlyVolume := monthly
+	monthlyVolume.PlanCode = "volume.classic.monthly.postpaid"
+	c.Addons = append(c.Addons, monthly, monthlyVolume, addon{PlanCode: "databases.mysql.consumption"})
 
 	catReq, _ := http.NewRequest(http.MethodGet, fr.catalogURL, nil)
 	trimmed, tErr := (&Collector{}).TrimFixture(catReq, []byte(encodeCatalog(t, c)))
@@ -386,12 +390,25 @@ func TestTrimFixture(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if len(got.Addons) != len(c.Addons)-2 || got.Locale != c.Locale {
-		t.Errorf("trimmed catalog: %d addons of %d, locale %v", len(got.Addons), len(c.Addons), got.Locale)
+	if len(got.Addons) != len(c.Addons)-3 || got.Locale != c.Locale || len(got.parts()) != parts || parts < 3 {
+		t.Errorf("trimmed catalog: %d addons of %d, %d components, locale %v", len(got.Addons), len(c.Addons), len(got.parts()), got.Locale)
 	}
 
 	b := recordedPage(t, fr)
+	_, wantParts, wErr := parsePage([]byte(encodePage(t, b)))
+
+	if wErr != nil {
+		t.Fatal(wErr)
+	}
+
 	b.ProductCatalog.Categories = append(b.ProductCatalog.Categories, category{ID: "databases", Products: []product{{PlanCode: "databases.mysql"}}})
+
+	for i := range b.ProductCatalog.Categories {
+		if b.ProductCatalog.Categories[i].ID == "storage" {
+			b.ProductCatalog.Categories[i].Categories = append(b.ProductCatalog.Categories[i].Categories, category{ID: "object-storage", Products: []product{{PlanCode: "storage-standard"}}})
+		}
+	}
+
 	pageReq, _ := http.NewRequest(http.MethodGet, fr.pageURL, nil)
 	page, pErr := (&Collector{}).TrimFixture(pageReq, []byte("<html><head></head><body>"+encodePage(t, b)+"</body></html>"))
 
@@ -399,10 +416,10 @@ func TestTrimFixture(t *testing.T) {
 		t.Fatal(pErr)
 	}
 
-	listings, lErr := parsePage(page)
+	listings, gotParts, lErr := parsePage(page)
 
-	if lErr != nil || len(listings) < fr.minListings || strings.Contains(string(page), "databases") {
-		t.Errorf("trimmed page: %d listings, %v", len(listings), lErr)
+	if lErr != nil || len(listings) < fr.minListings || len(gotParts) != len(wantParts) || strings.Contains(string(page), "databases") || strings.Contains(string(page), "storage-standard") {
+		t.Errorf("trimmed page: %d listings, %d components, %v", len(listings), len(gotParts), lErr)
 	}
 }
 
@@ -410,7 +427,7 @@ func TestTrimFixture(t *testing.T) {
 // of its price groups resolve.
 func TestSubsidiaryFloors(t *testing.T) {
 	for _, s := range subsidiaries {
-		listings, lErr := parsePage(fixture(t, s.pageURL))
+		listings, _, lErr := parsePage(fixture(t, s.pageURL))
 
 		if lErr != nil {
 			t.Fatal(lErr)
@@ -464,5 +481,219 @@ func TestSubsidiaryFloors(t *testing.T) {
 				t.Errorf("%s %s: %v", s.code, name, err)
 			}
 		}
+	}
+}
+
+// recordedParts returns a subsidiary's recorded components and catalog.
+func recordedParts(t *testing.T, s subsidiary) ([]part, *catalog) {
+	t.Helper()
+
+	_, parts, pErr := parsePage(fixture(t, s.pageURL))
+
+	if pErr != nil {
+		t.Fatal(pErr)
+	}
+
+	return parts, recordedCatalog(t, s)
+}
+
+// editAddons applies edit to every addon of the catalog whose planCode starts with prefix.
+func editAddons(c *catalog, prefix string, edit func(a *addon)) {
+	for i := range c.Addons {
+		if strings.HasPrefix(c.Addons[i].PlanCode, prefix) {
+			edit(&c.Addons[i])
+		}
+	}
+}
+
+// dropCategory removes the categories with id anywhere in the page.
+func dropCategory(cs []category, id string) []category {
+	out := slices.DeleteFunc(cs, func(c category) bool { return c.ID == id })
+
+	for i := range out {
+		out[i].Categories = dropCategory(out[i].Categories, id)
+	}
+
+	return out
+}
+
+// TestComponentChecks fails with format_changed when a component category leaves the page, a component planCode cannot be
+// a sku, a matched pricing changes unit, or traffic gains a second paid tier.
+func TestComponentChecks(t *testing.T) {
+	for _, id := range []string{"block-storage", "public-ip", "floating-ips-standard", "instance-public-traffic"} {
+		b := recordedPage(t, fr)
+		b.ProductCatalog.Categories = dropCategory(b.ProductCatalog.Categories, id)
+
+		if _, _, err := parsePage([]byte(encodePage(t, b))); err == nil || err.Error() != collector.ClassFormat {
+			t.Errorf("%s gone: %v", id, err)
+		}
+	}
+
+	parts, cat := recordedParts(t, fr)
+	badCode := append(slices.Clone(parts), part{product: product{PlanCode: "Volume:X"}, category: "block-storage", component: model.Component_COMPONENT_STORAGE_GIB})
+
+	volumeUnit := recordedCatalog(t, fr)
+	editAddons(volumeUnit, "volume.", func(a *addon) { a.Blobs.Commercial = &commercial{}; a.Blobs.Commercial.Price.Unit = "GB*h" })
+
+	trafficUnit := recordedCatalog(t, fr)
+	editAddons(trafficUnit, "bandwidth_instance_out.", func(a *addon) { a.Blobs.Commercial.Price.Unit = "GB" })
+
+	twoTiers := recordedCatalog(t, fr)
+	editAddons(twoTiers, "bandwidth_instance_out.", func(a *addon) {
+		last := a.Pricings[len(a.Pricings)-1]
+		last.Quantity.Min, last.Price = 10241, 500000
+		a.Pricings = append(slices.Clone(a.Pricings), last)
+	})
+
+	cases := map[string]struct {
+		cat   *catalog
+		parts []part
+	}{"planCode not a sku": {cat, badCode}, "volume unit": {volumeUnit, parts}, "traffic unit": {trafficUnit, parts}, "two paid traffic tiers": {twoTiers, parts}}
+
+	for name, c := range cases {
+		if _, err := fr.components(c.cat, c.parts); err == nil || err.Error() != collector.ClassFormat {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+}
+
+// TestComponentFloors fails a subsidiary with format_changed when its volume, address or egress records fall just below a
+// floor.
+func TestComponentFloors(t *testing.T) {
+	for _, s := range subsidiaries {
+		parts, cat := recordedParts(t, s)
+		offers, oErr := s.components(cat, parts)
+
+		if oErr != nil {
+			t.Fatalf("%s: %v", s.code, oErr)
+		}
+
+		counts := map[model.Component]int{}
+
+		for _, o := range offers {
+			counts[o.GetComponent()]++
+		}
+
+		volumes, addresses, egress := s, s, s
+		volumes.minVolumes = counts[model.Component_COMPONENT_STORAGE_GIB] + 1
+		addresses.minAddresses = counts[model.Component_COMPONENT_IPV4] + 1
+		egress.minEgress = counts[model.Component_COMPONENT_EGRESS_GIB] + 1
+
+		for name, f := range map[string]subsidiary{"volumes": volumes, "addresses": addresses, "egress": egress} {
+			if _, err := f.components(cat, parts); err == nil || err.Error() != collector.ClassFormat {
+				t.Errorf("%s %s: %v", s.code, name, err)
+			}
+		}
+	}
+}
+
+// TestComponentGroups publishes a paid group once per region and leaves out a group priced 0 or at a price no catalog
+// pricing has.
+func TestComponentGroups(t *testing.T) {
+	hour := func(code string, price int64, unit string) addon {
+		a := addon{PlanCode: code, Pricings: []pricing{{Description: hourPrice, IntervalUnit: "none", Price: price, Quantity: quantity{Min: 1}, Type: "consumption"}}}
+		a.Blobs.Commercial = &commercial{}
+		a.Blobs.Commercial.Price.Unit = unit
+
+		return a
+	}
+	group := func(price float64, regions ...string) pagePrice {
+		var g pagePrice
+
+		g.Prices.Hour.Price, g.Regions = price, regions
+
+		return g
+	}
+	cat := &catalog{Addons: []addon{hour("publicip.ip.hour.consumption", 270000, ""), hour("publicip.ip.hour.consumption.LZ", 300000, ""), hour("volume.classic.consumption", 5900, volumeUnit)}}
+	parts := []part{
+		{product{PlanCode: "publicip.ip", Prices: []pagePrice{group(0.0027, "GRA11", "GRA11", "SBG5"), group(0.003, "EU-WEST-LZ-BRU-A"), group(0.004, "WAW1"), group(0, "UK1")}}, "public-ip", model.Component_COMPONENT_IPV4},
+		{product{PlanCode: "volume.classic", Prices: []pagePrice{group(0.000059, "GRA11")}}, "block-storage", model.Component_COMPONENT_STORAGE_GIB},
+	}
+
+	offers, oErr := subsidiary{code: "FR", currency: "EUR"}.components(cat, parts)
+
+	if oErr != nil {
+		t.Fatal(oErr)
+	}
+
+	got := map[string]string{}
+
+	for _, o := range offers {
+		got[o.GetId()] = o.GetPrice().GetAmount()
+	}
+
+	want := map[string]string{
+		"ovh:gra11:publicip.ip:on_demand:ipv4":            "0.0027",
+		"ovh:sbg5:publicip.ip:on_demand:ipv4":             "0.0027",
+		"ovh:eu-west-lz-bru-a:publicip.ip:on_demand:ipv4": "0.003",
+		"ovh:gra11:volume.classic:on_demand:storage_gib":  "0.000059",
+	}
+
+	if !maps.Equal(got, want) || len(offers) != len(want) {
+		t.Errorf("got %v", got)
+	}
+}
+
+// TestPartAttrs gives traffic the free allowance its catalog prices 0, and nothing when the paid tier starts at the first
+// GiB.
+func TestPartAttrs(t *testing.T) {
+	traffic := func(mins ...int64) addon {
+		a := addon{Pricings: []pricing{{Description: hourlyPrices, IntervalUnit: "none", Quantity: quantity{Min: 1}, Type: "consumption"}}}
+		a.Blobs.Commercial = &commercial{}
+		a.Blobs.Commercial.Price.Unit = trafficUnit
+
+		for _, m := range mins {
+			a.Pricings = append(a.Pricings, pricing{Description: hourlyPrices, IntervalUnit: "none", Price: 1000000, Quantity: quantity{Min: m}, Type: "consumption"})
+		}
+
+		return a
+	}
+	egress := model.Component_COMPONENT_EGRESS_GIB
+
+	if attrs, err := partAttrs(egress, traffic(1025)); err != nil || attrs[attrFreeAllowance] != "1024 GiB" {
+		t.Errorf("tiered: %v %v", attrs, err)
+	}
+
+	if attrs, err := partAttrs(egress, traffic(1)); err != nil || len(attrs) != 0 {
+		t.Errorf("flat: %v %v", attrs, err)
+	}
+
+	if _, err := partAttrs(egress, traffic()); err == nil {
+		t.Error("no paid tier accepted")
+	}
+
+	if attrs, err := partAttrs(model.Component_COMPONENT_IPV4, addon{}); err != nil || len(attrs) != 0 {
+		t.Errorf("address: %v %v", attrs, err)
+	}
+}
+
+// TestBaseCode names the planCode an hourly addon prices and its variant.
+func TestBaseCode(t *testing.T) {
+	cases := map[string][2]string{
+		"b3-8.consumption":                              {"b3-8", ""},
+		"b3-8.consumption.LZ.EU":                        {"b3-8", "LZ.EU"},
+		"publicip.ip.hour.consumption":                  {"publicip.ip", ""},
+		"publicip.ip.hour.consumption.US-EAST-LZ-DAL-A": {"publicip.ip", "US-EAST-LZ-DAL-A"},
+		"bandwidth_instance_out.consumption.SGP1":       {"bandwidth_instance_out", "SGP1"},
+	}
+
+	for code, want := range cases {
+		if base, variant := baseCode(code); base != want[0] || variant != want[1] {
+			t.Errorf("%s: got %s %s", code, base, variant)
+		}
+	}
+}
+
+// TestRate takes an address's "price for one hour" as its rate, but never as a flavor's hourly price.
+func TestRate(t *testing.T) {
+	address := addon{PlanCode: "publicip.ip.hour.consumption", Pricings: []pricing{{Description: hourPrice, IntervalUnit: "none", Price: 270000, Type: "consumption"}}}
+	monthly := addon{PlanCode: "floatingip.floatingip.month.consumption", Pricings: []pricing{{Description: "price for one month", Interval: 1, IntervalUnit: "month", Price: 197000000, Type: "consumption"}}}
+
+	if address.rate() != 270000 || address.hourly() != 0 || !address.isPart() {
+		t.Errorf("address: rate %d hourly %d part %v", address.rate(), address.hourly(), address.isPart())
+	}
+
+	if monthly.rate() != 0 || monthly.isPart() {
+		t.Errorf("monthly: rate %d part %v", monthly.rate(), monthly.isPart())
 	}
 }
