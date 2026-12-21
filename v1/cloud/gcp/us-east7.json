@@ -92,7 +92,7 @@
       "attrs": {
         "category": "general-purpose"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-east7:c4d-highcpu-384-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -426,7 +426,7 @@
       "attrs": {
         "category": "general-purpose"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-east7:c4d-highmem-384-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -852,7 +852,7 @@
       "attrs": {
         "category": "general-purpose"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-east7:c4d-standard-384-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {

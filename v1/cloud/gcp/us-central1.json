@@ -929,7 +929,7 @@
       "attrs": {
         "category": "general-purpose"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-central1:c3-highcpu-192-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -1083,7 +1083,7 @@
       "attrs": {
         "category": "general-purpose"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-central1:c3-highmem-192-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -1237,7 +1237,7 @@
       "attrs": {
         "category": "general-purpose"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-central1:c3-standard-192-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -1985,7 +1985,7 @@
       "attrs": {
         "category": "general-purpose"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-central1:c4-highcpu-288-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -2341,7 +2341,7 @@
       "attrs": {
         "category": "general-purpose"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-central1:c4-highmem-288-lssd-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -2387,7 +2387,7 @@
       "attrs": {
         "category": "general-purpose"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-central1:c4-highmem-288-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -2858,7 +2858,7 @@
       "attrs": {
         "category": "general-purpose"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-central1:c4-standard-288-lssd-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -2904,7 +2904,7 @@
       "attrs": {
         "category": "general-purpose"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-central1:c4-standard-288-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -3752,7 +3752,7 @@
       "attrs": {
         "category": "general-purpose"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-central1:c4a-highmem-96-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -4221,7 +4221,7 @@
       "attrs": {
         "category": "general-purpose"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-central1:c4d-highcpu-384-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -4555,7 +4555,7 @@
       "attrs": {
         "category": "general-purpose"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-central1:c4d-highmem-384-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -4981,7 +4981,7 @@
       "attrs": {
         "category": "general-purpose"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-central1:c4d-standard-384-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -12550,7 +12550,7 @@
       "attrs": {
         "category": "storage-optimized"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-central1:z3-highmem-192-highlssd-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -12895,7 +12895,7 @@
       "attrs": {
         "category": "storage-optimized"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-central1:z4d-highmem-384-standardlssd-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -13148,7 +13148,7 @@
       "attrs": {
         "category": "storage-optimized"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-central1:z4m-highmem-192-metal-cd:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -13171,7 +13171,7 @@
       "attrs": {
         "category": "storage-optimized"
       },
-      "class": "RESOURCE_CLASS_VM",
+      "class": "RESOURCE_CLASS_BAREMETAL",
       "id": "gcp:us-central1:z4m-highmem-192-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {

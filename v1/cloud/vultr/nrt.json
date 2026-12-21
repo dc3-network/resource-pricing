@@ -81,6 +81,34 @@
       "attrs": {
         "bare_metal": "true",
         "cpu_cores": "8",
+        "cpu_model": "E-2388G",
+        "disk_type": "NVMe",
+        "invoice_type": "monthly"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "vultr:nrt:vbm-8c-132gb-v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.479",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "350",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "nrt",
+      "resources": {
+        "memory_gib": 122.0703125,
+        "storage_gb": 3840,
+        "vcpu": 16
+      },
+      "sku": "vbm-8c-132gb-v2",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "cpu_cores": "8",
         "cpu_model": "E-2288G",
         "disk_type": "NVMe",
         "invoice_type": "monthly"
@@ -2136,6 +2164,32 @@
       "attrs": {
         "invoice_type": "hourly",
         "plan_type": "vx1",
+        "storage_type": "local_and_block_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:nrt:vx1-c-4c-8g-240s:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.113",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "82.4",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "nrt",
+      "resources": {
+        "memory_gib": 7.62939453125,
+        "storage_gb": 240,
+        "vcpu": 4
+      },
+      "sku": "vx1-c-4c-8g-240s",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "hourly",
+        "plan_type": "vx1",
         "storage_type": "block_storage"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -2180,6 +2234,32 @@
         "vcpu": 64
       },
       "sku": "vx1-c-64c-128g",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "hourly",
+        "plan_type": "vx1",
+        "storage_type": "local_and_block_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:nrt:vx1-c-8c-16g-480s:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.226",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "164.8",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "nrt",
+      "resources": {
+        "memory_gib": 15.2587890625,
+        "storage_gb": 480,
+        "vcpu": 8
+      },
+      "sku": "vx1-c-8c-16g-480s",
       "source": "vultr"
     },
     {
@@ -2337,6 +2417,32 @@
       "attrs": {
         "invoice_type": "hourly",
         "plan_type": "vx1",
+        "storage_type": "local_and_block_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:nrt:vx1-g-4c-16g-240s:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.153",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "111.69",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "nrt",
+      "resources": {
+        "memory_gib": 15.2587890625,
+        "storage_gb": 240,
+        "vcpu": 4
+      },
+      "sku": "vx1-g-4c-16g-240s",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "hourly",
+        "plan_type": "vx1",
         "storage_type": "block_storage"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -2381,6 +2487,32 @@
         "vcpu": 64
       },
       "sku": "vx1-g-64c-256g",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "hourly",
+        "plan_type": "vx1",
+        "storage_type": "local_and_block_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:nrt:vx1-g-8c-32g-480s:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.306",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "223.38",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "nrt",
+      "resources": {
+        "memory_gib": 30.517578125,
+        "storage_gb": 480,
+        "vcpu": 8
+      },
+      "sku": "vx1-g-8c-32g-480s",
       "source": "vultr"
     },
     {
@@ -2513,6 +2645,32 @@
       "attrs": {
         "invoice_type": "hourly",
         "plan_type": "vx1",
+        "storage_type": "local_and_block_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:nrt:vx1-m-4c-32g-240s:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.193",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "140.89",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "nrt",
+      "resources": {
+        "memory_gib": 30.517578125,
+        "storage_gb": 240,
+        "vcpu": 4
+      },
+      "sku": "vx1-m-4c-32g-240s",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "hourly",
+        "plan_type": "vx1",
         "storage_type": "block_storage"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -2532,6 +2690,32 @@
         "vcpu": 4
       },
       "sku": "vx1-m-4c-32gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "hourly",
+        "plan_type": "vx1",
+        "storage_type": "local_and_block_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:nrt:vx1-m-8c-64g-480s:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.386",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "281.78",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "nrt",
+      "resources": {
+        "memory_gib": 61.03515625,
+        "storage_gb": 480,
+        "vcpu": 8
+      },
+      "sku": "vx1-m-8c-64g-480s",
       "source": "vultr"
     },
     {
