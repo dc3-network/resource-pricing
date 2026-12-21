@@ -1,0 +1,288 @@
+<!doctype html><html><body>
+<table style="height: 100%; width: 100%" role="none" aria-level="menu" title="menu">
+                <tbody>
+                    <tr>
+                        <td class="msTDHeader">
+                            <div class="msHeader">
+                                <span id="langChange">
+                                    <a aria-label="Αλλαγή γλώσσας/ Change Language" href="javascript:__doPostBack(&#39;ctl00$MPHeaderVF$lLang&#39;,&#39;&#39;)" id="MPHeaderVF_lLang">Ελληνικά</a>
+                                </span>
+                            </div>
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="msTDContent">
+                            <div class="msMenuBody">
+                                <ul id="menu-level0-nav" class="nav" data-target="" role="menu" xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:scr="http://www.myNamespace">
+  <li role="none"><button role="menuitem" type="button" class="menu-open underline-effe " data-target="c9" aria-haspopup="true" aria-expanded="false">Telephony &amp; Internet</button></li>
+  <li role="none"><button role="menuitem" type="button" class="menu-open underline-effe " data-target="c10" aria-haspopup="true" aria-expanded="false">Mobile</button></li>
+  <li role="none"><button role="menuitem" type="button" class="menu-open underline-effe " data-target="c200" aria-haspopup="true" aria-expanded="false">Networking</button></li>
+  <li role="none"><button role="menuitem" type="button" class="menu-open underline-effe " data-target="c12" aria-haspopup="true" aria-expanded="false">Cloud</button></li>
+  <li role="none"><button role="menuitem" type="button" class="menu-open underline-effe " data-target="c11" aria-haspopup="true" aria-expanded="false">TV</button></li>
+  <li role="none"><button role="menuitem" type="button" class="menu-open underline-effe " data-target="c23" aria-haspopup="true" aria-expanded="false">Support</button></li>
+</ul>
+                            </div>
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="msTDFooter">
+                            <div class="msMenuFooter">
+                                <ul class="msSwitch" role="menu">
+                                    <li id="MPHeaderVF_l0_TabsMobileC1" class="change-tab  d-block  d-md-none" role="none">
+                                        <a href="/redid/c1/en" id="MPHeaderVF_l0Tab1Mobile" role="menuitem">Personal</a>
+                                    </li>
+                                    
+                                    <li id="MPHeaderVF_l0_TabsMobileC3" class="change-tab  d-block  d-md-none" role="none">
+                                        <a href="/redid/c3/en" id="MPHeaderVF_l0Tab3Mobile" role="menuitem">About CYTA</a>
+
+                                    </li>
+                                </ul>
+
+                                <ul class="msFooterOther" role="menu">
+                                    <li id="MPHeaderVF_lHistoryMobile" class="msHistory d-block  d-md-none ">
+                                        <a href="/history" id="MPHeaderVF_HyperLink1" role="menuitem">Χρόνια Cyta</a>
+                                    </li>
+                                    <li class=" msStoreLocatorMobile d-block  d-md-none ">
+                                        <a href="/store-locator" id="MPHeaderVF_hlStoreLocator" role="menuitem">
+                                            <span class="fas fa-store me-2"></span>
+                                            Find a store</a>
+                                    </li>
+                                </ul>
+
+                            </div>
+
+
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+<table class="table table-sm table-bordered">
+                <thead class="thead-dark">
+                  <tr>
+                    <th scope="col">Features</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Benefit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Latest technology</td>
+                    <td><ul>
+                        <li>Blade servers, enclosures, storage &amp; routers, switches by top international manufacturers </li>
+                      </ul></td>
+                    <td><strong>High-end, upgraded digital IT Infrastructure </strong></td>
+                  </tr>
+                  <tr>
+                    <td>Infrastructure and network availability</td>
+                    <td><ul>
+                        <li>Multiple systems and independent internet access connections</li>
+                        <li>Disaster recovery planning</li>
+                        <li>Multiple power supply through alternative sources and UPS</li>
+                      </ul></td>
+                    <td><strong>High availability 99.9%</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Reliable Storage</td>
+                    <td><ul>
+                        <li>Central storage SAN system </li>
+                        <li>RAID5 or RAID6 parameterization  </li>
+                        <li>Fibre Channel</li>
+                      </ul></td>
+                    <td><strong>Fast data transfer, scalability</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Data Protection</td>
+                    <td><ul>
+                        <li>Data backup and automatic transfer to a remote site</li>
+                        <li>Control procedures and security controlled policies</li>
+                      </ul></td>
+                    <td><strong>Fast recovery in case of disaster (48 hours)</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Data Security</td>
+                    <td><ul>
+                        <li>Controlled physical access</li>
+                        <li>Dedicated operation (DMZ) and protection zones for each customer using  vlans/subnets</li>
+                        <!-- - Protection from DoS Attack<br>-->
+                        <li>Infrastructure Penetration testing</li>
+                        <li>IPS</li>
+                      </ul></td>
+                    <td><strong>Confidentiality, control and safety</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Disaster recovery</td>
+                    <td><ul>
+                        <li>Backup and transfer of data  using the latest technology</li>
+                      </ul></td>
+                    <td><strong>Business continuity </strong></td>
+                  </tr>
+                  <tr>
+                    <td>Resilient internet Connectivity </td>
+                    <td><ul>
+                        <li>Unrestricted movement of data via internet</li>
+                        <li>Private and Public IPs </li>
+                        <li>Authorized access via business grade firewalls and systems</li>
+                        <li>Secured transmission and data encryption </li>
+                        <li>Private exclusive connection capability via IP/MPLS network </li>
+                      </ul></td>
+                    <td><strong>Fast response and information sharing</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Management tools</td>
+                    <td><ul>
+                        <li>Web portal management</li>
+                        <li>Notifications and updates</li>
+                      </ul></td>
+                    <td><strong>Control, authorized usage, protection</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Operating system</td>
+                    <td><ul>
+                        <li>Linux and Windows option</li>
+                      </ul></td>
+                    <td><strong>Compatible options for corporate applications</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Pay-per-use</td>
+                    <td><ul>
+                        <li>No time commitment </li>
+                        <li>No minimum quantities </li>
+                      </ul></td>
+                    <td><strong>Flexibility and savings</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+<table class="table table-sm table-bordered">
+                <thead class="thead-dark">
+                  <tr>
+                    <th scope="col">Cloud Servers</th>
+                    <th scope="col"><div class="text-center">Operating System<br/>
+                      Windows</div></th>
+                    <th scope="col"><div class="text-center">Operating System<br/>
+                      Linux</div></th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                  <td colspan="3" align="center" valign="top" class="bg-aluminium"><strong>Features</strong></td>
+                </tr>
+                <tr>
+                  <td>Monthly Subscription</td>
+                  <td align="center">€33,59</td>
+                  <td align="center">€27,00</td>
+                </tr>
+                <tr>
+                  <td width="66%" colspan="2" valign="top"><strong>Standard Package</strong></td>
+                  <td align="center"> </td>
+                </tr>
+                <tr>
+                  <td>CPU Core</td>
+                  <td align="center">1</td>
+                  <td align="center">1</td>
+                </tr>
+                <tr>
+                  <td>GB Guaranteed RAM</td>
+                  <td align="center">1</td>
+                  <td align="center">1</td>
+                </tr>
+                <tr>
+                  <td>GB Effective HDD Storage</td>
+                  <td align="center"> </td>
+                  <td align="center"> </td>
+                </tr>
+                <tr>
+                  <td>Operating System<sup>(2)</sup></td>
+                  <td width="33%" align="center" valign="top">Windows Server 2016-2022</td>
+                  <td width="33%" align="center" valign="top">RED HAT Linux Enterprise<sup>(3)</sup><br/>
+                      Enterprise 6/7,<br/>
+                      CentOS 6/7</td>
+                </tr>
+                <tr>
+                  <td colspan="3" align="center" valign="top" class="bg-aluminium"><strong>Service Features</strong></td>
+                </tr>
+                <tr>
+                  <td>Free first month</td>
+                  <td align="center"><img alt="Free first month" src="/mp/informational/images/common/check.png"/></td>
+                  <td align="center"><img alt="Free first month" src="/mp/informational/images/common/check.png"/></td>
+                </tr>
+                <tr>
+                  <td>Dynamic self-management via control panel</td>
+                  <td align="center"><img alt="Dynamic self-management via control panel" src="/mp/informational/images/common/check.png"/></td>
+                  <td align="center"><img alt="Dynamic self-management via control panel" src="/mp/informational/images/common/check.png"/></td>
+                </tr>
+                <tr>
+                  <td>Dedicated IP Address</td>
+                  <td align="center"><img alt="Dedicated IP Address" src="/mp/informational/images/common/check.png"/></td>
+                  <td align="center"><img alt="Dedicated IP Address" src="/mp/informational/images/common/check.png"/></td>
+                </tr>
+                <tr>
+                  <td>Security and Protection<p></p></td>
+                  <td align="center"><img alt="Security and Protection" src="/mp/informational/images/common/check.png"/></td>
+                  <td align="center"><img alt="Security and Protection" src="/mp/informational/images/common/check.png"/></td>
+                </tr>
+                <tr>
+                  <td>Data Backup</td>
+                  <td align="center"><img alt="Data Backup" src="/mp/informational/images/common/check.png"/></td>
+                  <td align="center"><img alt="Data Backup" src="/mp/informational/images/common/check.png"/></td>
+                </tr>
+                <tr>
+                  <td>Virtual Tunnel</td>
+                  <td align="center"><img alt="Virtual Tunnel" src="/mp/informational/images/common/check.png"/></td>
+                  <td align="center"><img alt="Virtual Tunnel" src="/mp/informational/images/common/check.png"/></td>
+                </tr>
+                <tr>
+                  <td colspan="3" align="center" valign="top" class="bg-aluminium"><strong>Technical Support</strong></td>
+                </tr>
+                <tr>
+                  <td>Telephone and online support 24X7</td>
+                  <td align="center"><img alt="Telephone and online support 24X7" src="/mp/informational/images/common/check.png"/></td>
+                  <td align="center"><img alt="Telephone and online support 24X7" src="/mp/informational/images/common/check.png"/></td>
+                </tr>
+                <tr>
+                  <th scope="col" class="bg-aluminium">Add-ons</th>
+                  <th scope="col" class="bg-aluminium"><div class="text-center">Monthly Subscription</div></th>
+                  <th scope="col" class="bg-aluminium"><div class="text-center">Monthly Subscription</div></th>
+                </tr>
+                <tr>
+                  <td>Storage HDD (per 50 GB)</td>
+                  <td align="center">€1,50</td>
+                  <td align="center">€1,50</td>
+                </tr>
+                <tr>
+                  <td>Storage SSD (ανά GB)</td>
+                  <td align="center">€0,07</td>
+                  <td align="center">€0,07</td>
+                </tr>
+                <tr>
+                  <td>CPU per Core</td>
+                  <td align="center">€16,60</td>
+                  <td align="center">€10,00</td>
+                </tr>
+                <tr>
+                  <td>Ram per GB</td>
+                  <td align="center">€10,00</td>
+                  <td align="center">€10,00</td>
+                </tr>
+              </tbody></table>
+<li> Prices include VAT.</li>
+<table class="table table-sm table-bordered">
+                <thead class="thead-dark">
+                  <tr>
+                    <th scope="col" colspan="3">Discounts on monthly subscription according to commitment period</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>12 months commitment </td>
+                    <td>10%</td>
+                    <td>10%</td>
+                  </tr>
+                  <tr>
+                    <td>24 months commitment </td>
+                    <td>15%</td>
+                    <td>15%</td>
+                  </tr>
+                </tbody>
+              </table>
+</body></html>

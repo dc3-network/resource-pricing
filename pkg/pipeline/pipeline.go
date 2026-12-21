@@ -52,7 +52,7 @@ const collectTimeout = 20 * time.Minute
 // so all of them run in one round, none waits for a slot behind a slow one, and a run's collection is bounded by one
 // collectTimeout, well inside the collect job's 45-minute limit. Collectors mostly wait on the network; sources on different
 // hosts do not contend, and sources on one host share the client's per-host rate limit.
-const maxParallel = 24
+const maxParallel = 32
 
 // noteDropAccepted marks, in status.message, a record-count drop accepted by Config.AcceptDrop.
 const noteDropAccepted = "drop accepted"

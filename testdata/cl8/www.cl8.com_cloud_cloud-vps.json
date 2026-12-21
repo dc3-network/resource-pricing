@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<!--[if lt IE 7 ]><html lang="en-US" xmlns:og="http://opengraphprotocol.org/schema/" xmlns:fb="http://www.facebook.com/2008/fbml" class="no-js ie ie6 ie-lte7 ie-lte8 ie-lte9"><![endif]-->
+<!--[if IE 7 ]><html lang="en-US" xmlns:og="http://opengraphprotocol.org/schema/" xmlns:fb="http://www.facebook.com/2008/fbml" class="no-js ie ie7 ie-lte7 ie-lte8 ie-lte9"><![endif]-->
+<!--[if IE 8 ]><html lang="en-US" xmlns:og="http://opengraphprotocol.org/schema/" xmlns:fb="http://www.facebook.com/2008/fbml" class="no-js ie ie8 ie-lte8 ie-lte9"><![endif]-->
+<!--[if IE 9 ]><html lang="en-US" xmlns:og="http://opengraphprotocol.org/schema/" xmlns:fb="http://www.facebook.com/2008/fbml" class="no-js ie ie9 ie-lte9"><![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!--><html lang="en-US" xmlns:og="http://opengraphprotocol.org/schema/" xmlns:fb="http://www.facebook.com/2008/fbml" class="no-js"><!--<![endif]-->
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<meta name="facebook-domain-verification" content="zu995tpqmddfgnfezd8atschyv9csb" />
+	<link rel="profile" href="http://gmpg.org/xfn/11" />
+	<link rel="pingback" href="https://www.cl8.com/xmlrpc.php" />	
+	<link rel="stylesheet" href="/wp-content/themes/cloudlayer8/css/animate.min.css"/>
+	<link rel="stylesheet" href="/wp-content/themes/cloudlayer8/css/owl.carousel.min.css">
+
+	<title>CL8 miCloud VPS &#8211; Cloudlayer8</title>
+<link rel='dns-prefetch' href='//unpkg.com' />
+<link rel='dns-prefetch' href='//cdnjs.cloudflare.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel='dns-prefetch' href='//use.fontawesome.com' />
+<link rel='dns-prefetch' href='//code.ionicframework.com' />
+<link rel='dns-prefetch' href='//s.w.org' />
+<link rel="alternate" type="application/rss+xml" title="Cloudlayer8 &raquo; Feed" href="https://www.cl8.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Cloudlayer8 &raquo; Comments Feed" href="https://www.cl8.com/comments/feed/" />
+<meta property="fb:admins" content="Facebook Page ID"/><meta property="og:title" content="CloudLayer8 | CL8 miCloud VPS"/><meta property="og:type" content="website"/><meta property="og:url" content="https://www.cl8.com/cloud/cloud-vps/"/><meta property="og:site_name" content="cloudlayer8"/><meta property="og:image" content="http://defaultimageurl"/>		<script type="text/javascript">
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/13.0.1\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/13.0.1\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/www.cl8.com\/wp-includes\/js\/wp-emoji-release.min.js?ver=5.6.24"}};
+			!function(e,a,t){var n,r,o,i=a.createElement("canvas"),p=i.getContext&&i.getContext("2d");function s(e,t){var a=String.fromCharCode;p.clearRect(0,0,i.width,i.height),p.fillText(a.apply(this,e),0,0);e=i.toDataURL();return p.clearRect(0,0,i.width,i.height),p.fillText(a.apply(this,t),0,0),e===i.toDataURL()}function c(e){var t=a.createElement("script");t.src=e,t.defer=t.type="text/javascript",a.getElementsByTagName("head")[0].appendChild(t)}for(o=Array("flag","emoji"),t.supports={everything:!0,everythingExceptFlag:!0},r=0;r<o.length;r++)t.supports[o[r]]=function(e){if(!p||!p.fillText)return!1;switch(p.textBaseline="top",p.font="600 32px Arial",e){case"flag":return s([127987,65039,8205,9895,65039],[127987,65039,8203,9895,65039])?!1:!s([55356,56826,55356,56819],[55356,56826,8203,55356,56819])&&!s([55356,57332,56128,56423,56128,56418,56128,56421,56128,56430,56128,56423,56128,56447],[55356,57332,8203,56128,56423,8203,56128,56418,8203,56128,56421,8203,56128,56430,8203,56128,56423,8203,56128,56447]);case"emoji":return!s([55357,56424,8205,55356,57212],[55357,56424,8203,55356,57212])}return!1}(o[r]),t.supports.everything=t.supports.everything&&t.supports[o[r]],"flag"!==o[r]&&(t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&t.supports[o[r]]);t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&!t.supports.flag,t.DOMReady=!1,t.readyCallback=function(){t.DOMReady=!0},t.supports.everything||(n=function(){t.readyCallback()},a.addEventListener?(a.addEventListener("DOMContentLoaded",n,!1),e.addEventListener("load",n,!1)):(e.attachEvent("onload",n),a.attachEvent("onreadystatechange",function(){"complete"===a.readyState&&t.readyCallback()})),(n=t.source||{}).concatemoji?c(n.concatemoji):n.wpemoji&&n.twemoji&&(c(n.twemoji),c(n.wpemoji)))}(window,document,window._wpemojiSettings);
+		</script>
+		<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+	<link rel='stylesheet' id='toolset-common-es-css'  href='https://www.cl8.com/wp-content/plugins/cred-frontend-editor/vendor/toolset/common-es/public/toolset-common-es.css?ver=140000' type='text/css' media='all' />
+<link rel='stylesheet' id='toolset_blocks-style-css-css'  href='https://www.cl8.com/wp-content/plugins/wp-views/vendor/toolset/blocks/public/css/style.css?ver=1.4.1' type='text/css' media='all' />
+<link rel='stylesheet' id='toolset_bootstrap_4-css'  href='https://www.cl8.com/wp-content/plugins/cred-frontend-editor/vendor/toolset/toolset-common/res/lib/bootstrap4/css/bootstrap.min.css?ver=4.5.3' type='text/css' media='screen' />
+<link rel='stylesheet' id='wp-block-library-css'  href='https://www.cl8.com/wp-includes/css/dist/block-library/style.min.css?ver=5.6.24' type='text/css' media='all' />
+<link rel='stylesheet' id='view_editor_gutenberg_frontend_assets-css'  href='https://www.cl8.com/wp-content/plugins/wp-views/public/css/views-frontend.css?ver=3.4.1' type='text/css' media='all' />
+<link rel='stylesheet' id='megamenu-css'  href='https://www.cl8.com/wp-content/uploads/maxmegamenu/style.css?ver=382bcf' type='text/css' media='all' />
+<link rel='stylesheet' id='dashicons-css'  href='https://www.cl8.com/wp-includes/css/dashicons.min.css?ver=5.6.24' type='text/css' media='all' />
+<link rel='stylesheet' id='megamenu-google-fonts-css'  href='//fonts.googleapis.com/css?family=Saira%3A400%2C700&#038;ver=5.6.24' type='text/css' media='all' />
+<link rel='stylesheet' id='megamenu-genericons-css'  href='https://www.cl8.com/wp-content/plugins/megamenu-pro/icons/genericons/genericons/genericons.css?ver=2.1.3' type='text/css' media='all' />
+<link rel='stylesheet' id='megamenu-fontawesome-css'  href='https://www.cl8.com/wp-content/plugins/megamenu-pro/icons/fontawesome/css/font-awesome.min.css?ver=2.1.3' type='text/css' media='all' />
+<link rel='stylesheet' id='megamenu-fontawesome5-css'  href='https://www.cl8.com/wp-content/plugins/megamenu-pro/icons/fontawesome5/css/all.min.css?ver=2.1.3' type='text/css' media='all' />
+<link rel='stylesheet' id='theme-css'  href='https://www.cl8.com/wp-content/themes/cloudlayer8/css/theme.css' type='text/css' media='all' />
+<link rel='stylesheet' id='ref_woocommerce-css'  href='https://www.cl8.com/wp-content/themes/cloudlayer8/css/woocommerce.css' type='text/css' media='all' />
+<link rel='stylesheet' id='font_awesome-css'  href='//use.fontawesome.com/releases/v5.0.6/css/all.css' type='text/css' media='all' />
+<link rel='stylesheet' id='font_icons-css'  href='https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css' type='text/css' media='all' />
+<link rel='stylesheet' id='main-css'  href='https://www.cl8.com/wp-content/themes/cloudlayer8/style.css?ver=1.89' type='text/css' media='all' />
+<link rel='stylesheet' id='wpbs-style-mobile-css'  href='https://www.cl8.com/wp-content/themes/cloudlayer8/style-mobile.css?ver=1.2' type='text/css' media='all' />
+<link rel='stylesheet' id='swiper-bundle-css'  href='https://www.cl8.com/wp-content/themes/cloudlayer8/css/swiper-bundle.css?ver=1.0' type='text/css' media='all' />
+<link rel='stylesheet' id='font-awesome-brands-css'  href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css' type='text/css' media='all' />
+<link rel='stylesheet' id='open-sans-css'  href='//fonts.googleapis.com/css?family=Open+Sans%3A300italic%2C400italic%2C600italic%2C700italic%2C800italic%2C400%2C300%2C600%2C700%2C800&#038;subset=latin%2Clatin-ext&#038;ver=5.6.24' type='text/css' media='all' />
+<link rel='stylesheet' id='menu-cells-front-end-css'  href='https://www.cl8.com/wp-content/plugins/layouts/resources/css/cell-menu-css.css?ver=2.6.8' type='text/css' media='screen' />
+<link rel='stylesheet' id='toolset-notifications-css-css'  href='https://www.cl8.com/wp-content/plugins/cred-frontend-editor/vendor/toolset/toolset-common/res/css/toolset-notifications.css?ver=4.0.10' type='text/css' media='screen' />
+<link rel='stylesheet' id='ddl-front-end-css'  href='https://www.cl8.com/wp-content/plugins/layouts/resources/css/ddl-front-end.css?ver=2.6.8' type='text/css' media='screen' />
+<link rel='stylesheet' id='toolset-common-css'  href='https://www.cl8.com/wp-content/plugins/cred-frontend-editor/vendor/toolset/toolset-common/res/css/toolset-common.css?ver=4.0.10' type='text/css' media='screen' />
+<link rel='stylesheet' id='toolset-select2-css-css'  href='https://www.cl8.com/wp-content/plugins/cred-frontend-editor/vendor/toolset/toolset-common/res/lib/select2/select2.css?ver=5.6.24' type='text/css' media='screen' />
+<link rel='stylesheet' id='mediaelement-css'  href='https://www.cl8.com/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css?ver=4.2.16' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-mediaelement-css'  href='https://www.cl8.com/wp-includes/js/mediaelement/wp-mediaelement.min.css?ver=5.6.24' type='text/css' media='all' />
+<link rel='stylesheet' id='views-pagination-style-css'  href='https://www.cl8.com/wp-content/plugins/wp-views/embedded/res/css/wpv-pagination.css?ver=3.4.1' type='text/css' media='all' />
+<style id='views-pagination-style-inline-css' type='text/css'>
+.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default > span.wpv-sort-list,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default .wpv-sort-list-item {border-color: #cdcdcd;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default .wpv-sort-list-item a {color: #444;background-color: #fff;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default a:hover,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default a:focus {color: #000;background-color: #eee;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-default .wpv-sort-list-item.wpv-sort-list-current a {color: #000;background-color: #eee;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey > span.wpv-sort-list,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey .wpv-sort-list-item {border-color: #cdcdcd;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey .wpv-sort-list-item a {color: #444;background-color: #eeeeee;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey a:hover,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey a:focus {color: #000;background-color: #e5e5e5;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-grey .wpv-sort-list-item.wpv-sort-list-current a {color: #000;background-color: #e5e5e5;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-blue > span.wpv-sort-list,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-blue .wpv-sort-list-item {border-color: #0099cc;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-blue .wpv-sort-list-item a {color: #444;background-color: #cbddeb;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-blue a:hover,.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-blue a:focus {color: #000;background-color: #95bedd;}.wpv-sort-list-dropdown.wpv-sort-list-dropdown-style-blue .wpv-sort-list-item.wpv-sort-list-current a {color: #000;background-color: #95bedd;}
+</style>
+<link rel='stylesheet' id='moove_gdpr_frontend-css'  href='https://www.cl8.com/wp-content/plugins/gdpr-cookie-compliance/dist/styles/gdpr-main-nf.css?ver=4.4.7' type='text/css' media='all' />
+<style id='moove_gdpr_frontend-inline-css' type='text/css'>
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-tab-main h3.tab-title, 
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-tab-main span.tab-title,
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li a, 
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li button,
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content .moove-gdpr-branding-cnt a,
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-footer-content .moove-gdpr-button-holder a.mgbutton, 
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-footer-content .moove-gdpr-button-holder button.mgbutton,
+				#moove_gdpr_cookie_modal .cookie-switch .cookie-slider:after, 
+				#moove_gdpr_cookie_modal .cookie-switch .slider:after, 
+				#moove_gdpr_cookie_modal .switch .cookie-slider:after, 
+				#moove_gdpr_cookie_modal .switch .slider:after,
+				#moove_gdpr_cookie_info_bar .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content p, 
+				#moove_gdpr_cookie_info_bar .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content p a,
+				#moove_gdpr_cookie_info_bar .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a.mgbutton, 
+				#moove_gdpr_cookie_info_bar .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button.mgbutton,
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-tab-main .moove-gdpr-tab-main-content h1, 
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-tab-main .moove-gdpr-tab-main-content h2, 
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-tab-main .moove-gdpr-tab-main-content h3, 
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-tab-main .moove-gdpr-tab-main-content h4, 
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-tab-main .moove-gdpr-tab-main-content h5, 
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-tab-main .moove-gdpr-tab-main-content h6,
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content.moove_gdpr_modal_theme_v2 .moove-gdpr-modal-title .tab-title,
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content.moove_gdpr_modal_theme_v2 .moove-gdpr-tab-main h3.tab-title, 
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content.moove_gdpr_modal_theme_v2 .moove-gdpr-tab-main span.tab-title,
+				#moove_gdpr_cookie_modal .moove-gdpr-modal-content.moove_gdpr_modal_theme_v2 .moove-gdpr-branding-cnt a {
+				 	font-weight: inherit				}
+			#moove_gdpr_cookie_modal,#moove_gdpr_cookie_info_bar,.gdpr_cookie_settings_shortcode_content{font-family:inherit}#moove_gdpr_save_popup_settings_button{background-color:#373737;color:#fff}#moove_gdpr_save_popup_settings_button:hover{background-color:#000}#moove_gdpr_cookie_info_bar .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a.mgbutton,#moove_gdpr_cookie_info_bar .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button.mgbutton{background-color:#203166}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-footer-content .moove-gdpr-button-holder a.mgbutton,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-footer-content .moove-gdpr-button-holder button.mgbutton,.gdpr_cookie_settings_shortcode_content .gdpr-shr-button.button-green{background-color:#203166;border-color:#203166}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-footer-content .moove-gdpr-button-holder a.mgbutton:hover,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-footer-content .moove-gdpr-button-holder button.mgbutton:hover,.gdpr_cookie_settings_shortcode_content .gdpr-shr-button.button-green:hover{background-color:#fff;color:#203166}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-close i,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-close span.gdpr-icon{background-color:#203166;border:1px solid #203166}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-close i:hover,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-close span.gdpr-icon:hover,#moove_gdpr_cookie_info_bar span[data-href]>u.change-settings-button{color:#203166}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li.menu-item-selected a span.gdpr-icon,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li.menu-item-selected button span.gdpr-icon{color:inherit}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li:hover a,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li:hover button{color:#e12a54}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li a span.gdpr-icon,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li button span.gdpr-icon{color:inherit}#moove_gdpr_cookie_modal .gdpr-acc-link{line-height:0;font-size:0;color:transparent;position:absolute}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-close:hover i,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li a,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li button,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li button i,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li a i,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-tab-main .moove-gdpr-tab-main-content a:hover,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a.mgbutton:hover,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button.mgbutton:hover,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a:hover,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button:hover,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content span.change-settings-button:hover,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content u.change-settings-button:hover,#moove_gdpr_cookie_info_bar span[data-href]>u.change-settings-button,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a.mgbutton.focus-g,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button.mgbutton.focus-g,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a.focus-g,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button.focus-g,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content span.change-settings-button.focus-g,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content u.change-settings-button.focus-g{color:#203166}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li.menu-item-selected a,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li.menu-item-selected button{color:#e12a54}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li.menu-item-selected a i,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li.menu-item-selected button i{color:#e12a54}#moove_gdpr_cookie_modal.gdpr_lightbox-hide{display:none}#moove_gdpr_cookie_info_bar .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a.mgbutton,#moove_gdpr_cookie_info_bar .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button.mgbutton,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-footer-content .moove-gdpr-button-holder a.mgbutton,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-footer-content .moove-gdpr-button-holder button.mgbutton,.gdpr-shr-button,#moove_gdpr_cookie_info_bar .moove-gdpr-infobar-close-btn{border-radius:0}
+</style>
+<script type='text/javascript' src='https://www.cl8.com/wp-includes/js/jquery/jquery.min.js?ver=3.5.1' id='jquery-core-js'></script>
+<script type='text/javascript' src='https://www.cl8.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.3.2' id='jquery-migrate-js'></script>
+<script type='text/javascript' id='upload_material-js-extra'>
+/* <![CDATA[ */
+var ajax_request = {"ajax_url":"https:\/\/www.cl8.com\/wp-admin\/admin-ajax.php"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://www.cl8.com/wp-content/themes/cloudlayer8/library/upload_material.js?ver=5.6.24' id='upload_material-js'></script>
+<script type='text/javascript' src='https://www.cl8.com/wp-content/plugins/cred-frontend-editor/vendor/toolset/common-es/public/toolset-common-es-frontend.js?ver=140000' id='toolset-common-es-frontend-js'></script>
+<script type='text/javascript' id='ddl-layouts-frontend-js-extra'>
+/* <![CDATA[ */
+var DDLayout_fe_settings = {"DDL_JS":{"css_framework":"bootstrap-4","DEBUG":false}};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://www.cl8.com/wp-content/plugins/layouts/resources/js/ddl-layouts-frontend.js?ver=2.6.8' id='ddl-layouts-frontend-js'></script>
+<link rel="https://api.w.org/" href="https://www.cl8.com/wp-json/" /><link rel="alternate" type="application/json" href="https://www.cl8.com/wp-json/wp/v2/cloud/194906" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.cl8.com/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="https://www.cl8.com/wp-includes/wlwmanifest.xml" /> 
+<link rel="canonical" href="https://www.cl8.com/cloud/cloud-vps/" />
+<link rel='shortlink' href='https://www.cl8.com/?p=194906' />
+<link rel="alternate" type="application/json+oembed" href="https://www.cl8.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.cl8.com%2Fcloud%2Fcloud-vps%2F" />
+<link rel="alternate" type="text/xml+oembed" href="https://www.cl8.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.cl8.com%2Fcloud%2Fcloud-vps%2F&#038;format=xml" />
+<link rel="icon" href="https://www.cl8.com/wp-content/uploads/2021/02/CL8.svg" sizes="32x32" />
+<link rel="icon" href="https://www.cl8.com/wp-content/uploads/2021/02/CL8.svg" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.cl8.com/wp-content/uploads/2021/02/CL8.svg" />
+<meta name="msapplication-TileImage" content="https://www.cl8.com/wp-content/uploads/2021/02/CL8.svg" />
+<style type="text/css">/** Mega Menu CSS: fs **/</style>
+	<!--[if lt IE 9]>
+				<script src="https://www.cl8.com/wp-content/themes/cloudlayer8/js/html5shiv.js" type="text/javascript"></script>
+				<script src="https://www.cl8.com/wp-content/themes/cloudlayer8/js/selectivizr.min.js" type="text/javascript"></script>
+				<script src="https://www.cl8.com/wp-content/themes/cloudlayer8/js/respond.min.js" type="text/javascript"></script>
+	<![endif]--><!-- Google tag (gtag.js) -->
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-805756430"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-805756430');
+</script>
+</head>
+
+<body class="cloud-template-default single single-cloud postid-194906 mega-menu-header-menu cloud-cloud-vps">
+
+	<a href="/contact-us/" class="sticky-btn"><img src="/wp-content/uploads/2026/07/Sticky-Button.png" /></a>
+                <div class="full-bg header-navigation-bar align-items-center fixed-top"  >
+                <div class="container ">
+                <div class="row">
+                <div class="col-lg-3 flex-align-center">
+                
+                                            <a href="https://cl8.com/" rel="https://cl8.com/"  >
+                                        <img src="https://cl8.com/wp-content/uploads/2026/05/cl8-logo-w.svg" class="logo alignnone"  alt="logo"  />
+                                            </a>
+                    
+                    
+                    
+                </div><div class="col-lg-9"><div id="mega-menu-wrap-header-menu" class="mega-menu-wrap"><div class="mega-menu-toggle"><div class="mega-toggle-blocks-left"></div><div class="mega-toggle-blocks-center"></div><div class="mega-toggle-blocks-right"><div class='mega-toggle-block mega-menu-toggle-animated-block mega-toggle-block-0' id='mega-toggle-block-0'><button aria-label="Toggle Menu" class="mega-toggle-animated mega-toggle-animated-slider" type="button" aria-expanded="false">
+                  <span class="mega-toggle-animated-box">
+                    <span class="mega-toggle-animated-inner"></span>
+                  </span>
+                </button></div></div></div><ul id="mega-menu-header-menu" class="mega-menu max-mega-menu mega-menu-horizontal mega-no-js" data-event="hover" data-effect="fade_up" data-effect-speed="200" data-effect-mobile="disabled" data-effect-speed-mobile="0" data-mobile-force-width="false" data-second-click="go" data-document-click="collapse" data-vertical-behaviour="standard" data-breakpoint="991" data-unbind="true" data-mobile-state="collapse_all" data-hover-intent-timeout="300" data-hover-intent-interval="100"><li class='mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-current-menu-ancestor mega-current-menu-parent mega-menu-item-has-children mega-menu-megamenu mega-align-bottom-left mega-menu-grid mega-disable-link mega-menu-item-200287' id='mega-menu-item-200287'><a class="mega-menu-link" tabindex="0" aria-haspopup="true" aria-expanded="false" role="button">Cloud<span class="mega-indicator"></span></a>
+<ul class="mega-sub-menu">
+<li class='mega-menu-row' id='mega-menu-200287-0'>
+	<ul class="mega-sub-menu">
+<li class='mega-menu-column mega-menu-columns-3-of-12' id='mega-menu-200287-0-0'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-widget widget_custom_html mega-menu-item-custom_html-2' id='mega-menu-item-custom_html-2'><h4 class="mega-block-title">Cloud</h4><div class="textwidget custom-html-widget"></div></li>		</ul>
+</li><li class='mega-menu-column mega-menu-columns-4-of-12' id='mega-menu-200287-0-1'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-cloud mega-menu-item-200294' id='mega-menu-item-200294'><a class="mega-menu-link" href="https://www.cl8.com/cloud/vmware-vdc/">VMware as-a-Service</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-cloud mega-current-menu-item mega-menu-item-200297' id='mega-menu-item-200297'><a class="mega-menu-link" href="https://www.cl8.com/cloud/cloud-vps/">CL8 miCloud VPS</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-cloud mega-menu-item-200299' id='mega-menu-item-200299'><a class="mega-menu-link" href="https://www.cl8.com/cloud/cloud-bare-metal/">Cloud Bare Metal</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-cloud mega-menu-item-200298' id='mega-menu-item-200298'><a class="mega-menu-link" href="https://www.cl8.com/cloud/storage/">Enterprise Storage</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-cloud mega-menu-item-200293' id='mega-menu-item-200293'><a class="mega-menu-link" href="https://www.cl8.com/cloud/veem-replication/">Veeam Replication</a></li>		</ul>
+</li><li class='mega-menu-column mega-menu-columns-4-of-12' id='mega-menu-200287-0-2'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-cloud mega-menu-item-200296' id='mega-menu-item-200296'><a class="mega-menu-link" href="https://www.cl8.com/cloud/micloud-vdc/">CL8 miCloud VDC</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-cloud mega-menu-item-200289' id='mega-menu-item-200289'><a class="mega-menu-link" href="https://www.cl8.com/cloud/kubernetes/">CL8 miCloud Kubernetes</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-cloud mega-menu-item-200291' id='mega-menu-item-200291'><a class="mega-menu-link" href="https://www.cl8.com/cloud/private-cloud/">Private Cloud</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-cloud mega-menu-item-200292' id='mega-menu-item-200292'><a class="mega-menu-link" href="https://www.cl8.com/cloud/veeam-backup/">Veeam Backup</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-cloud mega-menu-item-200290' id='mega-menu-item-200290'><a class="mega-menu-link" href="https://www.cl8.com/cloud/office-365/">Microsoft 365</a></li>		</ul>
+</li>	</ul>
+</li></ul>
+</li><li class='mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-menu-megamenu mega-align-bottom-left mega-menu-grid mega-menu-item-200300' id='mega-menu-item-200300'><a class="mega-menu-link" href="#" aria-haspopup="true" aria-expanded="false" tabindex="0">Data Center<span class="mega-indicator"></span></a>
+<ul class="mega-sub-menu">
+<li class='mega-menu-row' id='mega-menu-200300-0'>
+	<ul class="mega-sub-menu">
+<li class='mega-menu-column mega-menu-columns-3-of-12' id='mega-menu-200300-0-0'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-widget widget_custom_html mega-menu-item-custom_html-3' id='mega-menu-item-custom_html-3'><h4 class="mega-block-title">Data Center</h4><div class="textwidget custom-html-widget"></div></li>		</ul>
+</li><li class='mega-menu-column mega-menu-columns-4-of-12' id='mega-menu-200300-0-1'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-datacenter-service mega-menu-item-200305' id='mega-menu-item-200305'><a class="mega-menu-link" href="https://www.cl8.com/datacenter-service/colocation-cabinets/">Colocation</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-datacenter-service mega-menu-item-200308' id='mega-menu-item-200308'><a class="mega-menu-link" href="https://www.cl8.com/datacenter-service/connectivity/">Connectivity</a></li>		</ul>
+</li><li class='mega-menu-column mega-menu-columns-4-of-12' id='mega-menu-200300-0-2'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-datacenter-service mega-menu-item-200306' id='mega-menu-item-200306'><a class="mega-menu-link" href="https://www.cl8.com/datacenter-service/private-suites/">Private Suites</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-datacenter-service mega-menu-item-200307' id='mega-menu-item-200307'><a class="mega-menu-link" href="https://www.cl8.com/datacenter-service/remote-hands-eyes/">Remote Hands &#038; Eyes</a></li>		</ul>
+</li>	</ul>
+</li></ul>
+</li><li class='mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-menu-megamenu mega-align-bottom-left mega-menu-grid mega-menu-item-200301' id='mega-menu-item-200301'><a class="mega-menu-link" href="#" aria-haspopup="true" aria-expanded="false" tabindex="0">Solutions<span class="mega-indicator"></span></a>
+<ul class="mega-sub-menu">
+<li class='mega-menu-row' id='mega-menu-200301-0'>
+	<ul class="mega-sub-menu">
+<li class='mega-menu-column mega-menu-columns-3-of-12' id='mega-menu-200301-0-0'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-widget widget_custom_html mega-menu-item-custom_html-4' id='mega-menu-item-custom_html-4'><h4 class="mega-block-title">Solutions</h4><div class="textwidget custom-html-widget"></div></li>		</ul>
+</li><li class='mega-menu-column mega-menu-columns-4-of-12' id='mega-menu-200301-0-1'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-solutions mega-menu-item-200321' id='mega-menu-item-200321'><a class="mega-menu-link" href="https://www.cl8.com/solutions/infrastructure-as-a-service/">Infrastructure as-a-Service</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-solutions mega-menu-item-200320' id='mega-menu-item-200320'><a class="mega-menu-link" href="https://www.cl8.com/solutions/dr-as-a-service/">DR as-a-Service</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-solutions mega-menu-item-200317' id='mega-menu-item-200317'><a class="mega-menu-link" href="https://www.cl8.com/solutions/domains/">Domains</a></li>		</ul>
+</li><li class='mega-menu-column mega-menu-columns-4-of-12' id='mega-menu-200301-0-2'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-solutions mega-menu-item-200319' id='mega-menu-item-200319'><a class="mega-menu-link" href="https://www.cl8.com/solutions/backup-as-a-service/">Backup as-a-Service</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-solutions mega-menu-item-200318' id='mega-menu-item-200318'><a class="mega-menu-link" href="https://www.cl8.com/solutions/it-equipment/">IT Procurement</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-solutions mega-menu-item-200316' id='mega-menu-item-200316'><a class="mega-menu-link" href="https://www.cl8.com/solutions/managed-web-hosting/">Managed Web Hosting</a></li>		</ul>
+</li>	</ul>
+</li></ul>
+</li><li class='mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-menu-megamenu mega-align-bottom-left mega-menu-grid mega-menu-item-200302' id='mega-menu-item-200302'><a class="mega-menu-link" href="#" aria-haspopup="true" aria-expanded="false" tabindex="0">Cybersecurity<span class="mega-indicator"></span></a>
+<ul class="mega-sub-menu">
+<li class='mega-menu-row' id='mega-menu-200302-0'>
+	<ul class="mega-sub-menu">
+<li class='mega-menu-column mega-menu-columns-3-of-12' id='mega-menu-200302-0-0'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-widget widget_custom_html mega-menu-item-custom_html-5' id='mega-menu-item-custom_html-5'><h4 class="mega-block-title">Cybersecurity</h4><div class="textwidget custom-html-widget"></div></li>		</ul>
+</li><li class='mega-menu-column mega-menu-columns-4-of-12' id='mega-menu-200302-0-1'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-security mega-menu-item-200324' id='mega-menu-item-200324'><a class="mega-menu-link" href="https://www.cl8.com/security/firewall-solutions/">Next Generation Firewalls</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-security mega-menu-item-200325' id='mega-menu-item-200325'><a class="mega-menu-link" href="https://www.cl8.com/security/data-protection-on-demand/">Endpoint Security</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-security mega-menu-item-200326' id='mega-menu-item-200326'><a class="mega-menu-link" href="https://www.cl8.com/security/ddos-protection/">DDoS Protection</a></li>		</ul>
+</li><li class='mega-menu-column mega-menu-columns-4-of-12' id='mega-menu-200302-0-2'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-security mega-menu-item-200322' id='mega-menu-item-200322'><a class="mega-menu-link" href="https://www.cl8.com/security/email-security/">Email Security</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-security mega-menu-item-200323' id='mega-menu-item-200323'><a class="mega-menu-link" href="https://www.cl8.com/security/ssl-certificiates/">SSL Certificates</a></li>		</ul>
+</li>	</ul>
+</li></ul>
+</li><li class='mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-menu-megamenu mega-align-bottom-left mega-menu-grid mega-menu-item-200303' id='mega-menu-item-200303'><a class="mega-menu-link" href="#" aria-haspopup="true" aria-expanded="false" tabindex="0">Expertise<span class="mega-indicator"></span></a>
+<ul class="mega-sub-menu">
+<li class='mega-menu-row' id='mega-menu-200303-0'>
+	<ul class="mega-sub-menu">
+<li class='mega-menu-column mega-menu-columns-3-of-12' id='mega-menu-200303-0-0'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-widget widget_custom_html mega-menu-item-custom_html-6' id='mega-menu-item-custom_html-6'><h4 class="mega-block-title">Expertise</h4><div class="textwidget custom-html-widget"></div></li>		</ul>
+</li><li class='mega-menu-column mega-menu-columns-4-of-12' id='mega-menu-200303-0-1'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-expertise mega-menu-item-200328' id='mega-menu-item-200328'><a class="mega-menu-link" href="https://www.cl8.com/expertise/professional-it-services/">Professional IT Services</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-expertise mega-menu-item-200330' id='mega-menu-item-200330'><a class="mega-menu-link" href="https://www.cl8.com/expertise/infrastructure-design-and-architecture/">Infrastructure Design</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-expertise mega-menu-item-200332' id='mega-menu-item-200332'><a class="mega-menu-link" href="https://www.cl8.com/expertise/microsoft-technologies/">Microsoft Technologies</a></li>		</ul>
+</li><li class='mega-menu-column mega-menu-columns-4-of-12' id='mega-menu-200303-0-2'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-expertise mega-menu-item-200329' id='mega-menu-item-200329'><a class="mega-menu-link" href="https://www.cl8.com/expertise/technology-advisory/">Technology Advisory</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-expertise mega-menu-item-200331' id='mega-menu-item-200331'><a class="mega-menu-link" href="https://www.cl8.com/expertise/migration-services/">Migration Services</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-expertise mega-menu-item-200327' id='mega-menu-item-200327'><a class="mega-menu-link" href="https://www.cl8.com/expertise/business-continuity/">Business Continuity</a></li>		</ul>
+</li>	</ul>
+</li></ul>
+</li><li class='mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-menu-megamenu mega-align-bottom-left mega-menu-grid mega-menu-item-200304' id='mega-menu-item-200304'><a class="mega-menu-link" href="#" aria-haspopup="true" aria-expanded="false" tabindex="0">Company<span class="mega-indicator"></span></a>
+<ul class="mega-sub-menu">
+<li class='mega-menu-row' id='mega-menu-200304-0'>
+	<ul class="mega-sub-menu">
+<li class='mega-menu-column mega-menu-columns-3-of-12' id='mega-menu-200304-0-0'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-widget widget_custom_html mega-menu-item-custom_html-7' id='mega-menu-item-custom_html-7'><h4 class="mega-block-title">Company</h4><div class="textwidget custom-html-widget"></div></li>		</ul>
+</li><li class='mega-menu-column mega-menu-columns-4-of-12' id='mega-menu-200304-0-1'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-200335' id='mega-menu-item-200335'><a class="mega-menu-link" href="https://www.cl8.com/about-us/">About Us</a></li><li class='mega-menu-item mega-menu-item-type-post_type_archive mega-menu-item-object-compliance mega-menu-item-200343' id='mega-menu-item-200343'><a class="mega-menu-link" href="https://www.cl8.com/compliance/">Compliance</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-200333' id='mega-menu-item-200333'><a class="mega-menu-link" href="https://www.cl8.com/partners/">Technology Partners</a></li>		</ul>
+</li><li class='mega-menu-column mega-menu-columns-4-of-12' id='mega-menu-200304-0-2'>
+		<ul class="mega-sub-menu">
+<li class='mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-200414' id='mega-menu-item-200414'><a class="mega-menu-link" href="/about-us/#team">Our Team</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-200334' id='mega-menu-item-200334'><a class="mega-menu-link" href="https://www.cl8.com/insight-news/">Insight &#038; News</a></li><li class='mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-200453' id='mega-menu-item-200453'><a class="mega-menu-link" href="https://www.cl8.com/become-an-affiliate/">Become an affiliate</a></li>		</ul>
+</li>	</ul>
+</li></ul>
+</li><li class='mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-align-bottom-left mega-menu-flyout mega-menu-item-200340' id='mega-menu-item-200340'><a href="https://central.cl8.com/" target="_blank" class="btn-cta btn-cta-secondary" style="margin-top: 25px;"><span>My cl8 customer portal</span></a></li></ul></div></div></div></div></div>                <div class="container ">
+                <div class="row align-items-center service-hero"  >
+                <div class="col-lg-6"><div class="service-heading"> <ul class="list-inline list-unstyled breadcrumbs"> <li><a href='https://www.cl8.com'>Homepage</a></li> <li>/</li> <li>Cloud</li> <li>/</li> <li class="current">CL8 miCloud VPS</li> </ul> <h1>CL8 miCloud VPS</h1> <p>Fast VPS hosted in Cyprus from €9.50 a month. AMD EPYC processors, NVMe storage and unlimited bandwidth, with daily backups and 7 restore points included.</p>
+ </div></div><div class="col-lg-6"><ul class="selling-list"><li><img src="https://cl8.com/wp-content/uploads/2021/01/azure-1.svg" alt="icon"> Automated Backups &amp; Snapshots</li><li><img src="https://cl8.com/wp-content/uploads/2021/01/Reduced-administration-overhead-with-personalized-user-controls-1.svg" alt="icon"> Consistent, predictable performance</li><li><img src="https://cl8.com/wp-content/uploads/2021/01/analytics-1.svg" alt="icon"> High-Availability by Design</li><li><img src="https://www.cl8.com/wp-content/uploads/2021/01/gdpr.svg" alt="icon"> Hosted in Cyprus, inside the EU</li><li><img src="https://cl8.com/wp-content/uploads/2021/01/Support-1.svg" alt="icon"> Self-Service Portal</li><li><img src="https://cl8.com/wp-content/uploads/2020/12/Computer.png" alt="icon"> Windows &amp; Linux templates</li></ul></div></div></div>                <div class="full-bg section-padding description-row"  >
+                <div class="container ">
+                <div class="row">
+                <div class="col-lg-3"><div class="section-no">02</div> <div class="section-title"><h6>product description</h6></div></div><div class="col-lg-9"><p>miCloud VPS gives you a standalone virtual private server on CloudLayer8&#8217;s own cloud in Cyprus, designed for fast and simple deployment. Your data stays inside the EU and close to your local users.</p> <p>Each VPS is delivered with predefined compute, memory, and storage resources, offering a predictable and consistent environment. Virtual machines are internet-accessible by default, making them suitable for hosting public-facing applications, websites and other services.</p> <p>Unlike virtual data center environments, VPS instances are not designed for dynamic resource scaling. If you need more resources, you can move up to a larger plan.</p> <p>The service is built on a hyperconverged platform based on OpenStack where compute, storage, and networking are integrated, ensuring stable operation and efficient resource utilization.</p> <p>Every miCloud VPS product includes automated daily backups with 7 restore points included by default in the monthly fee. You can extend retention to up to 30 restore points at extra cost.<br><br>Optional features such as firewall rules can be enabled to enhance data protection and security according to customer requirements.</p> <p>Choose from the predefined VPS packages or <strong><a href="https://cl8.com/contact-us/" data-type="page" data-id="278" target="_blank" rel="noreferrer noopener">contact us</a></strong> if you have a custom configuration requirement.</p>  </div></div></div></div>                <div class="full-bg "  >
+                <div class="container ">
+                <div class="row">
+                <div class="col-lg-12"><div class="mb-80 text-center section-padding"> <div class="section-no">03</div> <div class="section-title mb-1"><h6>Cloud VPS packages</h6></div> <img class="img-fluid" src="https://cl8.com/wp-content/uploads/2026/05/Group.png" style="margin:auto;"/> </div> 
+		<section class="section-clouds pricing-comparison-section StandardCLOUDVPS row">
+			<div class="container">
+
+				<ul class="nav nav-tabs" role="tablist">
+					<li class="nav-item" role="presentation">
+						<a class="nav-link active" data-toggle="tab" href="#monthlystandard-cloud-vps" role="tab">Monthly</a>
+					</li>
+					<li class="nav-item" role="presentation">
+						<a class="nav-link" data-toggle="tab" href="#yearlystandard-cloud-vps" role="tab">Yearly</a>
+					</li>
+				</ul>
+
+				<div class="tab-content"><div class="tab-pane fade show active" id="monthlystandard-cloud-vps" role="tabpanel">
+	<div class="pricing-table-scroll">
+		<table class="pricing-table">
+			<thead>
+				<tr>
+					<th class="sticky-col"></th>
+			<th>
+				<h5>VPS-1</h5>
+				<span class="price">€9.50 <small>/ month</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-1" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-2</h5>
+				<span class="price">€12.50 <small>/ month</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-2" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-3</h5>
+				<span class="price">€19.00 <small>/ month</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-3" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-4</h5>
+				<span class="price">€24 <small>/ month</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-4" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-5</h5>
+				<span class="price">€32 <small>/ month</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-5" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-6</h5>
+				<span class="price">€44 <small>/ month</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-6" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-7</h5>
+				<span class="price">€54 <small>/ month</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-7" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-8</h5>
+				<span class="price">€68 <small>/ month</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-8" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-9</h5>
+				<span class="price">€83 <small>/ month</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-9" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-10</h5>
+				<span class="price">€108.00 <small>/ month</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-10" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-11</h5>
+				<span class="price">€135 <small>/ month</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-11" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-12</h5>
+				<span class="price">€155 <small>/ month</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-12" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+				</tr>
+			</thead>
+			<tbody>
+			<tr>
+				<th class="sticky-col">Ram</th><td>1GB</td><td>2GB</td><td>2GB</td><td>4GB</td><td>6GB</td><td>6GB</td><td>8GB</td><td>8GB</td><td>12GB</td><td>16GB</td><td>24GB</td><td>32GB</td></tr>
+			<tr>
+				<th class="sticky-col">CPU</th><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td>4</td><td>4</td><td>6</td><td>6</td><td>8</td><td>8</td><td>8</td></tr>
+			<tr>
+				<th class="sticky-col">Disk</th><td>20GB</td><td>40GB</td><td>60GB</td><td>80GB</td><td>80GB</td><td>100GB</td><td>120GB</td><td>160GB</td><td>200GB</td><td>250GB</td><td>300GB</td><td>350GB</td></tr>
+			<tr>
+				<th class="sticky-col">Monthly Bandwidth</th><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+			</tbody>
+		</table>
+	</div></div><div class="tab-pane fade " id="yearlystandard-cloud-vps" role="tabpanel">
+	<div class="pricing-table-scroll">
+		<table class="pricing-table">
+			<thead>
+				<tr>
+					<th class="sticky-col"></th>
+			<th>
+				<h5>VPS-1</h5>
+				<span class="price">€114.00 <small>/ year</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-1" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-2</h5>
+				<span class="price">€150.00 <small>/ year</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-2" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-3</h5>
+				<span class="price">€228.00 <small>/ year</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-3" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-4</h5>
+				<span class="price">€288 <small>/ year</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-4" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-5</h5>
+				<span class="price">€384 <small>/ year</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-5" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-6</h5>
+				<span class="price">€528 <small>/ year</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-6" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-7</h5>
+				<span class="price">€648 <small>/ year</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-7" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-8</h5>
+				<span class="price">€816 <small>/ year</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-8" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-9</h5>
+				<span class="price">€996 <small>/ year</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-9" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-10</h5>
+				<span class="price">€1296.00 <small>/ year</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-10" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-11</h5>
+				<span class="price">€1620 <small>/ year</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-11" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+			<th>
+				<h5>VPS-12</h5>
+				<span class="price">€1860 <small>/ year</small></span>
+				<a href="https://central.cl8.com/store/micloud-vps/micloud-vps-12" class="btn btn-white btn-shadow">Buy Now</a>
+			</th>
+				</tr>
+			</thead>
+			<tbody>
+			<tr>
+				<th class="sticky-col">Ram</th><td>1GB</td><td>2GB</td><td>2GB</td><td>4GB</td><td>6GB</td><td>6GB</td><td>8GB</td><td>8GB</td><td>12GB</td><td>16GB</td><td>24GB</td><td>32GB</td></tr>
+			<tr>
+				<th class="sticky-col">CPU</th><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td>4</td><td>4</td><td>6</td><td>6</td><td>8</td><td>8</td><td>8</td></tr>
+			<tr>
+				<th class="sticky-col">Disk</th><td>20GB</td><td>40GB</td><td>60GB</td><td>80GB</td><td>80GB</td><td>100GB</td><td>120GB</td><td>160GB</td><td>200GB</td><td>250GB</td><td>300GB</td><td>350GB</td></tr>
+			<tr>
+				<th class="sticky-col">Monthly Bandwidth</th><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+			</tbody>
+		</table>
+	</div></div>
+				</div>
+			</div>
+		</section></div></div></div></div>                <div class="full-bg callbg section-padding"  >
+                <div class="container ">
+                <div class="row">
+                <section class="col-lg-12"><div class="call-us_new"> <h2>get in touch</h2> <p>We’re only a click away.</p> <a href="/contact-us/" class="btn-cta btn-cta-primary btn-cta-arrow"><span>Call Us Now</span></a> </div></section></div></div></div>                <div class="container-fluid ">
+                <div class="ddl-full-width-row row "  >
+                <footer class="col-lg-12 footer"><div class="container"> <div class="row pb-md-80"> <div class="col-6 col-md-4 col-lg-2 pr-lg-0"> <div class="hideinMob height-auto"> <h6>Sitemap</h6> <ul> <li><a href="/about-us/">About Us</a></li> <li><a href="/about-us/#team">Our Team</a></li> <li><a href="/insight-news/">Insights &#038; News</a></li> <li><a href="/partners/">Partners</a></li> <li><a href="/careers">Careers</a></li> </ul> </div> </div> <div class="col-6 col-md-4 col-lg-2"> <div class="hideinMob height-auto"> <h6>Find us</h6> <ul style="padding-right:0;"> <li><a href="tel:+35725022900">Main:+357 25 022900</a></li> <li><a href="fax:+35725022901">Fax:+357 25 022901</a></li> <li><a href="mailto:info@cl8.com">Mail: info@cl8.com</a></li> </ul> </div> </div> <div class="col-md-4 col-lg-3"> <div class="legal-col hideinMob"> <h6>Legal</h6> <ul> <li><a href="https://cl8.com/legal/P6.1-Acceptable-Use-Policy.pdf">Acceptable Use Policy</a></li> <li><a href="https://cl8.com/legal/P6.3-Cookies-Policy.pdf">Cookies Policy</a></li> <li><a href="https://cl8.com/legal/P6.4-Website-Disclaimer.pdf">Website Disclaimer</a></li> <li><a href="https://cl8.com/legal/D6.2-Service-Level-Agreement.pdf">Service Level Agreement</a></li> <li><a href="https://cl8.com/legal/Information-Security-Policy.pdf">Information Security Policy</a></li> <li><a href="https://cl8.com/compliance/">Standards and Compliance</a></li> <li><a href="https://cl8.com/legal/D6.1-General-Terms-and-Conditions.pdf">Terms of Service</a></li> <li><a href="https://cl8.com/legal/Microsoft-License-Terms.pdf">Microsoft License Terms</a></li> <li><a href="https://cl8.com/legal/P6.2-Privacy-Policy.pdf">Privacy Policy &#038; GDPR</a></li> </ul> </div> </div> <div class="col-md-12 col-lg-5"> <div class="subscribe pb-60"> <h6>Sign up to our Newsletter</h6> <div class="input-group">
+	<!-- Begin Mailchimp Signup Form -->
+
+	<link href="//cdn-images.mailchimp.com/embedcode/horizontal-slim-10_7.css" rel="stylesheet" type="text/css">
+
+	<style type="text/css">
+
+	                #mc_embed_signup{clear:left;width:100%;}
+
+	                /* Add your own Mailchimp form style overrides in your site stylesheet or in this style block.
+
+	                   We recommend moving this block and the preceding CSS link to the HEAD of your HTML file. */
+
+	</style>
+
+	<style type="text/css">
+
+	                #mc-embedded-subscribe-form input[type=checkbox]{display: inline; width: auto;margin-right: 10px;}
+
+	                #mergeRow-gdpr {margin-top: 20px;}
+
+	                #mergeRow-gdpr fieldset label {font-weight: normal;}
+
+	                #mc-embedded-subscribe-form .mc_fieldset{border:none;min-height: 0px;padding-bottom:0px;}
+
+	</style>
+
+	<div id="mc_embed_signup">
+
+	<form action="https://cl8.us14.list-manage.com/subscribe/post?u=f17d82e10dac18ba030e9f4d9&amp;id=18222e08d1" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank" novalidate>
+
+	    <div id="mc_embed_signup_scroll">
+	                <input type="email" value="" name="EMAIL" class="email form-control" id="mce-EMAIL" placeholder="Email" required>
+
+	    <!-- real people should not fill this in and expect good things - do not remove this or risk form bot signups-->
+
+	    <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" name="b_f17d82e10dac18ba030e9f4d9_18222e08d1" tabindex="-1" value=""></div>
+
+	    <div class="clear"><input type="submit" value="Subscribe" name="subscribe" id="mc-embedded-subscribe" class="button"></div>
+
+		<button class="input-group-text" type="submit" form="mc-embedded-subscribe-form" value="Submit"><img src="/wp-content/uploads/arrow-right-2.svg"/></button>
+	    </div>
+
+	</form>
+
+	</div>
+
+	 
+
+	<!--End mc_embed_signup-->
+ 	</div> </div> <div class="d-flex flex-column flex-md-row align-items-top" style="gap:30px;"> <div class="follow-us pb-60"> <h6>Follow us</h6> <div class="icons"> <a href="https://www.facebook.com/cloudlayer8/"><i class="fab fa-facebook"></i></a> <a href="https://www.linkedin.com/company/cloudlayer8-ltd-cl8.com-/?originalSubdomain=cy"><i class="fab fa-linkedin"></i></a> </div> </div> <div class="payment-options pb-60"> <h6>Supported Payment Options</h6> <div class="icons"> <a><img class="img-fluid" src="/wp-content/uploads/2020/12/image-15.png" alt="icon-1"></a> <a><img class="img-fluid" src="/wp-content/uploads/2020/12/image-16.png" alt="icon-2"></a> <a><img class="img-fluid" src="/wp-content/uploads/2020/12/image-17.png" alt="icon-3"></a> <a><img class="img-fluid" src="/wp-content/uploads/2020/12/image-22.png" alt="icon-4"></a> <a><img class="img-fluid" src="/wp-content/uploads/2020/12/image-21.png" alt="icon-5"></a> </div> </div> </div> </div> </div> </div> <div class="copyright"> <div class="container"> <div class="row"> <div class="col-md-6"> <ul class="copyright-nav"> <li><a href="https://cl8.com/legal/P6.2-Privacy-Policy.pdf">Privacy Policy &#038; GDPR</a></li> <li><a href="https://cl8.com/legal/D6.1-General-Terms-and-Conditions.pdf">Terms of Service</a></li> </ul> </div> <div class="col-md-6"> <p>Copyright © 2026 Cloudlayer8 &#8211; All rights reserved. | Designed &#038; Developed by <a href="https://actionprgroup.com/" target="_blank">Action</a></p> </div> </div> </div> </div></footer></div></div>	<script type='text/javascript' src='/wp-content/themes/cloudlayer8/js/owl.carousel.min.js'></script>
+	<script type='text/javascript' src='/wp-content/themes/cloudlayer8/js/jquery.mousewheel.js'></script>
+	<script type='text/javascript' src='/wp-content/themes/cloudlayer8/js/TweenMax.min.js'></script>
+	<script type='text/javascript' src='/wp-content/themes/cloudlayer8/js/ScrollMagic.min.js'></script>
+	<script type='text/javascript' src='/wp-content/themes/cloudlayer8/js/animation.gsap.js'></script>	
+	<script type='text/javascript' src='/wp-content/themes/cloudlayer8/js/debug.addIndicators.min.js'></script>
+	
+	
+	
+  <aside id="moove_gdpr_cookie_info_bar" class="moove-gdpr-info-bar-hidden moove-gdpr-align-center moove-gdpr-dark-scheme gdpr_infobar_postion_bottom" role="note" aria-label="GDPR Cookie Banner">
+    <div class="moove-gdpr-info-bar-container">
+      <div class="moove-gdpr-info-bar-content">
+        
+<div class="moove-gdpr-cookie-notice">
+  <ul>
+<li><span style="color: #000000;">We use cookies that are necessary to maintain your connection to the online services of CL8 (functional cookies) and to improve your website experience.</span></li>
+<li><span style="color: #000000;">By clicking “Enable All Cookies” you consent to our use of cookies.</span></li>
+<li><span style="color: #000000;">You can find out more about which cookies we are using or switch them off in "Manage Cookies"</span></li>
+<li><span style="color: #000000;">More information about cookies, it may be found in our <a style="color: #000000;" href="/legal/P6.3-Cookies-Policy.pdf" rel="noopener" target="_blank">cookies policy</a>.</span></li>
+</ul>
+</div>
+<!--  .moove-gdpr-cookie-notice -->        
+<div class="moove-gdpr-button-holder">
+  <button class="mgbutton moove-gdpr-infobar-allow-all" aria-label="Enable All Cookies">Enable All Cookies</button>
+  				<button class="mgbutton moove-gdpr-infobar-settings-btn change-settings-button" data-href="#moove_gdpr_cookie_modal" aria-label="Manage Cookies">Manage Cookies</button>
+			</div>
+<!--  .button-container -->      </div>
+      <!-- moove-gdpr-info-bar-content -->
+    </div>
+    <!-- moove-gdpr-info-bar-container -->
+  </aside>
+  <!-- #moove_gdpr_cookie_info_bar  -->
+<script type='text/javascript' src='https://www.cl8.com/wp-content/plugins/cred-frontend-editor/vendor/toolset/toolset-common/res/lib/bootstrap4/js/bootstrap.bundle.min.js?ver=4.5.3' id='toolset_bootstrap_4-js'></script>
+<script type='text/javascript' src='https://www.cl8.com/wp-content/plugins/wp-views/public/js/views-frontend.js?ver=3.4.1' id='views-blocks-frontend-js'></script>
+<script type='text/javascript' src='https://www.cl8.com/wp-content/themes/cloudlayer8/bootstrap/js/bootstrap.min.js' id='wpbootstrap_bootstrap_js-js'></script>
+<script type='text/javascript' src='https://www.cl8.com/wp-content/themes/cloudlayer8/js/theme.min.js' id='theme_js-js'></script>
+<script type='text/javascript' src='https://www.cl8.com/wp-content/themes/cloudlayer8/js/theme-script.js' id='themescript_js-js'></script>
+<script type='text/javascript' src='https://unpkg.com/swiper/swiper-bundle.min.js' id='swiper-js'></script>
+<script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js' id='gsap-js'></script>
+<script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/ScrollTrigger.min.js' id='scrolltrigger-js'></script>
+<script type='text/javascript' src='https://www.cl8.com/wp-content/themes/cloudlayer8/js/theme-redesign.js' id='theme-redesign_js-js'></script>
+<script type='text/javascript' src='https://www.cl8.com/wp-content/plugins/layouts/resources/js/ddl-tabs-cell-frontend.js?ver=2.6.8' id='ddl-tabs-scripts-js'></script>
+<script type='text/javascript' src='https://www.cl8.com/wp-content/uploads/ddl-layouts-tmp/b33dadb29e6b2364d044c07d48eb17c0.js?ver=2.6.8' id='wp_ddl_layout_fe_js-js'></script>
+<script type='text/javascript' src='https://www.cl8.com/wp-includes/js/jquery/ui/core.min.js?ver=1.12.1' id='jquery-ui-core-js'></script>
+<script type='text/javascript' src='https://www.cl8.com/wp-includes/js/jquery/ui/datepicker.min.js?ver=1.12.1' id='jquery-ui-datepicker-js'></script>
+<script type='text/javascript' id='jquery-ui-datepicker-js-after'>
+jQuery(document).ready(function(jQuery){jQuery.datepicker.setDefaults({"closeText":"Close","currentText":"Today","monthNames":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthNamesShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"nextText":"Next","prevText":"Previous","dayNames":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"dayNamesShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"dayNamesMin":["S","M","T","W","T","F","S"],"dateFormat":"MM d, yy","firstDay":1,"isRTL":false});});
+</script>
+<script type='text/javascript' src='https://www.cl8.com/wp-includes/js/underscore.min.js?ver=1.8.3' id='underscore-js'></script>
+<script type='text/javascript' src='https://www.cl8.com/wp-includes/js/jquery/suggest.min.js?ver=1.1-20110113' id='suggest-js'></script>
+<script type='text/javascript' src='https://www.cl8.com/wp-content/plugins/cred-frontend-editor/vendor/toolset/toolset-common/toolset-forms/js/main.js?ver=0.1.2' id='wptoolset-forms-js'></script>
+<script type='text/javascript' id='wptoolset-field-date-js-extra'>
+/* <![CDATA[ */
+var wptDateData = {"buttonImage":"https:\/\/www.cl8.com\/wp-content\/plugins\/cred-frontend-editor\/vendor\/toolset\/toolset-common\/toolset-forms\/images\/calendar.gif","buttonText":"Select date","dateFormat":"MM d, yy","dateFormatPhp":"F j, Y","dateFormatNote":"Input format: F j, Y","yearMin":"1583","yearMax":"3000","ajaxurl":"https:\/\/www.cl8.com\/wp-admin\/admin-ajax.php","readonly":"This is a read-only date input","readonly_image":"https:\/\/www.cl8.com\/wp-content\/plugins\/cred-frontend-editor\/vendor\/toolset\/toolset-common\/toolset-forms\/images\/calendar-readonly.gif","datepicker_style_url":"https:\/\/www.cl8.com\/wp-content\/plugins\/cred-frontend-editor\/vendor\/toolset\/toolset-common\/toolset-forms\/css\/wpt-jquery-ui\/jquery-ui-1.11.4.custom.css"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://www.cl8.com/wp-content/plugins/cred-frontend-editor/vendor/toolset/toolset-common/toolset-forms/js/date.js?ver=0.1.2' id='wptoolset-field-date-js'></script>
+<script type='text/javascript' id='moove_gdpr_frontend-js-extra'>
+/* <![CDATA[ */
+var moove_frontend_gdpr_scripts = {"ajaxurl":"https:\/\/www.cl8.com\/wp-admin\/admin-ajax.php","post_id":"194906","plugin_dir":"https:\/\/www.cl8.com\/wp-content\/plugins\/gdpr-cookie-compliance","show_icons":"all","is_page":"","strict_init":"2","enabled_default":{"third_party":0,"advanced":0},"geo_location":"false","force_reload":"false","is_single":"1","hide_save_btn":"false","current_user":"0","cookie_expiration":"365"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://www.cl8.com/wp-content/plugins/gdpr-cookie-compliance/dist/scripts/main.js?ver=4.4.7' id='moove_gdpr_frontend-js'></script>
+<script type='text/javascript' src='https://www.cl8.com/wp-includes/js/hoverIntent.min.js?ver=1.8.1' id='hoverIntent-js'></script>
+<script type='text/javascript' id='megamenu-js-extra'>
+/* <![CDATA[ */
+var megamenu = {"timeout":"300","interval":"100"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://www.cl8.com/wp-content/plugins/megamenu/js/maxmegamenu.js?ver=2.9.2' id='megamenu-js'></script>
+<script type='text/javascript' src='https://www.cl8.com/wp-content/plugins/megamenu-pro/assets/public.js?ver=2.1.3' id='megamenu-pro-js'></script>
+<script type='text/javascript' src='https://www.cl8.com/wp-includes/js/wp-embed.min.js?ver=5.6.24' id='wp-embed-js'></script>
+
+  <button data-href="#moove_gdpr_cookie_modal" id="moove_gdpr_save_popup_settings_button" style='display: block;bottom: 20px; left: 20px;' class=" gdpr-floating-button-custom-position" aria-label="Change cookie settings">
+    <span class="moove_gdpr_icon">
+    	<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" style="max-width: 30px; max-height: 30px;">
+    		<g data-name="1">
+    			<path d="M293.9,450H233.53a15,15,0,0,1-14.92-13.42l-4.47-42.09a152.77,152.77,0,0,1-18.25-7.56L163,413.53a15,15,0,0,1-20-1.06l-42.69-42.69a15,15,0,0,1-1.06-20l26.61-32.93a152.15,152.15,0,0,1-7.57-18.25L76.13,294.1a15,15,0,0,1-13.42-14.91V218.81A15,15,0,0,1,76.13,203.9l42.09-4.47a152.15,152.15,0,0,1,7.57-18.25L99.18,148.25a15,15,0,0,1,1.06-20l42.69-42.69a15,15,0,0,1,20-1.06l32.93,26.6a152.77,152.77,0,0,1,18.25-7.56l4.47-42.09A15,15,0,0,1,233.53,48H293.9a15,15,0,0,1,14.92,13.42l4.46,42.09a152.91,152.91,0,0,1,18.26,7.56l32.92-26.6a15,15,0,0,1,20,1.06l42.69,42.69a15,15,0,0,1,1.06,20l-26.61,32.93a153.8,153.8,0,0,1,7.57,18.25l42.09,4.47a15,15,0,0,1,13.41,14.91v60.38A15,15,0,0,1,451.3,294.1l-42.09,4.47a153.8,153.8,0,0,1-7.57,18.25l26.61,32.93a15,15,0,0,1-1.06,20L384.5,412.47a15,15,0,0,1-20,1.06l-32.92-26.6a152.91,152.91,0,0,1-18.26,7.56l-4.46,42.09A15,15,0,0,1,293.9,450ZM247,420h33.39l4.09-38.56a15,15,0,0,1,11.06-12.91A123,123,0,0,0,325.7,356a15,15,0,0,1,17,1.31l30.16,24.37,23.61-23.61L372.06,328a15,15,0,0,1-1.31-17,122.63,122.63,0,0,0,12.49-30.14,15,15,0,0,1,12.92-11.06l38.55-4.1V232.31l-38.55-4.1a15,15,0,0,1-12.92-11.06A122.63,122.63,0,0,0,370.75,187a15,15,0,0,1,1.31-17l24.37-30.16-23.61-23.61-30.16,24.37a15,15,0,0,1-17,1.31,123,123,0,0,0-30.14-12.49,15,15,0,0,1-11.06-12.91L280.41,78H247l-4.09,38.56a15,15,0,0,1-11.07,12.91A122.79,122.79,0,0,0,201.73,142a15,15,0,0,1-17-1.31L154.6,116.28,131,139.89l24.38,30.16a15,15,0,0,1,1.3,17,123.41,123.41,0,0,0-12.49,30.14,15,15,0,0,1-12.91,11.06l-38.56,4.1v33.38l38.56,4.1a15,15,0,0,1,12.91,11.06A123.41,123.41,0,0,0,156.67,311a15,15,0,0,1-1.3,17L131,358.11l23.61,23.61,30.17-24.37a15,15,0,0,1,17-1.31,122.79,122.79,0,0,0,30.13,12.49,15,15,0,0,1,11.07,12.91ZM449.71,279.19h0Z" fill="currentColor"/>
+    			<path d="M263.71,340.36A91.36,91.36,0,1,1,355.08,249,91.46,91.46,0,0,1,263.71,340.36Zm0-152.72A61.36,61.36,0,1,0,325.08,249,61.43,61.43,0,0,0,263.71,187.64Z" fill="currentColor"/>
+    		</g>
+    	</svg>
+    </span>
+    <span class="moove_gdpr_text">Change cookie settings</span>
+  </button>
+
+<!-- V2 -->
+<div id="moove_gdpr_cookie_modal" class="gdpr_lightbox-hide" role="complementary" aria-label="GDPR Settings Screen">
+  <div class="moove-gdpr-modal-content moove-clearfix logo-position-left moove_gdpr_modal_theme_v2">
+    <button class="moove-gdpr-modal-close" aria-label="Close GDPR Cookie Settings">
+      <span class="gdpr-sr-only">Close GDPR Cookie Settings</span>
+      <span class="gdpr-icon moovegdpr-arrow-close"></span>
+    </button>
+    <div class="moove-gdpr-modal-left-content">
+      <ul id="moove-gdpr-menu">
+        
+<li class="menu-item-on menu-item-privacy_overview menu-item-selected">
+  <button data-href="#privacy_overview" class="moove-gdpr-tab-nav" aria-label="Privacy Overview">
+    <span class="gdpr-svg-icon">
+      <svg class="icon icon-privacy-overview" viewBox="0 0 26 32">
+        <path d="M11.082 27.443l1.536 0.666 1.715-0.717c5.018-2.099 8.294-7.014 8.294-12.442v-5.734l-9.958-5.325-9.702 5.325v5.862c0 5.376 3.2 10.24 8.115 12.365zM4.502 10.138l8.166-4.506 8.397 4.506v4.813c0 4.838-2.893 9.19-7.347 11.034l-1.101 0.461-0.922-0.41c-4.352-1.894-7.194-6.195-7.194-10.957v-4.941zM12.029 14.259h1.536v7.347h-1.536v-7.347zM12.029 10.394h1.536v2.483h-1.536v-2.483z" fill="currentColor"></path>
+      </svg>      
+    </span> 
+    <span class="gdpr-nav-tab-title">Privacy Overview</span>
+  </button>
+</li>
+
+  <li class="menu-item-strict-necessary-cookies menu-item-off">
+    <button data-href="#strict-necessary-cookies" class="moove-gdpr-tab-nav" aria-label="Functional Cookies">
+      <span class="gdpr-svg-icon">
+        <svg class="icon icon-strict-necessary" viewBox="0 0 26 32">
+          <path d="M22.685 5.478l-9.984 10.752-2.97-4.070c-0.333-0.461-0.973-0.538-1.434-0.205-0.435 0.333-0.538 0.947-0.23 1.408l3.686 5.094c0.179 0.256 0.461 0.41 0.768 0.435h0.051c0.282 0 0.538-0.102 0.742-0.307l10.854-11.699c0.358-0.435 0.333-1.075-0.102-1.434-0.384-0.384-0.998-0.358-1.382 0.026v0zM22.301 12.954c-0.563 0.102-0.922 0.64-0.794 1.203 0.128 0.614 0.179 1.229 0.179 1.843 0 5.094-4.122 9.216-9.216 9.216s-9.216-4.122-9.216-9.216 4.122-9.216 9.216-9.216c1.536 0 3.021 0.384 4.378 1.101 0.512 0.23 1.126 0 1.357-0.538 0.205-0.461 0.051-0.998-0.384-1.254-5.478-2.944-12.314-0.922-15.283 4.557s-0.922 12.314 4.557 15.258 12.314 0.922 15.258-4.557c0.896-1.638 1.357-3.482 1.357-5.35 0-0.768-0.077-1.51-0.23-2.253-0.102-0.538-0.64-0.896-1.178-0.794z" fill="currentColor"></path>
+        </svg>
+      </span> 
+      <span class="gdpr-nav-tab-title">Functional Cookies</span>
+    </button>
+  </li>
+
+
+  <li class="menu-item-off menu-item-third_party_cookies">
+    <button data-href="#third_party_cookies" class="moove-gdpr-tab-nav" aria-label="Analytical Cookies">
+      <span class="gdpr-svg-icon">
+        <svg class="icon icon-3rd-party" viewBox="0 0 26 32">
+          <path d="M25.367 3.231c-0.020 0-0.040 0-0.060 0.020l-4.98 1.080c-0.16 0.040-0.2 0.16-0.080 0.28l1.42 1.42-10.060 10.040 1.14 1.14 10.060-10.060 1.42 1.42c0.12 0.12 0.24 0.080 0.28-0.080l1.060-5.020c0-0.14-0.080-0.26-0.2-0.24zM1.427 6.371c-0.74 0-1.4 0.66-1.4 1.4v19.6c0 0.74 0.66 1.4 1.4 1.4h19.6c0.74 0 1.4-0.66 1.4-1.4v-14.6h-1.6v14.4h-19.2v-19.2h14.38v-1.6h-14.58z" fill="currentColor"></path>
+        </svg>        
+      </span> 
+      <span class="gdpr-nav-tab-title">Analytical Cookies</span>
+    </button>
+  </li>
+
+  <li class="menu-item-advanced-cookies menu-item-off">
+    <button data-href="#advanced-cookies" class="moove-gdpr-tab-nav" aria-label="Promotional Cookies">
+      <span class="gdpr-svg-icon">
+        <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+          <g data-name="1">
+            <path d="M293.9,450H233.53a15,15,0,0,1-14.92-13.42l-4.47-42.09a152.77,152.77,0,0,1-18.25-7.56L163,413.53a15,15,0,0,1-20-1.06l-42.69-42.69a15,15,0,0,1-1.06-20l26.61-32.93a152.15,152.15,0,0,1-7.57-18.25L76.13,294.1a15,15,0,0,1-13.42-14.91V218.81A15,15,0,0,1,76.13,203.9l42.09-4.47a152.15,152.15,0,0,1,7.57-18.25L99.18,148.25a15,15,0,0,1,1.06-20l42.69-42.69a15,15,0,0,1,20-1.06l32.93,26.6a152.77,152.77,0,0,1,18.25-7.56l4.47-42.09A15,15,0,0,1,233.53,48H293.9a15,15,0,0,1,14.92,13.42l4.46,42.09a152.91,152.91,0,0,1,18.26,7.56l32.92-26.6a15,15,0,0,1,20,1.06l42.69,42.69a15,15,0,0,1,1.06,20l-26.61,32.93a153.8,153.8,0,0,1,7.57,18.25l42.09,4.47a15,15,0,0,1,13.41,14.91v60.38A15,15,0,0,1,451.3,294.1l-42.09,4.47a153.8,153.8,0,0,1-7.57,18.25l26.61,32.93a15,15,0,0,1-1.06,20L384.5,412.47a15,15,0,0,1-20,1.06l-32.92-26.6a152.91,152.91,0,0,1-18.26,7.56l-4.46,42.09A15,15,0,0,1,293.9,450ZM247,420h33.39l4.09-38.56a15,15,0,0,1,11.06-12.91A123,123,0,0,0,325.7,356a15,15,0,0,1,17,1.31l30.16,24.37,23.61-23.61L372.06,328a15,15,0,0,1-1.31-17,122.63,122.63,0,0,0,12.49-30.14,15,15,0,0,1,12.92-11.06l38.55-4.1V232.31l-38.55-4.1a15,15,0,0,1-12.92-11.06A122.63,122.63,0,0,0,370.75,187a15,15,0,0,1,1.31-17l24.37-30.16-23.61-23.61-30.16,24.37a15,15,0,0,1-17,1.31,123,123,0,0,0-30.14-12.49,15,15,0,0,1-11.06-12.91L280.41,78H247l-4.09,38.56a15,15,0,0,1-11.07,12.91A122.79,122.79,0,0,0,201.73,142a15,15,0,0,1-17-1.31L154.6,116.28,131,139.89l24.38,30.16a15,15,0,0,1,1.3,17,123.41,123.41,0,0,0-12.49,30.14,15,15,0,0,1-12.91,11.06l-38.56,4.1v33.38l38.56,4.1a15,15,0,0,1,12.91,11.06A123.41,123.41,0,0,0,156.67,311a15,15,0,0,1-1.3,17L131,358.11l23.61,23.61,30.17-24.37a15,15,0,0,1,17-1.31,122.79,122.79,0,0,0,30.13,12.49,15,15,0,0,1,11.07,12.91ZM449.71,279.19h0Z" fill="currentColor"/>
+            <path d="M263.71,340.36A91.36,91.36,0,1,1,355.08,249,91.46,91.46,0,0,1,263.71,340.36Zm0-152.72A61.36,61.36,0,1,0,325.08,249,61.43,61.43,0,0,0,263.71,187.64Z" fill="currentColor"/>
+          </g>
+        </svg>
+      </span> 
+      <span class="gdpr-nav-tab-title">Promotional Cookies</span>
+    </button>
+  </li>
+
+  <li class="menu-item-moreinfo menu-item-off">
+    <button data-href="#cookie_policy_modal" class="moove-gdpr-tab-nav" aria-label="Cookie Policy">
+      <span class="gdpr-svg-icon">
+        <svg class="icon icon-policy" viewBox="0 0 26 32">
+          <path d="M21.936 10.816c0-0.205-0.077-0.384-0.23-0.538l-5.862-5.99c-0.154-0.154-0.333-0.23-0.538-0.23h-9.088c-1.408 0-2.56 1.152-2.56 2.56v18.765c0 1.408 1.152 2.56 2.56 2.56h13.158c1.408 0 2.56-1.152 2.56-2.56v-14.566zM16.022 6.669l3.558 3.635h-3.302c-0.154 0-0.256-0.102-0.256-0.256v-3.379zM19.376 26.381h-13.158c-0.563 0-1.024-0.461-1.024-1.024v-18.739c0-0.563 0.461-1.024 1.024-1.024h8.269v4.454c0 0.998 0.794 1.792 1.792 1.792h4.122v13.542c0 0.538-0.461 0.998-1.024 0.998zM16.893 18.419h-8.192c-0.435 0-0.768 0.333-0.768 0.768s0.333 0.768 0.768 0.768h8.192c0.435 0 0.768-0.333 0.768-0.768s-0.333-0.768-0.768-0.768zM16.893 14.528h-8.192c-0.435 0-0.768 0.333-0.768 0.768s0.333 0.768 0.768 0.768h8.192c0.435 0 0.768-0.333 0.768-0.768s-0.333-0.768-0.768-0.768z" fill="currentColor"></path>
+        </svg>        
+      </span> 
+      <span class="gdpr-nav-tab-title">Cookie Policy</span>
+    </button>
+  </li>
+      </ul>
+    </div>
+    <!--  .moove-gdpr-modal-left-content -->
+  
+    <div class="moove-gdpr-modal-right-content">
+        <div class="moove-gdpr-modal-title"> 
+          <div>
+            <span class="tab-title">Privacy Overview</span>
+          </div>
+          
+<div class="moove-gdpr-company-logo-holder">
+  <img src="https://cl8.com/wp-content/uploads/2021/02/CL8.svg" alt="Cloudlayer8" title="Cloudlayer8"     class="img-responsive" />
+</div>
+<!--  .moove-gdpr-company-logo-holder -->        </div>
+        <!-- .moove-gdpr-modal-ritle -->
+        <div class="main-modal-content">
+
+          <div class="moove-gdpr-tab-content">
+            
+<div id="privacy_overview" class="moove-gdpr-tab-main">
+    <div class="moove-gdpr-tab-main-content">
+  	<p>We use cookies on this site to improve your website experience, enhancing also site navigation and experience, analysis of site usage and assistance in our marketing efforts. By clicking “Save Changes” or continuing to use this site you consent to our use of cookies. To find out more, read our <a href="https://cl8.com/legal/P6.2-Privacy-Policy.pdf" target="_blank">Privacy Policy</a> and <a href="https://cl8.com/legal/P6.3-Cookies-Policy.pdf" target="_blank">Cookies Policy</a> </p>
+  	  </div>
+  <!--  .moove-gdpr-tab-main-content -->
+
+</div>
+<!-- #privacy_overview -->            
+  <div id="strict-necessary-cookies" class="moove-gdpr-tab-main" >
+    <span class="tab-title">Functional Cookies</span>
+    <div class="moove-gdpr-tab-main-content">
+      <p>Functional Cookies help a site work well, they enable additional features which can make the user experience better.</p>
+<p>If you disable this cookie, we will not be able to save your preferences. This means that every time you visit this website you will need to enable or disable cookies again.</p>
+      <div class="moove-gdpr-status-bar gdpr-checkbox-disabled checkbox-selected">
+        <div class="gdpr-cc-form-wrap">
+          <div class="gdpr-cc-form-fieldset">
+            <label class="cookie-switch" for="moove_gdpr_strict_cookies">    
+              <span class="gdpr-sr-only">Enable or Disable Cookies</span>        
+              <input type="checkbox" aria-label="Functional Cookies" disabled checked="checked"  value="check" name="moove_gdpr_strict_cookies" id="moove_gdpr_strict_cookies">
+              <span class="cookie-slider cookie-round" data-text-enable="Enabled" data-text-disabled="Disabled"></span>
+            </label>
+          </div>
+          <!-- .gdpr-cc-form-fieldset -->
+        </div>
+        <!-- .gdpr-cc-form-wrap -->
+      </div>
+      <!-- .moove-gdpr-status-bar -->
+                                              
+    </div>
+    <!--  .moove-gdpr-tab-main-content -->
+  </div>
+  <!-- #strict-necesarry-cookies -->
+            
+  <div id="third_party_cookies" class="moove-gdpr-tab-main" >
+    <span class="tab-title">Analytical Cookies</span>
+    <div class="moove-gdpr-tab-main-content">
+      <p>Analytical cookies are used to determine usage of a site, they may track individual users, but only to the extent to allow a proper user journey through the site. They are not used for targeting adverts.</p>
+      <div class="moove-gdpr-status-bar">
+        <div class="gdpr-cc-form-wrap">
+          <div class="gdpr-cc-form-fieldset">
+            <label class="cookie-switch" for="moove_gdpr_performance_cookies">    
+              <span class="gdpr-sr-only">Enable or Disable Cookies</span>     
+              <input type="checkbox" aria-label="Analytical Cookies" value="check" name="moove_gdpr_performance_cookies" id="moove_gdpr_performance_cookies" >
+              <span class="cookie-slider cookie-round" data-text-enable="Enabled" data-text-disabled="Disabled"></span>
+            </label>
+          </div>
+          <!-- .gdpr-cc-form-fieldset -->
+        </div>
+        <!-- .gdpr-cc-form-wrap -->
+      </div>
+      <!-- .moove-gdpr-status-bar -->
+              <div class="moove-gdpr-strict-secondary-warning-message" style="margin-top: 10px; display: none;">
+          <p>Please enable Strictly Necessary Cookies first so that we can save your preferences!</p>
+        </div>
+        <!--  .moove-gdpr-tab-main-content -->
+             
+    </div>
+    <!--  .moove-gdpr-tab-main-content -->
+  </div>
+  <!-- #third_party_cookies -->
+            
+  <div id="advanced-cookies" class="moove-gdpr-tab-main" >
+    <span class="tab-title">Promotional Cookies</span>
+    <div class="moove-gdpr-tab-main-content">
+      <p>Promotional cookies keep track of information to tailor advertisements to you and to measure their success. This includes using previously collected information about your interests to select ads, processing data about what advertisements were shown, how often they were shown, when and where they were shown, and whether you took any action related to the advertisement, including for example clicking an ad or making a purchase.</p>
+      <div class="moove-gdpr-status-bar">
+        <div class="gdpr-cc-form-wrap">
+          <div class="gdpr-cc-form-fieldset">
+            <label class="cookie-switch" for="moove_gdpr_advanced_cookies">    
+              <span class="gdpr-sr-only">Enable or Disable Cookies</span>
+              <input type="checkbox" aria-label="Promotional Cookies" value="check" name="moove_gdpr_advanced_cookies" id="moove_gdpr_advanced_cookies" >
+              <span class="cookie-slider cookie-round" data-text-enable="Enabled" data-text-disabled="Disabled"></span>
+            </label>
+          </div>
+          <!-- .gdpr-cc-form-fieldset -->
+        </div>
+        <!-- .gdpr-cc-form-wrap -->
+      </div>
+      <!-- .moove-gdpr-status-bar -->
+          <div class="moove-gdpr-strict-secondary-warning-message" style="margin-top: 10px; display: none;">
+        <p>Please enable Strictly Necessary Cookies first so that we can save your preferences!</p>
+      </div>
+      <!--  .moove-gdpr-strict-secondary-warning-message -->
+       
+        </div>
+    <!--  .moove-gdpr-tab-main-content -->
+  </div>
+  <!-- #advanced-cookies -->
+            
+  <div id="cookie_policy_modal" class="moove-gdpr-tab-main" >
+    <span class="tab-title">Cookie Policy</span>
+    <div class="moove-gdpr-tab-main-content">
+      <p>More information about our <a href="https://cl8.com/legal/P6.3-Cookies-Policy.pdf" target="_blank">Cookie Policy</a></p>
+       
+    </div>
+    <!--  .moove-gdpr-tab-main-content -->
+  </div>
+          </div>
+          <!--  .moove-gdpr-tab-content -->
+        </div>
+        <!--  .main-modal-content -->
+        <div class="moove-gdpr-modal-footer-content">
+          <div class="moove-gdpr-button-holder">
+  <button class="mgbutton moove-gdpr-modal-allow-all button-visible"  aria-label="Enable All">Enable All</button>
+  <button class="mgbutton moove-gdpr-modal-save-settings button-visible" aria-label="Save Changes">Save Changes</button>
+</div>
+<!--  .moove-gdpr-button-holder -->          
+<div class="moove-gdpr-branding-cnt">
+  </div>
+<!--  .moove-gdpr-branding -->        </div>
+        <!--  .moove-gdpr-modal-footer-content -->
+    </div>
+    <!--  .moove-gdpr-modal-right-content -->
+
+    <div class="moove-clearfix"></div>
+
+  </div>
+  <!--  .moove-gdpr-modal-content -->
+</div>
+<!-- #moove_gdpr_cookie_modal  --><script type="text/javascript">
+			//console.log('Array');
+			let tabs = [""];
+
+			//let tabs = ['WHAT’S INCLUDED','MAJOR BENEFITS','MONTHLY SUBSCRIPTION MODEL','Key Features','MANAGED SERVICES','Work with a Certified Microsoft Partner','Turnkey Solutions','Azure Subscriptions','KEY STRENGTHS','EXPLORE OUR PRIVATE CLOUD SOLUTIONS','DEDICATED INTERNET','DEDICATED P2P LINE','Web Application Firewall','DDoS Protection'];
+			for (index = 0; index < tabs.length; ++index) {
+					tabs[index] = tabs[index].replace(/\s/g, '');
+					tabs[index] = tabs[index].toUpperCase();
+			}
+			jQuery('.section-product-description .navOptions').append('<a href="#" data-scroll="top">Product Description</a>');
+			jQuery('.section-product-description h3').html('<div class="navSection">');
+			jQuery('.section-product-description h3 .navSection').html('<strong class="headnav navTab" id="top" data-anchor="top">Product Description</strong>');
+			var count = 0;
+			var bc = 0;
+			var checked='';
+			jQuery('.section-product-description .col-lg-7').children().each(function(key, value){
+				if(bc!=0){					
+					var check = jQuery(value).html();
+					var cvalue = jQuery(value).html();
+					
+					cvalue = cvalue.replace(/\&nbsp;/g, '');
+					check = jQuery.trim(check);
+					check = check.replace(/\s/g, '');
+					check = check.replace(/\&nbsp;/g, '');
+					check = check.replace(/<\/?strong>/g, '');
+					check = check.replace(/<\/?p>/g, '');
+					cvalue = cvalue.replace(/<\/?strong>/g, '');
+					cvalue = cvalue.replace(/<\/?p>/g, '');
+					check = check.toUpperCase();
+					//console.log(check);
+					if(jQuery.inArray( check, tabs ) >= '0'){
+						count++;
+						checked=check;
+						jQuery(this).prepend('<div class="navSection">');
+						jQuery(value).children('strong').addClass('navTab');
+						jQuery(value).children('strong').attr('data-anchor',check);
+						jQuery(value).children('strong').attr('id',check);
+						jQuery(value).children().addClass(check);
+						jQuery('div.'+check).append(jQuery(value).children('strong'));
+						jQuery('.section-product-description .navOptions').append('<a href="#" data-scroll="'+check+'">'+cvalue+'</a>');
+					}else{
+						if(count==0){
+							jQuery(this).hide();
+							jQuery('.section-product-description h3 .navSection').append(jQuery(this));							
+						}else{
+							jQuery(this).hide();
+							jQuery('div.'+checked).append(jQuery(this));
+							//console.log(checked);
+						}
+					}
+				}else{
+					bc++;
+					jQuery('.section-product-description h3').append('</div>');
+				}
+				jQuery('.section-product-description .navSection p').css('display','block');
+				jQuery('.section-product-description .navSection ul').css('display','block');
+
+			});
+			if ( jQuery(window).width() <= 992 ){
+				jQuery('.navOptions a').on('click', function() {
+					jQuery('.navOptions a').removeClass('active');
+					jQuery(this).addClass('active');
+				    var scrollAnchor = jQuery(this).attr('data-scroll'),
+				        scrollPoint = jQuery('strong[data-anchor="' + scrollAnchor + '"]').offset().top - 350;
+
+				    jQuery('body,html').animate({
+				        scrollTop: scrollPoint
+				    }, 300);
+
+				    return false;
+
+				});
+		    }else{
+		    	jQuery('.navOptions a').on('click', function() {
+					jQuery('.navOptions a').removeClass('active');
+					jQuery(this).addClass('active');
+				    var scrollAnchor = jQuery(this).attr('data-scroll'),
+				        scrollPoint = jQuery('strong[data-anchor="' + scrollAnchor + '"]').offset().top - 100;
+
+				    jQuery('body,html').animate({
+				        scrollTop: scrollPoint
+				    }, 300);
+
+				    return false;
+
+				});
+		    }			
+			jQuery(window).scroll(function() {
+			    var windscroll = jQuery(window).scrollTop();
+			    if (windscroll >= 0) {
+			        jQuery('.section-product-description .navTab').each(function(i) {
+			            if (jQuery(this).position().top <= windscroll - jQuery(window).height()) {
+			                jQuery('.navOptions a.active').removeClass('active');
+			                jQuery('.navOptions a').eq(i).addClass('active');
+			                jQuery('.mobileNav').html(jQuery('.navOptions a').eq(i).html());
+			                jQuery('.section-product-description .navTab').removeClass('active');
+			                jQuery('.section-product-description .navTab').eq(i).addClass('active');
+			                jQuery('.section-product-description .navSection').removeClass('active');
+			                jQuery('.section-product-description .navSection').eq(i).addClass('active');
+			            }
+			        });
+
+			    } else {
+			        jQuery('.navOptions a.active').removeClass('active');
+			        jQuery('.navOptions a:first').addClass('active');
+			    }
+			}).scroll();
+			jQuery('.section-points').each(function(){
+			    var $this = jQuery(this);
+
+			    //find element with 'wc-gallery' class
+			    var hasGallery = $this.find('.container .row .col').length > 0;
+
+			    if(!hasGallery){
+			        $this.hide();
+			    }
+			});
+		</script>		<script type="text/javascript">
+			function fileValidation() { 
+	            var fileInput =  
+	                document.getElementById("cv"); 
+	              
+	            var filePath = fileInput.value; 
+	          
+	            // Allowing file type 
+	            var allowedExtensions =  
+	                    /(\.doc|\.docx|\.pdf|\.jpg|\.jpeg|\.bmp|\.png)$/i; 
+	              
+	            if (!allowedExtensions.exec(filePath)) { 
+	                alert("Invalid file type"); 
+	                fileInput.value = ''; 
+	                return false; 
+	            } 
+	        } 
+		</script>
+	<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=4&cb=1196899745" async></script></body>
+</html>

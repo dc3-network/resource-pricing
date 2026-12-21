@@ -45,6 +45,17 @@ sources:
     redistribute: unknown
     enabled: true
     notes: Linux on-demand VM meters (Windows, Cloud Services, dedicated hosts, spot and low priority excluded upstream and again per row). Components from a second filtered listing of the same API (Premium SSD v2 and Ultra Disk capacity per GiB, Standard Data Transfer Out per routing preference and tier, Standard static public IPv4 addresses). Specs from Microsoft Learn's VM size documentation (learn.microsoft.com/azure/virtual-machines/sizes, requested as Markdown; the size articles its table of contents lists and those they link to), then the pricing calculator's public data; sizes with neither are left out.
+  - id: bmit
+    kind: cloud
+    provider: bmit
+    method: scrape
+    cadence: daily
+    required_env: []
+    docs_url: https://www.bmit.com.mt/service/dedicated-servers/
+    terms_url: https://www.bmit.com.mt/terms/
+    redistribute: unknown
+    enabled: true
+    notes: BMIT dedicated servers from the cost calculator of the dedicated servers page, which declares every server it offers in a script (const servers, one request; robots.txt allows everything); BMIT Cloud publishes no prices. Today 2 servers (Standard Server, Advanced Server), sold per month only, on a 12- or 24-month commitment; each is published at its 12-month price ("Total cost per month, 12 months commitment", price12, EUR 835 and 985) over 728 hours, with stated_price, stated_unit month and min_commitment_months 12. Neither the page nor BMIT's published terms (www.bmit.com.mt/terms/, its annexes and the BMIT Cloud terms) state whether prices include VAT, so the price is published as stated with tax_included unknown. Windows licence and management add-ons and additional disks are left out. vCPUs are the cores the page states (per processor times processors; it states no threads); RAM and local storage in GB as stated. The page names no data centre, so each server is published in BMIT's three Atlas regions (mt-handaq, mt-smartcity, mt-zejtun) with price_scope global.
   - id: cherry
     kind: cloud
     provider: cherry
@@ -56,6 +67,28 @@ sources:
     redistribute: unknown
     enabled: true
     notes: Bare metal and virtual (VPS, VDS) plans per listed region from GET /v1/plans?currency=EUR (unauthenticated; the team plans endpoint needs CHERRY_AUTH_TOKEN and is not used). EUR, the API default (its USD prices are conversions), excluding VAT (taxed false). The Hourly price only; spot and the prepaid fixed terms (Monthly, Quarterly, Semiannually, Annually) are left out, and the monthly price is not a monthly_cap, as Cherry Servers documents no cap on hourly billing. Every region a plan lists is published, whatever its stock. vCPUs are cpus.threads (a virtual plan's vCores, a bare metal plan's hardware threads); memory and disks in the unit the API states (GB, TB). No plan states a GPU today; one that does is left out until its format is known. Regions are the API's region slugs, lowercased. The API prices no storage, traffic or IP address, so COMPONENT records come from www.cherryservers.com (each rendered amount's data-currency-EUR attribute) and its product docs (their .md pages, in EUR), and the source fails if a price or statement below is missing. Elastic Block Storage (storage_type block, bare metal) at the pricing page's "From €0.066 / GB / mo" per GiB over 728 hours, in the region its docs say it is "currently available only for bare-metal dedicated servers located in" (lt-siauliai). Internet egress per GiB at the price of additional traffic, prepaid packages valid 30 days (traffic beyond a plan's allowance is otherwise throttled), €0.50/TB on the bandwidth plans page, and €1.69/TB for the Asia-Pacific servers the bandwidth docs name (Singapore and Tokyo, matched to the API's region locations). The floating IP at its page's "Price €0.003 / hr", as stated, in every region, as its docs say floating IPs are "available for all server types in every region" (the page itself lists LT, NL, US, SG; its prose says €0.002 per hour and the pricing page "From €2.00 / mo"). Public IP subnets are priced per subnet, not per address, and are left out.
+  - id: cl8
+    kind: cloud
+    provider: cl8
+    method: scrape
+    cadence: daily
+    required_env: []
+    docs_url: https://www.cl8.com/cloud/cloud-vps/
+    terms_url: https://cl8.com/legal/D6.1-General-Terms-and-Conditions.pdf
+    redistribute: unknown
+    enabled: true
+    notes: CL8 (Cloudlayer8) miCloud VPS packages from the monthly pricing table of the miCloud VPS page (one request; robots.txt disallows only /wp-admin/). The store the page links to (central.cl8.com) answers with a bot-protection challenge and is not used. Today 12 packages (VPS-1 to VPS-12), each with its RAM, CPU count and disk, at its monthly price in EUR ("€9.50 / month") over 728 hours, with stated_price and stated_unit month; the yearly prices are left out. The page does not label its prices; the General Terms and Conditions (D6.1, clause 7.1) say the fees are those of the price list on the website and "The total fees for the Services shall be confirmed by Cloudlayer8 inclusive of VAT for the time being", so prices are published as stated with tax_included true (clause 6.1(p) has the customer pay the fees "together with the applicable Value Added Tax"). vCPUs are the CPU row; RAM and disk in GB as stated. The page offers Windows and Linux templates at one price; the record is the package itself. The page says only that the cloud is in Cyprus, so each package is published in CL8's one Atlas region, cy-limassol-cl8, with price_scope global.
+  - id: cyta
+    kind: cloud
+    provider: cyta
+    method: scrape
+    cadence: daily
+    required_env: []
+    docs_url: https://www.cyta.com.cy/business-cloud-servers/en
+    terms_url: https://www.cyta.com.cy/terms-of-use/en
+    redistribute: unknown
+    enabled: true
+    notes: Cyta Cloud Servers from the pricing tab of the business Cloud Servers page (www.cyta.com.cy/business-cloud-servers/en), a server-rendered table with a Windows and a Linux column; robots.txt allows the page. Linux only. The standard package (1 CPU core, 1 GB guaranteed RAM, no storage stated) is the only configuration with a full price ("Monthly Subscription" EUR 27,00), published as the instance Cloud-Server-Linux (class VM), RAM in GB as stated. Its add-ons are priced per unit per month and published as components of the same sku, which resize the server per core and per GB; CPU per Core (COMPONENT_VCPU, EUR 10,00) and Ram per GB (COMPONENT_MEMORY_GIB, EUR 10,00, per GiB times 1.073741824), and storage, Storage HDD (per 50 GB, EUR 1,50) and Storage SSD (per GB, EUR 0,07), as COMPONENT_STORAGE_GIB with skus Storage-HDD and Storage-SSD, storage_type block (the page describes a central SAN storage system). Cyta sells monthly, so every amount is the monthly price over 728 hours (stated_price and stated_unit keep the figure). The page states only VAT-inclusive prices ("Notes - Prices include VAT."), published as stated with tax_included true; VAT is never divided out. Discounts for 12- and 24-month commitments are not published. The page does not say which data centre hosts a server, so every record is published in each Cyta region of the Atlas (cy-larnaca-1, cy-latsia-1, cy-nicosia-platy; price_scope global). The site occasionally answers with a JavaScript challenge page instead (seen once on the terms page); the collector then fails with format_changed and keeps the previous files.
   - id: digitalocean
     kind: cloud
     provider: digitalocean
@@ -111,6 +144,17 @@ sources:
     redistribute: unknown
     enabled: true
     notes: Hetzner Cloud servers only (no dedicated or auction servers), without the Cloud API, which needs a token (HTTP 401 without one). Server types, specs and the locations each is sold in from the category pages the cloud overview (www.hetzner.com/cloud/) links (cost-optimized, regular-performance, general-purpose; general-purpose types have dedicated vCPUs), which are server-rendered; RAM and drive in GB as the pages state them. Prices per location from the price list those pages load (www.hetzner.com/_resources/app/data/app/live_data_prices.json), net of VAT, in EUR; hourly, with the monthly price as monthly_cap. The pages' prices include the primary IPv4 (EUR 0.50 a month); records price the server alone, as the Cloud API does, and each page price must equal the server's plus the IPv4's or the source fails. A type the page marks unavailable is published with available false. traffic_tb is the traffic included per month in that location. Components in every location the category pages sell servers in, from the same price list, are Volumes (sku volume) at the price per GB per month the block storage page (www.hetzner.com/cloud/block-storage/) states, per GiB over 728 hours; traffic beyond the included traffic (sku traffic) at the price per TB the category pages' traffic tooltips state, per GiB; the primary IPv4 (sku primary-ipv4) hourly, with its monthly price as monthly_cap. Each page price must equal the price list's for the location or the source fails.
+  - id: hqserv
+    kind: cloud
+    provider: hqserv
+    method: scrape
+    cadence: daily
+    required_env: []
+    docs_url: https://www.hqserv.co.il/cyprus-dedicated-servers
+    terms_url: https://www.hqserv.co.il/tos
+    redistribute: unknown
+    enabled: true
+    notes: HQserv's Cyprus dedicated servers from www.hqserv.co.il (hqserv.com is a parked domain; robots.txt allows everything), two requests. The FAQ (www.hqserv.co.il/faq) must still answer "Are taxes included?" with "For customers outside Israel, prices include all taxes and no VAT is added. Customers in Israel are charged VAT on top of the listed price.", or the source fails; prices are published as stated with tax_included true. Today the Cyprus page's plan table lists 4 plans, each with its processor, cores (and, for one, threads), memory, storage and price in EUR per month ("€150/mo"; yearly billing is 10% cheaper and left out), and its schema.org offer catalog (JSON-LD) must list exactly those plans, by order link, at the same price with unitCode MON, or the source fails. Each plan at its monthly price over 728 hours, with stated_price and stated_unit month. The page names plans by processor, so the sku is the processor with hyphens for spaces and x for "×" (2x-Intel-Xeon-E5-2690-v4). vCPUs are the cores the page states, in total; the threads, stated for one plan, are cpu_threads. Memory and storage in GB as stated (storage count times size). The page prices for Cyprus without naming a site, so each plan is published in HQserv's one Atlas region, cy-nicosia-hqserv, with price_scope global.
   - id: intel-ark
     kind: hardware
     provider: intel
@@ -144,6 +188,28 @@ sources:
     redistribute: unknown
     enabled: true
     notes: Plans per region from GET /v4/regions/availability (unauthenticated); region_prices overrides applied. Components (unauthenticated) from GET /v4/volumes/types (Block Storage per GB-hour, monthly price as monthly_cap), /v4/network-transfer/prices (transfer beyond the pooled allowance per GB) and /v4/networking/reserved/ips/types (reserved IPv4 per hour), in the regions GET /v4/regions lists with the Block Storage or Linodes capability; Akamai bills Block Storage and network transfer in binary GB (techdocs.akamai.com/cloud-computing/docs/understanding-how-billing-works), so their prices are per GiB as stated. The GPU model comes from the plan label and GPU memory per model from Akamai's GPU documentation (techdocs.akamai.com/cloud-computing/docs/gpu-compute-instances), which the API does not list; a GPU plan whose label names no known GPU is left out.
+  - id: melita
+    kind: cloud
+    provider: melita
+    method: scrape
+    cadence: daily
+    required_env: []
+    docs_url: https://www.melitabusiness.com/hosting-cloud/cloud-vps/
+    terms_url: https://www.melitabusiness.com/terms/
+    redistribute: unknown
+    enabled: true
+    notes: Melita Business Smart Cloud VPS from the server-rendered pricing cards of the Cloud VPS page (www.melitabusiness.com/hosting-cloud/cloud-vps/); robots.txt allows the page. Each card (Server A to F) lists fixed specs (CPU cores, RAM and encrypted disk in GB, monthly bandwidth, public IPs) and a price per month for Linux and for Windows; only the Linux price is read (sku Server-A ...; class VM, a CPU core as a vCPU). Every price is labelled "from" and the page does not say what it is from; it invites customers to get in touch to customise a server, so "from" is read as the price of the configuration the card lists, before any customisation, and is published as stated. Melita sells monthly in EUR, so the price is published per hour over 728 hours, with stated_price and stated_unit month. Neither the page nor Melita Business's terms (www.melitabusiness.com/terms/) state whether prices include VAT, so records have tax_included unknown. The page names no data centre beyond hosting in Malta, so records are published in Melita's one Atlas region, mt-madliena (price_scope global).
+  - id: netshop
+    kind: cloud
+    provider: netshop
+    method: scrape
+    cadence: daily
+    required_env: []
+    docs_url: https://netshop-isp.com.cy/virtual-servers/cyprus/
+    terms_url: https://netshop-isp.com.cy/legal/terms-and-conditions/
+    redistribute: unknown
+    enabled: true
+    notes: NetShop ISP's Cyprus VPS plans (netshop-isp.com.cy/virtual-servers/cyprus/) and Cyprus dedicated servers (netshop-isp.com.cy/dedicated-servers/cyprus/), from the plan lists each Next.js page embeds in its __NEXT_DATA__ script (plans; dedicatedPlans and amdPlans), from which it renders its plan cards; robots.txt allows everything. The order portal (my.netshop-isp.com.cy) is Disallow / and never read. NetShop sells monthly (longer billing cycles are discounted; no hourly billing), so each plan's priceMonth, in EUR, is published per hour over 728 hours, with stated_price and stated_unit month. Prices exclude VAT; the terms (section 8, Payments & Billing) state "All prices quoted on our Website, landing pages, Social Media accounts and myNetShop Portal are exclusive of VAT". Only plans shown (visible), not coming soon, located in Cyprus and offering Linux are published; out-of-stock plans with available false. VPS plans (class VM) state vCPUs, RAM and disk in GB and no data centre, so each is published in all five Cyprus data centres (price_scope global). Dedicated servers (class bare metal) state processors and cores per processor, not threads; vCPUs are cores times two for AMD EPYC processors (every EPYC has two threads per core), and plans with Intel processors, whose threads per core vary by model, are left out. A dedicated plan's hostingLocation names its data centre (LCA1 is the Atlas region cy-larnaca-lca1-netshop; NIC1, NIC2, NIC3 and PAF1 are mapped too), or, when empty, it is published in all five. The FLEXI VPS plans (configurable, priced from a minimum configuration, data centres coded CY01 to CY05) are left out. One component, an additional IPv4 address (sku additional-ipv4), from the VPS page's FAQ, which the page also embeds as FAQPage JSON-LD ("Additional IPv4 addresses cost €5 per IP per month and are assigned on request with justification"), per hour over 728 hours in all five data centres; neither page prices storage or traffic beyond a plan's allowance.
   - id: oci
     kind: cloud
     provider: oci
