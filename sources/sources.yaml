@@ -12,6 +12,17 @@
 # enabled       false disables the source
 # notes         optional; e.g. why a source was switched to manual
 sources:
+  - id: amd-epyc
+    kind: hardware
+    provider: amd
+    method: scrape
+    cadence: daily
+    required_env: []
+    docs_url: https://www.amd.com/en/products/specifications/server-processor.html
+    terms_url: https://www.amd.com/en/legal/copyright.html
+    redistribute: unknown
+    enabled: true
+    notes: One request to AMD's server processor specifications page, which embeds every server CPU it lists as an HTML-escaped JSON attribute (data-json); robots.txt allows /en/products/. www.amd.com refuses a User-Agent that carries a URL, so the shared client's names none (intel-ark adds it, as www.intel.com refuses one without). Today the page lists 242 server CPUs, among them 185 EPYC across the 4004, 4005, 7001, 7002, 7003, 8004, 8005, 9004, 9005 and 9006 series, every one priced; Opterons are unpriced and left out. Each EPYC with a "1kU Pricing" is one record, the price as AMD states it ("3694 USD"), LIST_PRICE_TYPE_LIST at quantity_basis 1000; AMD calls it neither recommended (RCP) nor suggested retail (MSRP). model is the name without "AMD" and the trademark sign (EPYC 9355), mpn the "Product ID Tray" OPN (EPYC 7371 states none). specs as the page displays them, the unit in the key; base and max boost clock (GHz), L3 cache (MB), Default TDP (W; "155 / 170" where AMD gives two), and for the 9006 series, which states no TDP, its "Default CPU Power" string.
   - id: aws
     kind: cloud
     provider: aws
@@ -89,6 +100,17 @@ sources:
     redistribute: unknown
     enabled: true
     notes: Hetzner Cloud servers only (no dedicated or auction servers), without the Cloud API, which needs a token (HTTP 401 without one). Server types, specs and the locations each is sold in from the category pages the cloud overview (www.hetzner.com/cloud/) links (cost-optimized, regular-performance, general-purpose; general-purpose types have dedicated vCPUs), which are server-rendered; RAM and drive in GB as the pages state them. Prices per location from the price list those pages load (www.hetzner.com/_resources/app/data/app/live_data_prices.json), net of VAT, in EUR; hourly, with the monthly price as monthly_cap. The pages' prices include the primary IPv4 (EUR 0.50 a month); records price the server alone, as the Cloud API does, and each page price must equal the server's plus the IPv4's or the source fails. A type the page marks unavailable is published with available false. traffic_tb is the traffic included per month in that location.
+  - id: intel-ark
+    kind: hardware
+    provider: intel
+    method: scrape
+    cadence: daily
+    required_env: []
+    docs_url: https://www.intel.com/content/www/us/en/ark.html
+    terms_url: https://www.intel.com/content/www/us/en/legal/terms-of-use.html
+    redistribute: unknown
+    enabled: true
+    notes: Recommended Customer Price (RCP) of every Xeon processor ARK prices (603 of the 950 it lists, 2026-12-20), in USD as the US English site displays it. Products from the series pages the ARK home page's Xeon panel links (25); prices from the endpoint ARK's compare page loads (/libs/apps/intel/support/ark/recommendedCustomerPrice, 100 products a request), which returns the price the specifications page displays, a range ("$245.00-$249.00", the boxed and tray parts' prices) as amount and amount_max; a product without an RCP is left out. One of www.intel.com's servers answers that endpoint with 404 to about one request in four, so a 404 there is retried. ARK's RCP footnote states no purchase quantity, so quantity_basis is unset. No mpn, as neither page read states an ordering code. Specs from the compare page (100 products a request) as stated, the unit in the key (base_frequency_ghz, cache_mb, tdp_w); cores and threads are counts. model is ARK's name without trademark signs, "Intel" and "Processor" (Xeon 6980P). robots.txt allows every path read; www.intel.com answers the shared User-Agent (dc3-resource-pricing/1) with 403 and serves it with the project's URL added, which the collector sends.
   - id: latitude
     kind: cloud
     provider: latitude
@@ -133,6 +155,28 @@ sources:
     redistribute: unknown
     enabled: true
     notes: Public Cloud instance flavors (general purpose, compute, memory, discovery, IOPS, GPU and metal), Linux, hourly ("consumption") prices only; monthly-commitment and savings-plan prices are left out. Prices and specs from the unauthenticated order catalog GET /1.0/order/catalog/public/cloud, whose prices are integers in micro-cents (10^-8 of the currency, as the API schema documents), of two subsidiaries; regions per flavor and price from the product catalog embedded in the subsidiary's public pricing page, since the catalog lists no regions and the availability API needs credentials. OVH SAS (ovhSubsidiary=FR, eu.api.ovh.com, www.ovhcloud.com/fr/public-cloud/prices) in EUR for every region outside the US; OVH US (ovhSubsidiary=US, api.us.ovhcloud.com, us.ovhcloud.com/public-cloud/prices) in USD for the US regions, which only OVH US sells. A page price group is priced from the flavor's catalog pricing at that price (the base, or a Local Zone, 3-AZ or per-region variant); a group no pricing matches is left out. Region codes are OVHcloud's OpenStack region names, lowercased (eu-west-lz-bru-a). Catalog sizes are in "Gb" (memory, disk, GPU memory), read as GB as the pricing pages state them, except where the catalog states a sizeUnit (metal memory, GiB); metal vCPUs are hardware threads.
+  - id: samsung
+    kind: hardware
+    provider: samsung
+    method: scrape
+    cadence: daily
+    required_env: []
+    docs_url: https://www.samsung.com/us/memory-storage/ssd/
+    terms_url: https://www.samsung.com/us/common/legal/
+    redistribute: unknown
+    enabled: true
+    notes: Samsung's US store's internal SSDs, SATA and NVMe; portable SSDs, memory cards and USB drives are left out. The selection is the product pages the store's memory sitemap (www.samsung.com/us/memory-sitemap.xml, linked from /us/sitemap.xml through b2c-sitemap.xml) lists under /us/memory-storage/nvme-ssd/ and /us/memory-storage/sata-ssd/ (31 today; 25 NVMe, 6 SATA), and the SKUs those pages embed whose own page is under the same paths. Each product page embeds every SKU of its family in its Next.js page data (__NEXT_DATA__ productData.products), so a page is read only for a listed SKU no page read yet embeds (8 pages today); a SKU two pages state with different prices fails the source. The price is msrpPrice, which the page labels "Comp. Value" and defines as "The Comparable Value ("Comp. Value") (also referred to as the Manufacturer's Suggested Retail Price, or MSRP) is the suggested retail price of the product or a comparable product as provided by a manufacturer, supplier, or seller", published as LIST_PRICE_TYPE_MSRP at quantity_basis 1, in USD as the page's schema.org Product states; never currentPrice, the store's selling price (schema.org price), which can be lower. A SKU without a msrpPrice is left out. mpn is the model code (MZ-V9P2T0B/AM); model is Samsung's product name (the Model attribute, else the name in the title) and the Storage attribute as stated (990 PRO w/ Heatsink 1 TB, 870 EVO 500GB). specs as stated, capacity_tb or capacity_gb from Storage, interface (NVMe or SATA) and form_factor (M.2 or 2.5 inch) as the product title states them, checked against the page's category. robots.txt allows the paths read (it disallows /us/api/, not used); www.samsung.com serves the collector's User-Agent.
+  - id: sandisk
+    kind: hardware
+    provider: sandisk
+    method: api
+    cadence: daily
+    required_env: []
+    docs_url: https://www.sandisk.com/product-portfolio/ssd/internal-ssd
+    terms_url: https://www.sandisk.com/legal/terms-of-use
+    redistribute: unknown
+    enabled: true
+    notes: Regular price of every internal SSD SanDisk's US store sells, from the SAP Commerce API its pages load (api.sandisk.com/wdwebservices/v2/us, unauthenticated; no robots.txt, 404; www.sandisk.com's robots.txt allows /products/). About 17 requests; the product search of the "Internal Drives" category (cat_internal, 50 families, 2026-12-20), keeping the families also in "Solid State (SSD)" (cat_solid_state_drive) that the search prices (16), then each such family's variants from GET /products/{family}. That category holds no HDD, portable or external drive, memory card or USB flash drive; data center SSDs (DC SN861, SN655, Ultrastar) and the WD_BLACK, WD Blue, WD Green and WD Red families are listed without a price and left out, as are the Outlet and Recertified variants (a stated "Condition"). One record per part number with a price (63), at its priceData, the regular price the product page strikes through next to a sale price (discountPriceData, never read); LIST_PRICE_TYPE_LIST, quantity_basis 1, USD. mpn is the part number ("Model Number" on the page, SDSP81100TAH-000E0), and lowercased, the id's slug, as names change with SanDisk's branding (SanDisk, SANDISK) and an Outlet part can share its successor's name; model is the variant's name without trademark signs (SANDISK Optimus GX PRO 850X NVMe SSD with Heatsink - 1TB). specs as stated; capacity ("1 TB", "1.92 TB", "500 GB"), form_factor, thermal (heatsink), interface, protocol, nand, and endurance_tbw from "Endurance (TBW)" without thousands separators.
   - id: scaleway
     kind: cloud
     provider: scaleway

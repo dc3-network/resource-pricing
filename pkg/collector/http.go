@@ -32,8 +32,13 @@ import (
 	"golang.org/x/time/rate"
 )
 
-// UserAgent identifies the collector to upstream APIs.
-const UserAgent = "dc3-resource-pricing/1 (+https://github.com/dc3-network/resource-pricing)"
+// UserAgent identifies the collector to upstream APIs. It carries no URL: www.amd.com resets every connection whose User-Agent
+// does (checked 2026-12-20).
+const UserAgent = "dc3-resource-pricing/1"
+
+// LinkedUserAgent is UserAgent with the project's URL, for a host that refuses UserAgent: www.intel.com answers it with 403
+// (checked 2026-12-20). A collector sends it as the User-Agent header of its requests.
+const LinkedUserAgent = UserAgent + " (+https://github.com/dc3-network/resource-pricing)"
 
 const (
 	defaultTimeout     = 60 * time.Second
@@ -229,7 +234,9 @@ func (c *HTTPClient) try(ctx context.Context, rawURL string, header http.Header)
 		req.Header[k] = vs
 	}
 
-	req.Header.Set("User-Agent", UserAgent)
+	if req.Header.Get("User-Agent") == "" {
+		req.Header.Set("User-Agent", UserAgent)
+	}
 
 	stats := statsFrom(ctx)
 	host := c.limiter(req.URL.Hostname())
