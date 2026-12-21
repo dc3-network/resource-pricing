@@ -139,6 +139,18 @@ func TestFormatChecks(t *testing.T) {
 		"sample disagrees": strings.Replace(md, "| gru | 1.615 |", "| gru | 1.515 |", 1),
 		"duplicate preset": duplicated(md, "| shared-cpu-1x · 256MB |"),
 		"duplicate region": duplicated(md, "| Amsterdam, Netherlands |"),
+		"volume markup":    strings.Replace(md, "Volumes and snapshots do not take this markup", "Volumes and snapshots take this markup", 1),
+		"egress by region": strings.Replace(md, "priced by destination", "priced by region", 1),
+		"no volume":        without(md, `\| Volumes, per GB`),
+		"no ipv4":          without(md, `\| Dedicated IPv4`),
+		"egress floor":     without(md, `\| Egress, Africa`),
+		"volume unit":      strings.Replace(md, "| Volumes, per GB / month | $0.15 |", "| Volumes, per GB / month | $0.15 / hr |", 1),
+		"volume zero":      strings.Replace(md, "| Volumes, per GB / month | $0.15 |", "| Volumes, per GB / month | $0 |", 1),
+		"egress unit":      strings.Replace(md, "| $0.02 / GB |", "| $0.02 / TB |", 1),
+		"ipv4 unit":        strings.Replace(md, "| $2.00 / mo |", "| $2.00 / hr |", 1),
+		"duplicate volume": duplicated(md, "| Volumes, per GB"),
+		"duplicate egress": duplicated(md, "| Egress, Africa"),
+		"duplicate ipv4":   duplicated(md, "| Dedicated IPv4"),
 	} {
 		_, pErr := parsePricing(broken)
 		failsWith(t, name, collector.ClassFormat, pErr)
@@ -196,8 +208,8 @@ func TestDuplicateListedRegion(t *testing.T) {
 		}
 	}
 
-	// 14 presets and additional RAM.
-	if ams != 15 {
+	// 14 presets, additional RAM, a Volume, three egress destination groups and a dedicated IPv4 address.
+	if ams != 20 {
 		t.Fatalf("%d ams records", ams)
 	}
 }
@@ -301,5 +313,30 @@ func TestTrimFixture(t *testing.T) {
 
 	if kept, kErr := c.TrimFixture(regions, []byte("| ams |")); kErr != nil || string(kept) != "| ams |" {
 		t.Errorf("regions: %q %v", kept, kErr)
+	}
+}
+
+func TestAreaSlug(t *testing.T) {
+	for destination, want := range map[string]string{
+		"North America and Europe":                 "north-america-europe",
+		"Asia Pacific, Oceania and South America":  "asia-pacific-oceania-south-america",
+		" Africa  and India ":                      "africa-india",
+		"Asia Pacific, Oceania, and South America": "asia-pacific-oceania-south-america",
+	} {
+		if got := areaSlug(destination); got != want {
+			t.Errorf("%q: got %q", destination, got)
+		}
+	}
+}
+
+// TestNetworkItems reads the storage and network items in any order and skips the items of other item tables.
+func TestNetworkItems(t *testing.T) {
+	md := fixture(t, pricingURL)
+	reordered := strings.Replace(md, "| Egress, Africa and India | $0.12 / GB |\n", "", 1)
+	reordered = strings.Replace(reordered, "| Volumes, per GB / month | $0.15 |\n", "| Egress, Africa and India | $0.12 / GB |\n| Volumes, per GB / month | $0.15 |\n", 1)
+	p, pErr := parsePricing(reordered)
+
+	if pErr != nil || p.volume.text != "0.15" || p.ipv4.text != "2.00" || len(p.egress) != 3 || p.egress[0].destination != "Africa and India" {
+		t.Fatalf("got %v %v", p, pErr)
 	}
 }

@@ -19,7 +19,8 @@
 // Package gcp collects Google Compute Engine on-demand (Linux) machine type prices for every region from Google's public
 // pricing pages, without an API key: the pricing overview links one page per machine family category, and each page embeds
 // its price tables for every region (see page.go). Custom machine types are priced per vCPU and GiB of memory and are
-// published as COMPONENT records. GPU memory comes from Google's GPU documentation (see docs.go).
+// published as COMPONENT records, as are block storage, internet egress and IPv4 addresses, from the disk and network pricing
+// pages (see components.go). GPU memory comes from Google's GPU documentation (see docs.go).
 package gcp
 
 import (
@@ -41,8 +42,9 @@ const (
 	ID           = "gcp"
 	provider     = "gcp"
 	currency     = "USD"
+	site         = "https://cloud.google.com"
 	overviewPath = "/products/compute/pricing"
-	overviewURL  = "https://cloud.google.com" + overviewPath
+	overviewURL  = site + overviewPath
 	// maxPageBytes bounds one page with headroom; the general-purpose page is about 35 MB, the others 3 to 5 MB.
 	maxPageBytes = 128 << 20
 	// maxOverviewBytes bounds the overview with headroom; it is about 640 KB.
@@ -53,13 +55,18 @@ const (
 
 // Sanity floors that catch a change of upstream format. Today the overview links the 6 known category pages, which yield 549
 // machine types in 46 regions, 547 of them priced in the rendered region (us-central1), and custom machine types of 7
-// families; the rendered tables show every price read for their region.
+// families; the rendered tables show every price read for their region. In those 46 regions the disk page yields 533 block
+// storage prices of the 12 known disk types, and the network page 913 egress tiers in 44 regions and one global IPv4 price,
+// published in each region.
 const (
 	minMachineTypes  = 400
 	minRegions       = 40
 	minShown         = 400
 	minFamilies      = 5
 	minRenderedMatch = 0.95
+	minStorage       = 450
+	minEgress        = 750
+	minEgressRegions = 40
 )
 
 // categoryLink matches the overview's links to category pages, such as /products/compute/pricing/general-purpose#e2.
@@ -137,6 +144,24 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		}
 	}
 
+	for _, rawURL := range []string{diskURL, networkURL} {
+		body, gErr := c.client.GetBytes(ctx, rawURL, nil, maxComponentPageBytes)
+
+		if gErr != nil {
+			return nil, gErr
+		}
+
+		parts, pErr := parseComponents(body)
+
+		if pErr != nil {
+			return nil, pErr
+		}
+
+		if err := ds.addComponents(parts); err != nil {
+			return nil, err
+		}
+	}
+
 	if err := ds.counts().check(); err != nil {
 		return nil, err
 	}
@@ -176,16 +201,21 @@ func (c *Collector) categories(ctx context.Context) ([]string, error) {
 
 // dataset accumulates the records of every page by id.
 type dataset struct {
-	offers   map[string]*model.CloudOffer
-	vram     map[string]float64
-	skus     map[string]bool
-	regions  map[string]bool
-	families map[string]bool
-	shown    int
+	offers        map[string]*model.CloudOffer
+	vram          map[string]float64
+	skus          map[string]bool
+	regions       map[string]bool
+	families      map[string]bool
+	shown         int
+	disks         map[string]bool
+	storage       int
+	egress        int
+	egressRegions map[string]bool
+	ipv4          int
 }
 
 func newDataset() *dataset {
-	return &dataset{offers: map[string]*model.CloudOffer{}, vram: map[string]float64{}, skus: map[string]bool{}, regions: map[string]bool{}, families: map[string]bool{}}
+	return &dataset{offers: map[string]*model.CloudOffer{}, vram: map[string]float64{}, skus: map[string]bool{}, regions: map[string]bool{}, families: map[string]bool{}, disks: map[string]bool{}, egressRegions: map[string]bool{}}
 }
 
 // add adds the records of a page. A page without machine types, or a record that differs from one already read for the same
@@ -223,6 +253,47 @@ func (ds *dataset) add(category string, p *page) error {
 	return nil
 }
 
+// addComponents adds the component prices of the disk and network pages in the regions machine types are priced in, which
+// the category pages must be added first to give; a global price (IPv4) is published in each of them. Another region (today
+// asia-southeast4 and us-central2, which have disk and egress prices but no machine types) is left out.
+func (ds *dataset) addComponents(parts []part) error {
+	regions := slices.Sorted(maps.Keys(ds.regions))
+	offers := make([]*model.CloudOffer, 0, len(parts))
+
+	for _, p := range parts {
+		offers = append(offers, componentOfferOf(p))
+	}
+
+	for _, o := range collector.ExpandGlobal(offers, regions) {
+		if !ds.regions[o.GetRegion()] {
+			continue
+		}
+
+		added, aErr := ds.put(o)
+
+		if aErr != nil {
+			return aErr
+		}
+
+		if !added {
+			continue
+		}
+
+		switch o.GetComponent() {
+		case model.Component_COMPONENT_STORAGE_GIB:
+			ds.storage++
+			ds.disks[o.GetSku()] = true
+		case model.Component_COMPONENT_EGRESS_GIB:
+			ds.egress++
+			ds.egressRegions[o.GetRegion()] = true
+		case model.Component_COMPONENT_IPV4:
+			ds.ipv4++
+		}
+	}
+
+	return nil
+}
+
 // put stores o and reports whether its id is new.
 func (ds *dataset) put(o *model.CloudOffer) (bool, error) {
 	prev, seen := ds.offers[o.GetId()]
@@ -242,19 +313,37 @@ func (ds *dataset) put(o *model.CloudOffer) (bool, error) {
 
 // counts is what the sanity floors are checked against.
 type counts struct {
-	machineTypes int
-	regions      int
-	shown        int
-	families     int
+	machineTypes  int
+	regions       int
+	shown         int
+	families      int
+	missingDisks  int
+	storage       int
+	egress        int
+	egressRegions int
+	ipv4          int
 }
 
 func (ds *dataset) counts() counts {
-	return counts{machineTypes: len(ds.skus), regions: len(ds.regions), shown: ds.shown, families: len(ds.families)}
+	missing := 0
+
+	for _, sku := range knownDiskTypes {
+		if !ds.disks[sku] {
+			missing++
+		}
+	}
+
+	return counts{machineTypes: len(ds.skus), regions: len(ds.regions), shown: ds.shown, families: len(ds.families), missingDisks: missing, storage: ds.storage, egress: ds.egress, egressRegions: len(ds.egressRegions), ipv4: ds.ipv4}
 }
 
-// check fails with format_changed when any count is under its floor.
+// check fails with format_changed when any count is under its floor, a known disk type is missing or IPv4 is not priced in
+// every region.
 func (n counts) check() error {
 	if n.machineTypes < minMachineTypes || n.regions < minRegions || n.shown < minShown || n.families < minFamilies {
+		return collector.Fail(collector.ClassFormat)
+	}
+
+	if n.missingDisks > 0 || n.storage < minStorage || n.egress < minEgress || n.egressRegions < minEgressRegions || n.ipv4 != n.regions {
 		return collector.Fail(collector.ClassFormat)
 	}
 
@@ -356,10 +445,15 @@ func componentOffer(category string, c component) *model.CloudOffer {
 // TrimFixture keeps only what the collector reads, so the pages (up to 35 MB) fit in fixtures: the overview's category
 // links; and of a category page, its rendered region selection and the rendered prices of that region, plus the embedded
 // tables reduced to one view per region with records, for the rendered region and fixtureRegion, and for every region of
-// the page's first machine type table. The GPU documentation is small and kept whole.
+// the page's first machine type table; of the disk and network pages, their component tables (see trimComponents). The GPU
+// documentation is small and kept whole.
 func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) {
 	if req.URL.Host == docsHost {
 		return body, nil
+	}
+
+	if req.URL.Path == diskPath || req.URL.Path == networkPath {
+		return trimComponents(body)
 	}
 
 	if req.URL.Path == overviewPath {

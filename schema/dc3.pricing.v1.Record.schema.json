@@ -4,6 +4,9 @@
   "additionalProperties": false,
   "description": "A record of any published data file kind.",
   "properties": {
+    "fx": {
+      "$ref": "dc3.pricing.v1.FxRate.schema.json"
+    },
     "hardware": {
       "$ref": "dc3.pricing.v1.HardwarePrice.schema.json"
     },

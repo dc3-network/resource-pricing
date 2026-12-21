@@ -83,12 +83,18 @@ func TestCloudFileGuards(t *testing.T) {
 	}
 }
 
-// TestPerHourGuard rejects a cloud price or market aggregate in any unit but PRICE_UNIT_HOUR.
+// TestPerHourGuard rejects a cloud price or market aggregate in any unit but PRICE_UNIT_HOUR, and an egress price in any unit
+// but PRICE_UNIT_GIB.
 func TestPerHourGuard(t *testing.T) {
 	market := func(unit model.PriceUnit) *model.CloudOffer {
 		agg := &model.MarketAggregate{Unit: unit, Currency: "USD", Min: "1", P25: "1.5", Median: "2", Offers: 40}
 
 		return &model.CloudOffer{Id: "vast:us:H100:market", Provider: "vast", Region: "us", Sku: "H100", Kind: model.OfferKind_OFFER_KIND_MARKET_AGGREGATE, Class: model.ResourceClass_RESOURCE_CLASS_GPU, Pricing: &model.CloudOffer_Market{Market: agg}, Source: "vast"}
+	}
+	egress := func(unit model.PriceUnit) *model.CloudOffer {
+		p := &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: unit, Currency: "USD", Amount: "0.09"}
+
+		return &model.CloudOffer{Id: "acme:r1:internet:on_demand:egress_gib", Provider: "acme", Region: "r1", Sku: "internet", Kind: model.OfferKind_OFFER_KIND_COMPONENT, Class: model.ResourceClass_RESOURCE_CLASS_VM, Component: model.Component_COMPONENT_EGRESS_GIB, Pricing: &model.CloudOffer_Price{Price: p}, Source: "acme"}
 	}
 
 	for value := range model.PriceUnit_name {
@@ -97,6 +103,11 @@ func TestPerHourGuard(t *testing.T) {
 		priced.GetPrice().Unit = unit
 		priceErr := CloudFile(&model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{priced}})
 		marketErr := CloudFile(&model.CloudOfferFile{Provider: "vast", Offers: []*model.CloudOffer{market(unit)}})
+		egressErr := CloudFile(&model.CloudOfferFile{Provider: "acme", Offers: []*model.CloudOffer{egress(unit)}})
+
+		if (unit == model.PriceUnit_PRICE_UNIT_GIB) != (egressErr == nil) {
+			t.Errorf("egress %s: got %v", unit, egressErr)
+		}
 
 		if unit == model.PriceUnit_PRICE_UNIT_HOUR {
 			if priceErr != nil || marketErr != nil {
@@ -252,6 +263,67 @@ func TestHardwareGuards(t *testing.T) {
 	}
 }
 
+// fxFile is a valid FX file of publisher ecb: EUR rates of USD and JPY.
+func fxFile() *model.FxRateFile {
+	return &model.FxRateFile{Publisher: "ecb", Base: "EUR", Date: "2026-12-18", Rates: []*model.FxRate{{Id: "ecb:eur:jpy", Currency: "JPY", Rate: "172.87", Source: "ecb-fx"}, {Id: "ecb:eur:usd", Currency: "USD", Rate: "1.0704", Source: "ecb-fx"}}}
+}
+
+// TestFxGuards rejects an FX file that breaks any rule the JSON Schema cannot express.
+func TestFxGuards(t *testing.T) {
+	if err := FxFile(fxFile()); err != nil {
+		t.Fatal(err)
+	}
+
+	for name, brk := range map[string]func(f *model.FxRateFile){
+		"no rates":           func(f *model.FxRateFile) { f.Rates = nil },
+		"base lowercase":     func(f *model.FxRateFile) { f.Base = "eur" },
+		"base missing":       func(f *model.FxRateFile) { f.Base = "" },
+		"date missing":       func(f *model.FxRateFile) { f.Date = "" },
+		"date malformed":     func(f *model.FxRateFile) { f.Date = "2026-12-18T00:00:00Z" },
+		"date not a day":     func(f *model.FxRateFile) { f.Date = "2026-13-01" },
+		"other publisher":    func(f *model.FxRateFile) { f.Publisher = "fed" },
+		"id grammar":         func(f *model.FxRateFile) { f.Rates[0].Id = "ecb:eur:jpy:spot" },
+		"id uppercase":       func(f *model.FxRateFile) { f.Rates[0].Id = "ecb:EUR:JPY" },
+		"id other currency":  func(f *model.FxRateFile) { f.Rates[0].Id = "ecb:eur:jpz" },
+		"id other base":      func(f *model.FxRateFile) { f.Rates[0].Id = "ecb:usd:jpy" },
+		"currency lowercase": func(f *model.FxRateFile) { f.Rates[0].Currency = "jpy" },
+		"currency is base":   func(f *model.FxRateFile) { f.Rates[0].Id, f.Rates[0].Currency = "ecb:eur:eur", "EUR" },
+		"zero rate":          func(f *model.FxRateFile) { f.Rates[0].Rate = "0" },
+		"negative rate":      func(f *model.FxRateFile) { f.Rates[0].Rate = "-172.87" },
+		"padded rate":        func(f *model.FxRateFile) { f.Rates[0].Rate = "172.870" },
+		"exponent rate":      func(f *model.FxRateFile) { f.Rates[0].Rate = "1.7287e2" },
+		"no source":          func(f *model.FxRateFile) { f.Rates[0].Source = "" },
+		"unsorted":           func(f *model.FxRateFile) { f.Rates[0], f.Rates[1] = f.Rates[1], f.Rates[0] },
+		"duplicate":          func(f *model.FxRateFile) { f.Rates[1] = f.Rates[0] },
+	} {
+		f := fxFile()
+		brk(f)
+		g, ok := FxFile(f).(*GuardError)
+
+		if !ok || (g.Class != ClassRecord && g.Class != ClassNoRecords) {
+			t.Errorf("%s: %v", name, g)
+		}
+	}
+
+	schemas, _ := LoadSchemas("../../schema")
+	good, _ := store.Marshal(fxFile())
+
+	if err := File(schemas, "fx/ecb.json", good); err != nil {
+		t.Fatal(err)
+	}
+
+	// An FX file must sit at fx/<publisher>.json.
+	for _, rel := range []string{"fx/fed.json", "fx/ecb/eur.json"} {
+		if err := File(schemas, rel, good); err == nil || err.(*GuardError).Class != ClassRecord {
+			t.Errorf("%s: %v", rel, err)
+		}
+	}
+
+	if err := File(schemas, "fx/ecb.json", []byte(`{"publisher": "ecb", "rates": [{"id": "ecb:eur:usd", "rate": 1.07}]}`)); err == nil || err.(*GuardError).Class != ClassSchema {
+		t.Errorf("numeric rate: %v", err)
+	}
+}
+
 func TestUnsortedAndForeignOffers(t *testing.T) {
 	a, b := valid(), valid()
 	a.Id, a.Region = "acme:r2:Big.Box:on_demand", "r2"
@@ -320,15 +392,15 @@ func TestLoadSchemasErrors(t *testing.T) {
 }
 
 func TestOwned(t *testing.T) {
-	owners := map[string]bool{"cloud/acme": true, "hardware/intel": true}
+	owners := map[string]bool{"cloud/acme": true, "hardware/intel": true, "fx/ecb": true}
 
-	for _, rel := range []string{"cloud/acme/r1.json", "hardware/intel.json", "changes/2026/2026-01-01.json"} {
+	for _, rel := range []string{"cloud/acme/r1.json", "hardware/intel.json", "fx/ecb.json", "changes/2026/2026-01-01.json"} {
 		if err := Owned(rel, owners); err != nil {
 			t.Errorf("%s: %v", rel, err)
 		}
 	}
 
-	for _, rel := range []string{"cloud/gone/r1.json", "hardware/amd.json"} {
+	for _, rel := range []string{"cloud/gone/r1.json", "hardware/amd.json", "fx/fed.json"} {
 		if err := Owned(rel, owners); err == nil || err.(*GuardError).Class != ClassUnowned {
 			t.Errorf("%s: %v", rel, err)
 		}

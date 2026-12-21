@@ -135,26 +135,33 @@ func CloudPaths(root string, provider string) ([]string, error) {
 }
 
 // Owner returns the owner of a data file path relative to /v1/: cloud/<provider> for a cloud file, hardware/<vendor> for a
-// vendor file, "" for any other file (a changes file). A source owns the files of its kind and provider.
+// vendor file, fx/<publisher> for an FX file, "" for any other file (a changes file). A source owns the files of its kind and
+// provider.
 func Owner(rel string) string {
 	parts := strings.Split(rel, "/")
 
 	switch {
 	case len(parts) >= 2 && parts[0] == "cloud":
 		return path.Join(parts[0], parts[1])
-	case len(parts) == 2 && parts[0] == "hardware":
+	case len(parts) == 2 && singleFileKind(parts[0]):
 		return path.Join(parts[0], strings.TrimSuffix(parts[1], ".json"))
 	}
 
 	return ""
 }
 
+// singleFileKind reports whether kind, a directory under /v1/, holds one file per owner (hardware, fx) rather than a directory
+// per owner (cloud).
+func singleFileKind(kind string) bool {
+	return kind == "hardware" || kind == "fx"
+}
+
 // Owners lists the owners (see Owner) with files in the data tree under root: one per cloud provider directory and per
-// vendor file.
+// vendor and publisher file.
 func Owners(root string) ([]string, error) {
 	var owners []string
 
-	for _, kind := range []string{"cloud", "hardware"} {
+	for _, kind := range []string{"cloud", "hardware", "fx"} {
 		dir := path.Join(Version, kind)
 		entries, rErr := os.ReadDir(filepath.Join(root, filepath.FromSlash(dir)))
 
@@ -167,7 +174,7 @@ func Owners(root string) ([]string, error) {
 		}
 
 		for _, e := range entries {
-			if strings.HasPrefix(e.Name(), ".") || (kind == "hardware" && (e.IsDir() || !strings.HasSuffix(e.Name(), ".json"))) {
+			if strings.HasPrefix(e.Name(), ".") || (singleFileKind(kind) && (e.IsDir() || !strings.HasSuffix(e.Name(), ".json"))) {
 				continue
 			}
 
@@ -180,7 +187,7 @@ func Owners(root string) ([]string, error) {
 
 // RemoveOwner removes every file of owner (see Owner) from the data tree under root.
 func RemoveOwner(root string, owner string) error {
-	if strings.HasPrefix(owner, "hardware/") {
+	if kind, _, _ := strings.Cut(owner, "/"); singleFileKind(kind) {
 		return Remove(root, path.Join(Version, owner+".json"))
 	}
 
@@ -196,6 +203,11 @@ func RemoveOwner(root string, owner string) error {
 // HardwarePath is the data-tree path of a vendor file.
 func HardwarePath(vendor string) string {
 	return path.Join(Version, "hardware", vendor+".json")
+}
+
+// FxPath is the data-tree path of a publisher's FX reference file.
+func FxPath(publisher string) string {
+	return path.Join(Version, "fx", publisher+".json")
 }
 
 // ChangesPath is the data-tree path of the change file for the UTC day of t.
@@ -293,6 +305,8 @@ func MessageFor(rel string) (proto.Message, model.FileKind) {
 		return &model.CloudOfferFile{}, model.FileKind_FILE_KIND_CLOUD
 	case strings.HasPrefix(rel, "hardware/"):
 		return &model.HardwarePriceFile{}, model.FileKind_FILE_KIND_HARDWARE
+	case strings.HasPrefix(rel, "fx/"):
+		return &model.FxRateFile{}, model.FileKind_FILE_KIND_FX
 	case strings.HasPrefix(rel, "changes/"):
 		return &model.ChangeSet{}, model.FileKind_FILE_KIND_CHANGES
 	}

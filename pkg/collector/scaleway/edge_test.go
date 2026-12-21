@@ -20,6 +20,7 @@ package scaleway
 
 import (
 	"context"
+	"encoding/json"
 	"io"
 	"net/http"
 	"strconv"
@@ -352,5 +353,150 @@ func TestFetchVRAM(t *testing.T) {
 		if _, err := fetchVRAM(context.Background(), override(t, bodies), []string{"fr-par-1", "fr-par-2"}); err == nil || err.Error() != collector.ClassFormat {
 			t.Errorf("%s: %v", name, err)
 		}
+	}
+}
+
+// volumeProduct is a Block Storage volume type in a zone, priced per GB.
+func volumeProduct(name string, zone string, nanos int64) product {
+	return product{Product: name, Locality: locality{Zone: zone}, Price: price{RetailPrice: eur(0, nanos)}, Properties: properties{BlockStorage: &blockStorage{Volume: &struct{}{}}}, UnitOfMeasure: unitOfMeasure{Unit: unitGB, Size: 1}, Status: "general_availability"}
+}
+
+// addressProduct is an IPv4 address product in a zone, priced per address.
+func addressProduct(name string, zone string, nanos int64) product {
+	return product{Product: name, Locality: locality{Zone: zone}, Price: price{RetailPrice: eur(0, nanos)}, UnitOfMeasure: unitOfMeasure{Unit: unitIP, Size: 1}, Status: "general_availability"}
+}
+
+func TestComponent(t *testing.T) {
+	vol, vErr := component(volumeProduct("Volume Low Latency 5K", "FR-PAR-1", 129999))
+
+	// Per GB-hour as stated, per GiB-hour exactly: 0.000129999 * 1.073741824.
+	if vErr != nil || vol.GetId() != "scaleway:fr-par-1:volume-low-latency-5k:on_demand:storage_gib" || vol.GetPrice().GetAmount() != "0.000139585363378176" || vol.GetComponent() != model.Component_COMPONENT_STORAGE_GIB || vol.GetClass() != model.ResourceClass_RESOURCE_CLASS_VM || vol.GetAttrs()["stated_price"] != "0.000129999" || vol.GetAttrs()["stated_unit"] != "GB-hour" || vol.GetAttrs()["storage_type"] != "block" {
+		t.Fatalf("volume: %v %v", vol, vErr)
+	}
+
+	metalIP, mErr := component(addressProduct("Bare Metal Flexible IPv4", "nl-ams-1", 5000000))
+
+	if mErr != nil || metalIP.GetId() != "scaleway:nl-ams-1:bare-metal-flexible-ipv4:on_demand:ipv4" || metalIP.GetPrice().GetAmount() != "0.005" || metalIP.GetPrice().GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR || metalIP.GetClass() != model.ResourceClass_RESOURCE_CLASS_BAREMETAL || metalIP.GetAttrs()["stated_price"] != "" {
+		t.Fatalf("address: %v %v", metalIP, mErr)
+	}
+
+	// A price per two addresses is halved.
+	pair := addressProduct("Zonal Flexible IPv4", "fr-par-1", 10000000)
+	pair.UnitOfMeasure.Size = 2
+
+	if o, err := component(pair); err != nil || o.GetPrice().GetAmount() != "0.005" || o.GetClass() != model.ResourceClass_RESOURCE_CLASS_VM {
+		t.Fatalf("per 2: %v %v", o, err)
+	}
+
+	snapshot := volumeProduct("Snapshot", "fr-par-1", 49000)
+	snapshot.Properties.BlockStorage.Volume = nil
+	retired := volumeProduct("Volume SSD", "fr-par-1", 129999)
+	retired.Status = "retired"
+
+	// Products that are not volume types or address products, are no longer sold, or are free produce no record.
+	for name, p := range map[string]product{"snapshot": snapshot, "retired": retired, "IPv6": addressProduct("Zonal Flexible IPv6", "fr-par-1", 0), "regional": addressProduct("Regional Flexible IPv4", "fr-par-1", 8000000), "free": addressProduct("Zonal Flexible IPv4", "fr-par-1", 0), "instance": inst("POP2-2C-8G", "fr-par-1")} {
+		if o, err := component(p); o != nil || err != nil {
+			t.Errorf("%s: %v %v", name, o, err)
+		}
+	}
+
+	perMonth := volumeProduct("Volume SSD", "fr-par-1", 129999)
+	perMonth.UnitOfMeasure.Unit = "month"
+	perGBAddress := addressProduct("Zonal Flexible IPv4", "fr-par-1", 5000000)
+	perGBAddress.UnitOfMeasure.Unit = unitGB
+	noSize := addressProduct("Zonal Flexible IPv4", "fr-par-1", 5000000)
+	noSize.UnitOfMeasure.Size = 0
+	noCurrency := addressProduct("Zonal Flexible IPv4", "fr-par-1", 5000000)
+	noCurrency.Price.RetailPrice.CurrencyCode = ""
+	regional := addressProduct("Zonal Flexible IPv4", "", 5000000)
+	badNanos := addressProduct("Zonal Flexible IPv4", "fr-par-1", 1_000_000_000)
+
+	bad := map[string]struct {
+		p     product
+		class string
+	}{"volume per month": {perMonth, collector.ClassFormat}, "address per GB": {perGBAddress, collector.ClassFormat}, "no size": {noSize, collector.ClassFormat}, "no currency": {noCurrency, collector.ClassFormat}, "not in a zone": {regional, collector.ClassFormat}, "nanos out of range": {badNanos, collector.ClassParse}}
+
+	for name, c := range bad {
+		if _, err := component(c.p); err == nil || err.Error() != c.class {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+}
+
+// fakeComponents returns volumes volume records and addresses records of each address product, in distinct zones.
+func fakeComponents(volumes int, addresses int) []product {
+	var out []product
+
+	for i := range volumes {
+		out = append(out, volumeProduct("Volume Low Latency 5K", "zz-"+strconv.Itoa(i), 129999))
+	}
+
+	for i := range addresses {
+		out = append(out, addressProduct("Zonal Flexible IPv4", "zz-"+strconv.Itoa(i), 5000000), addressProduct("Bare Metal Flexible IPv4", "zz-"+strconv.Itoa(i), 5000000))
+	}
+
+	return out
+}
+
+// withoutProduct returns products without those named name.
+func withoutProduct(products []product, name string) []product {
+	var out []product
+
+	for _, p := range products {
+		if p.Product != name {
+			out = append(out, p)
+		}
+	}
+
+	return out
+}
+
+// TestComponentsFormatChecks fails with format_changed when too few volume or address records result or two share an id.
+func TestComponentsFormatChecks(t *testing.T) {
+	if got, err := components(fakeComponents(minVolumes, minAddresses)); err != nil || len(got) != minVolumes+2*minAddresses {
+		t.Fatalf("at the floors: %d %v", len(got), err)
+	}
+
+	cases := map[string][]product{
+		"too few volumes":         fakeComponents(minVolumes-1, minAddresses),
+		"too few addresses":       fakeComponents(minVolumes, minAddresses-1),
+		"an address product gone": withoutProduct(fakeComponents(minVolumes, minAddresses+1), "Bare Metal Flexible IPv4"),
+		"duplicate id":            append(fakeComponents(minVolumes, minAddresses), volumeProduct("Volume Low Latency 5K", "zz-0", 129999)),
+	}
+
+	for name, products := range cases {
+		if _, err := components(products); err == nil || err.Error() != collector.ClassFormat {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+
+	// A malformed component fails the source.
+	if _, err := components(append(fakeComponents(minVolumes, minAddresses), addressProduct("Zonal Flexible IPv4", "", 5000000))); err == nil || err.Error() != collector.ClassFormat {
+		t.Errorf("malformed: %v", err)
+	}
+}
+
+// TestTrimFixture keeps, of the listing of every type, only the volume types and address products, with total_count set
+// to their number; other responses are kept whole.
+func TestTrimFixture(t *testing.T) {
+	c := New(nil).(*Collector)
+	all, _ := http.NewRequest(http.MethodGet, catalogURL+"?page=1&page_size=10000", nil)
+	body := `{"products": [{"product": "Snapshot", "properties": {"block_storage": {"snapshot": {}}}}, {"product": "Volume SSD", "properties": {"block_storage": {"volume": {"min_size": 1}}}}, {"product": "Domains"}, {"product": "Zonal Flexible IPv4", "unit_of_measure": {"unit": "ip", "size": 1}}], "total_count": 4}`
+	trimmed, tErr := c.TrimFixture(all, []byte(body))
+
+	var page catalogPage
+
+	if tErr != nil || json.Unmarshal(trimmed, &page) != nil || page.TotalCount == nil || *page.TotalCount != 2 || len(page.Products) != 2 || page.Products[0].Product != "Volume SSD" || page.Products[1].UnitOfMeasure.Unit != unitIP {
+		t.Fatalf("got %s %v", trimmed, tErr)
+	}
+
+	typed, _ := http.NewRequest(http.MethodGet, catalogPage1, nil)
+
+	if kept, err := c.TrimFixture(typed, []byte(body)); err != nil || string(kept) != body {
+		t.Fatalf("typed listing: %s %v", kept, err)
+	}
+
+	if _, err := c.TrimFixture(all, []byte("not json")); err == nil || err.Error() != collector.ClassDecode {
+		t.Fatalf("not json: %v", err)
 	}
 }

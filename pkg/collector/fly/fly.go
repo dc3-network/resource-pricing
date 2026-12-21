@@ -26,6 +26,12 @@
 // (0.000002316 today; the docs' "about $6 per 30 days per GB of additional RAM" is that rate over 2,592,000 seconds).
 // Additional RAM is published per GB-hour at that rate times 3600 (0.0083376). $6.00 over a 30-day month would be
 // 0.008333... an hour, which is neither fly.io's rate nor a finite decimal.
+//
+// The page's storage and network table prices Volumes per GB-month, internet egress per GB by destination region group and a
+// dedicated IPv4 address per month, the same in every region ("Volumes and snapshots do not take this markup, and egress is
+// priced by destination rather than by the Machine's region"). They are published as COMPONENT records in every region:
+// Volumes per GiB-hour (local NVMe: "Fly Volumes are local persistent storage for Machines", docs.fly.io/volumes), egress per
+// GiB, one record per destination group, and the dedicated IPv4 address per hour; monthly prices over collector.MonthHours.
 package fly
 
 import (
@@ -33,6 +39,7 @@ import (
 	"math/big"
 	"net/http"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -64,6 +71,15 @@ const (
 	// It names skus only; memory_gib takes the label's unit literally.
 	mbPerGB   = 1024
 	usdPrices = "Prices in USD"
+	// unmarked and byDestination are the page's statements that the storage and network prices take no region multiplier:
+	// without them, publishing those prices unchanged in every region would no longer follow from the page.
+	unmarked      = "Volumes and snapshots do not take this markup"
+	byDestination = "egress is priced by destination rather than by the Machine's region"
+	// volumeSku, ipv4Sku and egressSku name the storage and network components: a Volume, a dedicated IPv4 address and
+	// internet egress, whose sku also names its destination group (internet-north-america-europe).
+	volumeSku = "volume"
+	ipv4Sku   = "dedicated-ipv4"
+	egressSku = "internet"
 )
 
 // Sanity floors that catch a change of upstream format: today the pricing page lists 14 presets and 17 region
@@ -71,6 +87,9 @@ const (
 const (
 	minPresets = 10
 	minRegions = 12
+	// minEgress floors the egress destination groups: three today (North America and Europe; Asia Pacific, Oceania and
+	// South America; Africa and India).
+	minEgress = 3
 )
 
 // sampleTolerance bounds how far a regional sample price on the page may differ from the Ashburn price times the region's
@@ -90,7 +109,21 @@ var (
 	// ramRate is the docs script's statement of the rate per second of a GB of additional RAM, a JavaScript number such as
 	// 2316e-9.
 	ramRate = regexp.MustCompile(`\bRAM_PRICE_PER_GB_SECOND\s*=\s*([0-9]*\.?[0-9]+(?:[eE][-+]?[0-9]+)?)\b`)
+	// volumeItem, egressItem and ipv4Item are the items of the storage and network table that are published, priced as
+	// volumePrice, perGB and perMonth read: "Volumes, per GB / month" at "$0.15", "Egress, Africa and India" at "$0.12 / GB"
+	// and "Dedicated IPv4" at "$2.00 / mo".
+	volumeItem  = regexp.MustCompile(`^Volumes?, per GB / month$`)
+	egressItem  = regexp.MustCompile(`^Egress, (.+)$`)
+	ipv4Item    = regexp.MustCompile(`^Dedicated IPv4$`)
+	volumePrice = regexp.MustCompile(`^\$([0-9]+(?:\.[0-9]+)?)$`)
+	perGB       = regexp.MustCompile(`^\$([0-9]+(?:\.[0-9]+)?) / GB$`)
+	perMonth    = regexp.MustCompile(`^\$([0-9]+(?:\.[0-9]+)?) / mo$`)
+	// areaSeparator splits a destination group into its areas: "Asia Pacific, Oceania and South America".
+	areaSeparator = regexp.MustCompile(`\s*,\s*(?:and\s+)?|\s+and\s+`)
 )
+
+// gibPerGB converts a price per GB to one per GiB: a GiB is 1.073741824 GB.
+var gibPerGB = big.NewRat(int64(collector.GiB), int64(collector.GB))
 
 func init() {
 	collector.Register(ID, New)
@@ -131,13 +164,30 @@ type pricing struct {
 	ramHourly *big.Rat
 	// multipliers maps a region code to its multiplier as written, e.g. "1.038".
 	multipliers map[string]string
+	// volume is a Volume's price per GB-month, ipv4 a dedicated IPv4 address's per month, and egress the internet egress
+	// price per GB to each destination group, as stated.
+	volume *stated
+	ipv4   *stated
+	egress []egress
+}
+
+// stated is a price as the page writes it ("0.15") and its value.
+type stated struct {
+	text  string
+	value *big.Rat
+}
+
+// egress is the internet egress price per GB to a destination group, as the page names it ("North America and Europe").
+type egress struct {
+	destination string
+	price       *stated
 }
 
 // Collect emits, for every region in the fly.io region list, one hourly record per preset and one per-GB-hour record for
 // additional RAM: the Ashburn price times the region's multiplier, as the pricing page defines regional prices. The page
 // states both an hourly and a 30-day price per preset; machines bill by the second, so the hourly price is the one emitted.
 // The page states additional RAM per month only, so its hourly price comes from the rate per second the pricing docs bill
-// it at (see parseRAMRate).
+// it at (see parseRAMRate). Every region also gets the storage and network components, unmultiplied (see components).
 func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	page, gErr := c.client.GetBytes(ctx, pricingURL, nil, maxDocBytes)
 
@@ -194,7 +244,7 @@ func parsePricing(md string) (*pricing, error) {
 	ram := collector.FirstSubmatch(extraRAM, prose)
 	base := collector.FirstSubmatch(baseRegion, prose)
 
-	if !strings.Contains(prose, usdPrices) || ram == "" {
+	if !strings.Contains(prose, usdPrices) || ram == "" || !strings.Contains(prose, unmarked) || !strings.Contains(prose, byDestination) {
 		return nil, collector.Fail(collector.ClassFormat)
 	}
 
@@ -220,10 +270,14 @@ func parsePricing(md string) (*pricing, error) {
 			p.presets = append(p.presets, presets...)
 		case t.Column("code") >= 0 && t.Column("multiplier") >= 0:
 			regionTable = &t
+		case t.Column("item") == 0 && t.Column("price") == 1:
+			if err := p.parseNetwork(t); err != nil {
+				return nil, err
+			}
 		}
 	}
 
-	if len(p.presets) < minPresets || regionTable == nil {
+	if len(p.presets) < minPresets || regionTable == nil || p.volume == nil || p.ipv4 == nil || len(p.egress) < minEgress {
 		return nil, collector.Fail(collector.ClassFormat)
 	}
 
@@ -273,6 +327,56 @@ func parsePresets(t markdown.Table, seen map[string]bool) ([]preset, error) {
 	}
 
 	return out, nil
+}
+
+// parseNetwork reads the Volume, egress and dedicated IPv4 prices of an item table: the storage and network table (Managed
+// Postgres storage is another, whose items are skipped). An item listed twice, or a price that does not read as the item's
+// unit, fails with format_changed.
+func (p *pricing) parseNetwork(t markdown.Table) error {
+	for _, row := range t.Rows {
+		item, cell := collector.Cell(row, 0), collector.Cell(row, 1)
+
+		switch {
+		case volumeItem.MatchString(item):
+			price, sErr := statedPrice(collector.FirstSubmatch(volumePrice, cell))
+
+			if sErr != nil || p.volume != nil {
+				return collector.Fail(collector.ClassFormat)
+			}
+
+			p.volume = price
+		case ipv4Item.MatchString(item):
+			price, sErr := statedPrice(collector.FirstSubmatch(perMonth, cell))
+
+			if sErr != nil || p.ipv4 != nil {
+				return collector.Fail(collector.ClassFormat)
+			}
+
+			p.ipv4 = price
+		case egressItem.MatchString(item):
+			destination := collector.FirstSubmatch(egressItem, item)
+			price, sErr := statedPrice(collector.FirstSubmatch(perGB, cell))
+
+			if sErr != nil || slices.ContainsFunc(p.egress, func(e egress) bool { return areaSlug(e.destination) == areaSlug(destination) }) {
+				return collector.Fail(collector.ClassFormat)
+			}
+
+			p.egress = append(p.egress, egress{destination: destination, price: price})
+		}
+	}
+
+	return nil
+}
+
+// statedPrice returns a positive price as written, failing with format_changed when it is missing or not positive.
+func statedPrice(text string) (*stated, error) {
+	r, pErr := decimal.Parse(text)
+
+	if pErr != nil || r.Sign() <= 0 {
+		return nil, collector.Fail(collector.ClassFormat)
+	}
+
+	return &stated{text: text, value: r}, nil
 }
 
 // parseLabel reads a preset label such as "shared-cpu-1x · 256MB" into an unpriced preset whose sku names the fly.io size
@@ -438,8 +542,9 @@ func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) 
 // offers prices every preset and additional RAM in each region. A listed region without a multiplier fails the run rather
 // than leaving the region out.
 func (p *pricing) offers(regions []string) ([]*model.CloudOffer, error) {
-	out := make([]*model.CloudOffer, 0, len(regions)*(len(p.presets)+1))
+	out := make([]*model.CloudOffer, 0, len(regions)*(len(p.presets)+len(p.egress)+3))
 	seen := map[string]bool{}
+	var listed []string
 
 	for _, region := range regions {
 		multiplier, ok := p.multipliers[region]
@@ -453,6 +558,7 @@ func (p *pricing) offers(regions []string) ([]*model.CloudOffer, error) {
 		}
 
 		seen[region] = true
+		listed = append(listed, region)
 		attrs := map[string]string{"region_multiplier": multiplier}
 
 		for _, pr := range p.presets {
@@ -479,14 +585,92 @@ func (p *pricing) offers(regions []string) ([]*model.CloudOffer, error) {
 		out = append(out, o)
 	}
 
+	network, nErr := p.components()
+
+	if nErr != nil {
+		return nil, nErr
+	}
+
+	return append(out, collector.ExpandGlobal(network, listed)...), nil
+}
+
+// components returns the storage and network records in region global, for collector.ExpandGlobal: a Volume per GiB-hour
+// (its price per GB-month per GiB, over collector.MonthHours), internet egress per GiB to each destination group, and a
+// dedicated IPv4 address per hour (its monthly price over collector.MonthHours).
+func (p *pricing) components() ([]*model.CloudOffer, error) {
+	volume := map[string]string{"storage_type": "local", "stated_price": p.volume.text, "stated_unit": "GB-month"}
+	ipv4 := map[string]string{"stated_price": p.ipv4.text, "stated_unit": "month"}
+	v, vErr := component(volumeSku, model.Component_COMPONENT_STORAGE_GIB, "storage_gib", collector.MonthlyToHourly(new(big.Rat).Mul(p.volume.value, gibPerGB)), volume)
+	i, iErr := component(ipv4Sku, model.Component_COMPONENT_IPV4, "ipv4", collector.MonthlyToHourly(p.ipv4.value), ipv4)
+
+	if vErr != nil || iErr != nil {
+		return nil, collector.Fail(collector.ClassParse)
+	}
+
+	out := []*model.CloudOffer{v, i}
+
+	for _, e := range p.egress {
+		amount, fErr := decimal.Format(new(big.Rat).Mul(e.price.value, gibPerGB), e.destination)
+
+		if fErr != nil {
+			return nil, collector.Fail(collector.ClassParse)
+		}
+
+		attrs := map[string]string{"destination": e.destination, "stated_price": e.price.text, "stated_unit": "GB"}
+		o, oErr := component(egressSku+"-"+areaSlug(e.destination), model.Component_COMPONENT_EGRESS_GIB, "egress_gib", amount, attrs)
+
+		if oErr != nil {
+			return nil, oErr
+		}
+
+		out = append(out, o)
+	}
+
 	return out, nil
+}
+
+// areaSlug names a destination group in a sku: "Asia Pacific, Oceania and South America" is
+// "asia-pacific-oceania-south-america".
+func areaSlug(destination string) string {
+	areas := areaSeparator.Split(strings.ToLower(strings.TrimSpace(destination)), -1)
+
+	return strings.Join(strings.Fields(strings.Join(areas, " ")), "-")
+}
+
+// component builds the global record of a component amount, with its qualifier. Egress is priced per GiB, the others per
+// hour.
+func component(sku string, part model.Component, qualifier string, amount string, attrs map[string]string) (*model.CloudOffer, error) {
+	o, rErr := record(collector.Global, sku, amount, attrs)
+
+	if rErr != nil {
+		return nil, rErr
+	}
+
+	o.Id += ":" + qualifier
+	o.Kind = model.OfferKind_OFFER_KIND_COMPONENT
+	o.Component = part
+
+	if part == model.Component_COMPONENT_EGRESS_GIB {
+		o.GetPrice().Unit = model.PriceUnit_PRICE_UNIT_GIB
+	}
+
+	return o, nil
 }
 
 // offer builds the record of an amount per hour.
 func offer(region string, sku string, amount *big.Rat, attrs map[string]string) (*model.CloudOffer, error) {
 	a, fErr := decimal.Format(amount, sku)
 
-	if fErr != nil || !decimal.Positive(a) {
+	if fErr != nil {
+		return nil, collector.Fail(collector.ClassParse)
+	}
+
+	return record(region, sku, a, attrs)
+}
+
+// record builds the record of a positive decimal amount per hour.
+func record(region string, sku string, amount string, attrs map[string]string) (*model.CloudOffer, error) {
+	if !decimal.Positive(amount) {
 		return nil, collector.Fail(collector.ClassParse)
 	}
 
@@ -496,7 +680,7 @@ func offer(region string, sku string, amount *big.Rat, attrs map[string]string) 
 		Region:   region,
 		Sku:      sku,
 		Class:    model.ResourceClass_RESOURCE_CLASS_VM,
-		Pricing:  &model.CloudOffer_Price{Price: &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: currency, Amount: a}},
+		Pricing:  &model.CloudOffer_Price{Price: &model.Price{Model: model.PricingModel_PRICING_MODEL_ON_DEMAND, Unit: model.PriceUnit_PRICE_UNIT_HOUR, Currency: currency, Amount: amount}},
 		Attrs:    map[string]string{},
 		Source:   ID,
 	}

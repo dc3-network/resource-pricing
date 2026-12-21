@@ -194,7 +194,7 @@ func validateData(_ context.Context, args []string) error {
 	fs := flag.NewFlagSet("validate-data", flag.ContinueOnError)
 	dataDir := fs.String("data", "build/data", "data tree directory")
 	schemaDir := fs.String("schema", "schema", "generated JSON Schema directory")
-	sourcesFile := fs.String("sources", "sources/sources.yaml", "source registry; a provider or vendor file no source publishes is invalid")
+	sourcesFile := fs.String("sources", "sources/sources.yaml", "source registry; a provider, vendor or publisher file no source publishes is invalid")
 
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -228,7 +228,7 @@ func buildSite(_ context.Context, args []string) error {
 	dataDir := fs.String("data", "build/data", "data tree directory")
 	schemaDir := fs.String("schema", "schema", "generated JSON Schema directory")
 	statusFile := fs.String("status", "build/status.json", "status.json of this run")
-	sourcesFile := fs.String("sources", "sources/sources.yaml", "source registry; a provider or vendor file no source publishes fails the build")
+	sourcesFile := fs.String("sources", "sources/sources.yaml", "source registry; a provider, vendor or publisher file no source publishes fails the build")
 	license := fs.String("license", "licenses/ODbL-1.0.txt", "data licence text")
 	out := fs.String("out", "build/site", "site output directory")
 	now := fs.String("now", "", "build time (RFC 3339); defaults to the current time")
@@ -288,7 +288,7 @@ func recordFixtures(ctx context.Context, args []string) error {
 		return cErr
 	}
 
-	log.Info("recorded fixtures", "source", *source, "offers", len(res.Offers), "prices", len(res.Prices))
+	log.Info("recorded fixtures", "source", *source, "offers", len(res.Offers), "prices", len(res.Prices), "rates", len(res.Rates.GetRates()))
 
 	return nil
 }

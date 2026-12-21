@@ -139,14 +139,17 @@ func TestCollectReplayEndToEnd(t *testing.T) {
 		t.Fatalf("index: %v %v", ok, err)
 	}
 
-	// Every registered collector has fixtures, so each publishes at least one region file (cloud) or its vendor file (hardware).
+	// Every registered collector has fixtures, so each publishes at least one region file (cloud), its vendor file (hardware) or
+	// its publisher file (fx).
 	published := map[string]bool{}
 
 	for _, f := range index.GetFiles() {
 		cloud := f.GetKind() == model.FileKind_FILE_KIND_CLOUD && f.GetRegion() != "" && f.GetPath() == "cloud/"+f.GetProvider()+"/"+f.GetRegion()+".json"
 		hardware := f.GetKind() == model.FileKind_FILE_KIND_HARDWARE && f.GetRegion() == "" && f.GetPath() == "hardware/"+f.GetProvider()+".json"
 
-		if cloud || hardware {
+		fx := f.GetKind() == model.FileKind_FILE_KIND_FX && f.GetRegion() == "" && f.GetPath() == "fx/"+f.GetProvider()+".json"
+
+		if cloud || hardware || fx {
 			published[f.GetKind().String()+"/"+f.GetProvider()] = true
 		}
 	}
@@ -189,6 +192,22 @@ func TestCollectReplayEndToEnd(t *testing.T) {
 	}
 
 	_ = os.RemoveAll(filepath.Join(data, "v1", "cloud", "gone"))
+
+	// The ECB file carries the recorded reference day's rates; an FX file of a publisher no source publishes is rejected.
+	fx := &model.FxRateFile{}
+
+	if ok, err := store.Load(data, "v1/fx/ecb.json", fx); !ok || err != nil || fx.GetBase() != "EUR" || fx.GetDate() == "" || len(fx.GetRates()) < 25 {
+		t.Fatalf("fx file: %v %v %v", ok, err, fx)
+	}
+
+	b, _ = os.ReadFile(filepath.Join(data, "v1", "fx", "ecb.json"))
+	_ = store.WriteBytes(data, "v1/fx/gone.json", b)
+
+	if err := run(context.Background(), validateData); err == nil {
+		t.Fatal("validate-data accepted an FX file no source publishes")
+	}
+
+	_ = os.Remove(filepath.Join(data, "v1", "fx", "gone.json"))
 	_ = store.WriteBytes(data, "v1/cloud/linode/us-east.json", []byte(`{"provider": "linode"}`+"\n"))
 
 	if err := run(context.Background(), validateData); err == nil {

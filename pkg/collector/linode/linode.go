@@ -16,7 +16,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// Package linode collects Linode (Akamai Cloud) compute plan list prices from the public, unauthenticated API v4.
+// Package linode collects Linode (Akamai Cloud) compute plan and add-on (Block Storage, network transfer, reserved IPv4)
+// list prices from the public, unauthenticated API v4.
 package linode
 
 import (
@@ -129,8 +130,9 @@ type availability struct {
 	Available bool   `json:"available"`
 }
 
-// Collect emits one on-demand hourly record per plan and region where Linode lists the plan as available.
-// Regional overrides in region_prices replace the base price; the monthly price becomes monthly_cap.
+// Collect emits one on-demand hourly record per plan and region where Linode lists the plan as available, and the
+// COMPONENT records of Block Storage, network transfer and reserved IPv4 addresses (see components). Regional overrides in
+// region_prices replace the base price; the monthly price becomes monthly_cap when it caps the bill.
 func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	types, tErr := fetchAll[linodeType](ctx, c.client, "/linode/types")
 
@@ -148,7 +150,27 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		return nil, aErr
 	}
 
-	return offers(types, avail)
+	res, oErr := offers(types, avail)
+
+	if oErr != nil {
+		return nil, oErr
+	}
+
+	add, aErr := fetchAddOns(ctx, c.client)
+
+	if aErr != nil {
+		return nil, aErr
+	}
+
+	parts, pErr := components(add)
+
+	if pErr != nil {
+		return nil, pErr
+	}
+
+	res.Offers = append(res.Offers, parts...)
+
+	return res, nil
 }
 
 // offers builds the records of the available rows of avail. It fails with format_changed when the listing is implausibly
@@ -237,15 +259,7 @@ func fetchAll[T any](ctx context.Context, client *collector.HTTPClient, path str
 
 // offer returns nil when the plan has no price in region, or is a GPU plan whose label names no GPU gpuModel recognizes.
 func offer(t linodeType, region string) (*model.CloudOffer, error) {
-	p := t.Price
-
-	for _, rp := range t.RegionPrices {
-		if rp.ID == region {
-			p = rp.price
-		}
-	}
-
-	pr, pErr := toPrice(p)
+	pr, pErr := toPrice(regional(t.Price, t.RegionPrices, region))
 
 	if pErr != nil || pr == nil {
 		return nil, pErr
@@ -286,6 +300,17 @@ func offer(t linodeType, region string) (*model.CloudOffer, error) {
 	}
 
 	return o, nil
+}
+
+// regional returns the price of region: its region_prices override, else base.
+func regional(base price, overrides []regionPrice, region string) price {
+	for _, rp := range overrides {
+		if rp.ID == region {
+			return rp.price
+		}
+	}
+
+	return base
 }
 
 // toPrice returns nil when the plan has no positive hourly price (see collector.OnDemandPrice). The monthly price is a

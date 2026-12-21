@@ -1,0 +1,29 @@
+---
+title: FAQ
+url: https://docs.vultr.com/products/network/reserved-ips/faq
+description: Check whether a Vultr reserved IP attaches to several instances, can be picked, expires, and costs $3 per month.
+publish_date: 2024-09-23T20:22:01.305996Z
+last_updated: 2026-10-23T19:58:35.125468Z
+---
+
+> Index of every Vultr Docs page in markdown: https://docs.vultr.com/llms.txt
+
+# Frequently Asked Questions (FAQs) About Vultr Reserved IPs
+
+These are the frequently asked questions for Reserved IPs.
+
+???+ note "Can I attach a reserved IP to multiple instances at the same time?"
+
+    No, you can only attach a reserved IP to one instance at a time.
+
+??? note "Can I select a specific IP address to reserve without converting an existing IP address?"
+
+    No, you cannot select a specific public IP address to reserve without converting your existing instance's IP address to a reserved IP.
+
+??? note "Do reserved IPS expire?"
+
+    No, reserved IPs do not expire and remain available for use unless deleted from your Vultr account.
+
+??? note "Are reserved IPS free?"
+
+    No, reserved IPs are not free and cost $3 per month.

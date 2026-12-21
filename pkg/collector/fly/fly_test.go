@@ -20,6 +20,7 @@ package fly
 
 import (
 	"context"
+	"maps"
 	"testing"
 	"time"
 
@@ -52,9 +53,41 @@ func TestCollectFixtures(t *testing.T) {
 		}
 	}
 
-	// Today: 14 presets and additional RAM in 17 regions.
-	if len(byID) < 200 || len(byID) > 1000 || len(regions) < minRegions {
+	// Today: 14 presets, additional RAM, a Volume, three egress destination groups and a dedicated IPv4 address in 17 regions.
+	if len(byID) < 300 || len(byID) > 1000 || len(regions) < minRegions {
 		t.Fatalf("%d offers in %d regions", len(byID), len(regions))
+	}
+
+	components := []struct {
+		id, amount string
+		part       model.Component
+		unit       model.PriceUnit
+		attrs      map[string]string
+	}{
+		// $0.15 per GB-month is 0.1610612736 per GiB-month, over 728 hours, rounded once to 12 places; no region multiplier
+		{"fly:gru:volume:on_demand:storage_gib", "0.000221238013", model.Component_COMPONENT_STORAGE_GIB, model.PriceUnit_PRICE_UNIT_HOUR, map[string]string{"storage_type": "local", "stated_price": "0.15", "stated_unit": "GB-month", "price_scope": "global"}},
+		// $2.00 per month over 728 hours
+		{"fly:iad:dedicated-ipv4:on_demand:ipv4", "0.002747252747", model.Component_COMPONENT_IPV4, model.PriceUnit_PRICE_UNIT_HOUR, map[string]string{"stated_price": "2.00", "stated_unit": "month", "price_scope": "global"}},
+		// per GB to per GiB, exactly, never per hour
+		{"fly:sin:internet-north-america-europe:on_demand:egress_gib", "0.02147483648", model.Component_COMPONENT_EGRESS_GIB, model.PriceUnit_PRICE_UNIT_GIB, map[string]string{"destination": "North America and Europe", "stated_price": "0.02", "stated_unit": "GB", "price_scope": "global"}},
+		{"fly:iad:internet-asia-pacific-oceania-south-america:on_demand:egress_gib", "0.04294967296", model.Component_COMPONENT_EGRESS_GIB, model.PriceUnit_PRICE_UNIT_GIB, map[string]string{"destination": "Asia Pacific, Oceania and South America", "stated_price": "0.04", "stated_unit": "GB", "price_scope": "global"}},
+		{"fly:jnb:internet-africa-india:on_demand:egress_gib", "0.12884901888", model.Component_COMPONENT_EGRESS_GIB, model.PriceUnit_PRICE_UNIT_GIB, map[string]string{"destination": "Africa and India", "stated_price": "0.12", "stated_unit": "GB", "price_scope": "global"}},
+	}
+
+	for _, c := range components {
+		o := byID[c.id]
+
+		if o == nil {
+			t.Errorf("missing %s", c.id)
+
+			continue
+		}
+
+		p := o.GetPrice()
+
+		if p.GetAmount() != c.amount || p.GetUnit() != c.unit || p.GetCurrency() != "USD" || o.GetKind() != model.OfferKind_OFFER_KIND_COMPONENT || o.GetComponent() != c.part || o.GetClass() != model.ResourceClass_RESOURCE_CLASS_VM || !maps.Equal(o.GetAttrs(), c.attrs) {
+			t.Errorf("%s: got %v", c.id, o)
+		}
 	}
 
 	cases := []struct {

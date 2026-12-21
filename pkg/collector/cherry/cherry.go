@@ -16,7 +16,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// Package cherry collects Cherry Servers virtual and bare metal plan list prices from the public, unauthenticated GET /v1/plans.
+// Package cherry collects Cherry Servers virtual and bare metal plan list prices from the public, unauthenticated GET /v1/plans,
+// and block storage, egress and floating IP components from Cherry Servers' web pages and product docs (see components).
 package cherry
 
 import (
@@ -117,12 +118,15 @@ type pricing struct {
 	Taxed    bool        `json:"taxed"`
 }
 
-// region is a region the plan is sold in; its stock (stock_qty) changes by the hour and is not recorded.
+// region is a region the plan is sold in, with its location ("Japan, Tokyo"); its stock (stock_qty) changes by the hour and
+// is not recorded.
 type region struct {
-	Slug string `json:"slug"`
+	Slug     string `json:"slug"`
+	Location string `json:"location"`
 }
 
-// Collect emits one on-demand record per plan and region it lists.
+// Collect emits one on-demand record per plan and region it lists, and the block storage, egress and floating IP components
+// (see components) in the regions the plans list.
 func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	var plans []plan
 
@@ -130,7 +134,33 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		return nil, err
 	}
 
-	return offers(plans)
+	res, oErr := offers(plans)
+
+	if oErr != nil {
+		return nil, oErr
+	}
+
+	pages := map[string][]byte{}
+
+	for _, u := range componentURLs {
+		page, gErr := c.client.GetBytes(ctx, u, nil, maxPageBytes)
+
+		if gErr != nil {
+			return nil, gErr
+		}
+
+		pages[u] = page
+	}
+
+	extra, cErr := components(pages, regionsOf(plans))
+
+	if cErr != nil {
+		return nil, cErr
+	}
+
+	res.Offers = append(res.Offers, extra...)
+
+	return res, nil
 }
 
 // offers builds the records of plans and fails with format_changed when too few plans, regions or records resolve.

@@ -17,7 +17,7 @@
 <meta content="width=device-width" name="viewport"/>
 <meta charset="utf-8"/>
 <link href="/iaas/build/styles.css?3ad64dd30474e6dca3718829da177f816a09cd8ba67762198987d2c5b9ff0ea6" rel="stylesheet"/>
-</head>
+<script>window.ohcglobal || document.write('<script src="/en/dcommon/js/global.js">\x3C/script>')</script></head>
 <body>
 <div id="highline-mount"></div>
 <div data-trackas="dcoc-main-navigation" id="mobile-toc" uk-offcanvas="flip: true; overlay: true">

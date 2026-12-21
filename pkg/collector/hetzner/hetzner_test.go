@@ -41,6 +41,7 @@ func TestCollectFixtures(t *testing.T) {
 
 	byID := map[string]*model.CloudOffer{}
 	regions := map[string]bool{}
+	parts := map[model.Component]int{}
 
 	for _, o := range res.Offers {
 		if byID[o.GetId()] != nil {
@@ -50,14 +51,25 @@ func TestCollectFixtures(t *testing.T) {
 		byID[o.GetId()] = o
 		regions[o.GetRegion()] = true
 
+		if o.GetKind() == model.OfferKind_OFFER_KIND_COMPONENT {
+			parts[o.GetComponent()]++
+
+			continue
+		}
+
 		if r := o.GetResources(); r.GetVcpu() <= 0 || r.GetMemoryGib() <= 0 || r.GetStorageGb() <= 0 || o.GetClass() != model.ResourceClass_RESOURCE_CLASS_VM {
 			t.Fatalf("%s: resources %v class %v", o.GetId(), r, o.GetClass())
 		}
 	}
 
-	// Today: 26 server types in 79 records.
+	// Today: 26 server types in 79 records, and 18 components.
 	if len(byID) < minOffers || len(byID) > 300 {
 		t.Fatalf("%d offers", len(byID))
+	}
+
+	// Volumes, traffic and the primary IPv4 in each location.
+	if parts[model.Component_COMPONENT_STORAGE_GIB] != 6 || parts[model.Component_COMPONENT_EGRESS_GIB] != 6 || parts[model.Component_COMPONENT_IPV4] != 6 || len(parts) != 3 {
+		t.Fatalf("components %v", parts)
 	}
 
 	// The DC3 Latency Atlas lists exactly these locations.
@@ -99,6 +111,45 @@ func TestCollectFixtures(t *testing.T) {
 
 	if cpu := byID["hetzner:nbg1:cx23:on_demand"].GetAttrs()["cpu"]; cpu != "Intel/AMD" {
 		t.Errorf("cpu: got %q", cpu)
+	}
+
+	components := []struct {
+		id                                   string
+		part                                 model.Component
+		unit                                 model.PriceUnit
+		amount, monthlyCap                   string
+		stated, statedUnit, allowance, scope string
+	}{
+		// 0.0572 per GB-month is 0.0572 * 1.073741824 / 728 per GiB-hour, 0.0000843654290 rounded to 12 places. SIN has a
+		// price of its own; the others take the price for all locations.
+		{"hetzner:nbg1:volume:on_demand:storage_gib", model.Component_COMPONENT_STORAGE_GIB, model.PriceUnit_PRICE_UNIT_HOUR, "0.000084365429", "", "0.0572", "GB-month", "", "global"},
+		{"hetzner:sin:volume:on_demand:storage_gib", model.Component_COMPONENT_STORAGE_GIB, model.PriceUnit_PRICE_UNIT_HOUR, "0.000084365429", "", "0.0572", "GB-month", "", ""},
+		// 1.00 per TB is 0.001073741824 per GiB, exactly; Singapore charges 7.40.
+		{"hetzner:fsn1:traffic:on_demand:egress_gib", model.Component_COMPONENT_EGRESS_GIB, model.PriceUnit_PRICE_UNIT_GIB, "0.001073741824", "", "1.00", "TB", "at least 20 TB per server", "global"},
+		{"hetzner:ash:traffic:on_demand:egress_gib", model.Component_COMPONENT_EGRESS_GIB, model.PriceUnit_PRICE_UNIT_GIB, "0.001073741824", "", "1.00", "TB", "at least 1 TB per server", "global"},
+		{"hetzner:sin:traffic:on_demand:egress_gib", model.Component_COMPONENT_EGRESS_GIB, model.PriceUnit_PRICE_UNIT_GIB, "0.0079456894976", "", "7.40", "TB", "at least 0.5 TB per server", ""},
+		// Priced per hour, used as stated, capped at 0.50 a month.
+		{"hetzner:hel1:primary-ipv4:on_demand:ipv4", model.Component_COMPONENT_IPV4, model.PriceUnit_PRICE_UNIT_HOUR, "0.0008", "0.5", "", "", "", "global"},
+	}
+
+	for _, c := range components {
+		o := byID[c.id]
+
+		if o == nil {
+			t.Errorf("missing %s", c.id)
+
+			continue
+		}
+
+		p, a := o.GetPrice(), o.GetAttrs()
+
+		if o.GetKind() != model.OfferKind_OFFER_KIND_COMPONENT || o.GetComponent() != c.part || o.GetClass() != model.ResourceClass_RESOURCE_CLASS_VM || p.GetUnit() != c.unit || p.GetAmount() != c.amount || p.GetMonthlyCap() != c.monthlyCap || p.GetCurrency() != "EUR" || a["stated_price"] != c.stated || a["stated_unit"] != c.statedUnit || a["free_allowance"] != c.allowance || a[collector.AttrPriceScope] != c.scope {
+			t.Errorf("%s: got %v", c.id, o)
+		}
+
+		if c.part == model.Component_COMPONENT_STORAGE_GIB && a["storage_type"] != "block" {
+			t.Errorf("%s: storage_type %q", c.id, a["storage_type"])
+		}
 	}
 
 	// The price list prices these types in locations their category pages do not sell them in.

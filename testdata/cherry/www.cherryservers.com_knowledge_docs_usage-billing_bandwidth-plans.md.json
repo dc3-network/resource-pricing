@@ -1,0 +1,90 @@
+# Bandwidth & Traffic Plans
+
+## Cherry Servers Bandwidth Policy
+
+Every Cherry Servers instance ordered with fixed term billing includes a bandwidth and traffic plan which varies depending on the server type. Each plan provides an individual bandwidth speed limit and a traffic allowance over a 30 day period. Traffic allowances are pooled between active servers within the same project, while bandwidth speed limits apply to each server individually. Cherry Servers calculates usage by measuring outgoing data traffic only. Traffic usage is calculated on a rolling 30 day basis and updated every hour, meaning it does not reset at the end of a calendar month. Instead, traffic older than 30 days automatically drops out of the calculation.
+
+## Pooled Project Traffic Allowance
+
+Traffic allowances from all active servers and additional traffic packages are combined into a single pool within the same project. This means that servers can share the project's available traffic. For example, *if two servers each include 100 TB of monthly traffic, the project has a combined allowance of 200 TB. Server A can use 190 TB while Server B uses 10 TB, and the project remains within its 200 TB allowance.*
+
+However, the full monthly traffic allowance of a newly deployed server is not available immediately. Instead, the amount of traffic available to the server increases gradually over time. For fixed term servers, how quickly traffic becomes available depends on the server's network speed. For hourly servers, available traffic increases based on the server's monthly traffic allowance calculated on an hourly basis. For example, *a newly deployed fixed term server may include 1 TB of monthly traffic, but only 35 GB may be available at that point in time. If the server uses more than the currently available 35 GB, its network connection is temporarily limited. The remaining traffic from the 1 TB allowance is not lost – it simply becomes available over time.*
+
+Traffic allowances for servers located in the Asia-Pacific region, including Singapore and Tokyo, are pooled separately from those in the USA and Europe. Traffic cannot be transferred between these regional pools. For example, unused traffic available to servers in Europe and North America cannot be used by a server deployed in Singapore or Tokyo. Each regional pool is calculated and displayed separately in the Client Portal.
+
+## Server Bandwidth Packages
+
+All servers ordered with fixed term billing include egress bandwidth and traffic allowances that vary depending on the server instance type. Only public egress traffic, meaning traffic sent from the server to the Internet, counts towards the traffic allowance, while public ingress traffic is not counted. Traffic transferred between servers over a private VLAN is also excluded from traffic usage. The standard traffic allowances are as follows:
+
+- Dedicated Servers - 100 TB / month;
+- Dedicated Servers (Outlet) - 30 TB / month;
+- Virtual Private Servers (Cloud VPS) - 5 TB / month;
+- Virtual Private Servers (Cloud VPS (GEN 2)) - 1 TB / month;
+- Virtual Private Servers (Storage VPS) - from 10 TB to 35 TB / month;
+- Virtual Dedicated Servers (Cloud VDS) - from 10 TB to 20 TB / month;
+- Virtual Dedicated Servers (Cloud ARM VDS) - from 10 TB to 20 TB / month;
+- Virtual Dedicated Servers (Premium VDS) - from 10 TB to 20 TB / month;
+- Virtual Dedicated Servers (Performance VDS) - from 10 TB to 20 TB / month.
+
+Your project's traffic usage is measured over the previous 30 days and updated every hour. This is a rolling period rather than a calendar month, so the counter does not reset at the beginning or end of a month. For example, *if your project uses 5 TB of traffic on January 1st and another 2 TB later in the month, both are included in the rolling 30 day usage. Once the 5 TB used on January 1st falls outside the 30 day period, it is automatically removed from the calculation.*
+
+During the first 30 days of a project, or after new servers are deployed, the currently available traffic may be lower than the project's full 30 day traffic allowance. If the project uses more traffic than is currently available, its bandwidth is temporarily limited to 100 Mbps.Because traffic allowances are pooled at the project level, traffic usage is evaluated against the combined available traffic within the corresponding regional traffic pool. The 100 Mbps limit remains in place until enough traffic becomes available again or the customer orders additional traffic. Additional traffic is not added or charged automatically. It must be ordered by the customer through the Client Portal. Additional traffic packages purchased separately are valid for 30 days. Any unused traffic expires after 30 days and does not carry over to the next period.
+
+### Asia-Pacific (APAC)
+
+Due to higher infrastructure and data costs in Asia-Pacific, servers located in Singapore and Tokyo have separate traffic limits and costs from other Cherry Servers locations. Server traffic plans for deployments in Singapore and Tokyo are as follows:
+
+- Dedicated Servers - 20 TB / month;
+- Virtual Servers (Cloud VPS) - 2 TB / month;
+- Virtual Servers (Cloud VPS (GEN 2)) - 1 TB / month;
+- Virtual Servers (Cloud VDS) - from 3 TB to 5 TB / month;
+- Virtual Servers (Premium VDS) - from 1 TB to 3 TB / month;
+- Virtual Servers (Performance VDS) - from 1 TB to 3 TB / month.
+
+Traffic allowances within the Asia-Pacific region are pooled separately from traffic allowances in the USA and Europe. Additional traffic for servers in the Asia-Pacific region can be ordered for €1.69/TB.
+
+## Traffic Use for Hourly Servers
+
+For servers ordered on an hourly billing cycle, the traffic allowance starts from zero and gradually increases for every hour the server remains active. The hourly allowance is calculated by dividing the server's monthly traffic allowance by 720 hours, where one month is considered to be 30 days. This means that an hourly server does not receive its full monthly traffic allowance immediately after deployment. For example, *an Intel Gold 5315Y dedicated server has a 30 TB monthly traffic allowance. When deployed with hourly billing, this allowance is divided by 720 hours, providing approximately 41.7 GB of traffic allowance per hour. If the server remains active for 10 hours, it will have accumulated approximately 417 GB of available traffic.*
+
+Traffic accumulated by hourly servers is added to the project's shared traffic pool and can be used by other active servers within the same project. The main difference between hourly and fixed term servers is how their available traffic increases after deployment. Hourly servers accumulate traffic based on their calculated hourly allowance, while the available traffic for fixed term servers increases based on the server's network speed.
+
+## How to View Data Usage
+
+Your project's current traffic usage and total 30 day traffic allowance can be viewed at the top of the server overview in the Client Portal (see _Fig. 1_). Traffic usage is displayed separately for Europe and North America (USA) and the Asia-Pacific region, as traffic allowances between these regions are not shared.
+
+![](https://www.cherryservers.com/v3/assets/documentation/accounts-and-billing/traffic-allowance.png)
+
+The traffic overview shows both the amount of traffic already used and the total monthly regional traffic allowance associated with the project. Each regional pool is displayed separately, allowing you to monitor traffic consumption for Europe and North America (USA) independently from the Asia-Pacific region. The percentage shown next to each regional traffic pool indicates how much of the displayed traffic allowance has been used. You can use this information together with traffic usage alerts to monitor your project's traffic consumption and determine when additional traffic may be required.
+
+During the first 30 days of a project, or shortly after new servers are added, the total traffic allowance shown in the Client Portal may be higher than the amount of traffic currently available for use. This is because the displayed total represents the project's full 30 day traffic allowance, while the amount currently available increases gradually over time.
+
+### Traffic Usage Alerts
+
+You can configure a traffic usage alert for each regional traffic pool. 
+
+1. To configure an alert, click the bell icon next to the corresponding region.
+![](https://www.cherryservers.com/v3/assets/documentation/accounts-and-billing/traffic-usage-alerts.png)
+
+2. In the Traffic usage alert window, enter the percentage of the total available traffic quota at which you want to receive a notification and toggle the slider to enable the alert.
+![](https://www.cherryservers.com/v3/assets/documentation/accounts-and-billing/traffic-alert-slider.png)
+
+3. Click the "Update" button to finalize your new alert.
+
+## How to Order Additional Traffic
+
+Additional traffic packages can be ordered directly from the Client Portal. 
+
+1. To order additional traffic, click the Create button in the top right-hand corner of the Client Portal.
+	![](https://www.cherryservers.com/v3/assets/documentation/general-kb-images/add-service.png)
+
+2. From the dropdown menu, select "Traffic Package".]
+	![](https://www.cherryservers.com/v3/assets/documentation/general-kb-images/add-traffic.png)
+
+3. Configure the traffic package with your selected region and allowance size and click "Create" to complete the process.
+	![](https://www.cherryservers.com/v3/assets/documentation/accounts-and-billing/traffic-popup.png)
+
+After ordering, the additional traffic allowance may take up to one hour to be applied to the project's active servers.
+
+> **Warning: Important**
+> Additional traffic packages are valid for 30 days from the date of purchase. Any unused traffic expires after 30 days and does not carry over to the next period.

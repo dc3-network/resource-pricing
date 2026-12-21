@@ -21,6 +21,7 @@ package gcp
 import (
 	"bytes"
 	"context"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -54,8 +55,9 @@ func TestCollectFixtures(t *testing.T) {
 		regions[o.GetRegion()] = true
 	}
 
-	// The fixtures keep us-central1 and europe-west1 of every table, and every region of each page's first machine type table.
-	if len(byID) != 2074 || len(res.Offers) != len(byID) || len(regions) != 46 {
+	// The fixtures keep us-central1 and europe-west1 of every table, and every region of each page's first machine type table;
+	// of the disk and network pages, every region: 533 block storage, 913 egress and 46 IPv4 records.
+	if len(byID) != 3566 || len(res.Offers) != len(byID) || len(regions) != 46 {
 		t.Fatalf("%d offers, %d distinct, %d regions", len(res.Offers), len(byID), len(regions))
 	}
 
@@ -128,6 +130,49 @@ func TestCollectFixtures(t *testing.T) {
 		}
 	}
 
+	parts := []struct {
+		id, amount string
+		component  model.Component
+		attrs      map[string]string
+	}{
+		// per GiB per hour as stated; Standard PD's free tier is its allowance
+		{"gcp:us-central1:pd-balanced:on_demand:storage_gib", "0.000136986", model.Component_COMPONENT_STORAGE_GIB, map[string]string{"storage_type": "block"}},
+		{"gcp:us-central1:pd-standard:on_demand:storage_gib", "0.000054795", model.Component_COMPONENT_STORAGE_GIB, map[string]string{"storage_type": "block", "free_allowance": "0 gibibyte month to 30 gibibyte month, per 1 month / account"}},
+		{"gcp:europe-west1:hyperdisk-balanced:on_demand:storage_gib", "0.000120548", model.Component_COMPONENT_STORAGE_GIB, map[string]string{"storage_type": "block"}},
+		// a Premium Tier tier per destination, a Standard Tier tier
+		{"gcp:us-central1:internet-premium-north-america:on_demand:egress_gib.from-1gib", "0.12", model.Component_COMPONENT_EGRESS_GIB, map[string]string{"network_tier": "premium", "destination": "North America", "free_allowance": "0 gibibyte to 1 gibibyte, per 1 month / account", "tier_from_gib": "1", "tier_to_gib": "1024"}},
+		{"gcp:us-central1:internet-premium-china-destinations-excluding-hong-kong:on_demand:egress_gib.from-10240gib", "0.2", model.Component_COMPONENT_EGRESS_GIB, map[string]string{"network_tier": "premium", "destination": "China destinations (excluding Hong Kong)", "tier_from_gib": "10240"}},
+		{"gcp:europe-west1:internet-standard:on_demand:egress_gib.from-200gib", "0.085", model.Component_COMPONENT_EGRESS_GIB, map[string]string{"network_tier": "standard", "free_allowance": "First 200 GiB per month free (per account, across all regions)", "tier_from_gib": "200", "tier_to_gib": "10240"}},
+		// one global price, in every region
+		{"gcp:asia-northeast2:external-ip:on_demand:ipv4", "0.005", model.Component_COMPONENT_IPV4, map[string]string{"price_scope": "global", "free_allowance": "Both static and ephemeral IP addresses assigned to standard VM instances are offered with a free tier. This free usage is limited to one hour per month per account."}},
+		// regions without machine types are left out, and europe-west5 has no egress price
+		{"gcp:asia-southeast4:pd-ssd:on_demand:storage_gib", "", 0, nil},
+		{"gcp:asia-southeast4:internet-standard:on_demand:egress_gib.from-200gib", "", 0, nil},
+		{"gcp:europe-west5:internet-standard:on_demand:egress_gib.from-200gib", "", 0, nil},
+	}
+
+	for _, c := range parts {
+		o := byID[c.id]
+
+		if c.amount == "" {
+			if o != nil {
+				t.Errorf("emitted: %s", c.id)
+			}
+
+			continue
+		}
+
+		unit := model.PriceUnit_PRICE_UNIT_HOUR
+
+		if c.component == model.Component_COMPONENT_EGRESS_GIB {
+			unit = model.PriceUnit_PRICE_UNIT_GIB
+		}
+
+		if p := o.GetPrice(); o.GetKind() != model.OfferKind_OFFER_KIND_COMPONENT || o.GetComponent() != c.component || o.GetClass() != vm || p.GetAmount() != c.amount || p.GetUnit() != unit || p.GetCurrency() != "USD" || !maps.Equal(o.GetAttrs(), c.attrs) {
+			t.Errorf("%s: got %v", c.id, o)
+		}
+	}
+
 	for _, o := range res.Offers {
 		m := idPattern.FindStringSubmatch(o.GetId())
 
@@ -162,7 +207,7 @@ func TestTrimFixture(t *testing.T) {
 		t.Fatal("not a Trimmer")
 	}
 
-	for _, rawURL := range []string{overviewURL, overviewURL + "/general-purpose", overviewURL + "/accelerator-optimized", gpuDocsURL} {
+	for _, rawURL := range []string{overviewURL, overviewURL + "/general-purpose", overviewURL + "/accelerator-optimized", gpuDocsURL, diskURL, networkURL} {
 		req, _ := http.NewRequest(http.MethodGet, rawURL, nil)
 		body, rErr := os.ReadFile(filepath.Join(fixtures, collector.FixtureName(req)))
 

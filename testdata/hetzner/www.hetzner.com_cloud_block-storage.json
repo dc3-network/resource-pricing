@@ -1,0 +1,59 @@
+<!doctype html><html><body>
+<a class="flyout-item" data-event-action="To-Cloud-CostOptimized" data-event-category="Navigation" data-event-name="nav" data-event-type="1" href="/cloud/cost-optimized/">
+    
+    <span class="flyout-item-body">
+        <span class="flyout-item-label">
+             
+            Cost-Optimized
+        </span>
+        <span class="flyout-item-sub">Perfect for test environments</span>
+    </span>
+    
+</a>
+<a class="flyout-item" data-event-action="To-Cloud-RegularPerformance" data-event-category="Navigation" data-event-name="nav" data-event-type="1" href="/cloud/regular-performance/">
+    
+    <span class="flyout-item-body">
+        <span class="flyout-item-label">
+             
+            Regular Performance
+        </span>
+        <span class="flyout-item-sub">Best price-performance ratio</span>
+    </span>
+    
+</a>
+<a class="flyout-item" data-event-action="To-Cloud-GeneralPurpose" data-event-category="Navigation" data-event-name="nav" data-event-type="1" href="/cloud/general-purpose/">
+    
+    <span class="flyout-item-body">
+        <span class="flyout-item-label">
+             
+            General Purpose
+        </span>
+        <span class="flyout-item-sub">Ideal for business applications</span>
+    </span>
+    
+</a>
+<a class="flyout-item" data-event-action="To-Services-LoadBalancer" data-event-category="Navigation" data-event-name="nav" data-event-type="1" href="/cloud/load-balancer/">
+    
+    <span class="flyout-item-body">
+        <span class="flyout-item-label">
+             
+            Load Balancer
+        </span>
+        <span class="flyout-item-sub">Automatically distributing traffic</span>
+    </span>
+    
+</a>
+<ho-block-storage-calculator headline="VOLUMES" description="&lt;p&gt;Expand your cloud instance with high-availability SSD block storage for &lt;ho-localization-provider&gt;&lt;ho-price-container class=&#34;text-price&#34; product-key=&#34;CLOUD_23&#34; price-type=&#34;hourly&#34; decimals=&#34;4&#34;  &gt;&lt;span class=&#34;visually-hidden&#34;&gt;€ 0.0572, excl. VAT&lt;/span&gt;&lt;/ho-price-container&gt;&lt;/ho-localization-provider&gt; GB / per month.&lt;/p&gt;" product-key="CLOUD_23" price-type="hourly" billingtext="Billing on an hourly basis"></ho-block-storage-calculator>
+<a class="btn btn-lg btn-prio-3 on-light sliding-background sliding-bottom-border" data-event-action="Cost-Optimized" data-event-category="Info" data-event-type="1" href="/cloud/cost-optimized/">
+        Explore this plan
+        
+    </a>
+<a class="btn btn-lg btn-prio-3 on-light sliding-background sliding-bottom-border" data-event-action="Regular-Performance" data-event-category="Info" data-event-type="1" href="/cloud/regular-performance/">
+        Explore this plan
+        
+    </a>
+<a class="btn btn-lg btn-prio-3 on-light sliding-background sliding-bottom-border" data-event-action="General-Purpose" data-event-category="Info" data-event-type="1" href="/cloud/general-purpose/">
+        Explore this plan
+        
+    </a>
+</body></html>

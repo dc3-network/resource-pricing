@@ -31,6 +31,19 @@ import (
 // a cap; at or above it, the bill never reaches it.
 const capHours = 740
 
+// MonthHours is the hours in a month of a component priced per month (block storage per GB-month, an IPv4 address per month):
+// 52 weeks of 168 hours over 12 months.
+const MonthHours = 52 * 7 * 24 / 12
+
+// hourlyScale is the fractional digits a price per month divided into hours is rounded to: 12 keeps at least six significant
+// digits of any price above 0.0001 a GB-month.
+const hourlyScale = 12
+
+// MonthlyToHourly returns a positive monthly amount per hour, over MonthHours, rounded half up to hourlyScale places.
+func MonthlyToHourly(monthly *big.Rat) string {
+	return decimal.Round(new(big.Rat).Quo(monthly, big.NewRat(MonthHours, 1)), hourlyScale)
+}
+
 // OnDemandPrice returns the on-demand price per hour of an hourly and a monthly amount as an upstream states them ("" when
 // absent): the hourly amount, with the monthly amount as monthly_cap when it is a cap, or nil without a positive hourly
 // amount. Every published cloud price is per hour, and none of the providers whose amounts come through here (Vultr,

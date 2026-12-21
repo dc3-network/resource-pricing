@@ -51,10 +51,12 @@ const (
 	ClassFormat = "format_changed"
 )
 
-// Result holds the normalized records of one collection. Exactly one slice is used, matching the collector's Kind.
+// Result holds the normalized records of one collection. Exactly one field is used, matching the collector's Kind.
 type Result struct {
 	Offers []*model.CloudOffer
 	Prices []*model.HardwarePrice
+	// Rates is an FX reference file; the pipeline sets its publisher and sorts its rates.
+	Rates *model.FxRateFile
 }
 
 // Collector collects one source.
@@ -63,7 +65,7 @@ type Collector interface {
 	ID() string
 	// Kind is the kind of file the source writes.
 	Kind() model.FileKind
-	// Provider is the provider (cloud) or vendor (hardware) whose file the source writes.
+	// Provider is the provider (cloud), vendor (hardware) or publisher (fx) whose file the source writes.
 	Provider() string
 	Cadence() Cadence
 	// RequiredEnv lists environment variables that must be set for Collect to run.

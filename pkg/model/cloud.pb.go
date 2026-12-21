@@ -266,8 +266,9 @@ func (PricingModel) EnumDescriptor() ([]byte, []int) {
 	return file_dc3_pricing_v1_cloud_proto_rawDescGZIP(), []int{3}
 }
 
-// The unit a price amount is charged per. Every published cloud price and market aggregate is PRICE_UNIT_HOUR; the other
-// values are kept because /v1 only changes additively, and are never published.
+// The unit a price amount is charged per. Every published cloud price and market aggregate is PRICE_UNIT_HOUR but an egress
+// component's, which is PRICE_UNIT_GIB; the other values are kept because /v1 only changes additively, and are never
+// published.
 type PriceUnit int32
 
 const (
@@ -702,11 +703,12 @@ func (x *Gpu) GetFraction() float64 {
 type Price struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Model PricingModel           `protobuf:"varint,1,opt,name=model,proto3,enum=dc3.pricing.v1.PricingModel" json:"model,omitempty"`
-	// Always PRICE_UNIT_HOUR: every cloud price is per hour.
+	// PRICE_UNIT_HOUR, but PRICE_UNIT_GIB for an egress component: every cloud price but egress is per hour.
 	Unit PriceUnit `protobuf:"varint,2,opt,name=unit,proto3,enum=dc3.pricing.v1.PriceUnit" json:"unit,omitempty"`
 	// ISO 4217 code, in the source currency.
 	Currency string `protobuf:"bytes,3,opt,name=currency,proto3" json:"currency,omitempty"`
-	// Price per hour of the offer; for a component offer, per unit of the component per hour (e.g. per GiB of memory per hour).
+	// Price per hour of the offer; for a component offer, per unit of the component per hour (e.g. per GiB of memory per hour),
+	// or per GiB transferred for egress. A price stated per month is divided by 728 hours (52 weeks over 12 months).
 	Amount string `protobuf:"bytes,4,opt,name=amount,proto3" json:"amount,omitempty"`
 	// Monthly ceiling on usage-based billing, in the same currency; unset when there is none.
 	MonthlyCap    string `protobuf:"bytes,5,opt,name=monthly_cap,json=monthlyCap,proto3" json:"monthly_cap,omitempty"`

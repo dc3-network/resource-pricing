@@ -55,6 +55,31 @@ func TestCanonical(t *testing.T) {
 	}
 }
 
+func TestRound(t *testing.T) {
+	cases := []struct {
+		r     *big.Rat
+		scale int
+		want  string
+	}{
+		{big.NewRat(1, 3), 4, "0.3333"},
+		{big.NewRat(2, 3), 4, "0.6667"},
+		// half rounds away from zero
+		{big.NewRat(5, 1000), 2, "0.01"},
+		{big.NewRat(-5, 1000), 2, "-0.01"},
+		{big.NewRat(-1, 3), 2, "-0.33"},
+		{big.NewRat(1, 2), 0, "1"},
+		// trailing zeros are dropped
+		{big.NewRat(11, 10), 4, "1.1"},
+		{big.NewRat(1, 1000), 2, "0"},
+	}
+
+	for _, c := range cases {
+		if got := Round(c.r, c.scale); got != c.want {
+			t.Errorf("Round(%s, %d) = %q, want %q", c.r.RatString(), c.scale, got, c.want)
+		}
+	}
+}
+
 func TestPositive(t *testing.T) {
 	if !Positive("0.0001") || Positive("0") || Positive("-1") || Positive("x") {
 		t.Fatal("Positive misclassified a value")

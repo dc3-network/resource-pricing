@@ -9,6 +9,7 @@ The following instance types support the DLAMI. For information about GPU instan
 **Note**  
 The size of your model should be a factor in choosing an instance. If your model exceeds an instance's available RAM, choose a different instance type with enough memory for your application. 
 + [Amazon EC2 P7-Rubin Instances](https://aws.amazon.com/ec2/instance-types/p7/) have up to 8 NVIDIA Rubin GPUs.
++ [Amazon EC2 P7-VeraRubin Instances](https://aws.amazon.com/ec2/instance-types/p7/) have up to 4 NVIDIA Vera Rubin GPUs.
 + [Amazon EC2 P6-B200 Instances](https://aws.amazon.com/ec2/instance-types/p6/) have up to 8 NVIDIA Blackwell B200 GPUs.
 + [Amazon EC2 P6-B300 Instances](https://aws.amazon.com/ec2/instance-types/p6/) have up to 8 NVIDIA Blackwell B300 GPUs.
 + [Amazon EC2 P6e-GB200 Instances](https://aws.amazon.com/ec2/instance-types/p6/) have up to 4 NVIDIA Blackwell GB200 GPUs.

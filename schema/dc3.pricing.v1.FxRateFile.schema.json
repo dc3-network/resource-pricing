@@ -1,0 +1,32 @@
+{
+  "$id": "dc3.pricing.v1.FxRateFile.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One published FX reference file: /v1/fx/\u003cpublisher\u003e.json. Reference data only: prices in other files stay in their source\n currency and are never converted.",
+  "properties": {
+    "base": {
+      "default": "",
+      "description": "ISO 4217 code of the currency each rate prices one unit of.",
+      "type": "string"
+    },
+    "date": {
+      "default": "",
+      "description": "Reference date as the publisher states it, YYYY-MM-DD: upstream data, not a fetch time.",
+      "type": "string"
+    },
+    "publisher": {
+      "default": "",
+      "description": "Provider id of the publisher (e.g. ecb).",
+      "type": "string"
+    },
+    "rates": {
+      "description": "Rates sorted by id.",
+      "items": {
+        "$ref": "dc3.pricing.v1.FxRate.schema.json"
+      },
+      "type": "array"
+    }
+  },
+  "title": "Fx Rate File",
+  "type": "object"
+}

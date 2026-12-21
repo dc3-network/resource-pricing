@@ -42,6 +42,16 @@ func (m *manual) RequiredEnv() []string      { return nil }
 func (m *manual) Collect(_ context.Context) (*collector.Result, error) {
 	rel := m.src.ID + ".json"
 
+	if m.Kind() == model.FileKind_FILE_KIND_FX {
+		f := &model.FxRateFile{}
+
+		if ok, lErr := store.Load(filepath.Clean(m.dir), rel, f); !ok || lErr != nil {
+			return nil, collector.Fail(collector.ClassParse)
+		}
+
+		return &collector.Result{Rates: f}, nil
+	}
+
 	if m.Kind() == model.FileKind_FILE_KIND_HARDWARE {
 		f := &model.HardwarePriceFile{}
 

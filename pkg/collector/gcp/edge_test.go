@@ -270,7 +270,7 @@ func TestDatasetRejectsConflictsAndEmptyPages(t *testing.T) {
 }
 
 func TestCountsFloors(t *testing.T) {
-	floor := counts{machineTypes: minMachineTypes, regions: minRegions, shown: minShown, families: minFamilies}
+	floor := counts{machineTypes: minMachineTypes, regions: minRegions, shown: minShown, families: minFamilies, storage: minStorage, egress: minEgress, egressRegions: minEgressRegions, ipv4: minRegions}
 
 	if err := floor.check(); err != nil {
 		t.Fatal(err)
@@ -281,6 +281,11 @@ func TestCountsFloors(t *testing.T) {
 		"regions":       func(n *counts) { n.regions-- },
 		"shown":         func(n *counts) { n.shown-- },
 		"families":      func(n *counts) { n.families-- },
+		"disk type":     func(n *counts) { n.missingDisks++ },
+		"storage":       func(n *counts) { n.storage-- },
+		"egress":        func(n *counts) { n.egress-- },
+		"egress region": func(n *counts) { n.egressRegions-- },
+		"IPv4 region":   func(n *counts) { n.ipv4-- },
 	}
 
 	for name, f := range below {
@@ -429,6 +434,11 @@ func TestCollectFormatChecks(t *testing.T) {
 		// the price tables give no memory for H100
 		"GPU memory undocumented":   mutated(t, gpuDocsURL, "`a3-highgpu-8g` |", "`a3-highgpu-9g` |"),
 		"known category not linked": mutated(t, overviewURL, "/storage-optimized", "/storage"),
+		// a known disk type is no longer read, the egress rows or the IPv4 row are renamed, a unit changes
+		"disk type renamed":  mutated(t, diskURL, "Hyperdisk ML provisioned space", "Hyperdisk ML capacity"),
+		"egress renamed":     mutated(t, networkURL, "Network (data transfer out) TO", "Data transfer out to"),
+		"IPv4 renamed":       mutated(t, networkURL, "Static and ephemeral IP addresses in use on", "Addresses in use on"),
+		"egress unit change": mutated(t, networkURL, "/ 1 gibibyte, per", "/ 1 gigabyte, per"),
 	}
 
 	for name, client := range cases {
@@ -451,7 +461,7 @@ func TestCollectSkipsOtherPages(t *testing.T) {
 
 	res, cErr := New(collector.NewReplayClient(dir)).Collect(context.Background())
 
-	if cErr != nil || len(res.Offers) != 2074 {
+	if cErr != nil || len(res.Offers) != 3566 {
 		t.Fatalf("got %v", cErr)
 	}
 }

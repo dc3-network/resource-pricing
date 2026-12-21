@@ -20,6 +20,7 @@ package cherry
 
 import (
 	"context"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -65,17 +66,64 @@ func TestCollectFixtures(t *testing.T) {
 		byID[o.GetId()] = o
 		regions[o.GetRegion()] = true
 
-		if r := o.GetResources(); r.GetVcpu() <= 0 || r.GetMemoryGib() <= 0 || o.GetRegion() == collector.Global {
-			t.Fatalf("%s: resources %v region %s", o.GetId(), r, o.GetRegion())
+		if o.GetRegion() == collector.Global {
+			t.Fatalf("%s: region %s", o.GetId(), o.GetRegion())
 		}
 
-		if p := o.GetPrice(); p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR || p.GetCurrency() != currency || p.GetMonthlyCap() != "" || p.GetModel() != model.PricingModel_PRICING_MODEL_ON_DEMAND {
+		if p := o.GetPrice(); p.GetCurrency() != currency || p.GetMonthlyCap() != "" || p.GetModel() != model.PricingModel_PRICING_MODEL_ON_DEMAND {
 			t.Fatalf("%s: price %v", o.GetId(), p)
+		}
+
+		if o.GetKind() == model.OfferKind_OFFER_KIND_COMPONENT {
+			continue
+		}
+
+		if r := o.GetResources(); r.GetVcpu() <= 0 || r.GetMemoryGib() <= 0 || o.GetPrice().GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR {
+			t.Fatalf("%s: resources %v price %v", o.GetId(), r, o.GetPrice())
 		}
 	}
 
-	if len(byID) < minOffers || len(byID) > 1000 {
+	// Today: 288 instances, Elastic Block Storage in one region, and egress and a floating IP in each of 7.
+	if len(byID) < minOffers+10 || len(byID) > 1000 {
 		t.Fatalf("%d offers", len(byID))
+	}
+
+	components := []struct {
+		id, amount string
+		part       model.Component
+		class      model.ResourceClass
+		unit       model.PriceUnit
+		attrs      map[string]string
+	}{
+		// €0.066 per GB-month is 0.070866960384 per GiB-month, over 728 hours, rounded once to 12 places
+		{"cherry:lt-siauliai:elastic-block-storage:on_demand:storage_gib", "0.000097344726", model.Component_COMPONENT_STORAGE_GIB, model.ResourceClass_RESOURCE_CLASS_BAREMETAL, model.PriceUnit_PRICE_UNIT_HOUR, map[string]string{"storage_type": "block", "stated_price": "0.066", "stated_unit": "GB-month"}},
+		// €0.50 per TB, per GiB exactly; Singapore and Tokyo at the Asia-Pacific €1.69 per TB
+		{"cherry:de-frankfurt:internet:on_demand:egress_gib", "0.000536870912", model.Component_COMPONENT_EGRESS_GIB, model.ResourceClass_RESOURCE_CLASS_VM, model.PriceUnit_PRICE_UNIT_GIB, map[string]string{"stated_price": "0.50", "stated_unit": "TB", "free_allowance": "included with each plan"}},
+		{"cherry:sg-singapore:internet:on_demand:egress_gib", "0.00181462368256", model.Component_COMPONENT_EGRESS_GIB, model.ResourceClass_RESOURCE_CLASS_VM, model.PriceUnit_PRICE_UNIT_GIB, map[string]string{"stated_price": "1.69", "stated_unit": "TB", "free_allowance": "included with each plan"}},
+		{"cherry:jp-tokyo:internet:on_demand:egress_gib", "0.00181462368256", model.Component_COMPONENT_EGRESS_GIB, model.ResourceClass_RESOURCE_CLASS_VM, model.PriceUnit_PRICE_UNIT_GIB, map[string]string{"stated_price": "1.69", "stated_unit": "TB", "free_allowance": "included with each plan"}},
+		// stated per hour, published as stated
+		{"cherry:se-stockholm:floating-ip:on_demand:ipv4", "0.003", model.Component_COMPONENT_IPV4, model.ResourceClass_RESOURCE_CLASS_VM, model.PriceUnit_PRICE_UNIT_HOUR, map[string]string{}},
+	}
+
+	for _, c := range components {
+		o := byID[c.id]
+
+		if o == nil {
+			t.Errorf("missing %s", c.id)
+
+			continue
+		}
+
+		p := o.GetPrice()
+
+		if p.GetAmount() != c.amount || p.GetUnit() != c.unit || o.GetKind() != model.OfferKind_OFFER_KIND_COMPONENT || o.GetComponent() != c.part || o.GetClass() != c.class || o.GetResources() != nil || !maps.Equal(o.GetAttrs(), c.attrs) {
+			t.Errorf("%s: got %v", c.id, o)
+		}
+	}
+
+	// Elastic Block Storage is sold in Lithuania only.
+	if byID["cherry:nl-amsterdam:elastic-block-storage:on_demand:storage_gib"] != nil {
+		t.Error("elastic block storage outside lt-siauliai")
 	}
 
 	for _, code := range []string{"de-frankfurt", "jp-tokyo", "lt-siauliai", "nl-amsterdam", "se-stockholm", "sg-singapore", "us-chicago"} {

@@ -39,15 +39,22 @@ func TestCollectFixtures(t *testing.T) {
 
 	byID := map[string]*model.CloudOffer{}
 	regions := map[string]bool{}
+	components := map[model.Component]int{}
 
 	for _, o := range res.Offers {
 		byID[o.GetId()] = o
 		regions[o.GetRegion()] = true
+		components[o.GetComponent()]++
 	}
 
-	// Replay reads the first five locations by code: 2,355 rows, all of which become offers.
-	if len(byID) != 2355 || len(res.Offers) != len(byID) {
+	// Replay reads the first five locations by code: 2,363 rows, all of which become offers, and 54 component records (four
+	// regions with seven volume types, four egress tiers and an IPv4 price; the Lagos Local Zone with gp2, the tiers and IPv4).
+	if len(byID) != 2417 || len(res.Offers) != len(byID) {
 		t.Fatalf("%d offers, %d distinct", len(res.Offers), len(byID))
+	}
+
+	if want := map[model.Component]int{model.Component_COMPONENT_UNSPECIFIED: 2363, model.Component_COMPONENT_STORAGE_GIB: 29, model.Component_COMPONENT_EGRESS_GIB: 20, model.Component_COMPONENT_IPV4: 5}; !maps.Equal(components, want) {
+		t.Fatalf("components %v", components)
 	}
 
 	if want := map[string]bool{"af-south-1": true, "af-south-1-los-1": true, "ap-east-1": true, "ap-east-2": true, "ap-northeast-1": true}; !maps.Equal(regions, want) {
@@ -114,7 +121,40 @@ func TestCollectFixtures(t *testing.T) {
 		}
 	}
 
+	free := "100 GB per month, aggregated across all AWS services and Regions"
+	parts := []struct {
+		id     string
+		part   model.Component
+		unit   model.PriceUnit
+		amount string
+		attrs  map[string]string
+	}{
+		// 0.096 per GB-month is 0.096 × 1.073741824 / 728 per GiB-hour, rounded once to 12 places
+		{"aws:ap-northeast-1:gp3:on_demand:storage_gib", model.Component_COMPONENT_STORAGE_GIB, model.PriceUnit_PRICE_UNIT_HOUR, "0.000141592328", map[string]string{"storage_type": "block", "stated_price": "0.096", "stated_unit": "GB-month"}},
+		{"aws:af-south-1-los-1:gp2:on_demand:storage_gib", model.Component_COMPONENT_STORAGE_GIB, model.PriceUnit_PRICE_UNIT_HOUR, "0.000290559257", map[string]string{"storage_type": "block", "stated_price": "0.197", "stated_unit": "GB-month", "location_type": "local_zone"}},
+		// a middle tier: 0.147 per GB is 0.157840048128 per GiB, from 10,240 to 51,200 GB a month
+		{"aws:af-south-1:internet:on_demand:egress_gib.from-10240gb", model.Component_COMPONENT_EGRESS_GIB, model.PriceUnit_PRICE_UNIT_GIB, "0.157840048128", map[string]string{"stated_price": "0.147", "stated_unit": "GB", "tier_from_gib": "9536.7431640625", "tier_to_gib": "47683.7158203125", "free_allowance": free}},
+		// the last tier is open-ended
+		{"aws:ap-northeast-1:internet:on_demand:egress_gib.from-153600gb", model.Component_COMPONENT_EGRESS_GIB, model.PriceUnit_PRICE_UNIT_GIB, "0.090194313216", map[string]string{"stated_price": "0.084", "stated_unit": "GB", "tier_from_gib": "143051.1474609375", "free_allowance": free}},
+		{"aws:af-south-1-los-1:public-ipv4:on_demand:ipv4", model.Component_COMPONENT_IPV4, model.PriceUnit_PRICE_UNIT_HOUR, "0.005", map[string]string{"location_type": "local_zone"}},
+		// io2 is keyed "GB month", not "GB Mo"
+		{"aws:af-south-1:io2:on_demand:storage_gib", model.Component_COMPONENT_STORAGE_GIB, model.PriceUnit_PRICE_UNIT_HOUR, "0.000242181878", map[string]string{"storage_type": "block", "stated_price": "0.1642", "stated_unit": "GB-month"}},
+	}
+
+	for _, c := range parts {
+		o := byID[c.id]
+		p := o.GetPrice()
+
+		if o.GetKind() != model.OfferKind_OFFER_KIND_COMPONENT || o.GetComponent() != c.part || o.GetClass() != model.ResourceClass_RESOURCE_CLASS_VM || p.GetUnit() != c.unit || p.GetAmount() != c.amount || p.GetCurrency() != "USD" || p.GetModel() != model.PricingModel_PRICING_MODEL_ON_DEMAND || !maps.Equal(o.GetAttrs(), c.attrs) || o.GetSource() != ID || o.GetResources() != nil {
+			t.Errorf("%s: got %v", c.id, o)
+		}
+	}
+
 	for _, o := range res.Offers {
+		if o.GetKind() == model.OfferKind_OFFER_KIND_COMPONENT {
+			continue
+		}
+
 		r := o.GetResources()
 
 		if r.GetVcpu() <= 0 || r.GetMemoryGib() <= 0 || o.GetKind() != model.OfferKind_OFFER_KIND_INSTANCE || o.GetSource() != ID || o.GetProvider() != provider {

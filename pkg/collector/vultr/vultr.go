@@ -16,7 +16,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// Package vultr collects Vultr cloud compute and bare metal plan list prices from the public, unauthenticated API v2.
+// Package vultr collects Vultr cloud compute and bare metal plan list prices from the public, unauthenticated API v2, and
+// the reserved IP price from Vultr's docs.
 package vultr
 
 import (
@@ -138,7 +139,8 @@ type plan struct {
 
 // Collect emits one on-demand record per plan and location the plan lists. location_cost overrides replace the base
 // price; with an hourly price the monthly price becomes monthly_cap. Plans Vultr does not deploy on demand, free plans
-// and GPU plans that do not state their GPU count and model are left out.
+// and GPU plans that do not state their GPU count and model are left out. A reserved IP is priced per hour in every region
+// (see reservedIP).
 func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	plans, pErr := fetchAll(ctx, c.client, "/plans", false)
 
@@ -156,7 +158,21 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		return nil, collector.Fail(collector.ClassFormat)
 	}
 
-	return offers(append(plans, metal...))
+	res, oErr := offers(append(plans, metal...))
+
+	if oErr != nil {
+		return nil, oErr
+	}
+
+	ips, iErr := reservedIP(ctx, c.client)
+
+	if iErr != nil {
+		return nil, iErr
+	}
+
+	res.Offers = append(res.Offers, ips...)
+
+	return res, nil
 }
 
 func fetchAll(ctx context.Context, client *collector.HTTPClient, path string, metal bool) ([]plan, error) {

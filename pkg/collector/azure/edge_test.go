@@ -128,8 +128,8 @@ func TestPreferredIsATotalOrder(t *testing.T) {
 
 	for i, a := range ranked {
 		for j, b := range ranked {
-			if i != j && preferred(a, b, now) != (i < j) {
-				t.Errorf("preferred(%d, %d) = %v", i, j, preferred(a, b, now))
+			if i != j && preferred(a.it, b.it, now) != (i < j) {
+				t.Errorf("preferred(%d, %d) = %v", i, j, preferred(a.it, b.it, now))
 			}
 		}
 	}

@@ -174,7 +174,8 @@ func published(rel string, first time.Time) (bool, error) {
 func describe(rel string, b []byte, m proto.Message) *model.IndexFile {
 	sum := sha256.Sum256(b)
 	entry := &model.IndexFile{Path: rel, Bytes: uint32(len(b)), Sha256: hex.EncodeToString(sum[:]), Schema: "schema/" + validate.SchemaFile(m)}
-	// rel is cloud/<provider>/<region>.json, hardware/<vendor>.json or changes/<yyyy>/<yyyy-mm-dd>.json; validation checked it.
+	// rel is cloud/<provider>/<region>.json, hardware/<vendor>.json, fx/<publisher>.json or changes/<yyyy>/<yyyy-mm-dd>.json;
+	// validation checked it.
 	parts := strings.Split(strings.TrimSuffix(rel, ".json"), "/")
 
 	switch f := m.(type) {
@@ -182,6 +183,8 @@ func describe(rel string, b []byte, m proto.Message) *model.IndexFile {
 		entry.Kind, entry.Provider, entry.Region, entry.Records = model.FileKind_FILE_KIND_CLOUD, parts[1], parts[2], int32(len(f.GetOffers()))
 	case *model.HardwarePriceFile:
 		entry.Kind, entry.Provider, entry.Records = model.FileKind_FILE_KIND_HARDWARE, parts[1], int32(len(f.GetPrices()))
+	case *model.FxRateFile:
+		entry.Kind, entry.Provider, entry.Records = model.FileKind_FILE_KIND_FX, parts[1], int32(len(f.GetRates()))
 	case *model.ChangeSet:
 		entry.Kind, entry.Records = model.FileKind_FILE_KIND_CHANGES, int32(len(f.GetChanges()))
 	}

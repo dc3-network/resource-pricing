@@ -25,6 +25,7 @@ import (
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/azure"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/cherry"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/digitalocean"
+	_ "github.com/dc3-network/resource-pricing/pkg/collector/ecb"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/fly"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/gcp"
 	_ "github.com/dc3-network/resource-pricing/pkg/collector/hetzner"

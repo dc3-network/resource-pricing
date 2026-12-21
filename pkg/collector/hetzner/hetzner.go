@@ -20,7 +20,8 @@
 // needs a token. The cloud overview page (www.hetzner.com/cloud/) links the category pages (cost-optimized,
 // regular-performance, general-purpose), which list every server type with its specs and the locations it is sold in (see
 // page.go). Prices come from the price list those pages load, live_data_prices.json, which gives each price-list product's
-// hourly and monthly price per datacenter, net of VAT, in EUR and USD.
+// hourly and monthly price per datacenter, net of VAT, in EUR and USD. The block storage page names the Volumes product,
+// and the category pages the primary IPv4 and additional traffic products (see components.go).
 package hetzner
 
 import (
@@ -41,6 +42,7 @@ const (
 	provider     = "hetzner"
 	host         = "www.hetzner.com"
 	overviewURL  = "https://" + host + "/cloud/"
+	storageURL   = overviewURL + "block-storage/"
 	pricesURL    = "https://" + host + "/_resources/app/data/app/live_data_prices.json"
 	currency     = "EUR"
 	maxPageBytes = 8 << 20
@@ -101,7 +103,8 @@ type amounts struct {
 	Monthly map[string]string `json:"monthly"`
 }
 
-// Collect emits one on-demand record per server type and location its category page sells it in.
+// Collect emits one on-demand record per server type and location its category page sells it in, and the Volumes, traffic
+// and primary IPv4 components of every such location.
 func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	overview, oErr := c.client.GetBytes(ctx, overviewURL, nil, maxPageBytes)
 
@@ -144,13 +147,39 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		return nil, collector.Fail(collector.ClassFormat)
 	}
 
+	storage, bErr := c.client.GetBytes(ctx, storageURL, nil, maxPageBytes)
+
+	if bErr != nil {
+		return nil, bErr
+	}
+
+	v, vErr := volumePrice(storage)
+
+	if vErr != nil {
+		return nil, vErr
+	}
+
 	var prices priceList
 
 	if err := c.client.GetJSON(ctx, pricesURL, nil, &prices); err != nil {
 		return nil, err
 	}
 
-	return offers(types, prices)
+	res, cErr := offers(types, prices)
+
+	if cErr != nil {
+		return nil, cErr
+	}
+
+	parts, pErr := components(types, v, prices)
+
+	if pErr != nil {
+		return nil, pErr
+	}
+
+	res.Offers = append(res.Offers, parts...)
+
+	return res, nil
 }
 
 // plausible reports whether enough category pages listed enough server types.

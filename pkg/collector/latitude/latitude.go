@@ -19,6 +19,7 @@
 // Package latitude collects Latitude.sh bare metal plan list prices from the public pricing page, which embeds the plans as
 // the API's GET /plans returns them (https://www.latitude.sh/docs/api-reference/get-plans), with camelCase keys: per plan
 // its specs and, per region (a country), its prices and the locations (sites) that offer it. The API itself needs a key.
+// Block storage, egress and IPv4 components come from the storage and networking pricing pages (see components).
 package latitude
 
 import (
@@ -26,6 +27,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -151,7 +153,8 @@ type price struct {
 	Month *json.Number `json:"month"`
 }
 
-// Collect emits one on-demand record per bare metal plan and location the plan's regions list.
+// Collect emits one on-demand record per bare metal plan and location the plan's regions list, and the block storage,
+// egress and IPv4 components (see components).
 func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	body, gErr := c.client.GetBytes(ctx, pricingURL, nil, maxPageBytes)
 
@@ -165,11 +168,57 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		return nil, pErr
 	}
 
-	return offers(plans)
+	res, oErr := offers(plans)
+
+	if oErr != nil {
+		return nil, oErr
+	}
+
+	pages := map[string][]byte{}
+
+	for _, u := range []string{storageURL, networkURL, elasticURL} {
+		page, sErr := c.client.GetBytes(ctx, u, nil, maxPageBytes)
+
+		if sErr != nil {
+			return nil, sErr
+		}
+
+		pages[u] = page
+	}
+
+	extra, cErr := components(pages[storageURL], pages[networkURL], pages[elasticURL], sitesOf(res.Offers))
+
+	if cErr != nil {
+		return nil, cErr
+	}
+
+	res.Offers = append(res.Offers, extra...)
+
+	return res, nil
 }
 
-// TrimFixture keeps only the pricing page's payload scripts, in the shape payload reads.
-func (c *Collector) TrimFixture(_ *http.Request, body []byte) ([]byte, error) {
+// sitesOf returns the regions of offers, sorted.
+func sitesOf(offers []*model.CloudOffer) []string {
+	var out []string
+
+	for _, o := range offers {
+		if !slices.Contains(out, o.GetRegion()) {
+			out = append(out, o.GetRegion())
+		}
+	}
+
+	slices.Sort(out)
+
+	return out
+}
+
+// TrimFixture keeps only the compute pricing page's payload scripts, in the shape payload reads. The storage and networking
+// pages, whose tables are read too, and the Elastic IPs docs are recorded whole.
+func (c *Collector) TrimFixture(req *http.Request, body []byte) ([]byte, error) {
+	if req.URL.String() != pricingURL {
+		return body, nil
+	}
+
 	var b strings.Builder
 
 	b.WriteString("<!doctype html><html><body>\n")
@@ -210,22 +259,10 @@ func payload(page []byte) (string, error) {
 // pagePlans returns the bare metal plans of the pricing page, failing with format_changed when the plans prop is missing or
 // lists implausibly few plans.
 func pagePlans(page []byte) ([]plan, error) {
-	p, pErr := payload(page)
-
-	if pErr != nil {
-		return nil, pErr
-	}
-
-	i := strings.Index(p, plansProp)
-
-	if i < 0 {
-		return nil, collector.Fail(collector.ClassFormat)
-	}
-
 	var data plansData
 
-	if err := json.NewDecoder(strings.NewReader(p[i+len(plansProp):])).Decode(&data); err != nil {
-		return nil, collector.Fail(collector.ClassFormat)
+	if err := decodeProp(page, &data); err != nil {
+		return nil, err
 	}
 
 	if len(data.Servers) < minPlans {
@@ -233,6 +270,28 @@ func pagePlans(page []byte) ([]plan, error) {
 	}
 
 	return data.Servers, nil
+}
+
+// decodeProp decodes the plans prop of a pricing page's payload into v, failing with format_changed when it is missing or
+// does not decode.
+func decodeProp(page []byte, v any) error {
+	p, pErr := payload(page)
+
+	if pErr != nil {
+		return pErr
+	}
+
+	i := strings.Index(p, plansProp)
+
+	if i < 0 {
+		return collector.Fail(collector.ClassFormat)
+	}
+
+	if err := json.NewDecoder(strings.NewReader(p[i+len(plansProp):])).Decode(v); err != nil {
+		return collector.Fail(collector.ClassFormat)
+	}
+
+	return nil
 }
 
 // offers builds the records of plans and fails with format_changed when too few plans, locations or records resolve, a

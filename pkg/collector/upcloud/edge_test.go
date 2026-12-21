@@ -20,6 +20,7 @@ package upcloud
 
 import (
 	"encoding/json"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -63,7 +64,13 @@ func fakePlan(name string, cores int) plan {
 	return plan{Name: name, CoreNumber: float64(cores), MemoryAmount: float64(cores * 2 * 1024), Category: "general", GPUAmount: "$undefined", GPUModel: "$undefined"}
 }
 
-// fakeCalculator returns zones public zones pricing plans plans each, and the plan list. Plan i is (i+1)xCPU-(2i+2)GB.
+// fakeParts are the component entries of a fake zone's price list (partEntries of them components), with a backup price.
+var fakeParts = map[string]json.RawMessage{"storage_maxiops": json.RawMessage(`{"amount":1,"price":0.031}`), "storage_standard": json.RawMessage(`{"amount":1,"price":0.0159}`), "storage_hdd": json.RawMessage(`{"amount":1,"price":0.0139}`), "ipv4_address": json.RawMessage(`{"amount":1,"price":0.4812}`), "storage_backup": json.RawMessage(`{"amount":1,"price":0.0078}`)}
+
+const partEntries = 4
+
+// fakeCalculator returns zones public zones pricing plans plans each, and the components, and the plan list. Plan i is
+// (i+1)xCPU-(2i+2)GB.
 func fakeCalculator(zones int, plans int) (*prices, []plan) {
 	pr := &prices{Currencies: []rate{{Code: "EUR", Rate: "0.01"}}}
 	var list []plan
@@ -79,6 +86,8 @@ func fakeCalculator(zones int, plans int) (*prices, []plan) {
 		for _, p := range list {
 			entries[planKey+p.Name] = json.RawMessage(`{"amount":1,"price":1.7857}`)
 		}
+
+		maps.Copy(entries, fakeParts)
 
 		pr.EURPrices = append(pr.EURPrices, entries)
 		pr.Zones = append(pr.Zones, zone{ID: region, Public: "yes"})
@@ -159,7 +168,7 @@ func TestBuildOffers(t *testing.T) {
 	pr, list := fakeCalculator(minZones, plans)
 	ok, okErr := buildOffers(pr, list, nil)
 
-	if okErr != nil || len(ok) != minZones*plans {
+	if okErr != nil || len(ok) != minZones*(plans+partEntries) {
 		t.Fatalf("baseline: %d %v", len(ok), okErr)
 	}
 
@@ -170,7 +179,7 @@ func TestBuildOffers(t *testing.T) {
 	extra.EURPrices = append(extra.EURPrices, extra.EURPrices[2], map[string]json.RawMessage{"name": json.RawMessage(`"zz-unl1"`), planKey + "1xCPU-2GB": json.RawMessage(`{"amount":1,"price":1}`)})
 	extra.Zones = append(extra.Zones, zone{ID: "zz-new1", Public: "yes"})
 
-	if got, err := buildOffers(extra, extraList, nil); err != nil || len(got) != minZones*plans {
+	if got, err := buildOffers(extra, extraList, nil); err != nil || len(got) != minZones*(plans+partEntries) {
 		t.Fatalf("left out: %d %v", len(got), err)
 	}
 
@@ -184,6 +193,12 @@ func TestBuildOffers(t *testing.T) {
 		unresolved.EURPrices[0][planKey+"X-"+strconv.Itoa(i)] = json.RawMessage(`{"amount":1,"price":1}`)
 	}
 
+	// The floors are exactly met by minZones zones: one zone short of a tier, or of an address, falls below them.
+	fewVolumes, fewVolumesList := fakeCalculator(minZones, plans)
+	delete(fewVolumes.EURPrices[0], "storage_hdd")
+	fewAddresses, fewAddressesList := fakeCalculator(minZones, plans)
+	delete(fewAddresses.EURPrices[0], ipv4Key)
+
 	cases := map[string]struct {
 		pr    *prices
 		plans []plan
@@ -191,6 +206,8 @@ func TestBuildOffers(t *testing.T) {
 		"too few zones":      {fewZones, fewZonesList},
 		"too few offers":     {fewOffers, fewOffersList},
 		"coverage under 95%": {unresolved, unresolvedList},
+		"too few volumes":    {fewVolumes, fewVolumesList},
+		"too few addresses":  {fewAddresses, fewAddressesList},
 	}
 
 	for name, c := range cases {
@@ -297,7 +314,7 @@ func TestTrimFixture(t *testing.T) {
 	trimmed, tErr := c.TrimFixture(calc, page(rows(pr, plans)))
 	got, gotPlans, gErr := parseCalculator(trimmed)
 
-	if tErr != nil || gErr != nil || strings.Contains(string(trimmed), "server_core") || len(got.EURPrices[0]) != minPlans+1 || len(got.Zones) != minZones || len(gotPlans) != minPlans || !inCents(got.Currencies) {
+	if tErr != nil || gErr != nil || strings.Contains(string(trimmed), "server_core") || strings.Contains(string(trimmed), "storage_backup") || len(got.EURPrices[0]) != minPlans+partEntries+1 || len(got.Zones) != minZones || len(gotPlans) != minPlans || !inCents(got.Currencies) {
 		t.Fatalf("trimmed: %v %v", tErr, gErr)
 	}
 
@@ -307,5 +324,54 @@ func TestTrimFixture(t *testing.T) {
 
 	if kept, err := c.TrimFixture(docs, []byte(gpuTable)); err != nil || string(kept) != gpuTable {
 		t.Fatalf("docs: %v", err)
+	}
+}
+
+// TestComponent prices an entry per unit per hour in EUR, leaves out a missing or free entry, and fails on an entry priced
+// per more than one unit or without a positive decimal price.
+func TestComponent(t *testing.T) {
+	storage := model.Component_COMPONENT_STORAGE_GIB
+	o, oErr := component("de-fra1", "maxiops", "storage_gib", storage, json.RawMessage(`{"amount":1,"price":0.031}`))
+
+	if oErr != nil || o.GetId() != "upcloud:de-fra1:maxiops:on_demand:storage_gib" || o.GetPrice().GetAmount() != "0.00031" || o.GetPrice().GetMonthlyCap() != "" || o.GetKind() != model.OfferKind_OFFER_KIND_COMPONENT || o.GetComponent() != storage {
+		t.Fatalf("baseline: %v %v", o, oErr)
+	}
+
+	for name, raw := range map[string]json.RawMessage{"missing": nil, "free": json.RawMessage(`{"amount":1,"price":0}`)} {
+		if o, err := component("de-fra1", "maxiops", "storage_gib", storage, raw); o != nil || err != nil {
+			t.Errorf("%s: %v %v", name, o, err)
+		}
+	}
+
+	_, aErr := component("de-fra1", "maxiops", "storage_gib", storage, json.RawMessage(`{"amount":1024,"price":31}`))
+	wantClass(t, "priced per 1024", aErr, collector.ClassFormat)
+
+	_, nErr := component("de-fra1", "maxiops", "storage_gib", storage, json.RawMessage(`{"amount":1,"price":-0.031}`))
+	wantClass(t, "negative price", nErr, collector.ClassParse)
+
+	_, sErr := component("de-fra1", "maxiops", "storage_gib", storage, json.RawMessage(`{"amount":1,"price":"x"}`))
+	wantClass(t, "price not a number", sErr, collector.ClassFormat)
+}
+
+// TestComponents emits the three storage tiers as block storage and the address, and nothing for other entries.
+func TestComponents(t *testing.T) {
+	got, gErr := components("de-fra1", fakeParts)
+
+	if gErr != nil || len(got) != partEntries {
+		t.Fatalf("got %d %v", len(got), gErr)
+	}
+
+	for _, o := range got {
+		block := o.GetComponent() == model.Component_COMPONENT_STORAGE_GIB
+
+		if block != (o.GetAttrs()[attrStorageType] == blockStorage) || (!block && o.GetSku() != ipv4Key) {
+			t.Errorf("%s: %v", o.GetId(), o)
+		}
+	}
+
+	for key, want := range map[string]bool{"storage_maxiops": true, "storage_hdd": true, ipv4Key: true, "storage_backup": false, "storage_template": false, "public_ipv4_bandwidth_out": false} {
+		if isPartKey(key) != want {
+			t.Errorf("%s: got %v", key, !want)
+		}
 	}
 }

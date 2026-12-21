@@ -71,7 +71,11 @@ func TestCollectFixtures(t *testing.T) {
 		regions[o.GetRegion()] = true
 		r, p := o.GetResources(), o.GetPrice()
 
-		if o.GetRegion() == collector.Global || o.GetAttrs()[collector.AttrPriceScope] != collector.Global || p.GetUnit() != model.PriceUnit_PRICE_UNIT_HOUR || p.GetCurrency() != "USD" {
+		// Egress is priced per region group, per GiB; everything else once for every region, per hour.
+		transfer := o.GetComponent() == model.Component_COMPONENT_EGRESS_GIB
+		unit := map[bool]model.PriceUnit{false: model.PriceUnit_PRICE_UNIT_HOUR, true: model.PriceUnit_PRICE_UNIT_GIB}[transfer]
+
+		if o.GetRegion() == collector.Global || (o.GetAttrs()[collector.AttrPriceScope] == collector.Global) == transfer || p.GetUnit() != unit || p.GetCurrency() != "USD" {
 			t.Fatalf("%s: region %s price %v", o.GetId(), o.GetRegion(), p)
 		}
 
@@ -79,13 +83,18 @@ func TestCollectFixtures(t *testing.T) {
 			t.Fatalf("%s: resources %v", o.GetId(), r)
 		}
 
+		if o.GetComponent() == model.Component_COMPONENT_IPV4 {
+			t.Fatalf("%s: OCI prices no public IP", o.GetId())
+		}
+
 		if o.GetClass() == model.ResourceClass_RESOURCE_CLASS_GPU && r.GetGpu().GetCount() <= 0 {
 			t.Fatalf("%s: gpu %v", o.GetId(), r.GetGpu())
 		}
 	}
 
-	// 45 regions times 33 components of 15 series, 23 shapes of the 8 series priced per OCPU alone and 21 GPU shapes.
-	if len(regions) != 45 || len(byID) != 45*(33+23+21) {
+	// 45 regions times 33 components of 15 series, 23 shapes of the 8 series priced per OCPU alone, 21 GPU shapes, 14 shapes
+	// composed from components, the block volume and egress.
+	if len(regions) != 45 || len(byID) != 45*(33+23+21+14+1+1) {
 		t.Fatalf("%d offers in %d regions", len(byID), len(regions))
 	}
 
@@ -103,13 +112,20 @@ func TestCollectFixtures(t *testing.T) {
 		{"oci:us-ashburn-1:Standard3:on_demand:vcpu", "0.02", model.Component_COMPONENT_VCPU, map[string]string{"shapes": "BM.Standard3.64,VM.Standard3.Flex"}},
 		{"oci:us-ashburn-1:Standard.A2:on_demand:vcpu", "0.007", model.Component_COMPONENT_VCPU, map[string]string{"shapes": "VM.Standard.A2.Flex"}},
 		// 0.0612 per TB times 0.001073741824 TB per GiB
-		{"oci:ap-tokyo-1:DenseIO.E5:on_demand:storage_gib", "0.0000657129996288", model.Component_COMPONENT_STORAGE_GIB, map[string]string{"tb_price": "0.0612", "part_number": "B98204"}},
+		{"oci:ap-tokyo-1:DenseIO.E5:on_demand:storage_gib", "0.0000657129996288", model.Component_COMPONENT_STORAGE_GIB, map[string]string{"tb_price": "0.0612", "part_number": "B98204", "storage_type": "local"}},
+		// 0.0255 per GB-month times 1.073741824 GB per GiB over 728 hours, 0.00003761046215..., rounded to 12 places
+		{"oci:us-ashburn-1:block-volume:on_demand:storage_gib", "0.000037610462", model.Component_COMPONENT_STORAGE_GIB, map[string]string{"stated_price": "0.0255", "stated_unit": "GB-month", "storage_type": "block", "part_number": "B91961", "price_scope": "global"}},
+		// beyond 10240 GB a month free: 0.0085 per GB (Ashburn), 0.025 (Tokyo, Sao Paulo), 0.05 (Jerusalem) times 1.073741824
+		{"oci:us-ashburn-1:internet:on_demand:egress_gib", "0.009126805504", model.Component_COMPONENT_EGRESS_GIB, map[string]string{"stated_price": "0.0085", "stated_unit": "GB", "tier_from_gib": "9536.7431640625", "free_allowance": "10240 GB per month", "origin": "North America, Europe, and UK", "part_number": "B88327"}},
+		{"oci:ap-tokyo-1:internet:on_demand:egress_gib", "0.0268435456", model.Component_COMPONENT_EGRESS_GIB, map[string]string{"stated_price": "0.025", "origin": "APAC, Japan, and South America"}},
+		{"oci:sa-saopaulo-1:internet:on_demand:egress_gib", "0.0268435456", model.Component_COMPONENT_EGRESS_GIB, map[string]string{"part_number": "B93455"}},
+		{"oci:il-jerusalem-1:internet:on_demand:egress_gib", "0.0536870912", model.Component_COMPONENT_EGRESS_GIB, map[string]string{"stated_price": "0.05", "origin": "Middle East and Africa"}},
 	}
 
 	for _, c := range components {
 		o := byID[c.id]
 
-		if o.GetKind() != model.OfferKind_OFFER_KIND_COMPONENT || o.GetComponent() != c.component || o.GetPrice().GetAmount() != c.amount || o.GetResources() != nil {
+		if o.GetKind() != model.OfferKind_OFFER_KIND_COMPONENT || o.GetComponent() != c.component || o.GetPrice().GetAmount() != c.amount || o.GetResources() != nil || o.GetClass() != model.ResourceClass_RESOURCE_CLASS_VM {
 			t.Errorf("%s: got %v", c.id, o)
 
 			continue
@@ -139,6 +155,12 @@ func TestCollectFixtures(t *testing.T) {
 		{"oci:us-ashburn-1:VM.Standard2.4:on_demand", "0.2552", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 8, MemoryGib: 55.87935447692871}},
 		{"oci:us-ashburn-1:BM.HPC.E5.144:on_demand", "6.336", model.ResourceClass_RESOURCE_CLASS_BAREMETAL, &model.Resources{Vcpu: 288, MemoryGib: 715.2557373046875, StorageGb: 3840}},
 		{"oci:us-ashburn-1:VM.DenseIO2.8:on_demand", "1.02", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 16, MemoryGib: 111.75870895385742, StorageGb: 6400}},
+		// composed: 128 OCPUs at 0.025 and 2048 GB at 0.0015
+		{"oci:us-ashburn-1:BM.Standard.E4.128:on_demand", "6.272", model.ResourceClass_RESOURCE_CLASS_BAREMETAL, &model.Resources{Vcpu: 256, MemoryGib: 1907.3486328125}},
+		// and 81.6 TB of NVMe at 0.0612: 128 x 0.03 + 1536 x 0.002 + 81.6 x 0.0612
+		{"oci:eu-frankfurt-1:BM.DenseIO.E5.128:on_demand", "11.90592", model.ResourceClass_RESOURCE_CLASS_BAREMETAL, &model.Resources{Vcpu: 256, MemoryGib: 1430.511474609375, StorageGb: 81600}},
+		// Ampere A1 beyond the free tier, one vCPU an OCPU: 160 x 0.01 + 1024 x 0.0015
+		{"oci:us-ashburn-1:BM.Standard.A1.160:on_demand", "3.136", model.ResourceClass_RESOURCE_CLASS_BAREMETAL, &model.Resources{Vcpu: 160, MemoryGib: 953.67431640625}},
 	}
 
 	for _, c := range instances {
@@ -150,9 +172,15 @@ func TestCollectFixtures(t *testing.T) {
 		}
 	}
 
-	// Shapes the price list or docs do not price whole are not instances: flexible shapes, shapes of component series, the
-	// free micro shape and X5 shapes, whose part names no documented shape.
-	for _, sku := range []string{"VM.Standard.E4.Flex", "BM.Standard.E4.128", "VM.Standard.E2.1.Micro", "VM.Standard1.1", "BM.HPC2.36"} {
+	composed := byID["oci:ap-tokyo-1:BM.DenseIO.E5.128:on_demand"].GetAttrs()
+
+	if composed["composed"] != "true" || composed["composed_from"] != "oci:ap-tokyo-1:DenseIO.E5:on_demand:vcpu,oci:ap-tokyo-1:DenseIO.E5:on_demand:memory_gib,oci:ap-tokyo-1:DenseIO.E5:on_demand:storage_gib" || composed["ocpus"] != "128" {
+		t.Errorf("composed attrs: %v", composed)
+	}
+
+	// Shapes the price list or docs do not price whole are not instances: flexible shapes, the free micro shape and X5
+	// shapes, whose part names no documented shape. OCI prices no public IP address.
+	for _, sku := range []string{"VM.Standard.E4.Flex", "VM.DenseIO.E5.Flex", "VM.Standard.E2.1.Micro", "VM.Standard1.1", "BM.HPC2.36"} {
 		if o := byID["oci:us-ashburn-1:"+sku+":on_demand"]; o != nil {
 			t.Errorf("emitted %s", o.GetId())
 		}
@@ -223,6 +251,12 @@ func TestProductsFloor(t *testing.T) {
 
 	for _, s := range allSeries {
 		read[s.ocpu], read[s.memory], read[s.nvme] = true, true, true
+	}
+
+	read[blockPart] = true
+
+	for _, g := range egressGroups {
+		read[g.part] = true
 	}
 
 	var kept []map[string]any

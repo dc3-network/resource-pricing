@@ -77,20 +77,15 @@ func gpuModel(s string) string {
 
 // tables returns the page's tables keyed by their lowercase title, the first header cell. A repeated title keeps the first.
 func tables(page []byte) (map[string]table, error) {
-	doc, pErr := html.Parse(bytes.NewReader(page))
+	all, aErr := pageTables(page)
 
-	if pErr != nil {
-		return nil, collector.Fail(collector.ClassDecode)
+	if aErr != nil {
+		return nil, aErr
 	}
 
 	out := map[string]table{}
 
-	for n := range doc.Descendants() {
-		if n.Type != html.ElementNode || n.DataAtom != atom.Table {
-			continue
-		}
-
-		t := readTable(n)
+	for _, t := range all {
 		title := strings.ToLower(collector.Cell(t.header, 0))
 
 		if _, seen := out[title]; !seen && title != "" {
@@ -99,6 +94,62 @@ func tables(page []byte) (map[string]table, error) {
 	}
 
 	return out, nil
+}
+
+// pageTables returns every table of the page, in page order.
+func pageTables(page []byte) ([]table, error) {
+	doc, pErr := html.Parse(bytes.NewReader(page))
+
+	if pErr != nil {
+		return nil, collector.Fail(collector.ClassDecode)
+	}
+
+	var out []table
+
+	for n := range doc.Descendants() {
+		if n.Type == html.ElementNode && n.DataAtom == atom.Table {
+			out = append(out, readTable(n))
+		}
+	}
+
+	return out, nil
+}
+
+// volumeRegions returns the regions, in page order, of the volumesRow row, which is in a table titled "Product" (another
+// table of that title lists Bare Metal GPUs, and its rows carry notes such as "Available: Private preview" that parse
+// rejects, so the row is read alone). It fails with format_changed when no table has the row or a cell of it does not
+// parse.
+func volumeRegions(page []byte) ([]string, error) {
+	all, aErr := pageTables(page)
+
+	if aErr != nil {
+		return nil, aErr
+	}
+
+	for _, t := range all {
+		if row := volumesRowOf(t); row != nil {
+			a, pErr := table{header: t.header, rows: [][]string{row}}.parse()
+
+			if pErr != nil {
+				return nil, pErr
+			}
+
+			return a.regionsFor(volumesRow, ""), nil
+		}
+	}
+
+	return nil, collector.Fail(collector.ClassFormat)
+}
+
+// volumesRowOf returns the volumesRow row of t, or nil.
+func volumesRowOf(t table) []string {
+	for _, row := range t.rows {
+		if collector.Cell(row, 0) == volumesRow {
+			return row
+		}
+	}
+
+	return nil
 }
 
 func readTable(n *html.Node) table {
@@ -202,6 +253,23 @@ func status(c string, header string) (string, bool, error) {
 	return note, true, nil
 }
 
+// offered returns the regions, in page order, that offer any row's plans.
+func (a *availability) offered() []string {
+	var out []string
+
+	for _, region := range a.regions {
+		for _, row := range a.rows {
+			if _, ok := row[region]; ok {
+				out = append(out, region)
+
+				break
+			}
+		}
+	}
+
+	return out
+}
+
 // regionsFor returns the regions of row, in page order, whose note allows the CPU option.
 func (a *availability) regionsFor(row string, option string) []string {
 	var out []string
@@ -216,7 +284,8 @@ func (a *availability) regionsFor(row string, option string) []string {
 	return out
 }
 
-// trimAvailability keeps the tables the collector reads, in the shape tables parses.
+// trimAvailability keeps the tables the collector reads, in the shape tables parses: the Droplets and on-demand GPU tables
+// and the table with the volumesRow row.
 func trimAvailability(page []byte) ([]byte, error) {
 	doc, pErr := html.Parse(bytes.NewReader(page))
 
@@ -233,8 +302,15 @@ func trimAvailability(page []byte) ([]byte, error) {
 			continue
 		}
 
-		if title := strings.ToLower(collector.Cell(readTable(n).header, 0)); title != dropletTable && title != gpuTable {
-			continue
+		t := readTable(n)
+		title := strings.ToLower(collector.Cell(t.header, 0))
+
+		if title != dropletTable && title != gpuTable {
+			if volumesRowOf(t) == nil {
+				continue
+			}
+
+			keepVolumesRow(n)
 		}
 
 		if err := html.Render(&b, n); err != nil {
@@ -247,4 +323,34 @@ func trimAvailability(page []byte) ([]byte, error) {
 	b.WriteString("</body></html>\n")
 
 	return b.Bytes(), nil
+}
+
+// keepVolumesRow removes the body rows of table n but the volumesRow row.
+func keepVolumesRow(n *html.Node) {
+	var drop []*html.Node
+
+	for d := range n.Descendants() {
+		if d.Type != html.ElementNode || d.DataAtom != atom.Tr {
+			continue
+		}
+
+		if label := firstCell(d); label != nil && text(label) != volumesRow {
+			drop = append(drop, d)
+		}
+	}
+
+	for _, d := range drop {
+		d.Parent.RemoveChild(d)
+	}
+}
+
+// firstCell returns the first td of row tr, or nil for a header row.
+func firstCell(tr *html.Node) *html.Node {
+	for c := range tr.ChildNodes() {
+		if c.Type == html.ElementNode && c.DataAtom == atom.Td {
+			return c
+		}
+	}
+
+	return nil
 }

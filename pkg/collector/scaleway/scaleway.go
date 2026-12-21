@@ -16,9 +16,10 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// Package scaleway collects Scaleway Instance (CPU and GPU) and Elastic Metal list prices from the public, unauthenticated
-// Product Catalog API (v2alpha1, see catalog.go), with GPU memory from the unauthenticated Instance API's server types (see
-// servers.go). Prices are per zone and in EUR, as the catalog states them.
+// Package scaleway collects Scaleway Instance (CPU and GPU) and Elastic Metal list prices, and those of Block Storage
+// volumes and public IPv4 addresses (see components.go), from the public, unauthenticated Product Catalog API (v2alpha1, see
+// catalog.go), with GPU memory from the unauthenticated Instance API's server types (see servers.go). Prices are per zone
+// and in EUR, as the catalog states them.
 package scaleway
 
 import (
@@ -93,8 +94,8 @@ func (c *Collector) Cadence() collector.Cadence { return collector.Daily }
 func (c *Collector) RequiredEnv() []string      { return nil }
 
 // Collect emits one on-demand record per Instance and Elastic Metal product the catalog sells by the hour or minute, in
-// its zone. Apple silicon (macOS, a 24-hour minimum), Dedibox (monthly), monthly and setup prices and Windows types are
-// left out.
+// its zone, and one per Block Storage volume type and IPv4 address product in its zone (see components.go). Apple silicon
+// (macOS, a 24-hour minimum), Dedibox (monthly), monthly and setup prices and Windows types are left out.
 func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	products, pErr := fetchProducts(ctx, c.client)
 
@@ -112,7 +113,21 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		return nil, vErr
 	}
 
-	return offers(products, vram)
+	res, oErr := offers(products, vram)
+
+	if oErr != nil {
+		return nil, oErr
+	}
+
+	parts, cErr := fetchComponents(ctx, c.client)
+
+	if cErr != nil {
+		return nil, cErr
+	}
+
+	res.Offers = append(res.Offers, parts...)
+
+	return res, nil
 }
 
 // candidate reports whether a product is an Instance or Elastic Metal server sold on demand: a sellable status, a price per

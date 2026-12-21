@@ -136,7 +136,8 @@ type pages struct {
 	byGPU    map[gpuSize]*model.CloudOffer
 }
 
-// Collect emits one on-demand record per size and region the availability page offers its plan type in.
+// Collect emits one on-demand record per size and region the availability page offers its plan type in, and the COMPONENT
+// records of Volumes, transfer and reserved IPv4 addresses (see components).
 func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	droplets, dErr := c.fetchGroup(ctx, dropletsGroup)
 
@@ -174,7 +175,33 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		return nil, aErr
 	}
 
-	return build(sources{droplets: droplets, gpus: gpus, pageDroplets: pageDroplets, pageGPUs: pageGPUs}, dropletAvail, gpuAvail)
+	volumeAvail, vErr := volumeRegions(body)
+
+	if vErr != nil {
+		return nil, vErr
+	}
+
+	res, rErr := build(sources{droplets: droplets, gpus: gpus, pageDroplets: pageDroplets, pageGPUs: pageGPUs}, dropletAvail, gpuAvail)
+
+	if rErr != nil {
+		return nil, rErr
+	}
+
+	add, aErr := c.fetchAddOns(ctx)
+
+	if aErr != nil {
+		return nil, aErr
+	}
+
+	parts, pErr := components(add, volumeAvail, dropletAvail.offered())
+
+	if pErr != nil {
+		return nil, pErr
+	}
+
+	res.Offers = append(res.Offers, parts...)
+
+	return res, nil
 }
 
 func (c *Collector) fetchPage(ctx context.Context, rawURL string, parse func([]byte) ([]plan, error)) ([]plan, error) {
