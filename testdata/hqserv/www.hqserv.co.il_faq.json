@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hosting FAQ: VPS, Dedicated Servers and Billing | HQserv</title>
+<meta name="description" content="Answers about HQserv VPS and dedicated servers, colocation, bandwidth, IP addresses, payment methods, taxes, volume discounts and our 2-day money-back refund.">
+<link rel="canonical" href="https://www.hqserv.co.il/faq">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HQserv">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="HQserv FAQ: VPS, dedicated servers, colocation and billing">
+<meta property="og:description" content="Answers about HQserv VPS and dedicated servers, colocation, bandwidth, IP addresses, payment methods, taxes, volume discounts and our 2-day money-back refund.">
+<meta property="og:url" content="https://www.hqserv.co.il/faq">
+<meta property="og:image" content="https://www.hqserv.co.il/img/og-hqserv.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HQserv: dedicated servers, VPS and colocation in Israel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a4a9e">
+<link rel="icon" href="/favicon.png?v=2" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/css/hqserv.css?v=6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.hqserv.co.il/"},{"@type":"ListItem","position":2,"name":"FAQ","item":"https://www.hqserv.co.il/faq"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which control panel do you use?","acceptedAnswer":{"@type":"Answer","text":"Every VPS is managed through SolusVM, an easy-to-use control panel where you can power off, reboot and reinstall your server and open a VNC console, as often as you need. See VPS plans."}},{"@type":"Question","name":"Do you provide IPv6?","acceptedAnswer":{"@type":"Answer","text":"Yes. IPv6 is available on our servers alongside IPv4."}},{"@type":"Question","name":"Which virtualization do you use?","acceptedAnswer":{"@type":"Answer","text":"We use KVM (Kernel-based Virtual Machine), full hardware virtualization built into the Linux kernel. Your VPS runs its own kernel and can run unmodified Windows or Linux images."}},{"@type":"Question","name":"How quickly will I receive my VPS?","acceptedAnswer":{"@type":"Answer","text":"Your VPS credentials are sent within 4 hours of purchase, and you can start using the server straight away."}},{"@type":"Question","name":"Do you limit bandwidth?","acceptedAnswer":{"@type":"Answer","text":"There is no cap on how much data you transfer. VPS plans include unmetered traffic at 50 Mbps or 100 Mbps, so your price never depends on usage."}},{"@type":"Question","name":"Can I have a custom server?","acceptedAnswer":{"@type":"Answer","text":"Yes. We can configure a dedicated server to match your CPU, memory, storage and IP requirements. You can install any operating system or software, or split the server into virtual machines for different projects. Tell us what you need."}},{"@type":"Question","name":"How quickly will I receive my server?","acceptedAnswer":{"@type":"Answer","text":"Your dedicated server credentials are sent within 24 hours of purchase, and you can start using the server right away."}},{"@type":"Question","name":"How can I reboot my server?","acceptedAnswer":{"@type":"Answer","text":"Every dedicated server comes with IPMI access through a web management panel, so you can reboot it yourself at any time. If anything goes wrong, our support team will sort it out."}},{"@type":"Question","name":"What is the default bandwidth plan?","acceptedAnswer":{"@type":"Answer","text":"Current plans include 200 Mbps or 500 Mbps of unmetered traffic on a 1 Gbps port. Unmetered means you never pay extra for the amount of data transferred. Compare plans."}},{"@type":"Question","name":"How many IP addresses can I get?","acceptedAnswer":{"@type":"Answer","text":"You can get up to 1,024 IP addresses on a dedicated server, for example to give every virtual machine or hosted domain its own address, or to make migrating services between servers easier."}},{"@type":"Question","name":"Where are your data centers?","acceptedAnswer":{"@type":"Answer","text":"Our Israeli data centers are in Tel Aviv, Petah Tikva and Rosh HaAyin. We also offer dedicated servers in Cyprus and Greece."}},{"@type":"Question","name":"How do I send my server for colocation?","acceptedAnswer":{"@type":"Answer","text":"Order your rack space, then ship or deliver your server to us and we'll install it. Initial setup is free. See colocation plans."}},{"@type":"Question","name":"Do you support BGP announcements?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can announce your own IP space over BGP and connect to multiple ISPs."}},{"@type":"Question","name":"Is DDoS protection included?","acceptedAnswer":{"@type":"Answer","text":"Anti-DDoS protection is included with every dedicated server. For larger attacks, our DDoS protection plans mitigate up to 1.2 Tbps."}},{"@type":"Question","name":"Which payment methods do you accept?","acceptedAnswer":{"@type":"Answer","text":"We accept credit cards, PayPal, Bitcoin, WebMoney and Skrill (formerly Moneybookers)."}},{"@type":"Question","name":"Are there any hidden fees?","acceptedAnswer":{"@type":"Answer","text":"No. You pay the price you see on our website, with no hidden fees in your contract."}},{"@type":"Question","name":"Are taxes included?","acceptedAnswer":{"@type":"Answer","text":"For customers outside Israel, prices include all taxes and no VAT is added. Customers in Israel are charged VAT on top of the listed price."}},{"@type":"Question","name":"Do you have a reseller program?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can resell our products to your own customers and business partners. Email sales@hqserv.co.il to learn more."}},{"@type":"Question","name":"Do you offer volume discounts?","acceptedAnswer":{"@type":"Answer","text":"Yes. Customers who order more than two products qualify for a volume discount."}},{"@type":"Question","name":"Do you offer refunds?","acceptedAnswer":{"@type":"Answer","text":"Yes. If you're not satisfied with a service, ask for a refund within 2 days of purchase and you'll get your money back, no questions asked. See our terms of service for details."}}]}</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N98XJ5GW');</script>
+<!-- End Google Tag Manager -->
+
+</head>
+<body class="hq-site">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N98XJ5GW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a class="hq-skip" href="#main">Skip to content</a>
+<header class="hq-header" id="top">
+  <div class="hq-top">
+    <div class="container">
+      <p><span>24/7 support:</span> <a href="tel:+972765432395" dir="ltr">+972-76-543-2395</a></p>
+      <ul>
+        <li class="hq-top-wide"><a href="/cdn-cgi/l/email-protection#d2a1a7a2a2bda0a692baa3a1b7a0a4fcb1bdfcbbbe"><span class="__cf_email__" data-cfemail="b1c2c4c1c1dec3c5f1d9c0c2d4c3c79fd2de9fd8dd">[email&#160;protected]</span></a></li>
+        <li><a href="/he" hreflang="he" lang="he">עברית</a></li>
+        <li><a class="hq-login" href="/login.html">Client login</a></li>
+      </ul>
+    </div>
+  </div>
+  <nav class="hq-navbar" aria-label="Main">
+    <div class="container">
+      <div class="navbar-header">
+        <a class="hq-logo" href="/" dir="ltr" title="HQserv, home page"><span>HQ</span>serv</a>
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#hqNav" aria-controls="hqNav" aria-expanded="false">
+          <span class="sr-only">Open menu</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+        </button>
+      </div>
+      <div id="hqNav" class="navbar-collapse collapse">
+        <ul class="hq-menu">
+            <li><a href="/vps-hosting">VPS</a></li>
+            <li class="dropdown"><a href="/dedicated-servers" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Dedicated servers<span class="caret"></span></a><ul class="dropdown-menu"><li><a href="/dedicated-servers">Israel</a></li><li><a href="/cyprus-dedicated-servers">Cyprus</a></li><li><a href="/greece-dedicated-servers">Greece</a></li><li><a href="/media-streaming">10 Gbps servers</a></li></ul></li>
+            <li class="dropdown"><a href="/colocation" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Colocation<span class="caret"></span></a><ul class="dropdown-menu"><li><a href="/colocation">Single-unit colocation</a></li><li><a href="/private-rack-colocation">Private racks</a></li><li><a href="/dish-colocation-antenna-housing">Dish colocation</a></li><li><a href="/ip-transit">IP transit</a></li></ul></li>
+            <li><a href="/ddos-protection">DDoS protection</a></li>
+            <li class="dropdown active"><a href="/about" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Company<span class="caret"></span></a><ul class="dropdown-menu"><li><a href="/about">About</a></li><li><a href="/network">Network</a></li><li class="active"><a href="/faq" aria-current="page">FAQ</a></li><li><a href="/service-level-agreement">Service level agreement</a></li><li><a href="/blog/">Blog</a></li></ul></li>
+            <li><a href="/contact-us">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<section class="hq-hero hq-sea hq-hero--art" style="--art:url(/img/hero-faq.svg)">
+  <div class="container">
+    <nav class="hq-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">FAQ</li></ol></nav>
+    <div class="hq-hero-text">
+        <h1>Frequently asked questions</h1>
+        <p class="hq-lede">Answers about our VPS and dedicated servers, colocation and billing. Can't find what you need? Our engineers are available around the clock.</p>
+        <div class="hq-actions"><a class="hq-btn hq-btn--main" href="/contact-us">Ask a question</a><a class="hq-btn hq-btn--text" href="tel:+972765432395">Call +972-76-543-2395</a></div>
+    </div>
+  </div>
+</section>
+<div class="hq-facts">
+  <div class="container">
+    <dl>
+      <div><dt>VPS delivery</dt><dd>Within 4 hours</dd></div>
+      <div><dt>Dedicated delivery</dt><dd>Within 24 hours</dd></div>
+      <div><dt>Refunds</dt><dd>Within 2 days of purchase</dd></div>
+      <div><dt>Payment</dt><dd>Card, PayPal, Bitcoin and more</dd></div>
+      <div><dt>Support</dt><dd>24/7/365</dd></div>
+    </dl>
+  </div>
+</div>
+
+<section class="hq-sec" aria-label="Questions by topic">
+  <div class="container hq-faqhub">
+    <nav class="hq-faqnav" aria-label="FAQ topics">
+      <p class="hq-faqnav-h">Topics</p>
+      <ul><li><a href="#vps">VPS hosting<span>5</span></a></li><li><a href="#dedicated">Dedicated servers<span>5</span></a></li><li><a href="#colocation">Colocation and network<span>4</span></a></li><li><a href="#billing">Billing and payments<span>6</span></a></li></ul>
+    </nav>
+    <div>
+      <section class="hq-faqcat" id="vps" aria-labelledby="vps-title"><h2 id="vps-title">VPS hosting</h2><div class="hq-faq">
+        <div class="hq-qa"><h3>Which control panel do you use?</h3><p>Every VPS is managed through SolusVM, an easy-to-use control panel where you can power off, reboot and reinstall your server and open a VNC console, as often as you need. <a href="/vps-hosting">See VPS plans</a>.</p></div>
+        <div class="hq-qa"><h3>Do you provide IPv6?</h3><p>Yes. IPv6 is available on our servers alongside IPv4.</p></div>
+        <div class="hq-qa"><h3>Which virtualization do you use?</h3><p>We use KVM (Kernel-based Virtual Machine), full hardware virtualization built into the Linux kernel. Your VPS runs its own kernel and can run unmodified Windows or Linux images.</p></div>
+        <div class="hq-qa"><h3>How quickly will I receive my VPS?</h3><p>Your VPS credentials are sent within 4 hours of purchase, and you can start using the server straight away.</p></div>
+        <div class="hq-qa"><h3>Do you limit bandwidth?</h3><p>There is no cap on how much data you transfer. VPS plans include unmetered traffic at 50 Mbps or 100 Mbps, so your price never depends on usage.</p></div>
+      </div></section><section class="hq-faqcat" id="dedicated" aria-labelledby="dedicated-title"><h2 id="dedicated-title">Dedicated servers</h2><div class="hq-faq">
+        <div class="hq-qa"><h3>Can I have a custom server?</h3><p>Yes. We can configure a dedicated server to match your CPU, memory, storage and IP requirements. You can install any operating system or software, or split the server into virtual machines for different projects. <a href="/contact-us">Tell us what you need</a>.</p></div>
+        <div class="hq-qa"><h3>How quickly will I receive my server?</h3><p>Your dedicated server credentials are sent within 24 hours of purchase, and you can start using the server right away.</p></div>
+        <div class="hq-qa"><h3>How can I reboot my server?</h3><p>Every dedicated server comes with IPMI access through a web management panel, so you can reboot it yourself at any time. If anything goes wrong, our support team will sort it out.</p></div>
+        <div class="hq-qa"><h3>What is the default bandwidth plan?</h3><p>Current plans include 200 Mbps or 500 Mbps of unmetered traffic on a 1 Gbps port. Unmetered means you never pay extra for the amount of data transferred. <a href="/dedicated-servers">Compare plans</a>.</p></div>
+        <div class="hq-qa"><h3>How many IP addresses can I get?</h3><p>You can get up to 1,024 IP addresses on a dedicated server, for example to give every virtual machine or hosted domain its own address, or to make migrating services between servers easier.</p></div>
+      </div></section><section class="hq-faqcat" id="colocation" aria-labelledby="colocation-title"><h2 id="colocation-title">Colocation and network</h2><div class="hq-faq">
+        <div class="hq-qa"><h3>Where are your data centers?</h3><p>Our Israeli data centers are in Tel Aviv, Petah Tikva and Rosh HaAyin. We also offer dedicated servers in <a href="/cyprus-dedicated-servers">Cyprus</a> and <a href="/greece-dedicated-servers">Greece</a>.</p></div>
+        <div class="hq-qa"><h3>How do I send my server for colocation?</h3><p>Order your rack space, then ship or deliver your server to us and we'll install it. Initial setup is free. <a href="/colocation">See colocation plans</a>.</p></div>
+        <div class="hq-qa"><h3>Do you support BGP announcements?</h3><p>Yes. You can announce your own IP space over BGP and connect to multiple ISPs.</p></div>
+        <div class="hq-qa"><h3>Is DDoS protection included?</h3><p>Anti-DDoS protection is included with every dedicated server. For larger attacks, our <a href="/ddos-protection">DDoS protection plans</a> mitigate up to 1.2 Tbps.</p></div>
+      </div></section><section class="hq-faqcat" id="billing" aria-labelledby="billing-title"><h2 id="billing-title">Billing and payments</h2><div class="hq-faq">
+        <div class="hq-qa"><h3>Which payment methods do you accept?</h3><p>We accept credit cards, PayPal, Bitcoin, WebMoney and Skrill (formerly Moneybookers).</p></div>
+        <div class="hq-qa"><h3>Are there any hidden fees?</h3><p>No. You pay the price you see on our website, with no hidden fees in your contract.</p></div>
+        <div class="hq-qa"><h3>Are taxes included?</h3><p>For customers outside Israel, prices include all taxes and no VAT is added. Customers in Israel are charged VAT on top of the listed price.</p></div>
+        <div class="hq-qa"><h3>Do you have a reseller program?</h3><p>Yes. You can resell our products to your own customers and business partners. Email <a href="/cdn-cgi/l/email-protection#5320323f3620133b22203621257d303c7d3a3f"><span class="__cf_email__" data-cfemail="c0b3a1aca5b380a8b1b3a5b2b6eea3afeea9ac">[email&#160;protected]</span></a> to learn more.</p></div>
+        <div class="hq-qa"><h3>Do you offer volume discounts?</h3><p>Yes. Customers who order more than two products qualify for a volume discount.</p></div>
+        <div class="hq-qa"><h3>Do you offer refunds?</h3><p>Yes. If you're not satisfied with a service, ask for a refund within 2 days of purchase and you'll get your money back, no questions asked. See our <a href="/tos">terms of service</a> for details.</p></div>
+      </div></section>
+    </div>
+  </div>
+</section>
+
+<section class="hq-call hq-sea">
+  <div class="container">
+    <div><h2>Still have a question?</h2><p>Our engineers answer by phone, email and live chat, 24 hours a day.</p></div>
+    <div class="hq-call-tel">Phone, 24 hours a day<a class="hq-tel" href="tel:+972765432395" dir="ltr">+972-76-543-2395</a>
+      <div class="hq-actions"><a class="hq-btn hq-btn--main" href="/contact-us">Contact us</a><a class="hq-btn hq-btn--text" href="/network">See our network</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="hq-foot">
+  <div class="container">
+    <div class="hq-foot-grid">
+      <div class="hq-foot-brand">
+        <a class="hq-logo" href="/" dir="ltr" title="HQserv, home page"><span>HQ</span>serv</a>
+        <p>Dedicated servers, VPS and colocation in Israel since 2008. If something goes wrong with your server, you get a direct line to a support engineer, 24 hours a day, 365 days a year.</p>
+        <p class="hq-foot-contact"><a href="tel:+972765432395">+972-76-543-2395</a><br><a href="/cdn-cgi/l/email-protection#d8abb9b4bdab98b0a9abbdaaaef6bbb7f6b1b4"><span class="__cf_email__" data-cfemail="c5b6a4a9a0b685adb4b6a0b7b3eba6aaebaca9">[email&#160;protected]</span></a><br>Friendly Mall, Hameginim Street 56, Gan&nbsp;Yavne, Israel</p>
+        <p><a href="https://www.facebook.com/pages/HQserv/274229912625144" rel="noopener" target="_blank">HQserv on Facebook</a></p>
+      </div>
+      <nav aria-label="Servers">
+        <p class="hq-foot-h">Servers</p>
+        <ul>
+          <li><a href="/vps-hosting">VPS hosting</a></li>
+          <li><a href="/dedicated-servers">Dedicated servers in Israel</a></li>
+          <li><a href="/cyprus-dedicated-servers">Dedicated servers in Cyprus</a></li>
+          <li><a href="/greece-dedicated-servers">Dedicated servers in Greece</a></li>
+          <li><a href="/media-streaming">10 Gbps servers</a></li>
+          <li><a href="/ddos-protection">DDoS protection</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Colocation">
+        <p class="hq-foot-h">Colocation</p>
+        <ul>
+          <li><a href="/colocation">Single-unit colocation</a></li>
+          <li><a href="/private-rack-colocation">Private racks</a></li>
+          <li><a href="/dish-colocation-antenna-housing">Dish colocation</a></li>
+          <li><a href="/ip-transit">IP transit</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <p class="hq-foot-h">Company</p>
+        <ul>
+          <li><a href="/about">About HQserv</a></li>
+          <li><a href="/network">Network</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/contact-us">Contact us</a></li>
+          <li><a href="/login.html">Client login</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hq-foot-base">
+      <p>&copy; 2008&ndash;2026 HQserv. All rights reserved.</p>
+      <ul>
+        <li><a href="/privacy">Privacy policy</a></li>
+        <li><a href="/tos">Terms of service</a></li>
+        <li><a href="/service-level-agreement">Service level agreement</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<div id="backToTop"><a href="#top" aria-label="Back to top"></a></div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/js/jquery-3.1.0.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+<script src="/js/jquery.hoverIntent.min.js"></script>
+<script src="/js/owl.carousel.min.js"></script>
+<script src="/js/jquery.waypoints.min.js"></script>
+<script src="/js/jquery.counterup.min.js"></script>
+<script src="/js/scrollreveal.min.js"></script>
+<script src="/js/retina.min.js"></script>
+<script src="/js/main.js"></script>
+
+<!-- Tawk.to live chat -->
+<script>var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();(function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/5fcb9d0e920fc91564cdc7ad/default';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dedicated Servers in Cyprus from €110/mo | HQserv</title>
+<meta name="description" content="Cyprus dedicated servers from €110/mo with Intel Xeon CPUs, SSD storage, IPMI and anti-DDoS. The E5-2637 v3 with 32 GB RAM and a 500 GB SSD is deployed in 4 hours.">
+<link rel="canonical" href="https://www.hqserv.co.il/cyprus-dedicated-servers">
+<link rel="alternate" hreflang="en" href="https://www.hqserv.co.il/cyprus-dedicated-servers">
+<link rel="alternate" hreflang="he" href="https://www.hqserv.co.il/he/%D7%A9%D7%A8%D7%AA%D7%99%D7%9D-%D7%99%D7%A2%D7%95%D7%93%D7%99%D7%99%D7%9D-%D7%91%D7%A7%D7%A4%D7%A8%D7%99%D7%A1%D7%99%D7%9F">
+<link rel="alternate" hreflang="x-default" href="https://www.hqserv.co.il/cyprus-dedicated-servers">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HQserv">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Dedicated servers in Cyprus from €110/mo">
+<meta property="og:description" content="Cyprus dedicated servers from €110/mo with Intel Xeon CPUs, SSD storage, IPMI and anti-DDoS. The E5-2637 v3 with 32 GB RAM and a 500 GB SSD is deployed in 4 hours.">
+<meta property="og:url" content="https://www.hqserv.co.il/cyprus-dedicated-servers">
+<meta property="og:image" content="https://www.hqserv.co.il/img/og-hqserv.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HQserv: dedicated servers, VPS and colocation in Israel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a4a9e">
+<link rel="icon" href="/favicon.png?v=2" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/css/hqserv.css?v=5">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.hqserv.co.il/"},{"@type":"ListItem","position":2,"name":"Dedicated servers","item":"https://www.hqserv.co.il/dedicated-servers"},{"@type":"ListItem","position":3,"name":"Dedicated servers in Cyprus","item":"https://www.hqserv.co.il/cyprus-dedicated-servers"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Dedicated servers in Cyprus","serviceType":"Dedicated server hosting","description":"Intel Xeon dedicated servers for Cyprus with IPMI, anti-DDoS protection and 24/7 support.","url":"https://www.hqserv.co.il/cyprus-dedicated-servers","provider":{"@type":"Organization","@id":"https://www.hqserv.co.il/#organization","name":"HQserv","url":"https://www.hqserv.co.il/"},"areaServed":{"@type":"Country","name":"Cyprus"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Dedicated servers in Cyprus","itemListElement":[{"@type":"Offer","name":"Intel Xeon E5-2690, 16 GB DDR3 ECC, 240 GB SSD","url":"https://www.hqserv.co.il/clients/cart.php?a=add&pid=20","price":"110","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"110","priceCurrency":"EUR","unitCode":"MON"},"availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Intel Xeon E5-2637 v3, 32 GB DDR4 ECC, 500 GB SSD","url":"https://www.hqserv.co.il/clients/store/dedicated-servers/cy-s004","price":"150","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"150","priceCurrency":"EUR","unitCode":"MON"},"availability":"https://schema.org/InStock"},{"@type":"Offer","name":"2× Intel Xeon E5-2690 v4, 128 GB DDR4 ECC, 1 TB SSD","url":"https://www.hqserv.co.il/clients/cart.php?a=add&pid=22","price":"204","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"204","priceCurrency":"EUR","unitCode":"MON"},"availability":"https://schema.org/InStock"},{"@type":"Offer","name":"2× Intel Xeon Gold 5120, 128 GB DDR4 ECC, 2× 800 GB SSD","url":"https://www.hqserv.co.il/clients/store/dedicated-servers/cy-s005","price":"340","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"340","priceCurrency":"EUR","unitCode":"MON"},"availability":"https://schema.org/InStock"}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How quickly will I receive my Cyprus server?","acceptedAnswer":{"@type":"Answer","text":"The Intel Xeon E5-2637 v3 and 2× Intel Xeon Gold 5120 servers are deployed within 4 hours of your order. For the other plans, your credentials are sent within 24 hours of purchase. Either way, you can start using the server right away."}},{"@type":"Question","name":"Is there a discount for paying yearly?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every Cyprus plan is 10% cheaper when you choose yearly billing."}},{"@type":"Question","name":"What does 100 Mbps unmetered mean?","acceptedAnswer":{"@type":"Answer","text":"Your server can use up to 100 Mbps, and the monthly price stays the same however much data you transfer. Uplink capacity is shared between servers."}},{"@type":"Question","name":"Is DDoS protection included?","acceptedAnswer":{"@type":"Answer","text":"Yes. Anti-DDoS protection is included with every HQserv dedicated server."}},{"@type":"Question","name":"Do you support BGP announcements?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can announce your own IP space over BGP and connect to multiple ISPs."}},{"@type":"Question","name":"Do you also have servers in Israel and Greece?","acceptedAnswer":{"@type":"Answer","text":"Yes. See our Israeli dedicated servers and Greek dedicated servers."}}]}</script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q95PHT27DT"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-Q95PHT27DT');</script>
+
+</head>
+<body class="hq-site">
+<a class="hq-skip" href="#main">Skip to content</a>
+<header class="hq-header" id="top">
+  <div class="hq-top">
+    <div class="container">
+      <p><span>24/7 support:</span> <a href="tel:+972765432395" dir="ltr">+972-76-543-2395</a></p>
+      <ul>
+        <li class="hq-top-wide"><a href="/cdn-cgi/l/email-protection#7704020707180503371f0604120501591418591e1b"><span class="__cf_email__" data-cfemail="5f2c2a2f2f302d2b1f372e2c3a2d29713c30713633">[email&#160;protected]</span></a></li>
+        <li><a href="/he/%D7%A9%D7%A8%D7%AA%D7%99%D7%9D-%D7%99%D7%A2%D7%95%D7%93%D7%99%D7%99%D7%9D-%D7%91%D7%A7%D7%A4%D7%A8%D7%99%D7%A1%D7%99%D7%9F" hreflang="he" lang="he">עברית</a></li>
+        <li><a class="hq-login" href="/login.html">Client login</a></li>
+      </ul>
+    </div>
+  </div>
+  <nav class="hq-navbar" aria-label="Main">
+    <div class="container">
+      <div class="navbar-header">
+        <a class="hq-logo" href="/" dir="ltr" title="HQserv, home page"><span>HQ</span>serv</a>
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#hqNav" aria-controls="hqNav" aria-expanded="false">
+          <span class="sr-only">Open menu</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+        </button>
+      </div>
+      <div id="hqNav" class="navbar-collapse collapse">
+        <ul class="hq-menu">
+            <li><a href="/vps-hosting">VPS</a></li>
+            <li class="dropdown active"><a href="/dedicated-servers" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Dedicated servers<span class="caret"></span></a><ul class="dropdown-menu"><li><a href="/dedicated-servers">Israel</a></li><li class="active"><a href="/cyprus-dedicated-servers" aria-current="page">Cyprus</a></li><li><a href="/greece-dedicated-servers">Greece</a></li><li><a href="/media-streaming">10 Gbps servers</a></li></ul></li>
+            <li class="dropdown"><a href="/colocation" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Colocation<span class="caret"></span></a><ul class="dropdown-menu"><li><a href="/colocation">Single-unit colocation</a></li><li><a href="/private-rack-colocation">Private racks</a></li><li><a href="/dish-colocation-antenna-housing">Dish colocation</a></li><li><a href="/ip-transit">IP transit</a></li></ul></li>
+            <li><a href="/ddos-protection">DDoS protection</a></li>
+            <li class="dropdown"><a href="/about" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Company<span class="caret"></span></a><ul class="dropdown-menu"><li><a href="/about">About</a></li><li><a href="/network">Network</a></li><li><a href="/faq">FAQ</a></li><li><a href="/service-level-agreement">Service level agreement</a></li><li><a href="/blog/">Blog</a></li></ul></li>
+            <li><a href="/contact-us">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<section class="hq-hero hq-sea hq-hero--cyprus">
+  <div class="container">
+    <nav class="hq-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/dedicated-servers">Dedicated servers</a></li><li aria-current="page">Dedicated servers in Cyprus</li></ol></nav>
+    <div class="hq-hero-text">
+        <h1>Dedicated servers in Cyprus</h1>
+        <p class="hq-lede">Intel Xeon servers for projects that serve Cyprus and the Eastern Mediterranean, with SSD storage, generous bandwidth and the same IPMI, anti-DDoS and 24/7 engineers as our Israeli fleet.</p>
+        <div class="hq-actions"><a class="hq-btn hq-btn--main" href="#plans">Compare plans</a><a class="hq-btn hq-btn--text" href="/contact-us">Talk to an engineer</a></div>
+        <p class="hq-hero-note">Plans from €110/mo, 10% off with yearly billing. IPMI and anti-DDoS on every server.</p>
+    </div>
+  </div>
+</section>
+<div class="hq-facts hq-offer">
+  <div class="container">
+    <div>
+      <span class="hq-flag">Deployed in 4 hours</span>
+      <h2 class="hq-offer-title">Intel Xeon E5-2637 v3</h2>
+      <p class="hq-offer-sub">Ready-to-go server in Cyprus</p>
+    </div>
+    <dl>
+      <div><dt>Processor</dt><dd>4 cores, 3.5 GHz</dd></div>
+      <div><dt>Memory</dt><dd>32 GB DDR4 ECC</dd></div>
+      <div><dt>Storage</dt><dd>500 GB SSD</dd></div>
+      <div><dt>Bandwidth</dt><dd>100 Mbps Unmetered</dd></div>
+      <div><dt>IPv4</dt><dd>1 usable</dd></div>
+    </dl>
+    <div class="hq-offer-buy">
+      <p class="hq-price">€150<i>/mo</i></p>
+      <a class="hq-btn hq-btn--main" href="/clients/store/dedicated-servers/cy-s004">Order now<span class="sr-only">: Intel Xeon E5-2637 v3, 32 GB RAM</span></a>
+      <p class="hq-offer-eta">Online within 4 hours of your order</p>
+    </div>
+  </div>
+</div>
+
+<section class="hq-sec" id="plans" aria-labelledby="plans-title">
+  <div class="container">
+    <div class="hq-head">
+      <h2 id="plans-title">Cyprus plans and pricing</h2>
+      <p>Prices are per month. Pay yearly and every plan is 10% cheaper.</p>
+    </div>
+    <ul class="hq-locs" aria-label="Server locations"><li><a href="/dedicated-servers">Israel<small>From $129/mo, USD</small></a></li><li><a href="/cyprus-dedicated-servers" aria-current="page">Cyprus<small>From €110/mo, EUR</small></a></li><li><a href="/greece-dedicated-servers">Greece<small>From €110/mo, EUR</small></a></li><li><a href="/media-streaming">10 Gbps servers<small>For streaming and high traffic</small></a></li></ul>
+    <div class="hq-rack">
+  <table>
+    <caption class="sr-only">Dedicated server plans in Cyprus with monthly prices</caption>
+    <thead>
+      <tr>
+        <th scope="col">Server</th>
+        <th scope="col">Memory</th>
+        <th scope="col">Storage</th>
+        <th scope="col">IPv4</th>
+        <th scope="col">Bandwidth</th>
+        <th scope="col">Price</th>
+        <th scope="col"><span class="sr-only">Order</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="hq-featured">
+        <td><span class="hq-flag">Deployed in 4 hours</span>
+          <div class="hq-cpu">Intel Xeon E5-2637 v3</div>
+          <div class="hq-clock">4 cores, 3.5 GHz</div>
+        </td>
+        <td class="hq-spec" data-label="Memory"><div><b>32 GB</b><span>DDR4 ECC</span></div></td>
+        <td class="hq-spec" data-label="Storage"><div><b>500 GB</b><span>SSD</span></div></td>
+        <td class="hq-spec" data-label="IPv4"><div><b>1</b><span>usable</span></div></td>
+        <td class="hq-spec" data-label="Bandwidth"><div><b>100 Mbps</b><span>unmetered bandwidth</span></div></td>
+        <td class="hq-c-price"><div class="hq-price">€150<i>/mo</i></div></td>
+        <td class="hq-c-buy"><a class="hq-buy" href="/clients/store/dedicated-servers/cy-s004">Order now<span class="sr-only">: Intel Xeon E5-2637 v3, 32 GB RAM</span></a></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="hq-cpu">Intel Xeon E5-2690</div>
+          <div class="hq-clock">8 cores, 2.9 GHz</div>
+        </td>
+        <td class="hq-spec" data-label="Memory"><div><b>16 GB</b><span>DDR3 ECC</span></div></td>
+        <td class="hq-spec" data-label="Storage"><div><b>240 GB</b><span>SSD</span></div></td>
+        <td class="hq-spec" data-label="IPv4"><div><b>1</b><span>usable</span></div></td>
+        <td class="hq-spec" data-label="Bandwidth"><div><b>100 Mbps</b><span>unmetered bandwidth</span></div></td>
+        <td class="hq-c-price"><div class="hq-price">€110<i>/mo</i></div></td>
+        <td class="hq-c-buy"><a class="hq-buy" href="/clients/cart.php?a=add&amp;pid=20">Order now<span class="sr-only">: Intel Xeon E5-2690, 16 GB RAM</span></a></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="hq-cpu">2&times; Intel Xeon E5-2690 v4</div>
+          <div class="hq-clock">28 cores, 2.6 GHz</div>
+        </td>
+        <td class="hq-spec" data-label="Memory"><div><b>128 GB</b><span>DDR4 ECC</span></div></td>
+        <td class="hq-spec" data-label="Storage"><div><b>1 TB</b><span>SSD</span></div></td>
+        <td class="hq-spec" data-label="IPv4"><div><b>1</b><span>usable</span></div></td>
+        <td class="hq-spec" data-label="Bandwidth"><div><b>100 Mbps</b><span>Unmetered bandwidth</span></div></td>
+        <td class="hq-c-price"><div class="hq-price">€204<i>/mo</i></div></td>
+        <td class="hq-c-buy"><a class="hq-buy" href="/clients/cart.php?a=add&amp;pid=22">Order now<span class="sr-only">: 2× Intel Xeon E5-2690 v4, 128 GB RAM</span></a></td>
+      </tr>
+      <tr>
+        <td><span class="hq-flag">Deployed in 4 hours</span>
+          <div class="hq-cpu">2&times; Intel Xeon Gold 5120</div>
+          <div class="hq-clock">28 cores, 2.2 GHz, 56 threads</div>
+        </td>
+        <td class="hq-spec" data-label="Memory"><div><b>128 GB</b><span>DDR4 ECC</span></div></td>
+        <td class="hq-spec" data-label="Storage"><div><b>2&times; 800 GB</b><span>SSD</span></div></td>
+        <td class="hq-spec" data-label="IPv4"><div><b>5</b><span>usable</span></div></td>
+        <td class="hq-spec" data-label="Bandwidth"><div><b>100 Mbps</b><span>Unmetered bandwidth</span></div></td>
+        <td class="hq-c-price"><div class="hq-price">€340<i>/mo</i></div></td>
+        <td class="hq-c-buy"><a class="hq-buy" href="https://www.hqserv.co.il/clients/store/dedicated-servers/cy-s005">Order now<span class="sr-only">: 2× Intel Xeon Gold 5120, 128 GB RAM</span></a></td>
+      </tr>
+    </tbody>
+  </table>
+  <ul class="hq-included"><li>Dedicated IPMI on every server</li><li>Anti-DDoS protection included</li><li>2&times; Gigabit NIC redundancy</li><li>10% off with yearly billing</li><li>24/7/365 support</li></ul>
+</div>
+  </div>
+</section>
+
+<section class="hq-sec hq-sec--mist" aria-labelledby="incl-title">
+  <div class="container">
+    <div class="hq-head"><h2 id="incl-title">What comes with a Cyprus server</h2></div>
+    <ul class="hq-incl"><li><h3>Dedicated IPMI</h3><p>Console access from a dedicated IP at any time, for reinstalls, reboots and troubleshooting when the server is unreachable.</p></li><li><h3>Anti-DDoS protection</h3><p>Included with every HQserv dedicated server, so an attack doesn't take your service offline.</p></li><li><h3>Redundant networking</h3><p>Two Gigabit Ethernet NICs per server protect against a single cable or port failure.</p></li><li><h3>BGP announcement</h3><p>Announce your own IP space and connect to multiple ISPs.</p></li><li><h3>Yearly discount</h3><p>Choose yearly billing on any plan and save 10% compared with paying monthly.</p></li><li><h3>24/7/365 engineers</h3><p>A direct line to a server engineer, day or night, by phone or ticket.</p></li></ul>
+  </div>
+</section>
+
+<section class="hq-sec" aria-labelledby="why-title">
+  <div class="container hq-split">
+    <div class="hq-prose">
+      <h2 id="why-title">Who a server in Cyprus is for</h2>
+      <p>Choose Cyprus when your audience is on the island or spread around the Eastern Mediterranean. Shorter network paths mean faster page loads and more responsive applications for visitors in Cyprus than hosting in Western Europe.</p><p>It also works well as a second location if you already run servers with us in Israel. Split traffic between the two regions or keep a standby server in another country, all supported by the same HQserv engineers.</p><p>You keep full control of the machine, and every plan includes IPMI and anti-DDoS protection.</p>
+    </div>
+    <div>
+      <p class="hq-sheet-cap">Other locations</p>
+      <dl class="hq-sheet">
+        <div><dt><a href="/dedicated-servers">Israel</a></dt><dd>From $129/mo</dd></div><div><dt><a href="/greece-dedicated-servers">Greece</a></dt><dd>From €110/mo</dd></div><div><dt><a href="/media-streaming">10 Gbps servers</a></dt><dd>High-bandwidth servers</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="hq-sec" id="faq-section" aria-labelledby="faq-title">
+  <div class="container hq-faq-wrap">
+    <div class="hq-head"><h2 id="faq-title">Cyprus dedicated server FAQ</h2><p>Answers about billing, bandwidth and setup.</p><p><a class="hq-link" href="/contact-us">Ask an engineer</a></p></div>
+    <div class="hq-faq">
+        <div class="hq-qa"><h3>How quickly will I receive my Cyprus server?</h3><p>The Intel Xeon E5-2637 v3 and 2× Intel Xeon Gold 5120 servers are deployed within 4 hours of your order. For the other plans, your credentials are sent within 24 hours of purchase. Either way, you can start using the server right away.</p></div>
+        <div class="hq-qa"><h3>Is there a discount for paying yearly?</h3><p>Yes. Every Cyprus plan is 10% cheaper when you choose yearly billing.</p></div>
+        <div class="hq-qa"><h3>What does 100 Mbps unmetered mean?</h3><p>Your server can use up to 100 Mbps, and the monthly price stays the same however much data you transfer. Uplink capacity is shared between servers.</p></div>
+        <div class="hq-qa"><h3>Is DDoS protection included?</h3><p>Yes. Anti-DDoS protection is included with every HQserv dedicated server.</p></div>
+        <div class="hq-qa"><h3>Do you support BGP announcements?</h3><p>Yes. You can announce your own IP space over BGP and connect to multiple ISPs.</p></div>
+        <div class="hq-qa"><h3>Do you also have servers in Israel and Greece?</h3><p>Yes. See our <a href="/dedicated-servers">Israeli dedicated servers</a> and <a href="/greece-dedicated-servers">Greek dedicated servers</a>.</p></div>
+      </div>
+  </div>
+</section>
+
+<section class="hq-call hq-sea">
+  <div class="container">
+    <div><h2>Planning a multi-region setup?</h2><p>We can help you split traffic or keep a standby server between Israel, Cyprus and Greece.</p></div>
+    <div class="hq-call-tel">Phone, 24 hours a day<a class="hq-tel" href="tel:+972765432395" dir="ltr">+972-76-543-2395</a>
+      <div class="hq-actions"><a class="hq-btn hq-btn--main" href="/contact-us">Talk to us</a><a class="hq-btn hq-btn--text" href="/dedicated-servers">Israeli servers</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="hq-foot">
+  <div class="container">
+    <div class="hq-foot-grid">
+      <div class="hq-foot-brand">
+        <a class="hq-logo" href="/" dir="ltr" title="HQserv, home page"><span>HQ</span>serv</a>
+        <p>Dedicated servers, VPS and colocation in Israel since 2008. If something goes wrong with your server, you get a direct line to a support engineer, 24 hours a day, 365 days a year.</p>
+        <p class="hq-foot-contact"><a href="tel:+972765432395">+972-76-543-2395</a><br><a href="/cdn-cgi/l/email-protection#ef9c8e838a9caf879e9c8a9d99c18c80c18683"><span class="__cf_email__" data-cfemail="5c2f3d30392f1c342d2f392e2a723f33723530">[email&#160;protected]</span></a><br>Friendly Mall, Hameginim Street 56, Gan&nbsp;Yavne, Israel</p>
+        <p><a href="https://www.facebook.com/pages/HQserv/274229912625144" rel="noopener" target="_blank">HQserv on Facebook</a></p>
+      </div>
+      <nav aria-label="Servers">
+        <p class="hq-foot-h">Servers</p>
+        <ul>
+          <li><a href="/vps-hosting">VPS hosting</a></li>
+          <li><a href="/dedicated-servers">Dedicated servers in Israel</a></li>
+          <li><a href="/cyprus-dedicated-servers">Dedicated servers in Cyprus</a></li>
+          <li><a href="/greece-dedicated-servers">Dedicated servers in Greece</a></li>
+          <li><a href="/media-streaming">10 Gbps servers</a></li>
+          <li><a href="/ddos-protection">DDoS protection</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Colocation">
+        <p class="hq-foot-h">Colocation</p>
+        <ul>
+          <li><a href="/colocation">Single-unit colocation</a></li>
+          <li><a href="/private-rack-colocation">Private racks</a></li>
+          <li><a href="/dish-colocation-antenna-housing">Dish colocation</a></li>
+          <li><a href="/ip-transit">IP transit</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <p class="hq-foot-h">Company</p>
+        <ul>
+          <li><a href="/about">About HQserv</a></li>
+          <li><a href="/network">Network</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/contact-us">Contact us</a></li>
+          <li><a href="/login.html">Client login</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hq-foot-base">
+      <p>&copy; 2008&ndash;2026 HQserv. All rights reserved.</p>
+      <ul>
+        <li><a href="/privacy">Privacy policy</a></li>
+        <li><a href="/tos">Terms of service</a></li>
+        <li><a href="/service-level-agreement">Service level agreement</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<div id="backToTop"><a href="#top" aria-label="Back to top"></a></div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/js/jquery-3.1.0.min.js"></script>
+<script src="/js/jquery.hoverIntent.min.js"></script>
+<script src="/js/owl.carousel.min.js"></script>
+<script src="/js/scrollreveal.min.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/bootstrap.min.js"></script>
+
+<!-- Tawk.to live chat -->
+<script>var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();(function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/5fcb9d0e920fc91564cdc7ad/default';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();</script>
+</body>
+</html>
