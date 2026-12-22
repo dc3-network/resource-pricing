@@ -81,6 +81,34 @@
       "attrs": {
         "bare_metal": "true",
         "cpu_cores": "6",
+        "cpu_model": "EPYC 4245P",
+        "disk_type": "NVMe",
+        "invoice_type": "monthly"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "vultr:waw:vbm-6c-32gb-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.41",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "295",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "waw",
+      "resources": {
+        "memory_gib": 30.517578125,
+        "storage_gb": 1920,
+        "vcpu": 12
+      },
+      "sku": "vbm-6c-32gb-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "cpu_cores": "6",
         "cpu_model": "E-2286G",
         "disk_type": "SSD",
         "invoice_type": "monthly"

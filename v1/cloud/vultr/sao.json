@@ -967,6 +967,58 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:sao:voc-c-32c-64gb-1000s-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.479",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1080",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "sao",
+      "resources": {
+        "memory_gib": 61.03515625,
+        "storage_gb": 1000,
+        "vcpu": 32
+      },
+      "sku": "voc-c-32c-64gb-1000s-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "voc",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:sao:voc-c-32c-64gb-500s-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.315",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "960",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "sao",
+      "resources": {
+        "memory_gib": 61.03515625,
+        "storage_gb": 500,
+        "vcpu": 32
+      },
+      "sku": "voc-c-32c-64gb-500s-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "voc",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:sao:voc-c-4c-8gb-150s-amd:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -1166,6 +1218,32 @@
         "vcpu": 2
       },
       "sku": "voc-g-2c-8gb-50s-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "voc",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:sao:voc-g-32c-128gb-640s-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.973",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1440",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "sao",
+      "resources": {
+        "memory_gib": 122.0703125,
+        "storage_gb": 640,
+        "vcpu": 32
+      },
+      "sku": "voc-g-32c-128gb-640s-amd",
       "source": "vultr"
     },
     {
@@ -1478,6 +1556,58 @@
         "vcpu": 2
       },
       "sku": "voc-m-2c-16gb-400s-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "voc",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:sao:voc-m-32c-256gb-1600s-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.63",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1920",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "sao",
+      "resources": {
+        "memory_gib": 244.140625,
+        "storage_gb": 1600,
+        "vcpu": 32
+      },
+      "sku": "voc-m-32c-256gb-1600s-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "voc",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:sao:voc-m-32c-256gb-3200s-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.216",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "2347.5",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "sao",
+      "resources": {
+        "memory_gib": 244.140625,
+        "storage_gb": 3200,
+        "vcpu": 32
+      },
+      "sku": "voc-m-32c-256gb-3200s-amd",
       "source": "vultr"
     },
     {
@@ -1816,6 +1946,32 @@
         "vcpu": 2
       },
       "sku": "voc-s-2c-16gb-480s-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "voc",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:sao:voc-s-32c-256gb-5760s-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.11",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "3000",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "sao",
+      "resources": {
+        "memory_gib": 244.140625,
+        "storage_gb": 5760,
+        "vcpu": 32
+      },
+      "sku": "voc-s-32c-256gb-5760s-amd",
       "source": "vultr"
     },
     {

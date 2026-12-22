@@ -454,68 +454,6 @@
     },
     {
       "attrs": {
-        "invoice_type": "hourly",
-        "plan_type": "vdm",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_GPU",
-      "id": "vultr:ord:vcg-a16-12c-120g-32vram:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.942",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "688",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "ord",
-      "resources": {
-        "gpu": {
-          "count": 2,
-          "model": "A16",
-          "vram_gb": 16
-        },
-        "memory_gib": 114.44091796875,
-        "storage_gb": 700,
-        "vcpu": 12
-      },
-      "sku": "vcg-a16-12c-120g-32vram",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "hourly",
-        "plan_type": "vdm",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_GPU",
-      "id": "vultr:ord:vcg-a16-6c-60g-16vram:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.471",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "344",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "ord",
-      "resources": {
-        "gpu": {
-          "count": 1,
-          "model": "A16",
-          "vram_gb": 16
-        },
-        "memory_gib": 57.220458984375,
-        "storage_gb": 350,
-        "vcpu": 6
-      },
-      "sku": "vcg-a16-6c-60g-16vram",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
         "invoice_type": "monthly",
         "plan_type": "vhf",
         "storage_type": "local_storage"
