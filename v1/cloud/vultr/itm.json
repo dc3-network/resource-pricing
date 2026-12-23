@@ -579,6 +579,32 @@
     {
       "attrs": {
         "invoice_type": "monthly",
+        "plan_type": "vhf",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:itm:vhf-6c-24gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.197",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "144",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "itm",
+      "resources": {
+        "memory_gib": 22.88818359375,
+        "storage_gb": 448,
+        "vcpu": 6
+      },
+      "sku": "vhf-6c-24gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
         "plan_type": "vhp",
         "storage_type": "local_storage"
       },

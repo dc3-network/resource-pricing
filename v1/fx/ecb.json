@@ -1,120 +1,120 @@
 {
   "base": "EUR",
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "publisher": "ecb",
   "rates": [
     {
       "currency": "AUD",
       "id": "ecb:eur:aud",
-      "rate": "1.6458",
+      "rate": "1.6437",
       "source": "ecb-fx"
     },
     {
       "currency": "BRL",
       "id": "ecb:eur:brl",
-      "rate": "6.0686",
+      "rate": "6.0352",
       "source": "ecb-fx"
     },
     {
       "currency": "CAD",
       "id": "ecb:eur:cad",
-      "rate": "1.5345",
+      "rate": "1.5356",
       "source": "ecb-fx"
     },
     {
       "currency": "CHF",
       "id": "ecb:eur:chf",
-      "rate": "0.9247",
+      "rate": "0.9249",
       "source": "ecb-fx"
     },
     {
       "currency": "CNY",
       "id": "ecb:eur:cny",
-      "rate": "7.1692",
+      "rate": "7.1575",
       "source": "ecb-fx"
     },
     {
       "currency": "CZK",
       "id": "ecb:eur:czk",
-      "rate": "24.435",
+      "rate": "24.47",
       "source": "ecb-fx"
     },
     {
       "currency": "DKK",
       "id": "ecb:eur:dkk",
-      "rate": "7.4757",
+      "rate": "7.4756",
       "source": "ecb-fx"
     },
     {
       "currency": "GBP",
       "id": "ecb:eur:gbp",
-      "rate": "0.83609",
+      "rate": "0.8367",
       "source": "ecb-fx"
     },
     {
       "currency": "HKD",
       "id": "ecb:eur:hkd",
-      "rate": "8.3749",
+      "rate": "8.3685",
       "source": "ecb-fx"
     },
     {
       "currency": "HUF",
       "id": "ecb:eur:huf",
-      "rate": "366.55",
+      "rate": "366.83",
       "source": "ecb-fx"
     },
     {
       "currency": "IDR",
       "id": "ecb:eur:idr",
-      "rate": "19702.15",
+      "rate": "19674.91",
       "source": "ecb-fx"
     },
     {
       "currency": "ILS",
       "id": "ecb:eur:ils",
-      "rate": "3.582",
+      "rate": "3.5329",
       "source": "ecb-fx"
     },
     {
       "currency": "INR",
       "id": "ecb:eur:inr",
-      "rate": "99.1975",
+      "rate": "99.145",
       "source": "ecb-fx"
     },
     {
       "currency": "ISK",
       "id": "ecb:eur:isk",
-      "rate": "136",
+      "rate": "135.8",
       "source": "ecb-fx"
     },
     {
       "currency": "JPY",
       "id": "ecb:eur:jpy",
-      "rate": "172.84",
+      "rate": "172.73",
       "source": "ecb-fx"
     },
     {
       "currency": "KRW",
       "id": "ecb:eur:krw",
-      "rate": "1431.26",
+      "rate": "1429.46",
       "source": "ecb-fx"
     },
     {
       "currency": "MXN",
       "id": "ecb:eur:mxn",
-      "rate": "21.4137",
+      "rate": "21.4044",
       "source": "ecb-fx"
     },
     {
       "currency": "MYR",
       "id": "ecb:eur:myr",
-      "rate": "4.4636",
+      "rate": "4.4527",
       "source": "ecb-fx"
     },
     {
       "currency": "NOK",
       "id": "ecb:eur:nok",
-      "rate": "10.609",
+      "rate": "10.625",
       "source": "ecb-fx"
     },
     {
@@ -126,55 +126,55 @@
     {
       "currency": "PHP",
       "id": "ecb:eur:php",
-      "rate": "68.657",
+      "rate": "68.591",
       "source": "ecb-fx"
     },
     {
       "currency": "PLN",
       "id": "ecb:eur:pln",
-      "rate": "4.4338",
+      "rate": "4.4325",
       "source": "ecb-fx"
     },
     {
       "currency": "RON",
       "id": "ecb:eur:ron",
-      "rate": "5.349",
+      "rate": "5.3489",
       "source": "ecb-fx"
     },
     {
       "currency": "SEK",
       "id": "ecb:eur:sek",
-      "rate": "11.2555",
+      "rate": "11.2235",
       "source": "ecb-fx"
     },
     {
       "currency": "SGD",
       "id": "ecb:eur:sgd",
-      "rate": "1.3909",
+      "rate": "1.3894",
       "source": "ecb-fx"
     },
     {
       "currency": "THB",
       "id": "ecb:eur:thb",
-      "rate": "36.448",
+      "rate": "36.348",
       "source": "ecb-fx"
     },
     {
       "currency": "TRY",
       "id": "ecb:eur:try",
-      "rate": "55.0132",
+      "rate": "54.9524",
       "source": "ecb-fx"
     },
     {
       "currency": "USD",
       "id": "ecb:eur:usd",
-      "rate": "1.069",
+      "rate": "1.0678",
       "source": "ecb-fx"
     },
     {
       "currency": "ZAR",
       "id": "ecb:eur:zar",
-      "rate": "19.0987",
+      "rate": "18.9923",
       "source": "ecb-fx"
     }
   ]

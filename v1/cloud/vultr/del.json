@@ -909,58 +909,6 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:del:voc-c-16c-32gb-300s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.438",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "320",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "del",
-      "resources": {
-        "memory_gib": 30.517578125,
-        "storage_gb": 300,
-        "vcpu": 16
-      },
-      "sku": "voc-c-16c-32gb-300s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:del:voc-c-16c-32gb-500s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.493",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "360",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "del",
-      "resources": {
-        "memory_gib": 30.517578125,
-        "storage_gb": 500,
-        "vcpu": 16
-      },
-      "sku": "voc-c-16c-32gb-500s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:del:voc-c-1c-2gb-25s-amd:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -1143,32 +1091,6 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:del:voc-g-16c-64gb-320s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.658",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "480",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "del",
-      "resources": {
-        "memory_gib": 61.03515625,
-        "storage_gb": 320,
-        "vcpu": 16
-      },
-      "sku": "voc-g-16c-64gb-320s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:del:voc-g-1c-4gb-30s-amd:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -1264,84 +1186,6 @@
         "vcpu": 8
       },
       "sku": "voc-g-8c-32gb-160s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:del:voc-m-16c-128gb-1600s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.075",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "785",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "del",
-      "resources": {
-        "memory_gib": 122.0703125,
-        "storage_gb": 1600,
-        "vcpu": 16
-      },
-      "sku": "voc-m-16c-128gb-1600s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:del:voc-m-16c-128gb-3200s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.37",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1000",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "del",
-      "resources": {
-        "memory_gib": 122.0703125,
-        "storage_gb": 3200,
-        "vcpu": 16
-      },
-      "sku": "voc-m-16c-128gb-3200s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:del:voc-m-16c-128gb-800s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.877",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "640",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "del",
-      "resources": {
-        "memory_gib": 122.0703125,
-        "storage_gb": 800,
-        "vcpu": 16
-      },
-      "sku": "voc-m-16c-128gb-800s-amd",
       "source": "vultr"
     },
     {
@@ -1602,58 +1446,6 @@
         "vcpu": 8
       },
       "sku": "voc-m-8c-64gb-800s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:del:voc-s-16c-128gb-2560s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.37",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1000",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "del",
-      "resources": {
-        "memory_gib": 122.0703125,
-        "storage_gb": 2560,
-        "vcpu": 16
-      },
-      "sku": "voc-s-16c-128gb-2560s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:del:voc-s-16c-128gb-3840s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.699",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1240",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "del",
-      "resources": {
-        "memory_gib": 122.0703125,
-        "storage_gb": 3840,
-        "vcpu": 16
-      },
-      "sku": "voc-s-16c-128gb-3840s-amd",
       "source": "vultr"
     },
     {

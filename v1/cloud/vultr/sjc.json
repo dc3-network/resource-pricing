@@ -1657,32 +1657,6 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sjc:voc-g-64c-192gb-960s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "2.63",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1920",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sjc",
-      "resources": {
-        "memory_gib": 183.10546875,
-        "storage_gb": 960,
-        "vcpu": 64
-      },
-      "sku": "voc-g-64c-192gb-960s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:sjc:voc-g-8c-32gb-160s-amd:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {

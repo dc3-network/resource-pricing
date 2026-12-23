@@ -2374,7 +2374,7 @@
       "id": "gcp:europe-west12:c4-standard-144:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "9.1797948",
+        "amount": "9.1798",
         "currency": "USD",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -2419,7 +2419,7 @@
       "id": "gcp:europe-west12:c4-standard-16:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "1.0199772",
+        "amount": "1.02",
         "currency": "USD",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -2464,7 +2464,7 @@
       "id": "gcp:europe-west12:c4-standard-192:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "12.2397264",
+        "amount": "12.2397",
         "currency": "USD",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -2509,7 +2509,7 @@
       "id": "gcp:europe-west12:c4-standard-24:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "1.5299658",
+        "amount": "1.53",
         "currency": "USD",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -2577,7 +2577,7 @@
       "id": "gcp:europe-west12:c4-standard-288-metal:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "18.3595896",
+        "amount": "18.3596",
         "currency": "USD",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -2599,7 +2599,7 @@
       "id": "gcp:europe-west12:c4-standard-288:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "18.3595896",
+        "amount": "18.3596",
         "currency": "USD",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -2621,7 +2621,7 @@
       "id": "gcp:europe-west12:c4-standard-2:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.12495714",
+        "amount": "0.125",
         "currency": "USD",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -2666,7 +2666,7 @@
       "id": "gcp:europe-west12:c4-standard-32:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "2.0399544",
+        "amount": "2.04",
         "currency": "USD",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -2734,7 +2734,7 @@
       "id": "gcp:europe-west12:c4-standard-48:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "3.0599316",
+        "amount": "3.0599",
         "currency": "USD",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -2756,7 +2756,7 @@
       "id": "gcp:europe-west12:c4-standard-4:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.2549943",
+        "amount": "0.255",
         "currency": "USD",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -2801,7 +2801,7 @@
       "id": "gcp:europe-west12:c4-standard-8:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.5099886",
+        "amount": "0.51",
         "currency": "USD",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -2846,7 +2846,7 @@
       "id": "gcp:europe-west12:c4-standard-96:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "6.1198632",
+        "amount": "6.1199",
         "currency": "USD",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -3257,6 +3257,29 @@
         "vcpu": 32
       },
       "sku": "c4d-highmem-32",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "gcp:europe-west12:c4d-highmem-384-lssd-metal:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "34.466946867",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "europe-west12",
+      "resources": {
+        "memory_gib": 3072,
+        "storage_gb": 12884.901888,
+        "vcpu": 384
+      },
+      "sku": "c4d-highmem-384-lssd-metal",
       "source": "gcp"
     },
     {
@@ -3683,6 +3706,29 @@
         "vcpu": 32
       },
       "sku": "c4d-standard-32",
+      "source": "gcp"
+    },
+    {
+      "attrs": {
+        "category": "general-purpose"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "gcp:europe-west12:c4d-standard-384-lssd-metal:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "27.02991179",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "gcp",
+      "region": "europe-west12",
+      "resources": {
+        "memory_gib": 1536,
+        "storage_gb": 12884.901888,
+        "vcpu": 384
+      },
+      "sku": "c4d-standard-384-lssd-metal",
       "source": "gcp"
     },
     {

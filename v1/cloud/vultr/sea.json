@@ -25,28 +25,55 @@
       "attrs": {
         "bare_metal": "true",
         "cpu_cores": "24",
-        "cpu_model": "EPYC 7443P",
-        "disk_type": "SSD",
+        "cpu_model": "EPYC 9255",
+        "disk_type": "NVMe",
         "invoice_type": "monthly"
       },
       "class": "RESOURCE_CLASS_BAREMETAL",
-      "id": "vultr:sea:vbm-24c-256gb-amd:on_demand",
+      "id": "vultr:sea:vbm-24c-384gb-amd5:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.993",
+        "amount": "0.73",
         "currency": "USD",
         "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "725",
         "unit": "PRICE_UNIT_HOUR"
       },
       "provider": "vultr",
       "region": "sea",
       "resources": {
-        "memory_gib": 244.140625,
+        "memory_gib": 366.2109375,
         "storage_gb": 960,
         "vcpu": 48
       },
-      "sku": "vbm-24c-256gb-amd",
+      "sku": "vbm-24c-384gb-amd5",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "cpu_cores": "24",
+        "cpu_model": "EPYC 9254",
+        "disk_type": "SSD",
+        "invoice_type": "monthly"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "vultr:sea:vbm-24c-384gb-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.13",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "825",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "sea",
+      "resources": {
+        "memory_gib": 366.2109375,
+        "storage_gb": 960,
+        "vcpu": 48
+      },
+      "sku": "vbm-24c-384gb-amd",
       "source": "vultr"
     },
     {

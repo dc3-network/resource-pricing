@@ -1239,6 +1239,29 @@
         "plan_class": "dedicated"
       },
       "class": "RESOURCE_CLASS_VM",
+      "id": "linode:us-sea:g8-dedicated-32-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.54",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-sea",
+      "resources": {
+        "memory_gib": 30.517578125,
+        "storage_gb": 335.872,
+        "vcpu": 16
+      },
+      "sku": "g8-dedicated-32-16",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
       "id": "linode:us-sea:g8-dedicated-32-8:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -1278,6 +1301,29 @@
         "vcpu": 2
       },
       "sku": "g8-dedicated-4-2",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:us-sea:g8-dedicated-64-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.84",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-sea",
+      "resources": {
+        "memory_gib": 61.03515625,
+        "storage_gb": 670.72,
+        "vcpu": 16
+      },
+      "sku": "g8-dedicated-64-16",
       "source": "linode"
     },
     {

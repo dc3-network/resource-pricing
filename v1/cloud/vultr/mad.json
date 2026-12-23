@@ -163,6 +163,34 @@
     },
     {
       "attrs": {
+        "bare_metal": "true",
+        "cpu_cores": "8",
+        "cpu_model": "EPYC 4345P",
+        "disk_type": "NVMe",
+        "invoice_type": "monthly"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "vultr:mad:vbm-8c-64gb-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.55",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "365",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "mad",
+      "resources": {
+        "memory_gib": 61.03515625,
+        "storage_gb": 3890,
+        "vcpu": 16
+      },
+      "sku": "vbm-8c-64gb-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
         "invoice_type": "monthly",
         "plan_type": "vc2",
         "storage_type": "local_storage"
