@@ -448,6 +448,37 @@
     },
     {
       "attrs": {
+        "invoice_type": "hourly",
+        "plan_type": "vdm",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "vultr:atl:vcg-a16-6c-60g-16vram:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.471",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "344",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "gpu": {
+          "count": 1,
+          "model": "A16",
+          "vram_gb": 16
+        },
+        "memory_gib": 57.220458984375,
+        "storage_gb": 350,
+        "vcpu": 6
+      },
+      "sku": "vcg-a16-6c-60g-16vram",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
         "invoice_type": "monthly",
         "plan_type": "vhf",
         "storage_type": "local_storage"
@@ -624,32 +655,6 @@
         "vcpu": 6
       },
       "sku": "vhf-6c-24gb",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "vhf",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:atl:vhf-8c-32gb:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.263",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "192",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "atl",
-      "resources": {
-        "memory_gib": 30.517578125,
-        "storage_gb": 512,
-        "vcpu": 8
-      },
-      "sku": "vhf-8c-32gb",
       "source": "vultr"
     },
     {
@@ -889,6 +894,32 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:atl:vhp-4c-12gb-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.099",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "72",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "memory_gib": 11.444091796875,
+        "storage_gb": 260,
+        "vcpu": 4
+      },
+      "sku": "vhp-4c-12gb-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "vhp",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:atl:vhp-4c-12gb-intel:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -915,6 +946,32 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:atl:vhp-4c-8gb-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.066",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "48",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "memory_gib": 7.62939453125,
+        "storage_gb": 180,
+        "vcpu": 4
+      },
+      "sku": "vhp-4c-8gb-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "vhp",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:atl:vhp-4c-8gb-intel:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -932,6 +989,32 @@
         "vcpu": 4
       },
       "sku": "vhp-4c-8gb-intel",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "vhp",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:atl:vhp-8c-16gb-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.132",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "96",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "memory_gib": 15.2587890625,
+        "storage_gb": 350,
+        "vcpu": 8
+      },
+      "sku": "vhp-8c-16gb-amd",
       "source": "vultr"
     },
     {
@@ -1088,6 +1171,58 @@
         "vcpu": 2
       },
       "sku": "voc-c-2c-4gb-75s-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "voc",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:atl:voc-c-32c-64gb-1000s-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.986",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "720",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "memory_gib": 61.03515625,
+        "storage_gb": 1000,
+        "vcpu": 32
+      },
+      "sku": "voc-c-32c-64gb-1000s-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "voc",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:atl:voc-c-32c-64gb-500s-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.877",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "640",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "memory_gib": 61.03515625,
+        "storage_gb": 500,
+        "vcpu": 32
+      },
+      "sku": "voc-c-32c-64gb-500s-amd",
       "source": "vultr"
     },
     {
@@ -1296,6 +1431,32 @@
         "vcpu": 2
       },
       "sku": "voc-g-2c-8gb-50s-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "voc",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:atl:voc-g-32c-128gb-640s-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.315",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "960",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "memory_gib": 122.0703125,
+        "storage_gb": 640,
+        "vcpu": 32
+      },
+      "sku": "voc-g-32c-128gb-640s-amd",
       "source": "vultr"
     },
     {
@@ -1608,6 +1769,58 @@
         "vcpu": 2
       },
       "sku": "voc-m-2c-16gb-400s-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "voc",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:atl:voc-m-32c-256gb-1600s-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.753",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1280",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "memory_gib": 244.140625,
+        "storage_gb": 1600,
+        "vcpu": 32
+      },
+      "sku": "voc-m-32c-256gb-1600s-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "voc",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:atl:voc-m-32c-256gb-3200s-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.144",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1565",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "memory_gib": 244.140625,
+        "storage_gb": 3200,
+        "vcpu": 32
+      },
+      "sku": "voc-m-32c-256gb-3200s-amd",
       "source": "vultr"
     },
     {
@@ -1946,6 +2159,32 @@
         "vcpu": 2
       },
       "sku": "voc-s-2c-16gb-480s-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "voc",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:atl:voc-s-32c-256gb-5760s-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.74",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "2000",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "memory_gib": 244.140625,
+        "storage_gb": 5760,
+        "vcpu": 32
+      },
+      "sku": "voc-s-32c-256gb-5760s-amd",
       "source": "vultr"
     },
     {

@@ -2231,6 +2231,32 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:sgp:voc-s-24c-192gb-5760s-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.534",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1850",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "sgp",
+      "resources": {
+        "memory_gib": 183.10546875,
+        "storage_gb": 5760,
+        "vcpu": 24
+      },
+      "sku": "voc-s-24c-192gb-5760s-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "voc",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:sgp:voc-s-2c-16gb-320s-amd:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {

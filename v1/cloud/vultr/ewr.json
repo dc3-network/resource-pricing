@@ -537,37 +537,6 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_GPU",
-      "id": "vultr:ewr:vcg-a16-12c-120g-32vram:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.942",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "688",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "ewr",
-      "resources": {
-        "gpu": {
-          "count": 2,
-          "model": "A16",
-          "vram_gb": 16
-        },
-        "memory_gib": 114.44091796875,
-        "storage_gb": 700,
-        "vcpu": 12
-      },
-      "sku": "vcg-a16-12c-120g-32vram",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "hourly",
-        "plan_type": "vdm",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_GPU",
       "id": "vultr:ewr:vcg-a16-6c-60g-16vram:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -1078,32 +1047,6 @@
         "vcpu": 2
       },
       "sku": "vhp-2c-4gb-intel",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "vhp",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:ewr:vhp-4c-12gb-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.099",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "72",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "ewr",
-      "resources": {
-        "memory_gib": 11.444091796875,
-        "storage_gb": 260,
-        "vcpu": 4
-      },
-      "sku": "vhp-4c-12gb-amd",
       "source": "vultr"
     },
     {
