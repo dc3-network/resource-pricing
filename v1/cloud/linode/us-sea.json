@@ -1374,6 +1374,29 @@
     },
     {
       "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:us-sea:g8-dedicated-96-24:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.26",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-sea",
+      "resources": {
+        "memory_gib": 91.552734375,
+        "storage_gb": 1006.592,
+        "vcpu": 24
+      },
+      "sku": "g8-dedicated-96-24",
+      "source": "linode"
+    },
+    {
+      "attrs": {
         "free_allowance": "Older plans include transfer that scales based on plan family and size, from 0-20 TB per month"
       },
       "class": "RESOURCE_CLASS_VM",

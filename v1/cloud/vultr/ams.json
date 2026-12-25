@@ -2603,31 +2603,6 @@
       "attrs": {
         "invoice_type": "hourly",
         "plan_type": "vx1",
-        "storage_type": "block_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:ams:vx1-c-64c-128g:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.28",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "934.4",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "ams",
-      "resources": {
-        "memory_gib": 122.0703125,
-        "vcpu": 64
-      },
-      "sku": "vx1-c-64c-128g",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "hourly",
-        "plan_type": "vx1",
         "storage_type": "local_and_block_storage"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -2755,31 +2730,6 @@
       "attrs": {
         "invoice_type": "hourly",
         "plan_type": "vx1",
-        "storage_type": "block_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:ams:vx1-g-32c-128g:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.96",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "700.8",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "ams",
-      "resources": {
-        "memory_gib": 122.0703125,
-        "vcpu": 32
-      },
-      "sku": "vx1-g-32c-128g",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "hourly",
-        "plan_type": "vx1",
         "storage_type": "local_and_block_storage"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -2876,31 +2826,6 @@
         "vcpu": 8
       },
       "sku": "vx1-g-8c-32g",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "hourly",
-        "plan_type": "vx1",
-        "storage_type": "block_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:ams:vx1-m-16c-128gb:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.64",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "467.2",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "ams",
-      "resources": {
-        "memory_gib": 122.0703125,
-        "vcpu": 16
-      },
-      "sku": "vx1-m-16c-128gb",
       "source": "vultr"
     },
     {

@@ -2184,6 +2184,31 @@
       "attrs": {
         "invoice_type": "hourly",
         "plan_type": "vx1",
+        "storage_type": "block_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:nrt:vx1-g-48c-192g:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.44",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1051.2",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "nrt",
+      "resources": {
+        "memory_gib": 183.10546875,
+        "vcpu": 48
+      },
+      "sku": "vx1-g-48c-192g",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "hourly",
+        "plan_type": "vx1",
         "storage_type": "local_and_block_storage"
       },
       "class": "RESOURCE_CLASS_VM",

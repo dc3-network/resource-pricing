@@ -6150,35 +6150,6 @@
         "tenancy": "shared"
       },
       "class": "RESOURCE_CLASS_GPU",
-      "id": "aws:eu-west-2:g3s.xlarge:on_demand:linux",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.94",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "aws",
-      "region": "eu-west-2",
-      "resources": {
-        "gpu": {
-          "count": 1,
-          "model": "M60",
-          "vram_gb": 8.589934592
-        },
-        "memory_gib": 30.5,
-        "vcpu": 4
-      },
-      "sku": "g3s.xlarge",
-      "source": "aws"
-    },
-    {
-      "attrs": {
-        "instance_family": "GPU instance",
-        "os": "linux",
-        "tenancy": "shared"
-      },
-      "class": "RESOURCE_CLASS_GPU",
       "id": "aws:eu-west-2:g4ad.16xlarge:on_demand:linux",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -15739,93 +15710,6 @@
         "vcpu": 4
       },
       "sku": "m9g.xlarge",
-      "source": "aws"
-    },
-    {
-      "attrs": {
-        "instance_family": "GPU instance",
-        "os": "linux",
-        "tenancy": "shared"
-      },
-      "class": "RESOURCE_CLASS_GPU",
-      "id": "aws:eu-west-2:p3.16xlarge:on_demand:linux",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "28.712",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "aws",
-      "region": "eu-west-2",
-      "resources": {
-        "gpu": {
-          "count": 8,
-          "model": "V100",
-          "vram_gb": 17.179869184
-        },
-        "memory_gib": 488,
-        "vcpu": 64
-      },
-      "sku": "p3.16xlarge",
-      "source": "aws"
-    },
-    {
-      "attrs": {
-        "instance_family": "GPU instance",
-        "os": "linux",
-        "tenancy": "shared"
-      },
-      "class": "RESOURCE_CLASS_GPU",
-      "id": "aws:eu-west-2:p3.2xlarge:on_demand:linux",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "3.589",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "aws",
-      "region": "eu-west-2",
-      "resources": {
-        "gpu": {
-          "count": 1,
-          "model": "V100",
-          "vram_gb": 17.179869184
-        },
-        "memory_gib": 61,
-        "vcpu": 8
-      },
-      "sku": "p3.2xlarge",
-      "source": "aws"
-    },
-    {
-      "attrs": {
-        "instance_family": "GPU instance",
-        "os": "linux",
-        "tenancy": "shared"
-      },
-      "class": "RESOURCE_CLASS_GPU",
-      "id": "aws:eu-west-2:p3.8xlarge:on_demand:linux",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "14.356",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "aws",
-      "region": "eu-west-2",
-      "resources": {
-        "gpu": {
-          "count": 4,
-          "model": "V100",
-          "vram_gb": 17.179869184
-        },
-        "memory_gib": 244,
-        "vcpu": 32
-      },
-      "sku": "p3.8xlarge",
       "source": "aws"
     },
     {

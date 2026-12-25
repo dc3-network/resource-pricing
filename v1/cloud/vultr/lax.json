@@ -460,6 +460,58 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:lax:vhf-12c-48gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.351",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "256",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "lax",
+      "resources": {
+        "memory_gib": 45.7763671875,
+        "storage_gb": 768,
+        "vcpu": 12
+      },
+      "sku": "vhf-12c-48gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "vhf",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:lax:vhf-16c-58gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.438",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "320",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "lax",
+      "resources": {
+        "memory_gib": 55.3131103515625,
+        "storage_gb": 1024,
+        "vcpu": 16
+      },
+      "sku": "vhf-16c-58gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "vhf",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:lax:vhf-1c-1gb:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -1537,6 +1589,32 @@
         "vcpu": 4
       },
       "sku": "voc-g-4c-16gb-80s-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "voc",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:lax:voc-g-64c-192gb-960s-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.63",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1920",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "lax",
+      "resources": {
+        "memory_gib": 183.10546875,
+        "storage_gb": 960,
+        "vcpu": 64
+      },
+      "sku": "voc-g-64c-192gb-960s-amd",
       "source": "vultr"
     },
     {

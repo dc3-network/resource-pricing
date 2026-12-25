@@ -5,6 +5,30 @@
         "plan_class": "dedicated"
       },
       "class": "RESOURCE_CLASS_VM",
+      "id": "linode:us-iad-2:g6-dedicated-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.432",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "288",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-iad-2",
+      "resources": {
+        "memory_gib": 30.517578125,
+        "storage_gb": 655.36,
+        "vcpu": 16
+      },
+      "sku": "g6-dedicated-16",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
       "id": "linode:us-iad-2:g6-dedicated-2:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -29,6 +53,54 @@
         "plan_class": "dedicated"
       },
       "class": "RESOURCE_CLASS_VM",
+      "id": "linode:us-iad-2:g6-dedicated-32:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.864",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "576",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-iad-2",
+      "resources": {
+        "memory_gib": 61.03515625,
+        "storage_gb": 1310.72,
+        "vcpu": 32
+      },
+      "sku": "g6-dedicated-32",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:us-iad-2:g6-dedicated-48:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.296",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "864",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-iad-2",
+      "resources": {
+        "memory_gib": 91.552734375,
+        "storage_gb": 1966.08,
+        "vcpu": 48
+      },
+      "sku": "g6-dedicated-48",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
       "id": "linode:us-iad-2:g6-dedicated-4:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -46,6 +118,78 @@
         "vcpu": 4
       },
       "sku": "g6-dedicated-4",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:us-iad-2:g6-dedicated-50:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.728",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1152",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-iad-2",
+      "resources": {
+        "memory_gib": 122.0703125,
+        "storage_gb": 2560,
+        "vcpu": 50
+      },
+      "sku": "g6-dedicated-50",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:us-iad-2:g6-dedicated-56:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.456",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "2304",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-iad-2",
+      "resources": {
+        "memory_gib": 244.140625,
+        "storage_gb": 5120,
+        "vcpu": 56
+      },
+      "sku": "g6-dedicated-56",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "dedicated"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:us-iad-2:g6-dedicated-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.216",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "144",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-iad-2",
+      "resources": {
+        "memory_gib": 15.2587890625,
+        "storage_gb": 327.68,
+        "vcpu": 8
+      },
+      "sku": "g6-dedicated-8",
       "source": "linode"
     },
     {
@@ -485,6 +629,30 @@
         "plan_class": "highmem"
       },
       "class": "RESOURCE_CLASS_VM",
+      "id": "linode:us-iad-2:g7-highmem-16:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.44",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "960",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-iad-2",
+      "resources": {
+        "memory_gib": 286.102294921875,
+        "storage_gb": 348.16,
+        "vcpu": 16
+      },
+      "sku": "g7-highmem-16",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "highmem"
+      },
+      "class": "RESOURCE_CLASS_VM",
       "id": "linode:us-iad-2:g7-highmem-1:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -550,6 +718,30 @@
         "vcpu": 4
       },
       "sku": "g7-highmem-4",
+      "source": "linode"
+    },
+    {
+      "attrs": {
+        "plan_class": "highmem"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "linode:us-iad-2:g7-highmem-8:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.72",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "480",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "linode",
+      "region": "us-iad-2",
+      "resources": {
+        "memory_gib": 143.0511474609375,
+        "storage_gb": 204.8,
+        "vcpu": 8
+      },
+      "sku": "g7-highmem-8",
       "source": "linode"
     },
     {
