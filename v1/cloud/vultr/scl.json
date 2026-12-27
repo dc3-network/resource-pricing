@@ -107,6 +107,34 @@
     },
     {
       "attrs": {
+        "bare_metal": "true",
+        "cpu_cores": "6",
+        "cpu_model": "E-2286G",
+        "disk_type": "SSD",
+        "invoice_type": "monthly"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "vultr:scl:vbm-6c-32gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.253",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "185",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "scl",
+      "resources": {
+        "memory_gib": 30.517578125,
+        "storage_gb": 1920,
+        "vcpu": 12
+      },
+      "sku": "vbm-6c-32gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
         "invoice_type": "monthly",
         "plan_type": "vc2",
         "storage_type": "local_storage"
@@ -859,32 +887,6 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:scl:voc-c-1c-2gb-25s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.038",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "28",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "scl",
-      "resources": {
-        "memory_gib": 1.9073486328125,
-        "storage_gb": 25,
-        "vcpu": 1
-      },
-      "sku": "voc-c-1c-2gb-25s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:scl:voc-c-2c-4gb-50s-amd:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -1032,32 +1034,6 @@
         "vcpu": 8
       },
       "sku": "voc-c-8c-16gb-300s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:scl:voc-g-1c-4gb-30s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.041",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "30",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "scl",
-      "resources": {
-        "memory_gib": 3.814697265625,
-        "storage_gb": 30,
-        "vcpu": 1
-      },
-      "sku": "voc-g-1c-4gb-30s-amd",
       "source": "vultr"
     },
     {

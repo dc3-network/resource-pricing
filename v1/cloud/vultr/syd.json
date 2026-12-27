@@ -137,6 +137,34 @@
       "attrs": {
         "bare_metal": "true",
         "cpu_cores": "8",
+        "cpu_model": "EPYC 4345P",
+        "disk_type": "NVMe",
+        "invoice_type": "monthly"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "vultr:syd:vbm-8c-128gb-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.55",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "395",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "syd",
+      "resources": {
+        "memory_gib": 117.70613491535187,
+        "storage_gb": 3890,
+        "vcpu": 16
+      },
+      "sku": "vbm-8c-128gb-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "bare_metal": "true",
+        "cpu_cores": "8",
         "cpu_model": "E-2388G",
         "disk_type": "NVMe",
         "invoice_type": "monthly"

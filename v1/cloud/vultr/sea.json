@@ -1098,58 +1098,6 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:voc-c-16c-32gb-300s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.438",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "320",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 30.517578125,
-        "storage_gb": 300,
-        "vcpu": 16
-      },
-      "sku": "voc-c-16c-32gb-300s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:voc-c-16c-32gb-500s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.493",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "360",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 30.517578125,
-        "storage_gb": 500,
-        "vcpu": 16
-      },
-      "sku": "voc-c-16c-32gb-500s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:sea:voc-c-1c-2gb-25s-amd:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -1332,32 +1280,6 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:voc-g-16c-64gb-320s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.658",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "480",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 61.03515625,
-        "storage_gb": 320,
-        "vcpu": 16
-      },
-      "sku": "voc-g-16c-64gb-320s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:sea:voc-g-1c-4gb-30s-amd:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -1375,32 +1297,6 @@
         "vcpu": 1
       },
       "sku": "voc-g-1c-4gb-30s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:voc-g-24c-96gb-480s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.986",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "720",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 91.552734375,
-        "storage_gb": 480,
-        "vcpu": 24
-      },
-      "sku": "voc-g-24c-96gb-480s-amd",
       "source": "vultr"
     },
     {
@@ -1488,84 +1384,6 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:voc-m-16c-128gb-1600s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.075",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "785",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 122.0703125,
-        "storage_gb": 1600,
-        "vcpu": 16
-      },
-      "sku": "voc-m-16c-128gb-1600s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:voc-m-16c-128gb-3200s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.37",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1000",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 122.0703125,
-        "storage_gb": 3200,
-        "vcpu": 16
-      },
-      "sku": "voc-m-16c-128gb-3200s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:voc-m-16c-128gb-800s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.877",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "640",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 122.0703125,
-        "storage_gb": 800,
-        "vcpu": 16
-      },
-      "sku": "voc-m-16c-128gb-800s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:sea:voc-m-1c-8gb-50s-amd:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -1583,84 +1401,6 @@
         "vcpu": 1
       },
       "sku": "voc-m-1c-8gb-50s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:voc-m-24c-192gb-1200s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.315",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "960",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 183.10546875,
-        "storage_gb": 1200,
-        "vcpu": 24
-      },
-      "sku": "voc-m-24c-192gb-1200s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:voc-m-24c-192gb-2400s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.61",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1175",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 183.10546875,
-        "storage_gb": 2400,
-        "vcpu": 24
-      },
-      "sku": "voc-m-24c-192gb-2400s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:voc-m-24c-192gb-4800s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "2.055",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1500",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 183.10546875,
-        "storage_gb": 4800,
-        "vcpu": 24
-      },
-      "sku": "voc-m-24c-192gb-4800s-amd",
       "source": "vultr"
     },
     {
@@ -1904,58 +1644,6 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:voc-s-16c-128gb-2560s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.37",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1000",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 122.0703125,
-        "storage_gb": 2560,
-        "vcpu": 16
-      },
-      "sku": "voc-s-16c-128gb-2560s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:voc-s-16c-128gb-3840s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.699",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1240",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 122.0703125,
-        "storage_gb": 3840,
-        "vcpu": 16
-      },
-      "sku": "voc-s-16c-128gb-3840s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:sea:voc-s-1c-8gb-150s-amd:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -1973,58 +1661,6 @@
         "vcpu": 1
       },
       "sku": "voc-s-1c-8gb-150s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:voc-s-24c-192gb-3840s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "2.055",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1500",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 183.10546875,
-        "storage_gb": 3840,
-        "vcpu": 24
-      },
-      "sku": "voc-s-24c-192gb-3840s-amd",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "voc",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:voc-s-24c-192gb-5760s-amd:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "2.534",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1850",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 183.10546875,
-        "storage_gb": 5760,
-        "vcpu": 24
-      },
-      "sku": "voc-s-24c-192gb-5760s-amd",
       "source": "vultr"
     },
     {
@@ -2445,57 +2081,6 @@
         "storage_type": "local_and_block_storage"
       },
       "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:vx1-c-64c-128g-3840s:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.806",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1318.4",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 122.0703125,
-        "storage_gb": 3840,
-        "vcpu": 64
-      },
-      "sku": "vx1-c-64c-128g-3840s",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "hourly",
-        "plan_type": "vx1",
-        "storage_type": "block_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:vx1-c-64c-128g:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.28",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "934.4",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 122.0703125,
-        "vcpu": 64
-      },
-      "sku": "vx1-c-64c-128g",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "hourly",
-        "plan_type": "vx1",
-        "storage_type": "local_and_block_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:sea:vx1-c-8c-16g-480s:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -2802,57 +2387,6 @@
         "storage_type": "local_and_block_storage"
       },
       "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:vx1-g-64c-256g-3840s:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "2.446",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1785.58",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 244.140625,
-        "storage_gb": 3840,
-        "vcpu": 64
-      },
-      "sku": "vx1-g-64c-256g-3840s",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "hourly",
-        "plan_type": "vx1",
-        "storage_type": "block_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:vx1-g-64c-256g:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.92",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1401.6",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 244.140625,
-        "vcpu": 64
-      },
-      "sku": "vx1-g-64c-256g",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "hourly",
-        "plan_type": "vx1",
-        "storage_type": "local_and_block_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:sea:vx1-g-8c-32g-480s:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -3150,57 +2684,6 @@
         "vcpu": 4
       },
       "sku": "vx1-m-4c-32gb",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "hourly",
-        "plan_type": "vx1",
-        "storage_type": "local_and_block_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:vx1-m-64c-512g-3840s:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "3.086",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "2252.78",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 488.28125,
-        "storage_gb": 3840,
-        "vcpu": 64
-      },
-      "sku": "vx1-m-64c-512g-3840s",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "hourly",
-        "plan_type": "vx1",
-        "storage_type": "block_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:sea:vx1-m-64c-512gb:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "2.56",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "1868.8",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "sea",
-      "resources": {
-        "memory_gib": 488.28125,
-        "vcpu": 64
-      },
-      "sku": "vx1-m-64c-512gb",
       "source": "vultr"
     },
     {
