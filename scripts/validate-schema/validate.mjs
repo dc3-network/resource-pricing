@@ -39,6 +39,11 @@ const STATUS_SCHEMA = 'dc3.pricing.v1.Status.schema.json';
 const UNINDEXED = new Set(['index.json', 'status.json']);
 const READ_ATTEMPTS = 6;
 const READ_RETRY_MS = 10000;
+// Pages serves files with Cache-Control: max-age=600, so for up to 10 minutes after a deployment an edge can serve a previous
+// deployment's index.json or file. A site whose only problems are files differing from the index is validated again, a minute
+// apart, until 11 minutes after the first run started.
+const STALE_WINDOW_MS = 660000;
+const STALE_RETRY_MS = 60000;
 
 class DirSite {
   constructor(root) {
@@ -103,6 +108,7 @@ class Validator {
   constructor(site) {
     this.site = site;
     this.failures = 0;
+    this.stale = 0;
     this.checked = 0;
     this.validators = new Map();
     this.ajv = new Ajv2020({ allErrors: true, strict: true, loadSchema: (uri) => {
@@ -144,10 +150,12 @@ class Validator {
     }
 
     if (entry && body.length !== entry.bytes) {
+      this.stale++;
       this.fail(path, body.length + ' bytes; index.json says ' + entry.bytes);
     }
 
     if (entry && createHash('sha256').update(body).digest('hex') !== entry.sha256) {
+      this.stale++;
       this.fail(path, 'SHA-256 differs from index.json');
     }
 
@@ -186,6 +194,11 @@ class Validator {
 
     return this.failures === 0;
   }
+
+  // Only files differing from the index, which a stale edge explains.
+  staleOnly() {
+    return this.failures > 0 && this.failures === this.stale;
+  }
 }
 
 const main = async () => {
@@ -197,9 +210,26 @@ const main = async () => {
   }
 
   const site = flag === '--dir' ? new DirSite(target) : new UrlSite(target);
-  const ok = await new Validator(site).run();
 
-  process.exit(ok ? 0 : 1);
+  const started = Date.now();
+
+  for (;;) {
+    const validator = new Validator(site);
+
+    if (await validator.run()) {
+      process.exit(0);
+    }
+
+    if (flag !== '--url' || !validator.staleOnly() || Date.now() - started + STALE_RETRY_MS > STALE_WINDOW_MS) {
+      process.exit(1);
+    }
+
+    console.log('only files differing from index.json: validating again in ' + STALE_RETRY_MS / 1000 + ' s');
+
+    await new Promise((resolve) => {
+      setTimeout(resolve, STALE_RETRY_MS);
+    });
+  }
 };
 
 main().catch((err) => {
