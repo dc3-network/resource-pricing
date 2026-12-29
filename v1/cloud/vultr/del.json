@@ -209,6 +209,32 @@
     {
       "attrs": {
         "invoice_type": "monthly",
+        "plan_type": "vc2",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:del:vc2-6c-16gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.11",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "80",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "del",
+      "resources": {
+        "memory_gib": 15.2587890625,
+        "storage_gb": 320,
+        "vcpu": 6
+      },
+      "sku": "vc2-6c-16gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
         "plan_type": "vhf",
         "storage_type": "local_storage"
       },

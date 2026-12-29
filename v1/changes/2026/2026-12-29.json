@@ -1,0 +1,4598 @@
+{
+  "changes": [
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:aud",
+      "new": {
+        "fx": {
+          "currency": "AUD",
+          "id": "ecb:eur:aud",
+          "rate": "1.6385",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "AUD",
+          "id": "ecb:eur:aud",
+          "rate": "1.6424",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:brl",
+      "new": {
+        "fx": {
+          "currency": "BRL",
+          "id": "ecb:eur:brl",
+          "rate": "6.0564",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "BRL",
+          "id": "ecb:eur:brl",
+          "rate": "6.0621",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:cad",
+      "new": {
+        "fx": {
+          "currency": "CAD",
+          "id": "ecb:eur:cad",
+          "rate": "1.5336",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "CAD",
+          "id": "ecb:eur:cad",
+          "rate": "1.5321",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:chf",
+      "new": {
+        "fx": {
+          "currency": "CHF",
+          "id": "ecb:eur:chf",
+          "rate": "0.9242",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "CHF",
+          "id": "ecb:eur:chf",
+          "rate": "0.9237",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:cny",
+      "new": {
+        "fx": {
+          "currency": "CNY",
+          "id": "ecb:eur:cny",
+          "rate": "7.1143",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "CNY",
+          "id": "ecb:eur:cny",
+          "rate": "7.1355",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:czk",
+      "new": {
+        "fx": {
+          "currency": "CZK",
+          "id": "ecb:eur:czk",
+          "rate": "24.544",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "CZK",
+          "id": "ecb:eur:czk",
+          "rate": "24.518",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:dkk",
+      "new": {
+        "fx": {
+          "currency": "DKK",
+          "id": "ecb:eur:dkk",
+          "rate": "7.4758",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "DKK",
+          "id": "ecb:eur:dkk",
+          "rate": "7.4747",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:gbp",
+      "new": {
+        "fx": {
+          "currency": "GBP",
+          "id": "ecb:eur:gbp",
+          "rate": "0.83415",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "GBP",
+          "id": "ecb:eur:gbp",
+          "rate": "0.83538",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:hkd",
+      "new": {
+        "fx": {
+          "currency": "HKD",
+          "id": "ecb:eur:hkd",
+          "rate": "8.3566",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "HKD",
+          "id": "ecb:eur:hkd",
+          "rate": "8.3699",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:huf",
+      "new": {
+        "fx": {
+          "currency": "HUF",
+          "id": "ecb:eur:huf",
+          "rate": "365.35",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "HUF",
+          "id": "ecb:eur:huf",
+          "rate": "365.85",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:idr",
+      "new": {
+        "fx": {
+          "currency": "IDR",
+          "id": "ecb:eur:idr",
+          "rate": "19694.42",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "IDR",
+          "id": "ecb:eur:idr",
+          "rate": "19696.93",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:ils",
+      "new": {
+        "fx": {
+          "currency": "ILS",
+          "id": "ecb:eur:ils",
+          "rate": "3.5393",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "ILS",
+          "id": "ecb:eur:ils",
+          "rate": "3.55",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:inr",
+      "new": {
+        "fx": {
+          "currency": "INR",
+          "id": "ecb:eur:inr",
+          "rate": "99.767",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "INR",
+          "id": "ecb:eur:inr",
+          "rate": "99.8255",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:jpy",
+      "new": {
+        "fx": {
+          "currency": "JPY",
+          "id": "ecb:eur:jpy",
+          "rate": "173.57",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "JPY",
+          "id": "ecb:eur:jpy",
+          "rate": "173.58",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:krw",
+      "new": {
+        "fx": {
+          "currency": "KRW",
+          "id": "ecb:eur:krw",
+          "rate": "1419.4",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "KRW",
+          "id": "ecb:eur:krw",
+          "rate": "1430.08",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:mxn",
+      "new": {
+        "fx": {
+          "currency": "MXN",
+          "id": "ecb:eur:mxn",
+          "rate": "21.2143",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "MXN",
+          "id": "ecb:eur:mxn",
+          "rate": "21.3089",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:myr",
+      "new": {
+        "fx": {
+          "currency": "MYR",
+          "id": "ecb:eur:myr",
+          "rate": "4.4349",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "MYR",
+          "id": "ecb:eur:myr",
+          "rate": "4.4496",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:nok",
+      "new": {
+        "fx": {
+          "currency": "NOK",
+          "id": "ecb:eur:nok",
+          "rate": "10.6435",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "NOK",
+          "id": "ecb:eur:nok",
+          "rate": "10.6288",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:nzd",
+      "new": {
+        "fx": {
+          "currency": "NZD",
+          "id": "ecb:eur:nzd",
+          "rate": "1.9868",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "NZD",
+          "id": "ecb:eur:nzd",
+          "rate": "1.9853",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:php",
+      "new": {
+        "fx": {
+          "currency": "PHP",
+          "id": "ecb:eur:php",
+          "rate": "68.513",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "PHP",
+          "id": "ecb:eur:php",
+          "rate": "68.815",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:pln",
+      "new": {
+        "fx": {
+          "currency": "PLN",
+          "id": "ecb:eur:pln",
+          "rate": "4.435",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "PLN",
+          "id": "ecb:eur:pln",
+          "rate": "4.443",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:ron",
+      "new": {
+        "fx": {
+          "currency": "RON",
+          "id": "ecb:eur:ron",
+          "rate": "5.3496",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "RON",
+          "id": "ecb:eur:ron",
+          "rate": "5.3487",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:sek",
+      "new": {
+        "fx": {
+          "currency": "SEK",
+          "id": "ecb:eur:sek",
+          "rate": "11.238",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "SEK",
+          "id": "ecb:eur:sek",
+          "rate": "11.2335",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:sgd",
+      "new": {
+        "fx": {
+          "currency": "SGD",
+          "id": "ecb:eur:sgd",
+          "rate": "1.3864",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "SGD",
+          "id": "ecb:eur:sgd",
+          "rate": "1.3892",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:thb",
+      "new": {
+        "fx": {
+          "currency": "THB",
+          "id": "ecb:eur:thb",
+          "rate": "36.224",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "THB",
+          "id": "ecb:eur:thb",
+          "rate": "36.345",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:try",
+      "new": {
+        "fx": {
+          "currency": "TRY",
+          "id": "ecb:eur:try",
+          "rate": "55.0983",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "TRY",
+          "id": "ecb:eur:try",
+          "rate": "55.1446",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:usd",
+      "new": {
+        "fx": {
+          "currency": "USD",
+          "id": "ecb:eur:usd",
+          "rate": "1.0662",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "USD",
+          "id": "ecb:eur:usd",
+          "rate": "1.0677",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "ecb:eur:zar",
+      "new": {
+        "fx": {
+          "currency": "ZAR",
+          "id": "ecb:eur:zar",
+          "rate": "19.0686",
+          "source": "ecb-fx"
+        }
+      },
+      "old": {
+        "fx": {
+          "currency": "ZAR",
+          "id": "ecb:eur:zar",
+          "rate": "19.0743",
+          "source": "ecb-fx"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6503p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6503p",
+          "model": "Xeon 6503P",
+          "price": {
+            "amount": "811",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.8",
+            "cache_mb": "48",
+            "cores": "8",
+            "max_turbo_frequency_ghz": "4.3",
+            "tdp_w": "135",
+            "threads": "16"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6503p",
+          "model": "Xeon 6503P",
+          "price": {
+            "amount": "676",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.8",
+            "cache_mb": "48",
+            "cores": "8",
+            "max_turbo_frequency_ghz": "4.3",
+            "tdp_w": "135",
+            "threads": "16"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6505p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6505p",
+          "model": "Xeon 6505P",
+          "price": {
+            "amount": "811",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.2",
+            "cache_mb": "48",
+            "cores": "12",
+            "max_turbo_frequency_ghz": "4.1",
+            "tdp_w": "150",
+            "threads": "24"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6505p",
+          "model": "Xeon 6505P",
+          "price": {
+            "amount": "676",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.2",
+            "cache_mb": "48",
+            "cores": "12",
+            "max_turbo_frequency_ghz": "4.1",
+            "tdp_w": "150",
+            "threads": "24"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6507p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6507p",
+          "model": "Xeon 6507P",
+          "price": {
+            "amount": "1102",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "3.5",
+            "cache_mb": "48",
+            "cores": "8",
+            "max_turbo_frequency_ghz": "4.3",
+            "tdp_w": "150",
+            "threads": "16"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6507p",
+          "model": "Xeon 6507P",
+          "price": {
+            "amount": "918",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "3.5",
+            "cache_mb": "48",
+            "cores": "8",
+            "max_turbo_frequency_ghz": "4.3",
+            "tdp_w": "150",
+            "threads": "16"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6511p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6511p",
+          "model": "Xeon 6511P",
+          "price": {
+            "amount": "1174",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.3",
+            "cache_mb": "72",
+            "cores": "16",
+            "max_turbo_frequency_ghz": "4.2",
+            "tdp_w": "150",
+            "threads": "32"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6511p",
+          "model": "Xeon 6511P",
+          "price": {
+            "amount": "978",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.3",
+            "cache_mb": "72",
+            "cores": "16",
+            "max_turbo_frequency_ghz": "4.2",
+            "tdp_w": "150",
+            "threads": "32"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6515p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6515p",
+          "model": "Xeon 6515P",
+          "price": {
+            "amount": "1066",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.3",
+            "cache_mb": "72",
+            "cores": "16",
+            "max_turbo_frequency_ghz": "3.8",
+            "tdp_w": "150",
+            "threads": "32"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6515p",
+          "model": "Xeon 6515P",
+          "price": {
+            "amount": "888",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.3",
+            "cache_mb": "72",
+            "cores": "16",
+            "max_turbo_frequency_ghz": "3.8",
+            "tdp_w": "150",
+            "threads": "32"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6517p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6517p",
+          "model": "Xeon 6517P",
+          "price": {
+            "amount": "1721",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "3.2",
+            "cache_mb": "72",
+            "cores": "16",
+            "max_turbo_frequency_ghz": "4.2",
+            "tdp_w": "190",
+            "threads": "32"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6517p",
+          "model": "Xeon 6517P",
+          "price": {
+            "amount": "1434",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "3.2",
+            "cache_mb": "72",
+            "cores": "16",
+            "max_turbo_frequency_ghz": "4.2",
+            "tdp_w": "190",
+            "threads": "32"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6520p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6520p",
+          "model": "Xeon 6520P",
+          "price": {
+            "amount": "1865",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.4",
+            "cache_mb": "144",
+            "cores": "24",
+            "max_turbo_frequency_ghz": "4",
+            "tdp_w": "210",
+            "threads": "48"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6520p",
+          "model": "Xeon 6520P",
+          "price": {
+            "amount": "1554",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.4",
+            "cache_mb": "144",
+            "cores": "24",
+            "max_turbo_frequency_ghz": "4",
+            "tdp_w": "210",
+            "threads": "48"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6521p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6521p",
+          "model": "Xeon 6521P",
+          "price": {
+            "amount": "1800",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.6",
+            "cache_mb": "144",
+            "cores": "24",
+            "max_turbo_frequency_ghz": "4.1",
+            "tdp_w": "225",
+            "threads": "48"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6521p",
+          "model": "Xeon 6521P",
+          "price": {
+            "amount": "1500",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.6",
+            "cache_mb": "144",
+            "cores": "24",
+            "max_turbo_frequency_ghz": "4.1",
+            "tdp_w": "225",
+            "threads": "48"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6527p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6527p",
+          "model": "Xeon 6527P",
+          "price": {
+            "amount": "3868",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "3",
+            "cache_mb": "144",
+            "cores": "24",
+            "max_turbo_frequency_ghz": "4.2",
+            "tdp_w": "255",
+            "threads": "48"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6527p",
+          "model": "Xeon 6527P",
+          "price": {
+            "amount": "3223",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "3",
+            "cache_mb": "144",
+            "cores": "24",
+            "max_turbo_frequency_ghz": "4.2",
+            "tdp_w": "255",
+            "threads": "48"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6530p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6530p",
+          "model": "Xeon 6530P",
+          "price": {
+            "amount": "3002",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.3",
+            "cache_mb": "144",
+            "cores": "32",
+            "max_turbo_frequency_ghz": "4.1",
+            "tdp_w": "225",
+            "threads": "64"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6530p",
+          "model": "Xeon 6530P",
+          "price": {
+            "amount": "2502",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.3",
+            "cache_mb": "144",
+            "cores": "32",
+            "max_turbo_frequency_ghz": "4.1",
+            "tdp_w": "225",
+            "threads": "64"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6710e",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6710e",
+          "model": "Xeon 6710E",
+          "price": {
+            "amount": "2956",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.4",
+            "cache_mb": "96",
+            "cores": "64",
+            "max_turbo_frequency_ghz": "3.2",
+            "tdp_w": "205",
+            "threads": "64"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6710e",
+          "model": "Xeon 6710E",
+          "price": {
+            "amount": "2463",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.4",
+            "cache_mb": "96",
+            "cores": "64",
+            "max_turbo_frequency_ghz": "3.2",
+            "tdp_w": "205",
+            "threads": "64"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6714p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6714p",
+          "model": "Xeon 6714P",
+          "price": {
+            "amount": "3785",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "4",
+            "cache_mb": "48",
+            "cores": "8",
+            "max_turbo_frequency_ghz": "4.3",
+            "tdp_w": "165",
+            "threads": "16"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6714p",
+          "model": "Xeon 6714P",
+          "price": {
+            "amount": "3154",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "4",
+            "cache_mb": "48",
+            "cores": "8",
+            "max_turbo_frequency_ghz": "4.3",
+            "tdp_w": "165",
+            "threads": "16"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6724p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6724p",
+          "model": "Xeon 6724P",
+          "price": {
+            "amount": "4868",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "3.6",
+            "cache_mb": "72",
+            "cores": "16",
+            "max_turbo_frequency_ghz": "4.3",
+            "tdp_w": "210",
+            "threads": "32"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6724p",
+          "model": "Xeon 6724P",
+          "price": {
+            "amount": "4057",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "3.6",
+            "cache_mb": "72",
+            "cores": "16",
+            "max_turbo_frequency_ghz": "4.3",
+            "tdp_w": "210",
+            "threads": "32"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6725p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6725p",
+          "model": "Xeon 6725P",
+          "price": {
+            "amount": "5167",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "3.7",
+            "cache_mb": "192",
+            "cores": "16",
+            "max_turbo_frequency_ghz": "4.8",
+            "tdp_w": "235",
+            "threads": "32"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6725p",
+          "model": "Xeon 6725P",
+          "price": {
+            "amount": "4306",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "3.7",
+            "cache_mb": "192",
+            "cores": "16",
+            "max_turbo_frequency_ghz": "4.8",
+            "tdp_w": "235",
+            "threads": "32"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6728p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6728p",
+          "model": "Xeon 6728P",
+          "price": {
+            "amount": "3330",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.7",
+            "cache_mb": "144",
+            "cores": "24",
+            "max_turbo_frequency_ghz": "4.1",
+            "tdp_w": "210",
+            "threads": "48"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6728p",
+          "model": "Xeon 6728P",
+          "price": {
+            "amount": "2775",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.7",
+            "cache_mb": "144",
+            "cores": "24",
+            "max_turbo_frequency_ghz": "4.1",
+            "tdp_w": "210",
+            "threads": "48"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6730p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6730p",
+          "model": "Xeon 6730P",
+          "price": {
+            "amount": "5008",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.5",
+            "cache_mb": "288",
+            "cores": "32",
+            "max_turbo_frequency_ghz": "3.8",
+            "tdp_w": "250",
+            "threads": "64"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6730p",
+          "model": "Xeon 6730P",
+          "price": {
+            "amount": "4173",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.5",
+            "cache_mb": "288",
+            "cores": "32",
+            "max_turbo_frequency_ghz": "3.8",
+            "tdp_w": "250",
+            "threads": "64"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6731e",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6731e",
+          "model": "Xeon 6731E",
+          "price": {
+            "amount": "4432",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.2",
+            "cache_mb": "96",
+            "cores": "96",
+            "max_turbo_frequency_ghz": "3.1",
+            "tdp_w": "250",
+            "threads": "96"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6731e",
+          "model": "Xeon 6731E",
+          "price": {
+            "amount": "3693",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.2",
+            "cache_mb": "96",
+            "cores": "96",
+            "max_turbo_frequency_ghz": "3.1",
+            "tdp_w": "250",
+            "threads": "96"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6731p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6731p",
+          "model": "Xeon 6731P",
+          "price": {
+            "amount": "3629",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.5",
+            "cache_mb": "144",
+            "cores": "32",
+            "max_turbo_frequency_ghz": "4.1",
+            "tdp_w": "245",
+            "threads": "64"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6731p",
+          "model": "Xeon 6731P",
+          "price": {
+            "amount": "3024",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.5",
+            "cache_mb": "144",
+            "cores": "32",
+            "max_turbo_frequency_ghz": "4.1",
+            "tdp_w": "245",
+            "threads": "64"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6732p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6732p",
+          "model": "Xeon 6732P",
+          "price": {
+            "amount": "7116",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "3.8",
+            "cache_mb": "144",
+            "cores": "32",
+            "max_turbo_frequency_ghz": "4.3",
+            "tdp_w": "350",
+            "threads": "64"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6732p",
+          "model": "Xeon 6732P",
+          "price": {
+            "amount": "5930",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "3.8",
+            "cache_mb": "144",
+            "cores": "32",
+            "max_turbo_frequency_ghz": "4.3",
+            "tdp_w": "350",
+            "threads": "64"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6736p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6736p",
+          "model": "Xeon 6736P",
+          "price": {
+            "amount": "4504",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2",
+            "cache_mb": "144",
+            "cores": "36",
+            "max_turbo_frequency_ghz": "4.1",
+            "tdp_w": "205",
+            "threads": "72"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6736p",
+          "model": "Xeon 6736P",
+          "price": {
+            "amount": "3753",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2",
+            "cache_mb": "144",
+            "cores": "36",
+            "max_turbo_frequency_ghz": "4.1",
+            "tdp_w": "205",
+            "threads": "72"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6737p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6737p",
+          "model": "Xeon 6737P",
+          "price": {
+            "amount": "6713",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.9",
+            "cache_mb": "144",
+            "cores": "32",
+            "max_turbo_frequency_ghz": "4",
+            "tdp_w": "270",
+            "threads": "64"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6737p",
+          "model": "Xeon 6737P",
+          "price": {
+            "amount": "5594",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.9",
+            "cache_mb": "144",
+            "cores": "32",
+            "max_turbo_frequency_ghz": "4",
+            "tdp_w": "270",
+            "threads": "64"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6738p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6738p",
+          "model": "Xeon 6738P",
+          "price": {
+            "amount": "8790",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.9",
+            "cache_mb": "144",
+            "cores": "32",
+            "max_turbo_frequency_ghz": "4.2",
+            "tdp_w": "270",
+            "threads": "64"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6738p",
+          "model": "Xeon 6738P",
+          "price": {
+            "amount": "7325",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.9",
+            "cache_mb": "144",
+            "cores": "32",
+            "max_turbo_frequency_ghz": "4.2",
+            "tdp_w": "270",
+            "threads": "64"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6740e",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6740e",
+          "model": "Xeon 6740E",
+          "price": {
+            "amount": "5308",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.4",
+            "cache_mb": "96",
+            "cores": "96",
+            "max_turbo_frequency_ghz": "3.2",
+            "tdp_w": "250",
+            "threads": "96"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6740e",
+          "model": "Xeon 6740E",
+          "price": {
+            "amount": "4423",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.4",
+            "cache_mb": "96",
+            "cores": "96",
+            "max_turbo_frequency_ghz": "3.2",
+            "tdp_w": "250",
+            "threads": "96"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6740p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6740p",
+          "model": "Xeon 6740P",
+          "price": {
+            "amount": "6250",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.1",
+            "cache_mb": "288",
+            "cores": "48",
+            "max_turbo_frequency_ghz": "3.8",
+            "tdp_w": "270",
+            "threads": "96"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6740p",
+          "model": "Xeon 6740P",
+          "price": {
+            "amount": "5208",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.1",
+            "cache_mb": "288",
+            "cores": "48",
+            "max_turbo_frequency_ghz": "3.8",
+            "tdp_w": "270",
+            "threads": "96"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6741p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6741p",
+          "model": "Xeon 6741P",
+          "price": {
+            "amount": "5942",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.5",
+            "cache_mb": "288",
+            "cores": "48",
+            "max_turbo_frequency_ghz": "3.8",
+            "tdp_w": "300",
+            "threads": "96"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6741p",
+          "model": "Xeon 6741P",
+          "price": {
+            "amount": "4952",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.5",
+            "cache_mb": "288",
+            "cores": "48",
+            "max_turbo_frequency_ghz": "3.8",
+            "tdp_w": "300",
+            "threads": "96"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6745p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6745p",
+          "model": "Xeon 6745P",
+          "price": {
+            "amount": "7056",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "3.1",
+            "cache_mb": "336",
+            "cores": "32",
+            "max_turbo_frequency_ghz": "4.3",
+            "tdp_w": "300",
+            "threads": "64"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6745p",
+          "model": "Xeon 6745P",
+          "price": {
+            "amount": "5880",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "3.1",
+            "cache_mb": "336",
+            "cores": "32",
+            "max_turbo_frequency_ghz": "4.3",
+            "tdp_w": "300",
+            "threads": "64"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6746e",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6746e",
+          "model": "Xeon 6746E",
+          "price": {
+            "amount": "5977",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2",
+            "cache_mb": "96",
+            "cores": "112",
+            "max_turbo_frequency_ghz": "2.7",
+            "tdp_w": "250",
+            "threads": "112"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6746e",
+          "model": "Xeon 6746E",
+          "price": {
+            "amount": "4981",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2",
+            "cache_mb": "96",
+            "cores": "112",
+            "max_turbo_frequency_ghz": "2.7",
+            "tdp_w": "250",
+            "threads": "112"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6747p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6747p",
+          "model": "Xeon 6747P",
+          "price": {
+            "amount": "8732",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.7",
+            "cache_mb": "288",
+            "cores": "48",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "330",
+            "threads": "96"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6747p",
+          "model": "Xeon 6747P",
+          "price": {
+            "amount": "7277",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.7",
+            "cache_mb": "288",
+            "cores": "48",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "330",
+            "threads": "96"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6748p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6748p",
+          "model": "Xeon 6748P",
+          "price": {
+            "amount": "17071",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.5",
+            "cache_mb": "192",
+            "cores": "48",
+            "max_turbo_frequency_ghz": "4.1",
+            "tdp_w": "300",
+            "threads": "96"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6748p",
+          "model": "Xeon 6748P",
+          "price": {
+            "amount": "14226",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.5",
+            "cache_mb": "192",
+            "cores": "48",
+            "max_turbo_frequency_ghz": "4.1",
+            "tdp_w": "300",
+            "threads": "96"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6756e",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6756e",
+          "model": "Xeon 6756E",
+          "price": {
+            "amount": "8494",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "1.8",
+            "cache_mb": "96",
+            "cores": "128",
+            "max_turbo_frequency_ghz": "2.6",
+            "tdp_w": "225",
+            "threads": "128"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6756e",
+          "model": "Xeon 6756E",
+          "price": {
+            "amount": "7078",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "1.8",
+            "cache_mb": "96",
+            "cores": "128",
+            "max_turbo_frequency_ghz": "2.6",
+            "tdp_w": "225",
+            "threads": "128"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6760p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6760p",
+          "model": "Xeon 6760P",
+          "price": {
+            "amount": "10487",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.2",
+            "cache_mb": "320",
+            "cores": "64",
+            "max_turbo_frequency_ghz": "3.8",
+            "tdp_w": "330",
+            "threads": "128"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6760p",
+          "model": "Xeon 6760P",
+          "price": {
+            "amount": "8739",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.2",
+            "cache_mb": "320",
+            "cores": "64",
+            "max_turbo_frequency_ghz": "3.8",
+            "tdp_w": "330",
+            "threads": "128"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6761p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6761p",
+          "model": "Xeon 6761P",
+          "price": {
+            "amount": "8830",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.5",
+            "cache_mb": "336",
+            "cores": "64",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "350",
+            "threads": "128"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6761p",
+          "model": "Xeon 6761P",
+          "price": {
+            "amount": "7358",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.5",
+            "cache_mb": "336",
+            "cores": "64",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "350",
+            "threads": "128"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6766e",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6766e",
+          "model": "Xeon 6766E",
+          "price": {
+            "amount": "10338",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "1.9",
+            "cache_mb": "108",
+            "cores": "144",
+            "max_turbo_frequency_ghz": "2.7",
+            "tdp_w": "250",
+            "threads": "144"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6766e",
+          "model": "Xeon 6766E",
+          "price": {
+            "amount": "8615",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "1.9",
+            "cache_mb": "108",
+            "cores": "144",
+            "max_turbo_frequency_ghz": "2.7",
+            "tdp_w": "250",
+            "threads": "144"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6767p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6767p",
+          "model": "Xeon 6767P",
+          "price": {
+            "amount": "12895",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.4",
+            "cache_mb": "336",
+            "cores": "64",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "350",
+            "threads": "128"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6767p",
+          "model": "Xeon 6767P",
+          "price": {
+            "amount": "10746",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.4",
+            "cache_mb": "336",
+            "cores": "64",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "350",
+            "threads": "128"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6768p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6768p",
+          "model": "Xeon 6768P",
+          "price": {
+            "amount": "21504",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.4",
+            "cache_mb": "336",
+            "cores": "64",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "330",
+            "threads": "128"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6768p",
+          "model": "Xeon 6768P",
+          "price": {
+            "amount": "17920",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.4",
+            "cache_mb": "336",
+            "cores": "64",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "330",
+            "threads": "128"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6774p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6774p",
+          "model": "Xeon 6774P",
+          "price": {
+            "amount": "9085",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.5",
+            "cache_mb": "336",
+            "cores": "64",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "350",
+            "threads": "128"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6774p",
+          "model": "Xeon 6774P",
+          "price": {
+            "amount": "7571",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.5",
+            "cache_mb": "336",
+            "cores": "64",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "350",
+            "threads": "128"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6776p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6776p",
+          "model": "Xeon 6776P",
+          "price": {
+            "amount": "13272",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.3",
+            "cache_mb": "336",
+            "cores": "64",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "350",
+            "threads": "128"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6776p",
+          "model": "Xeon 6776P",
+          "price": {
+            "amount": "11060",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.3",
+            "cache_mb": "336",
+            "cores": "64",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "350",
+            "threads": "128"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6780e",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6780e",
+          "model": "Xeon 6780E",
+          "price": {
+            "amount": "11442",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.2",
+            "cache_mb": "108",
+            "cores": "144",
+            "max_turbo_frequency_ghz": "3",
+            "tdp_w": "330",
+            "threads": "144"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6780e",
+          "model": "Xeon 6780E",
+          "price": {
+            "amount": "9535",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.2",
+            "cache_mb": "108",
+            "cores": "144",
+            "max_turbo_frequency_ghz": "3",
+            "tdp_w": "330",
+            "threads": "144"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6781p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6781p",
+          "model": "Xeon 6781P",
+          "price": {
+            "amount": "12042",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2",
+            "cache_mb": "336",
+            "cores": "80",
+            "max_turbo_frequency_ghz": "3.8",
+            "tdp_w": "350",
+            "threads": "160"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6781p",
+          "model": "Xeon 6781P",
+          "price": {
+            "amount": "10035",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2",
+            "cache_mb": "336",
+            "cores": "80",
+            "max_turbo_frequency_ghz": "3.8",
+            "tdp_w": "350",
+            "threads": "160"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6787p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6787p",
+          "model": "Xeon 6787P",
+          "price": {
+            "amount": "13978",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2",
+            "cache_mb": "336",
+            "cores": "86",
+            "max_turbo_frequency_ghz": "3.8",
+            "tdp_w": "350",
+            "threads": "172"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6787p",
+          "model": "Xeon 6787P",
+          "price": {
+            "amount": "11648",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2",
+            "cache_mb": "336",
+            "cores": "86",
+            "max_turbo_frequency_ghz": "3.8",
+            "tdp_w": "350",
+            "threads": "172"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6788p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6788p",
+          "model": "Xeon 6788P",
+          "price": {
+            "amount": "25536",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2",
+            "cache_mb": "336",
+            "cores": "86",
+            "max_turbo_frequency_ghz": "3.8",
+            "tdp_w": "350",
+            "threads": "172"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6788p",
+          "model": "Xeon 6788P",
+          "price": {
+            "amount": "21280",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2",
+            "cache_mb": "336",
+            "cores": "86",
+            "max_turbo_frequency_ghz": "3.8",
+            "tdp_w": "350",
+            "threads": "172"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6944p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6944p",
+          "model": "Xeon 6944P",
+          "price": {
+            "amount": "9206",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "1.8",
+            "cache_mb": "432",
+            "cores": "72",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "350",
+            "threads": "144"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6944p",
+          "model": "Xeon 6944P",
+          "price": {
+            "amount": "7672",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "1.8",
+            "cache_mb": "432",
+            "cores": "72",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "350",
+            "threads": "144"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6952p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6952p",
+          "model": "Xeon 6952P",
+          "price": {
+            "amount": "12251",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.1",
+            "cache_mb": "480",
+            "cores": "96",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "400",
+            "threads": "192"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6952p",
+          "model": "Xeon 6952P",
+          "price": {
+            "amount": "10209",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.1",
+            "cache_mb": "480",
+            "cores": "96",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "400",
+            "threads": "192"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6960p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6960p",
+          "model": "Xeon 6960P",
+          "price": {
+            "amount": "12936",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.7",
+            "cache_mb": "432",
+            "cores": "72",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "500",
+            "threads": "144"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6960p",
+          "model": "Xeon 6960P",
+          "price": {
+            "amount": "10780",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.7",
+            "cache_mb": "432",
+            "cores": "72",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "500",
+            "threads": "144"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6962p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6962p",
+          "model": "Xeon 6962P",
+          "price": {
+            "amount": "13339",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.7",
+            "cache_mb": "432",
+            "cores": "72",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "500",
+            "threads": "144"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6962p",
+          "model": "Xeon 6962P",
+          "price": {
+            "amount": "11116",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.7",
+            "cache_mb": "432",
+            "cores": "72",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "500",
+            "threads": "144"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6972p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6972p",
+          "model": "Xeon 6972P",
+          "price": {
+            "amount": "13735",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.4",
+            "cache_mb": "480",
+            "cores": "96",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "500",
+            "threads": "192"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6972p",
+          "model": "Xeon 6972P",
+          "price": {
+            "amount": "11446",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.4",
+            "cache_mb": "480",
+            "cores": "96",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "500",
+            "threads": "192"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6978p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6978p",
+          "model": "Xeon 6978P",
+          "price": {
+            "amount": "14818",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.1",
+            "cache_mb": "504",
+            "cores": "120",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "500",
+            "threads": "240"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6978p",
+          "model": "Xeon 6978P",
+          "price": {
+            "amount": "12348",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2.1",
+            "cache_mb": "504",
+            "cores": "120",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "500",
+            "threads": "240"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_CHANGED",
+      "id": "intel:cpu:xeon-6980p",
+      "new": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6980p",
+          "model": "Xeon 6980P",
+          "price": {
+            "amount": "16746",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2",
+            "cache_mb": "504",
+            "cores": "128",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "500",
+            "threads": "256"
+          },
+          "vendor": "intel"
+        }
+      },
+      "old": {
+        "hardware": {
+          "category": "HARDWARE_CATEGORY_CPU",
+          "id": "intel:cpu:xeon-6980p",
+          "model": "Xeon 6980P",
+          "price": {
+            "amount": "13955",
+            "currency": "USD",
+            "type": "LIST_PRICE_TYPE_RCP"
+          },
+          "source": "intel-ark",
+          "specs": {
+            "base_frequency_ghz": "2",
+            "cache_mb": "504",
+            "cores": "128",
+            "max_turbo_frequency_ghz": "3.9",
+            "tdp_w": "500",
+            "threads": "256"
+          },
+          "vendor": "intel"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:ap-southeast:g6-dedicated-32:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:ap-southeast:g6-dedicated-32:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.864",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "576",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "ap-southeast",
+          "resources": {
+            "memory_gib": 61.03515625,
+            "storage_gb": 1310.72,
+            "vcpu": 32
+          },
+          "sku": "g6-dedicated-32",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:ap-southeast:g6-dedicated-48:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:ap-southeast:g6-dedicated-48:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.296",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "864",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "ap-southeast",
+          "resources": {
+            "memory_gib": 91.552734375,
+            "storage_gb": 1966.08,
+            "vcpu": 48
+          },
+          "sku": "g6-dedicated-48",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:ap-southeast:g6-dedicated-50:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:ap-southeast:g6-dedicated-50:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.728",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1152",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "ap-southeast",
+          "resources": {
+            "memory_gib": 122.0703125,
+            "storage_gb": 2560,
+            "vcpu": 50
+          },
+          "sku": "g6-dedicated-50",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:ap-southeast:g6-dedicated-56:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:ap-southeast:g6-dedicated-56:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "3.456",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "2304",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "ap-southeast",
+          "resources": {
+            "memory_gib": 244.140625,
+            "storage_gb": 5120,
+            "vcpu": 56
+          },
+          "sku": "g6-dedicated-56",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:ap-southeast:g7-highmem-16:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "highmem"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:ap-southeast:g7-highmem-16:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.44",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "960",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "ap-southeast",
+          "resources": {
+            "memory_gib": 286.102294921875,
+            "storage_gb": 348.16,
+            "vcpu": 16
+          },
+          "sku": "g7-highmem-16",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:ap-west:g6-dedicated-32:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:ap-west:g6-dedicated-32:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.864",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "576",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "ap-west",
+          "resources": {
+            "memory_gib": 61.03515625,
+            "storage_gb": 1310.72,
+            "vcpu": 32
+          },
+          "sku": "g6-dedicated-32",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:gb-lon:g6-dedicated-32:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:gb-lon:g6-dedicated-32:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.864",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "576",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "gb-lon",
+          "resources": {
+            "memory_gib": 61.03515625,
+            "storage_gb": 1310.72,
+            "vcpu": 32
+          },
+          "sku": "g6-dedicated-32",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:gb-lon:g6-dedicated-48:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:gb-lon:g6-dedicated-48:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.296",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "864",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "gb-lon",
+          "resources": {
+            "memory_gib": 91.552734375,
+            "storage_gb": 1966.08,
+            "vcpu": 48
+          },
+          "sku": "g6-dedicated-48",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:gb-lon:g6-dedicated-50:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:gb-lon:g6-dedicated-50:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.728",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1152",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "gb-lon",
+          "resources": {
+            "memory_gib": 122.0703125,
+            "storage_gb": 2560,
+            "vcpu": 50
+          },
+          "sku": "g6-dedicated-50",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:gb-lon:g6-dedicated-56:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:gb-lon:g6-dedicated-56:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "3.456",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "2304",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "gb-lon",
+          "resources": {
+            "memory_gib": 244.140625,
+            "storage_gb": 5120,
+            "vcpu": 56
+          },
+          "sku": "g6-dedicated-56",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:in-bom-2:g2-gpu-rtx4000a4-m:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:in-bom-2:g2-gpu-rtx4000a4-m:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "3.57",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "in-bom-2",
+          "resources": {
+            "gpu": {
+              "count": 4,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 186.920166015625,
+            "storage_gb": 2097.152,
+            "vcpu": 48
+          },
+          "sku": "g2-gpu-rtx4000a4-m",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:in-bom-2:g2-gpu-rtx4000a4-s:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:in-bom-2:g2-gpu-rtx4000a4-s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.96",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "in-bom-2",
+          "resources": {
+            "gpu": {
+              "count": 4,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 122.0703125,
+            "storage_gb": 2097.152,
+            "vcpu": 32
+          },
+          "sku": "g2-gpu-rtx4000a4-s",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g6-dedicated-16:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:sg-sin-2:g6-dedicated-16:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.432",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "288",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "memory_gib": 30.517578125,
+            "storage_gb": 655.36,
+            "vcpu": 16
+          },
+          "sku": "g6-dedicated-16",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g6-dedicated-32:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:sg-sin-2:g6-dedicated-32:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.864",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "576",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "memory_gib": 61.03515625,
+            "storage_gb": 1310.72,
+            "vcpu": 32
+          },
+          "sku": "g6-dedicated-32",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g6-dedicated-48:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:sg-sin-2:g6-dedicated-48:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.296",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "864",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "memory_gib": 91.552734375,
+            "storage_gb": 1966.08,
+            "vcpu": 48
+          },
+          "sku": "g6-dedicated-48",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g6-dedicated-4:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:sg-sin-2:g6-dedicated-4:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.108",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "72",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "memory_gib": 7.62939453125,
+            "storage_gb": 163.84,
+            "vcpu": 4
+          },
+          "sku": "g6-dedicated-4",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g6-dedicated-50:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:sg-sin-2:g6-dedicated-50:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.728",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1152",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "memory_gib": 122.0703125,
+            "storage_gb": 2560,
+            "vcpu": 50
+          },
+          "sku": "g6-dedicated-50",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g6-dedicated-56:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:sg-sin-2:g6-dedicated-56:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "3.456",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "2304",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "memory_gib": 244.140625,
+            "storage_gb": 5120,
+            "vcpu": 56
+          },
+          "sku": "g6-dedicated-56",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g6-dedicated-8:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:sg-sin-2:g6-dedicated-8:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.216",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "144",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "memory_gib": 15.2587890625,
+            "storage_gb": 327.68,
+            "vcpu": 8
+          },
+          "sku": "g6-dedicated-8",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g7-dedicated-256-56:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:sg-sin-2:g7-dedicated-256-56:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "4.1475",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "2765",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "memory_gib": 244.140625,
+            "storage_gb": 5120,
+            "vcpu": 56
+          },
+          "sku": "g7-dedicated-256-56",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g7-highmem-16:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "highmem"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:sg-sin-2:g7-highmem-16:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.44",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "960",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "memory_gib": 286.102294921875,
+            "storage_gb": 348.16,
+            "vcpu": 16
+          },
+          "sku": "g7-highmem-16",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g7-highmem-4:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "highmem"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:sg-sin-2:g7-highmem-4:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.36",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "240",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "memory_gib": 85.8306884765625,
+            "storage_gb": 92.16,
+            "vcpu": 4
+          },
+          "sku": "g7-highmem-4",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g7-highmem-8:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "highmem"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:sg-sin-2:g7-highmem-8:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.72",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "480",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "memory_gib": 143.0511474609375,
+            "storage_gb": 204.8,
+            "vcpu": 8
+          },
+          "sku": "g7-highmem-8",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:sg-sin-2:g7-premium-56:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "premium"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:sg-sin-2:g7-premium-56:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "4.1475",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "2765",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "sg-sin-2",
+          "resources": {
+            "memory_gib": 244.140625,
+            "storage_gb": 5120,
+            "vcpu": 56
+          },
+          "sku": "g7-premium-56",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:us-ord:g2-gpu-rtx4000a4-m:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:us-ord:g2-gpu-rtx4000a4-m:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "3.57",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "us-ord",
+          "resources": {
+            "gpu": {
+              "count": 4,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 186.920166015625,
+            "storage_gb": 2097.152,
+            "vcpu": 48
+          },
+          "sku": "g2-gpu-rtx4000a4-m",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "linode:us-ord:g2-gpu-rtx4000a4-s:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "plan_class": "gpu"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "linode:us-ord:g2-gpu-rtx4000a4-s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.96",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "us-ord",
+          "resources": {
+            "gpu": {
+              "count": 4,
+              "model": "RTX 4000 Ada",
+              "vram_gb": 20
+            },
+            "memory_gib": 122.0703125,
+            "storage_gb": 2097.152,
+            "vcpu": 32
+          },
+          "sku": "g2-gpu-rtx4000a4-s",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "linode:us-ord:g8-dedicated-512-256:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "plan_class": "dedicated"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "linode:us-ord:g8-dedicated-512-256:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "8.64",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "linode",
+          "region": "us-ord",
+          "resources": {
+            "memory_gib": 488.28125,
+            "storage_gb": 5368.832,
+            "vcpu": 256
+          },
+          "sku": "g8-dedicated-512-256",
+          "source": "linode"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:ams:vx1-c-48c-96g:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vx1",
+            "storage_type": "block_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:ams:vx1-c-48c-96g:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.96",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "700.8",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "ams",
+          "resources": {
+            "memory_gib": 91.552734375,
+            "vcpu": 48
+          },
+          "sku": "vx1-c-48c-96g",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:ams:vx1-m-8c-64g-480s:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vx1",
+            "storage_type": "local_and_block_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:ams:vx1-m-8c-64g-480s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.386",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "281.78",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "ams",
+          "resources": {
+            "memory_gib": 61.03515625,
+            "storage_gb": 480,
+            "vcpu": 8
+          },
+          "sku": "vx1-m-8c-64g-480s",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:atl:vcg-a16-6c-60g-16vram:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vdm",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "vultr:atl:vcg-a16-6c-60g-16vram:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.471",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "344",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "atl",
+          "resources": {
+            "gpu": {
+              "count": 1,
+              "model": "A16",
+              "vram_gb": 16
+            },
+            "memory_gib": 57.220458984375,
+            "storage_gb": 350,
+            "vcpu": 6
+          },
+          "sku": "vcg-a16-6c-60g-16vram",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:atl:vx1-c-16c-32g-960s:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vx1",
+            "storage_type": "local_and_block_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:atl:vx1-c-16c-32g-960s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.452",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "329.6",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "atl",
+          "resources": {
+            "memory_gib": 30.517578125,
+            "storage_gb": 960,
+            "vcpu": 16
+          },
+          "sku": "vx1-c-16c-32g-960s",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:atl:vx1-g-16c-64g-960s:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vx1",
+            "storage_type": "local_and_block_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:atl:vx1-g-16c-64g-960s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.612",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "446.76",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "atl",
+          "resources": {
+            "memory_gib": 61.03515625,
+            "storage_gb": 960,
+            "vcpu": 16
+          },
+          "sku": "vx1-g-16c-64g-960s",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:atl:vx1-m-16c-128g-960s:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vx1",
+            "storage_type": "local_and_block_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:atl:vx1-m-16c-128g-960s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.772",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "563.56",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "atl",
+          "resources": {
+            "memory_gib": 122.0703125,
+            "storage_gb": 960,
+            "vcpu": 16
+          },
+          "sku": "vx1-m-16c-128g-960s",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:atl:vx1-m-64c-512gb:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vx1",
+            "storage_type": "block_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:atl:vx1-m-64c-512gb:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.56",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1868.8",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "atl",
+          "resources": {
+            "memory_gib": 488.28125,
+            "vcpu": 64
+          },
+          "sku": "vx1-m-64c-512gb",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:del:vc2-6c-16gb:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "vc2",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:del:vc2-6c-16gb:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.11",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "80",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "del",
+          "resources": {
+            "memory_gib": 15.2587890625,
+            "storage_gb": 320,
+            "vcpu": 6
+          },
+          "sku": "vc2-6c-16gb",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:ewr:vcg-a100-12c-120g-80vram:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vdm",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_GPU",
+          "id": "vultr:ewr:vcg-a100-12c-120g-80vram:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "2.397",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1750",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "ewr",
+          "resources": {
+            "gpu": {
+              "count": 1,
+              "model": "A100",
+              "vram_gb": 80
+            },
+            "memory_gib": 114.44091796875,
+            "storage_gb": 1400,
+            "vcpu": 12
+          },
+          "sku": "vcg-a100-12c-120g-80vram",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:fra:vbm-24c-384gb-amd5:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "bare_metal": "true",
+            "cpu_cores": "24",
+            "cpu_model": "EPYC 9255",
+            "disk_type": "NVMe",
+            "invoice_type": "monthly"
+          },
+          "class": "RESOURCE_CLASS_BAREMETAL",
+          "id": "vultr:fra:vbm-24c-384gb-amd5:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.73",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "fra",
+          "resources": {
+            "memory_gib": 366.2109375,
+            "storage_gb": 960,
+            "vcpu": 48
+          },
+          "sku": "vbm-24c-384gb-amd5",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:fra:vhf-2c-4gb:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "vhf",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:fra:vhf-2c-4gb:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.033",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "24",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "fra",
+          "resources": {
+            "memory_gib": 3.814697265625,
+            "storage_gb": 128,
+            "vcpu": 2
+          },
+          "sku": "vhf-2c-4gb",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:fra:vhf-3c-8gb:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "vhf",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:fra:vhf-3c-8gb:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.066",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "48",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "fra",
+          "resources": {
+            "memory_gib": 7.62939453125,
+            "storage_gb": 256,
+            "vcpu": 3
+          },
+          "sku": "vhf-3c-8gb",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:fra:vhf-4c-16gb:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "vhf",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:fra:vhf-4c-16gb:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.132",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "96",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "fra",
+          "resources": {
+            "memory_gib": 15.2587890625,
+            "storage_gb": 384,
+            "vcpu": 4
+          },
+          "sku": "vhf-4c-16gb",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:fra:vhf-6c-24gb:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "vhf",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:fra:vhf-6c-24gb:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.197",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "144",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "fra",
+          "resources": {
+            "memory_gib": 22.88818359375,
+            "storage_gb": 448,
+            "vcpu": 6
+          },
+          "sku": "vhf-6c-24gb",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:itm:voc-g-40c-160gb-768s-amd:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:itm:voc-g-40c-160gb-768s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.644",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1200",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "itm",
+          "resources": {
+            "memory_gib": 152.587890625,
+            "storage_gb": 768,
+            "vcpu": 40
+          },
+          "sku": "voc-g-40c-160gb-768s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:jnb:vhf-4c-16gb:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "vhf",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:jnb:vhf-4c-16gb:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.132",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "96",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "jnb",
+          "resources": {
+            "memory_gib": 15.2587890625,
+            "storage_gb": 384,
+            "vcpu": 4
+          },
+          "sku": "vhf-4c-16gb",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:nrt:voc-m-8c-64gb-1600s-amd:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:nrt:voc-m-8c-64gb-1600s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.685",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "500",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "nrt",
+          "resources": {
+            "memory_gib": 61.03515625,
+            "storage_gb": 1600,
+            "vcpu": 8
+          },
+          "sku": "voc-m-8c-64gb-1600s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:nrt:voc-m-8c-64gb-800s-amd:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:nrt:voc-m-8c-64gb-800s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.534",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "390",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "nrt",
+          "resources": {
+            "memory_gib": 61.03515625,
+            "storage_gb": 800,
+            "vcpu": 8
+          },
+          "sku": "voc-m-8c-64gb-800s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:nrt:voc-s-8c-64gb-1280s-amd:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:nrt:voc-s-8c-64gb-1280s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.685",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "500",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "nrt",
+          "resources": {
+            "memory_gib": 61.03515625,
+            "storage_gb": 1280,
+            "vcpu": 8
+          },
+          "sku": "voc-s-8c-64gb-1280s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:nrt:voc-s-8c-64gb-1920s-amd:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:nrt:voc-s-8c-64gb-1920s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.849",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "620",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "nrt",
+          "resources": {
+            "memory_gib": 61.03515625,
+            "storage_gb": 1920,
+            "vcpu": 8
+          },
+          "sku": "voc-s-8c-64gb-1920s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:nrt:vx1-c-8c-16g-480s:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vx1",
+            "storage_type": "local_and_block_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:nrt:vx1-c-8c-16g-480s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.226",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "164.8",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "nrt",
+          "resources": {
+            "memory_gib": 15.2587890625,
+            "storage_gb": 480,
+            "vcpu": 8
+          },
+          "sku": "vx1-c-8c-16g-480s",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:nrt:vx1-g-8c-32g-480s:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vx1",
+            "storage_type": "local_and_block_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:nrt:vx1-g-8c-32g-480s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.306",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "223.38",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "nrt",
+          "resources": {
+            "memory_gib": 30.517578125,
+            "storage_gb": 480,
+            "vcpu": 8
+          },
+          "sku": "vx1-g-8c-32g-480s",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:nrt:vx1-m-8c-64g-480s:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "hourly",
+            "plan_type": "vx1",
+            "storage_type": "local_and_block_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:nrt:vx1-m-8c-64g-480s:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.386",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "281.78",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "nrt",
+          "resources": {
+            "memory_gib": 61.03515625,
+            "storage_gb": 480,
+            "vcpu": 8
+          },
+          "sku": "vx1-m-8c-64g-480s",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:sao:vhp-1c-1gb-intel:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "vhp",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:sao:vhp-1c-1gb-intel:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.012",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "sao",
+          "resources": {
+            "memory_gib": 0.95367431640625,
+            "storage_gb": 25,
+            "vcpu": 1
+          },
+          "sku": "vhp-1c-1gb-intel",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:scl:voc-c-1c-2gb-25s-amd:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:scl:voc-c-1c-2gb-25s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.038",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "28",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "scl",
+          "resources": {
+            "memory_gib": 1.9073486328125,
+            "storage_gb": 25,
+            "vcpu": 1
+          },
+          "sku": "voc-c-1c-2gb-25s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:scl:voc-g-1c-4gb-30s-amd:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:scl:voc-g-1c-4gb-30s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.041",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "30",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "scl",
+          "resources": {
+            "memory_gib": 3.814697265625,
+            "storage_gb": 30,
+            "vcpu": 1
+          },
+          "sku": "voc-g-1c-4gb-30s-amd",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_REMOVED",
+      "id": "vultr:sgp:vhf-8c-32gb:on_demand",
+      "old": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "vhf",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:sgp:vhf-8c-32gb:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "0.263",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "192",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "sgp",
+          "resources": {
+            "memory_gib": 30.517578125,
+            "storage_gb": 512,
+            "vcpu": 8
+          },
+          "sku": "vhf-8c-32gb",
+          "source": "vultr"
+        }
+      }
+    },
+    {
+      "change": "CHANGE_TYPE_ADDED",
+      "id": "vultr:yto:voc-g-40c-160gb-768s-amd:on_demand",
+      "new": {
+        "offer": {
+          "attrs": {
+            "invoice_type": "monthly",
+            "plan_type": "voc",
+            "storage_type": "local_storage"
+          },
+          "class": "RESOURCE_CLASS_VM",
+          "id": "vultr:yto:voc-g-40c-160gb-768s-amd:on_demand",
+          "kind": "OFFER_KIND_INSTANCE",
+          "price": {
+            "amount": "1.644",
+            "currency": "USD",
+            "model": "PRICING_MODEL_ON_DEMAND",
+            "monthly_cap": "1200",
+            "unit": "PRICE_UNIT_HOUR"
+          },
+          "provider": "vultr",
+          "region": "yto",
+          "resources": {
+            "memory_gib": 152.587890625,
+            "storage_gb": 768,
+            "vcpu": 40
+          },
+          "sku": "voc-g-40c-160gb-768s-amd",
+          "source": "vultr"
+        }
+      }
+    }
+  ],
+  "date": "2026-12-29"
+}

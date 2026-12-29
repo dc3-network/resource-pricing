@@ -308,7 +308,7 @@
       "id": "intel:cpu:xeon-6503p",
       "model": "Xeon 6503P",
       "price": {
-        "amount": "676",
+        "amount": "811",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -348,7 +348,7 @@
       "id": "intel:cpu:xeon-6505p",
       "model": "Xeon 6505P",
       "price": {
-        "amount": "676",
+        "amount": "811",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -368,7 +368,7 @@
       "id": "intel:cpu:xeon-6507p",
       "model": "Xeon 6507P",
       "price": {
-        "amount": "918",
+        "amount": "1102",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -388,7 +388,7 @@
       "id": "intel:cpu:xeon-6511p",
       "model": "Xeon 6511P",
       "price": {
-        "amount": "978",
+        "amount": "1174",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -428,7 +428,7 @@
       "id": "intel:cpu:xeon-6515p",
       "model": "Xeon 6515P",
       "price": {
-        "amount": "888",
+        "amount": "1066",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -468,7 +468,7 @@
       "id": "intel:cpu:xeon-6517p",
       "model": "Xeon 6517P",
       "price": {
-        "amount": "1434",
+        "amount": "1721",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -488,7 +488,7 @@
       "id": "intel:cpu:xeon-6520p",
       "model": "Xeon 6520P",
       "price": {
-        "amount": "1554",
+        "amount": "1865",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -508,7 +508,7 @@
       "id": "intel:cpu:xeon-6521p",
       "model": "Xeon 6521P",
       "price": {
-        "amount": "1500",
+        "amount": "1800",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -548,7 +548,7 @@
       "id": "intel:cpu:xeon-6527p",
       "model": "Xeon 6527P",
       "price": {
-        "amount": "3223",
+        "amount": "3868",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -568,7 +568,7 @@
       "id": "intel:cpu:xeon-6530p",
       "model": "Xeon 6530P",
       "price": {
-        "amount": "2502",
+        "amount": "3002",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -793,7 +793,7 @@
       "id": "intel:cpu:xeon-6710e",
       "model": "Xeon 6710E",
       "price": {
-        "amount": "2463",
+        "amount": "2956",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -813,7 +813,7 @@
       "id": "intel:cpu:xeon-6714p",
       "model": "Xeon 6714P",
       "price": {
-        "amount": "3154",
+        "amount": "3785",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -853,7 +853,7 @@
       "id": "intel:cpu:xeon-6724p",
       "model": "Xeon 6724P",
       "price": {
-        "amount": "4057",
+        "amount": "4868",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -873,7 +873,7 @@
       "id": "intel:cpu:xeon-6725p",
       "model": "Xeon 6725P",
       "price": {
-        "amount": "4306",
+        "amount": "5167",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -913,7 +913,7 @@
       "id": "intel:cpu:xeon-6728p",
       "model": "Xeon 6728P",
       "price": {
-        "amount": "2775",
+        "amount": "3330",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -933,7 +933,7 @@
       "id": "intel:cpu:xeon-6730p",
       "model": "Xeon 6730P",
       "price": {
-        "amount": "4173",
+        "amount": "5008",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -953,7 +953,7 @@
       "id": "intel:cpu:xeon-6731e",
       "model": "Xeon 6731E",
       "price": {
-        "amount": "3693",
+        "amount": "4432",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -973,7 +973,7 @@
       "id": "intel:cpu:xeon-6731p",
       "model": "Xeon 6731P",
       "price": {
-        "amount": "3024",
+        "amount": "3629",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -993,7 +993,7 @@
       "id": "intel:cpu:xeon-6732p",
       "model": "Xeon 6732P",
       "price": {
-        "amount": "5930",
+        "amount": "7116",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1013,7 +1013,7 @@
       "id": "intel:cpu:xeon-6736p",
       "model": "Xeon 6736P",
       "price": {
-        "amount": "3753",
+        "amount": "4504",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1033,7 +1033,7 @@
       "id": "intel:cpu:xeon-6737p",
       "model": "Xeon 6737P",
       "price": {
-        "amount": "5594",
+        "amount": "6713",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1053,7 +1053,7 @@
       "id": "intel:cpu:xeon-6738p",
       "model": "Xeon 6738P",
       "price": {
-        "amount": "7325",
+        "amount": "8790",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1073,7 +1073,7 @@
       "id": "intel:cpu:xeon-6740e",
       "model": "Xeon 6740E",
       "price": {
-        "amount": "4423",
+        "amount": "5308",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1093,7 +1093,7 @@
       "id": "intel:cpu:xeon-6740p",
       "model": "Xeon 6740P",
       "price": {
-        "amount": "5208",
+        "amount": "6250",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1113,7 +1113,7 @@
       "id": "intel:cpu:xeon-6741p",
       "model": "Xeon 6741P",
       "price": {
-        "amount": "4952",
+        "amount": "5942",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1133,7 +1133,7 @@
       "id": "intel:cpu:xeon-6745p",
       "model": "Xeon 6745P",
       "price": {
-        "amount": "5880",
+        "amount": "7056",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1153,7 +1153,7 @@
       "id": "intel:cpu:xeon-6746e",
       "model": "Xeon 6746E",
       "price": {
-        "amount": "4981",
+        "amount": "5977",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1173,7 +1173,7 @@
       "id": "intel:cpu:xeon-6747p",
       "model": "Xeon 6747P",
       "price": {
-        "amount": "7277",
+        "amount": "8732",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1193,7 +1193,7 @@
       "id": "intel:cpu:xeon-6748p",
       "model": "Xeon 6748P",
       "price": {
-        "amount": "14226",
+        "amount": "17071",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1234,7 +1234,7 @@
       "id": "intel:cpu:xeon-6756e",
       "model": "Xeon 6756E",
       "price": {
-        "amount": "7078",
+        "amount": "8494",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1274,7 +1274,7 @@
       "id": "intel:cpu:xeon-6760p",
       "model": "Xeon 6760P",
       "price": {
-        "amount": "8739",
+        "amount": "10487",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1294,7 +1294,7 @@
       "id": "intel:cpu:xeon-6761p",
       "model": "Xeon 6761P",
       "price": {
-        "amount": "7358",
+        "amount": "8830",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1314,7 +1314,7 @@
       "id": "intel:cpu:xeon-6766e",
       "model": "Xeon 6766E",
       "price": {
-        "amount": "8615",
+        "amount": "10338",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1354,7 +1354,7 @@
       "id": "intel:cpu:xeon-6767p",
       "model": "Xeon 6767P",
       "price": {
-        "amount": "10746",
+        "amount": "12895",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1374,7 +1374,7 @@
       "id": "intel:cpu:xeon-6768p",
       "model": "Xeon 6768P",
       "price": {
-        "amount": "17920",
+        "amount": "21504",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1436,7 +1436,7 @@
       "id": "intel:cpu:xeon-6774p",
       "model": "Xeon 6774P",
       "price": {
-        "amount": "7571",
+        "amount": "9085",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1456,7 +1456,7 @@
       "id": "intel:cpu:xeon-6776p",
       "model": "Xeon 6776P",
       "price": {
-        "amount": "11060",
+        "amount": "13272",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1496,7 +1496,7 @@
       "id": "intel:cpu:xeon-6780e",
       "model": "Xeon 6780E",
       "price": {
-        "amount": "9535",
+        "amount": "11442",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1516,7 +1516,7 @@
       "id": "intel:cpu:xeon-6781p",
       "model": "Xeon 6781P",
       "price": {
-        "amount": "10035",
+        "amount": "12042",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1536,7 +1536,7 @@
       "id": "intel:cpu:xeon-6787p",
       "model": "Xeon 6787P",
       "price": {
-        "amount": "11648",
+        "amount": "13978",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1556,7 +1556,7 @@
       "id": "intel:cpu:xeon-6788p",
       "model": "Xeon 6788P",
       "price": {
-        "amount": "21280",
+        "amount": "25536",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1598,7 +1598,7 @@
       "id": "intel:cpu:xeon-6944p",
       "model": "Xeon 6944P",
       "price": {
-        "amount": "7672",
+        "amount": "9206",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1618,7 +1618,7 @@
       "id": "intel:cpu:xeon-6952p",
       "model": "Xeon 6952P",
       "price": {
-        "amount": "10209",
+        "amount": "12251",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1658,7 +1658,7 @@
       "id": "intel:cpu:xeon-6960p",
       "model": "Xeon 6960P",
       "price": {
-        "amount": "10780",
+        "amount": "12936",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1678,7 +1678,7 @@
       "id": "intel:cpu:xeon-6962p",
       "model": "Xeon 6962P",
       "price": {
-        "amount": "11116",
+        "amount": "13339",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1740,7 +1740,7 @@
       "id": "intel:cpu:xeon-6972p",
       "model": "Xeon 6972P",
       "price": {
-        "amount": "11446",
+        "amount": "13735",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1760,7 +1760,7 @@
       "id": "intel:cpu:xeon-6978p",
       "model": "Xeon 6978P",
       "price": {
-        "amount": "12348",
+        "amount": "14818",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
@@ -1800,7 +1800,7 @@
       "id": "intel:cpu:xeon-6980p",
       "model": "Xeon 6980P",
       "price": {
-        "amount": "13955",
+        "amount": "16746",
         "currency": "USD",
         "type": "LIST_PRICE_TYPE_RCP"
       },
