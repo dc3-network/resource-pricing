@@ -2,7 +2,9 @@
   "offers": [
     {
       "attrs": {
-        "region_multiplier": "1.115"
+        "price_as_of": "2026-12-22",
+        "region_multiplier": "1.115",
+        "stale": "true"
       },
       "class": "RESOURCE_CLASS_VM",
       "component": "COMPONENT_MEMORY_GIB",
@@ -21,7 +23,9 @@
     },
     {
       "attrs": {
+        "price_as_of": "2026-12-22",
         "price_scope": "global",
+        "stale": "true",
         "stated_price": "2.00",
         "stated_unit": "month"
       },
@@ -43,7 +47,9 @@
     {
       "attrs": {
         "destination": "Africa and India",
+        "price_as_of": "2026-12-22",
         "price_scope": "global",
+        "stale": "true",
         "stated_price": "0.12",
         "stated_unit": "GB"
       },
@@ -65,7 +71,9 @@
     {
       "attrs": {
         "destination": "Asia Pacific, Oceania and South America",
+        "price_as_of": "2026-12-22",
         "price_scope": "global",
+        "stale": "true",
         "stated_price": "0.04",
         "stated_unit": "GB"
       },
@@ -87,7 +95,9 @@
     {
       "attrs": {
         "destination": "North America and Europe",
+        "price_as_of": "2026-12-22",
         "price_scope": "global",
+        "stale": "true",
         "stated_price": "0.02",
         "stated_unit": "GB"
       },
@@ -109,7 +119,9 @@
     {
       "attrs": {
         "cpu_kind": "performance",
-        "region_multiplier": "1.115"
+        "price_as_of": "2026-12-22",
+        "region_multiplier": "1.115",
+        "stale": "true"
       },
       "class": "RESOURCE_CLASS_VM",
       "id": "fly:yyz:performance-10x-20480mb:on_demand",
@@ -132,7 +144,9 @@
     {
       "attrs": {
         "cpu_kind": "performance",
-        "region_multiplier": "1.115"
+        "price_as_of": "2026-12-22",
+        "region_multiplier": "1.115",
+        "stale": "true"
       },
       "class": "RESOURCE_CLASS_VM",
       "id": "fly:yyz:performance-12x-24576mb:on_demand",
@@ -155,7 +169,9 @@
     {
       "attrs": {
         "cpu_kind": "performance",
-        "region_multiplier": "1.115"
+        "price_as_of": "2026-12-22",
+        "region_multiplier": "1.115",
+        "stale": "true"
       },
       "class": "RESOURCE_CLASS_VM",
       "id": "fly:yyz:performance-14x-28672mb:on_demand",
@@ -178,7 +194,9 @@
     {
       "attrs": {
         "cpu_kind": "performance",
-        "region_multiplier": "1.115"
+        "price_as_of": "2026-12-22",
+        "region_multiplier": "1.115",
+        "stale": "true"
       },
       "class": "RESOURCE_CLASS_VM",
       "id": "fly:yyz:performance-16x-32768mb:on_demand",
@@ -201,7 +219,9 @@
     {
       "attrs": {
         "cpu_kind": "performance",
-        "region_multiplier": "1.115"
+        "price_as_of": "2026-12-22",
+        "region_multiplier": "1.115",
+        "stale": "true"
       },
       "class": "RESOURCE_CLASS_VM",
       "id": "fly:yyz:performance-1x-2048mb:on_demand",
@@ -224,7 +244,9 @@
     {
       "attrs": {
         "cpu_kind": "performance",
-        "region_multiplier": "1.115"
+        "price_as_of": "2026-12-22",
+        "region_multiplier": "1.115",
+        "stale": "true"
       },
       "class": "RESOURCE_CLASS_VM",
       "id": "fly:yyz:performance-2x-4096mb:on_demand",
@@ -247,7 +269,9 @@
     {
       "attrs": {
         "cpu_kind": "performance",
-        "region_multiplier": "1.115"
+        "price_as_of": "2026-12-22",
+        "region_multiplier": "1.115",
+        "stale": "true"
       },
       "class": "RESOURCE_CLASS_VM",
       "id": "fly:yyz:performance-4x-8192mb:on_demand",
@@ -270,7 +294,9 @@
     {
       "attrs": {
         "cpu_kind": "performance",
-        "region_multiplier": "1.115"
+        "price_as_of": "2026-12-22",
+        "region_multiplier": "1.115",
+        "stale": "true"
       },
       "class": "RESOURCE_CLASS_VM",
       "id": "fly:yyz:performance-6x-12288mb:on_demand",
@@ -293,7 +319,9 @@
     {
       "attrs": {
         "cpu_kind": "performance",
-        "region_multiplier": "1.115"
+        "price_as_of": "2026-12-22",
+        "region_multiplier": "1.115",
+        "stale": "true"
       },
       "class": "RESOURCE_CLASS_VM",
       "id": "fly:yyz:performance-8x-16384mb:on_demand",
@@ -316,7 +344,9 @@
     {
       "attrs": {
         "cpu_kind": "shared",
-        "region_multiplier": "1.115"
+        "price_as_of": "2026-12-22",
+        "region_multiplier": "1.115",
+        "stale": "true"
       },
       "class": "RESOURCE_CLASS_VM",
       "id": "fly:yyz:shared-cpu-1x-256mb:on_demand",
@@ -339,7 +369,9 @@
     {
       "attrs": {
         "cpu_kind": "shared",
-        "region_multiplier": "1.115"
+        "price_as_of": "2026-12-22",
+        "region_multiplier": "1.115",
+        "stale": "true"
       },
       "class": "RESOURCE_CLASS_VM",
       "id": "fly:yyz:shared-cpu-2x-512mb:on_demand",
@@ -362,7 +394,9 @@
     {
       "attrs": {
         "cpu_kind": "shared",
-        "region_multiplier": "1.115"
+        "price_as_of": "2026-12-22",
+        "region_multiplier": "1.115",
+        "stale": "true"
       },
       "class": "RESOURCE_CLASS_VM",
       "id": "fly:yyz:shared-cpu-4x-1024mb:on_demand",
@@ -385,7 +419,9 @@
     {
       "attrs": {
         "cpu_kind": "shared",
-        "region_multiplier": "1.115"
+        "price_as_of": "2026-12-22",
+        "region_multiplier": "1.115",
+        "stale": "true"
       },
       "class": "RESOURCE_CLASS_VM",
       "id": "fly:yyz:shared-cpu-6x-1536mb:on_demand",
@@ -408,7 +444,9 @@
     {
       "attrs": {
         "cpu_kind": "shared",
-        "region_multiplier": "1.115"
+        "price_as_of": "2026-12-22",
+        "region_multiplier": "1.115",
+        "stale": "true"
       },
       "class": "RESOURCE_CLASS_VM",
       "id": "fly:yyz:shared-cpu-8x-2048mb:on_demand",
@@ -430,7 +468,9 @@
     },
     {
       "attrs": {
+        "price_as_of": "2026-12-22",
         "price_scope": "global",
+        "stale": "true",
         "stated_price": "0.15",
         "stated_unit": "GB-month",
         "storage_type": "local"

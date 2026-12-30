@@ -6807,7 +6807,7 @@
       "id": "aws:sa-west-1:x8i.96xlarge:on_demand:linux",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "53.35872",
+        "amount": "61.90537",
         "currency": "USD",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -6879,7 +6879,7 @@
       "id": "aws:sa-west-1:x8i.metal-96xl:on_demand:linux",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "53.35872",
+        "amount": "61.90537",
         "currency": "USD",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
