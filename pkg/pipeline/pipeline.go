@@ -321,7 +321,13 @@ func (r *run) finish(j *job) (*model.SourceStatus, error) {
 		return st, r.keep(j.src, r.fail(st, j.err))
 	}
 
-	files, records, eErr := encode(j.src, j.res)
+	res, rErr := retain(j.res, prior.records, st.GetLastSuccess())
+
+	if rErr != nil {
+		return st, r.keep(j.src, r.fail(st, rErr))
+	}
+
+	files, records, eErr := encode(j.src, res)
 
 	if eErr != nil {
 		return st, r.keep(j.src, r.fail(st, eErr))

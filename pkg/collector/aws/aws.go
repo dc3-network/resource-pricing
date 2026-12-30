@@ -322,12 +322,21 @@ func (c *Collector) locationOffers(ctx context.Context, loc location, accels map
 		return nil, tally{}, collector.Fail(collector.ClassFormat)
 	}
 
-	// Row keys are not stable identifiers; sorting them keeps the output independent of map order.
+	// Row keys are not stable identifiers; sorting them keeps the output independent of map order. Since 2026-12-28 every row is
+	// listed twice, under a descriptive key ("c5 24xlarge Africa Cape Town Linux") and under its RegionlessRateCode, so a row
+	// identical to one already read is skipped; two rows that differ but price one instance type still publish one id twice.
 	keys := slices.Sorted(maps.Keys(rows))
 	offers := make([]*model.CloudOffer, 0, len(rows))
-	t := tally{rows: len(rows)}
+	read := make(map[row]bool, len(rows))
+	t := tally{}
 
 	for _, k := range keys {
+		if read[rows[k]] {
+			continue
+		}
+
+		read[rows[k]] = true
+		t.rows++
 		o, oErr := offer(rows[k], loc, accels)
 
 		if oErr != nil {

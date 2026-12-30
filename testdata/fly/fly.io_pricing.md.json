@@ -1,6 +1,6 @@
 ---
 title: "Fly.io pricing"
-description: "What Fly.io costs: per-second Machines pricing, metered Sprites usage, Managed Postgres cluster plans, support tiers and compliance."
+description: "What Fly.io costs: per-second Machines pricing, metered Sprites usage, Managed Postgres, Redis and object storage rates, support tiers and compliance."
 ---
 
 # Fly.io pricing
@@ -24,13 +24,13 @@ regions vary — see https://docs.fly.io/reference/regions.
 
 For trying Fly.io and small side projects.
 
-- 3 Machines, 3 Sprites
+- Up to 3 Machines, 3 Sprites
 - 1 user
 - A Developer Managed Postgres database, paid from the $5
-- At $5, you move to Developer and keep running
+- When your $5 and any purchased credit run out, you move to Developer
 - Community support
 
-Credit card required.
+Card required for the monthly $5.
 
 Sign up: https://fly.io/app/sign-up/?plan=free
 
@@ -39,8 +39,9 @@ Sign up: https://fly.io/app/sign-up/?plan=free
 For shipping real apps, billed only for what you use.
 
 - Everything in Free, with no cap on spend
-- 100 Machines, 100 running Sprites
-- Invite your whole team
+- Up to 100 Machines, 100 running Sprites
+- Up to 3 users
+- Performance machines
 - Partner databases and extensions
 - Community support, additional support available for purchase
 - No minimum spend
@@ -55,13 +56,27 @@ For companies running production, with support included.
 
 - Everything in Developer
 - Standard support, included
-- 2,500 Machines, 2,500 running Sprites
+- Up to 2,500 Machines, 2,500 running Sprites
+- Unlimited users
 - 8 CPU / 8 GB remote builders
 - Usage over $150 billed as you go
 
 Credits reset every month. Cancel anytime.
 
 Sign up: https://fly.io/app/sign-up/?plan=team
+
+### Plan — Enterprise, Custom
+
+For production at scale, with limits and pricing set for you.
+
+- Everything in Team
+- Enterprise support
+- SSO with SAML or OIDC, audit logs
+- Custom limits, reserved regional capacity
+- Discounted annual contracts
+- Invoicing, security reviews and a DPA
+
+Contact us: https://fly.io/contact/
 
 ## Machines
 
@@ -97,23 +112,12 @@ is priced by destination rather than by the Machine's region.
 
 | Region | Code | Multiplier | shared-cpu-1x · 256MB | performance-1x · 2GB |
 | --- | --- | --- | --- | --- |
-| Secaucus, NJ (US) | ewr | 1.000 | $2.19 | $33.00 |
 | Ashburn, Virginia (US) | iad | 1.000 | $2.19 | $33.00 |
-| Amsterdam, Netherlands | ams | 1.038 | $2.28 | $34.27 |
-| Stockholm, Sweden | arn | 1.038 | $2.28 | $34.27 |
-| Toronto, Canada | yyz | 1.115 | $2.45 | $36.81 |
-| Paris, France | cdg | 1.135 | $2.49 | $37.44 |
 | London, United Kingdom | lhr | 1.135 | $2.49 | $37.44 |
 | Frankfurt, Germany | fra | 1.154 | $2.53 | $38.08 |
 | San Jose, California (US) | sjc | 1.192 | $2.62 | $39.35 |
-| Los Angeles, California (US) | lax | 1.200 | $2.63 | $39.59 |
-| Dallas, Texas (US) | dfw | 1.250 | $2.74 | $41.25 |
-| Chicago, Illinois (US) | ord | 1.250 | $2.74 | $41.25 |
 | Singapore, Singapore | sin | 1.269 | $2.78 | $41.89 |
-| Sydney, Australia | syd | 1.269 | $2.78 | $41.89 |
-| Johannesburg, South Africa | jnb | 1.303 | $2.86 | $43.00 |
 | Tokyo, Japan | nrt | 1.308 | $2.87 | $43.16 |
-| São Paulo, Brazil | gru | 1.615 | $3.54 | $53.31 |
 
 ### Machines — storage and network
 
@@ -162,21 +166,21 @@ that exists but does nothing costs nothing beyond its stored data.
 | Resource | Detail | Rate |
 | --- | --- | --- |
 | CPU time | Cumulative CPU usage measured by cpu.stat | $0.0385 / CPU-hour |
-| Memory time | Actual memory usage | $0.021875 / GB-hour |
+| Memory time | Actual memory usage | $0.021875 / GiB-hour |
 
 ### Sprites — storage
 
-Storage bills in GB-hours at two rates. Hot storage stops billing when the
+Storage bills in GiB-hours at two rates. Hot storage stops billing when the
 Sprite goes to sleep; cold storage bills for as long as the data exists, so
 a Sprite that is asleep all month still accrues it. Per-month figures are
 the hourly rate over a 730-hour month.
 
-| Tier | When it bills | Rate | Per GB-month |
+| Tier | When it bills | Rate | Per GiB-month |
 | --- | --- | --- | --- |
-| Hot | Bills while the Sprite is awake | $0.000683 / GB-hour | $0.50 |
-| Cold | Bills for as long as you keep it | $0.000027 / GB-hour | $0.02 |
+| Hot | Bills while the Sprite is awake | $0.000683 / GiB-hour | $0.50 |
+| Cold | Bills for as long as you keep it | $0.000027 / GiB-hour | $0.02 |
 
-Example: a Sprite with 5GB stored, asleep for a whole month, bills only cold storage: 5GB × $0.02 = $0.10 for the month.
+Example: a Sprite with 5GiB stored, asleep for a whole month, bills only cold storage: 5GiB × $0.02 = $0.10 for the month.
 
 Estimate a workload at https://fly.io/calculator/.
 
@@ -220,6 +224,60 @@ transfer is free.
 | Example: 10GB used | $2.80 / mo |
 | Maximum per cluster | 1,000 GB |
 
+## Redis
+
+Managed Redis from Upstash, billed on your Fly.io invoice at Upstash's rates.
+
+### Upstash Redis — pay as you go
+
+Writes and storage are also billed for each read region.
+
+| Item | Price |
+| --- | --- |
+| Commands, per 100K | $0.20 |
+| Storage, per GB per month | $0.25 |
+| Prod Pack add-on, per database | $200 / mo |
+
+### Upstash Redis — fixed plans
+
+A set monthly price, for queues that poll Redis or steady workloads.
+
+| Data | Monthly transfer | Per month | Per read region |
+| --- | --- | --- | --- |
+| 250MB | 50GB | $10 | +$5 |
+| 1GB | 100GB | $20 | +$10 |
+| 5GB | 500GB | $100 | +$50 |
+| 10GB | 1TB | $200 | +$100 |
+| 50GB | 5TB | $400 | +$200 |
+| 100GB | 10TB | $800 | +$400 |
+
+## Object Storage
+
+S3-compatible storage from Tigris, billed on your Fly.io invoice at Tigris's
+rates.
+
+### Tigris object storage — storage
+
+For Global buckets, the default. Multi-region and dual-region buckets cost
+more. Infrequent Access has a 30-day minimum retention, and both archive
+tiers 90 days.
+
+| Tier | Storage, per GB per month | Retrieval, per GB |
+| --- | --- | --- |
+| Standard | $0.02 | Free |
+| Infrequent Access | $0.01 | $0.01 |
+| Archive | $0.004 | Free |
+| Archive Instant Retrieval | $0.004 | $0.03 |
+
+### Tigris object storage — requests and egress
+
+| Item | Price |
+| --- | --- |
+| Class A requests (writes and lists), per 1,000 | $0.005 |
+| Class B requests (reads), per 1,000 | $0.0005 |
+| Object notifications, per 1,000 | $0.01 |
+| Egress | Free |
+
 ## Support
 
 Community support is free and always has been. The paid plans add an easily
@@ -261,7 +319,14 @@ on paid plans. See https://fly.io/compliance/.
 - DPA available
 - BAA pre-signed
 
-## Prepaid credit with MPP
+## Agent Plan: prepaid credit with MPP
+
+Most orgs with no payment method on file join the Agent Plan when they first
+buy credit. There is no monthly fee: the org runs on its credit alone, with at
+most 3 Machines, no performance Machines, volumes of at most 5GB and Managed
+Postgres on the Developer plan only. Its Machines and Sprites stop shortly
+before the credit runs out, and a top-up starts them again. The first purchase
+must use a card from the human's Link wallet.
 
 Agents can load credit into an org with MPP, the Machine Payments Protocol
 (https://mpp.dev). We recommend paying with `link-cli`: POST
@@ -277,7 +342,54 @@ https://fly.io/api/v1/mpp/openapi.json.
 Fly.io credits for eligible bootstrapped, venture-backed, and accelerator-backed
 companies. Apply at https://fly.io/startups/.
 
+- Bootstrapped: up to $1,000, for self-funded companies registered as a business
+  with an EIN or local equivalent.
+- Venture-backed: up to $25,000, for startups that raised a pre-seed, seed, or
+  Series A round from a VC firm or are backed by a qualifying accelerator.
+- Top-tier VC or accelerator: up to $100,000, for startups backed by a qualifying
+  top-tier VC or enrolled in a qualifying accelerator.
+
+Credits apply to usage across Machines, Sprites, Managed Postgres, volumes, and
+bandwidth, not to support plans or Machine reservations. They expire one year
+after they're added. The organization needs a payment method on file before we
+can add them, and must not have received startup credits before. Review takes
+about one week.
+
 ## Custom plan
 
 Committed spend, volume discounts, invoicing and dedicated capacity.
 Contact us at https://fly.io/contact/.
+
+## Questions
+
+**How am I billed?**
+
+Compute is billed by the second while a Machine runs, storage on what you provision, and egress by the GB. A stopped Machine costs only its root filesystem, $0.15 per GB a month. Usage is billed monthly.
+
+**Is it free?**
+
+Yes. The Free plan includes $5 of usage every month, which covers Machines, Sprites, volumes, bandwidth and networking, and a Developer Managed Postgres database. Deploy your app, keep it running and only pay if you outgrow it.
+
+**What's included in the Free plan?**
+
+Up to 3 Machines and 3 Sprites, 1 user, a Developer Managed Postgres database paid from the $5, and community support. Partner databases and extensions aren't available on Free.
+
+**Do I need a credit card?**
+
+Not to start: you get $1 of welcome credit without one. The Free plan's $5 every month starts once you add a card, and one card can put one organization on Free.
+
+**What happens when I use up the $5?**
+
+We apply any credit you already bought and email you when you have $1 or less left. When that runs out, you move to Developer and keep running. Developer bills the whole month, minus any purchased credit. To buy more credit, upgrade to Developer or Team.
+
+**What does Team add to Developer?**
+
+Standard support, room for up to 2,500 Machines and 2,500 running Sprites, and 8 CPU / 8 GB remote builders. Includes $150 of usage every month for $250, and you pay as you go past that.
+
+**Can my agent pay for Fly.io?**
+
+Yes, on the Agent Plan. Your agent buys credit with MPP, the Machine Payments Protocol, and you approve the payment, with no card on file at Fly.io. The first purchase must use a card from your Link wallet. Your organization then runs on that credit alone, and its Machines and Sprites stop shortly before it runs out. An organization on Free with a card on file upgrades to Developer or Team to buy credit.
+
+**Do you offer discounts?**
+
+Startups can apply for credits through our startup program. Enterprise comes with discounted usage rates in return for an annual commitment: contact us and tell us what you're running.

@@ -303,7 +303,8 @@ func TestFetchDocsFallback(t *testing.T) {
 }
 
 // TestRecordedDocs checks the recorded pages: every GPU family documented, the first page winning for a type on both, GiB
-// converted to GB and GB kept as stated, and the GPU instance types only the Batch and Deep Learning AMI guides describe.
+// converted to GB and GB kept as stated, the GPU instance types only the Batch and Deep Learning AMI guides describe, and the
+// retired types no guide describes any more.
 func TestRecordedDocs(t *testing.T) {
 	accels, dErr := New(collector.NewReplayClient(fixtures)).(*Collector).fetchDocs(context.Background())
 
@@ -319,14 +320,11 @@ func TestRecordedDocs(t *testing.T) {
 		"g6f.4xlarge":       {Model: "L4", Fraction: 0.5, VramGb: gib(11.18)},
 		"g5.12xlarge":       {Model: "A10G", Count: 4, VramGb: gib(22)},
 		"p3dn.24xlarge":     {Model: "V100", Count: 8, VramGb: gib(32)},
-		"p3.2xlarge":        {Model: "V100", Count: 1, VramGb: gib(16)},
-		"p3.8xlarge":        {Model: "V100", Count: 4, VramGb: gib(16)},
-		"p3.16xlarge":       {Model: "V100", Count: 8, VramGb: gib(16)},
 		"g7e.2xlarge":       {Model: "RTX PRO 6000", Count: 1, VramGb: gib(96)},
-		// the Batch table and productFamilies
-		"p2.xlarge":   {Model: "K80", Count: 1, VramGb: gib(12)},
-		"p2.16xlarge": {Model: "K80", Count: 16, VramGb: gib(12)},
-		"g3s.xlarge":  {Model: "M60", Count: 1, VramGb: gib(8)},
+		// the guides no longer describe P2, P3 (but P3dn) or G3s
+		"p2.xlarge":  nil,
+		"p3.2xlarge": nil,
+		"g3s.xlarge": nil,
 		// no guide describes g7.metal; productGPUs covers it
 		"g7.metal": nil,
 	}
