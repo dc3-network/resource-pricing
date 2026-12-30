@@ -564,6 +564,58 @@
     {
       "attrs": {
         "invoice_type": "monthly",
+        "plan_type": "vhf",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:fra:vhf-2c-4gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.033",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "24",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "fra",
+      "resources": {
+        "memory_gib": 3.814697265625,
+        "storage_gb": 128,
+        "vcpu": 2
+      },
+      "sku": "vhf-2c-4gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "vhf",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:fra:vhf-3c-8gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.066",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "48",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "fra",
+      "resources": {
+        "memory_gib": 7.62939453125,
+        "storage_gb": 256,
+        "vcpu": 3
+      },
+      "sku": "vhf-3c-8gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
         "plan_type": "vhp",
         "storage_type": "local_storage"
       },
@@ -1881,6 +1933,32 @@
         "vcpu": 24
       },
       "sku": "voc-s-24c-192gb-3840s-amd",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "voc",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:fra:voc-s-24c-192gb-5760s-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.534",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "1850",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "fra",
+      "resources": {
+        "memory_gib": 183.10546875,
+        "storage_gb": 5760,
+        "vcpu": 24
+      },
+      "sku": "voc-s-24c-192gb-5760s-amd",
       "source": "vultr"
     },
     {

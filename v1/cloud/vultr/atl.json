@@ -448,37 +448,6 @@
     },
     {
       "attrs": {
-        "invoice_type": "hourly",
-        "plan_type": "vdm",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_GPU",
-      "id": "vultr:atl:vcg-a16-6c-60g-16vram:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.471",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "344",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "atl",
-      "resources": {
-        "gpu": {
-          "count": 1,
-          "model": "A16",
-          "vram_gb": 16
-        },
-        "memory_gib": 57.220458984375,
-        "storage_gb": 350,
-        "vcpu": 6
-      },
-      "sku": "vcg-a16-6c-60g-16vram",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
         "invoice_type": "monthly",
         "plan_type": "vhf",
         "storage_type": "local_storage"
@@ -629,6 +598,32 @@
         "vcpu": 4
       },
       "sku": "vhf-4c-16gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "vhf",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:atl:vhf-6c-24gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.197",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "144",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "memory_gib": 22.88818359375,
+        "storage_gb": 448,
+        "vcpu": 6
+      },
+      "sku": "vhf-6c-24gb",
       "source": "vultr"
     },
     {
@@ -963,6 +958,32 @@
         "vcpu": 4
       },
       "sku": "vhp-4c-8gb-intel",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "vhp",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:atl:vhp-8c-16gb-amd:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.132",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "96",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "atl",
+      "resources": {
+        "memory_gib": 15.2587890625,
+        "storage_gb": 350,
+        "vcpu": 8
+      },
+      "sku": "vhp-8c-16gb-amd",
       "source": "vultr"
     },
     {
