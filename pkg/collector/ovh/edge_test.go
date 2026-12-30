@@ -367,6 +367,46 @@ func TestRegionOwnership(t *testing.T) {
 	}
 }
 
+// TestFuturePrices skips the price groups of announced future prices, which the catalog does not have yet: the recorded FR
+// page lists them for the b3, c3 and r3 flavors. Without their regions the page yields the same offers, and read as today's
+// prices they would fail the source.
+func TestFuturePrices(t *testing.T) {
+	recorded, cErr := New(collector.NewReplayClient(fixtures)).Collect(context.Background())
+
+	if cErr != nil {
+		t.Fatal(cErr)
+	}
+
+	unlisted, asToday, n := recordedPage(t, fr), recordedPage(t, fr), 0
+
+	editPrices(unlisted, func(p *pagePrice) {
+		if strings.HasSuffix(p.ID, repricingSuffix) {
+			p.Regions = nil
+			n++
+		}
+	})
+
+	editPrices(asToday, func(p *pagePrice) {
+		if strings.HasSuffix(p.ID, repricingSuffix) {
+			p.ID = "default"
+		}
+	})
+
+	if n == 0 {
+		t.Fatal("the recorded FR page lists no future prices")
+	}
+
+	res, uErr := New(override(t, map[string]string{fr.pageURL: encodePage(t, unlisted)})).Collect(context.Background())
+
+	if uErr != nil || len(res.Offers) != len(recorded.Offers) {
+		t.Errorf("without future prices: %v", uErr)
+	}
+
+	if _, aErr := New(override(t, map[string]string{fr.pageURL: encodePage(t, asToday)})).Collect(context.Background()); aErr == nil || aErr.Error() != collector.ClassFormat {
+		t.Errorf("future prices read as today's: %v", aErr)
+	}
+}
+
 // TestTrimFixture keeps the catalog's hourly Linux flavors and components and the page's compute and component categories,
 // and both still parse.
 func TestTrimFixture(t *testing.T) {

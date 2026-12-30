@@ -22,6 +22,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"math"
+	"slices"
 	"strings"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
@@ -52,6 +53,11 @@ var partCategories = map[string]map[string]model.Component{
 // egressSuffix ends the planCode of outgoing public traffic, "bandwidth_instance_out"; incoming is "bandwidth_instance_in".
 const egressSuffix = "_out"
 
+// repricingSuffix ends the id of a price group announcing a future price ("default-repricing", "Tarifs applicables à compter
+// du 1er février 2027"), listed beside the group of today's price ("default") with the same regions; the catalog has only
+// today's price.
+const repricingSuffix = "-repricing"
+
 // bootstrap is the pricing page's product catalog: a tree of categories whose products are priced per region group.
 type bootstrap struct {
 	ProductCatalog struct {
@@ -73,6 +79,7 @@ type product struct {
 }
 
 type pagePrice struct {
+	ID     string `json:"id"`
 	OS     string `json:"os"`
 	Prices struct {
 		Hour struct {
@@ -153,7 +160,7 @@ func (c category) parts(ids map[string]model.Component, found map[string]bool) [
 
 		for _, p := range c.Products {
 			if component != model.Component_COMPONENT_EGRESS_GIB || strings.HasSuffix(p.PlanCode, egressSuffix) {
-				out = append(out, part{product: p, category: c.ID, component: component})
+				out = append(out, part{product: p.current(), category: c.ID, component: component})
 			}
 		}
 	}
@@ -163,6 +170,13 @@ func (c category) parts(ids map[string]model.Component, found map[string]bool) [
 	}
 
 	return out
+}
+
+// current returns p without its price groups of future prices.
+func (p product) current() product {
+	p.Prices = slices.DeleteFunc(slices.Clone(p.Prices), func(g pagePrice) bool { return strings.HasSuffix(g.ID, repricingSuffix) })
+
+	return p
 }
 
 // pageCatalog decodes the product catalog the page embeds.
@@ -189,7 +203,7 @@ func (c category) listings(metal bool) []listing {
 	out := make([]listing, 0, len(c.Products))
 
 	for _, p := range c.Products {
-		out = append(out, listing{product: p, category: c.ID, metal: metal})
+		out = append(out, listing{product: p.current(), category: c.ID, metal: metal})
 	}
 
 	for _, sub := range c.Categories {
