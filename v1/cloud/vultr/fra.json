@@ -196,6 +196,32 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:fra:vc2-16c-64gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.438",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "320",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "fra",
+      "resources": {
+        "memory_gib": 61.03515625,
+        "storage_gb": 1280,
+        "vcpu": 16
+      },
+      "sku": "vc2-16c-64gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "vc2",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
       "id": "vultr:fra:vc2-1c-1gb:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -532,84 +558,6 @@
         "vcpu": 2
       },
       "sku": "vhf-2c-4gb",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "vhf",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:fra:vhf-3c-8gb:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.066",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "48",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "fra",
-      "resources": {
-        "memory_gib": 7.62939453125,
-        "storage_gb": 256,
-        "vcpu": 3
-      },
-      "sku": "vhf-3c-8gb",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "vhf",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:fra:vhf-4c-16gb:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.132",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "96",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "fra",
-      "resources": {
-        "memory_gib": 15.2587890625,
-        "storage_gb": 384,
-        "vcpu": 4
-      },
-      "sku": "vhf-4c-16gb",
-      "source": "vultr"
-    },
-    {
-      "attrs": {
-        "invoice_type": "monthly",
-        "plan_type": "vhf",
-        "storage_type": "local_storage"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "vultr:fra:vhf-6c-24gb:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "0.197",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "144",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "vultr",
-      "region": "fra",
-      "resources": {
-        "memory_gib": 22.88818359375,
-        "storage_gb": 448,
-        "vcpu": 6
-      },
-      "sku": "vhf-6c-24gb",
       "source": "vultr"
     },
     {
