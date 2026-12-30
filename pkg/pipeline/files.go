@@ -24,16 +24,24 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
 	"github.com/dc3-network/resource-pricing/pkg/model"
 	"github.com/dc3-network/resource-pricing/pkg/store"
 	"github.com/dc3-network/resource-pricing/pkg/validate"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
 // notePriorRemoved, in status.message, marks a source whose previous files were removed because they no longer validate.
 const notePriorRemoved = "previous files removed: invalid under current schema"
+
+// attrStale and attrPriceAsOf mark a retained offer (see retain): stale "true", and the date of the collection its price is from.
+const (
+	attrStale     = "stale"
+	attrPriceAsOf = "price_as_of"
+)
 
 // dataFile is one encoded data file.
 type dataFile struct {
@@ -216,6 +224,50 @@ func removeUnpublished(cfg Config) error {
 	}
 
 	return nil
+}
+
+// retain adds to res the previous offers of the regions it retains (collector.Result.Retain), marked stale: attrs.stale "true"
+// and attrs.price_as_of, the date of the last successful collection, which they keep while they stay retained. A region the
+// collector both prices and retains fails with internal_error. Without a previous success there is nothing to retain.
+func retain(res *collector.Result, prior []*model.Record, lastSuccess *timestamppb.Timestamp) (*collector.Result, error) {
+	if len(res.Retain) == 0 || lastSuccess == nil {
+		return res, nil
+	}
+
+	retained := make(map[string]bool, len(res.Retain))
+
+	for _, region := range res.Retain {
+		retained[region] = true
+	}
+
+	if slices.ContainsFunc(res.Offers, func(o *model.CloudOffer) bool { return retained[o.GetRegion()] }) {
+		return nil, collector.Fail(collector.ClassInternal)
+	}
+
+	asOf := lastSuccess.AsTime().UTC().Format(time.DateOnly)
+	out := &collector.Result{Offers: slices.Clone(res.Offers)}
+
+	for _, rec := range prior {
+		if !retained[rec.GetOffer().GetRegion()] {
+			continue
+		}
+
+		o := proto.Clone(rec.GetOffer()).(*model.CloudOffer)
+
+		if o.Attrs == nil {
+			o.Attrs = map[string]string{}
+		}
+
+		o.Attrs[attrStale] = "true"
+
+		if o.Attrs[attrPriceAsOf] == "" {
+			o.Attrs[attrPriceAsOf] = asOf
+		}
+
+		out.Offers = append(out.Offers, o)
+	}
+
+	return out, nil
 }
 
 // encode sorts the collected records by id and encodes them as the data files of src: its vendor or publisher file, or one

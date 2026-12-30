@@ -82,11 +82,11 @@ const (
 	egressSku = "internet"
 )
 
-// Sanity floors that catch a change of upstream format: today the pricing page lists 14 presets and 17 region
-// multipliers, and the region list 17 regions.
+// Sanity floors that catch a change of upstream format: today the pricing page lists 14 presets and 6 region multipliers,
+// and the region list the same 6 regions for new apps (and 11 closing in 2027, which have no floor).
 const (
 	minPresets = 10
-	minRegions = 12
+	minRegions = 5
 	// minEgress floors the egress destination groups: three today (North America and Europe; Asia Pacific, Oceania and
 	// South America; Africa and India).
 	minEgress = 3
@@ -183,11 +183,12 @@ type egress struct {
 	price       *stated
 }
 
-// Collect emits, for every region in the fly.io region list, one hourly record per preset and one per-GB-hour record for
+// Collect emits, for every region the fly.io region list offers new apps, one hourly record per preset and one per-GB-hour record for
 // additional RAM: the Ashburn price times the region's multiplier, as the pricing page defines regional prices. The page
 // states both an hourly and a 30-day price per preset; machines bill by the second, so the hourly price is the one emitted.
 // The page states additional RAM per month only, so its hourly price comes from the rate per second the pricing docs bill
-// it at (see parseRAMRate). Every region also gets the storage and network components, unmultiplied (see components).
+// it at (see parseRAMRate). Every region also gets the storage and network components, unmultiplied (see components). The
+// regions the list schedules to close, which the pricing page no longer prices, are retained: their previous records stay.
 func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 	page, gErr := c.client.GetBytes(ctx, pricingURL, nil, maxDocBytes)
 
@@ -221,7 +222,7 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		return nil, lErr
 	}
 
-	regions, rErr := parseRegions(string(list))
+	regions, closing, rErr := parseRegions(string(list))
 
 	if rErr != nil {
 		return nil, rErr
@@ -233,7 +234,9 @@ func (c *Collector) Collect(ctx context.Context) (*collector.Result, error) {
 		return nil, oErr
 	}
 
-	return &collector.Result{Offers: offers}, nil
+	retain := slices.DeleteFunc(closing, func(region string) bool { return slices.Contains(regions, region) })
+
+	return &collector.Result{Offers: offers, Retain: retain}, nil
 }
 
 // parsePricing reads the preset table, the additional-RAM price and the region multiplier table, and checks them against
@@ -460,9 +463,10 @@ func (p *pricing) parseMultipliers(t markdown.Table) error {
 	return nil
 }
 
-// parseRegions returns the region codes of the region list, in list order.
-func parseRegions(md string) ([]string, error) {
-	var out []string
+// parseRegions returns the region codes of the region list, in list order: the regions for new apps, and the regions it
+// lists as scheduled to close (the table with a Destination column), which fly.io still runs but no longer prices.
+func parseRegions(md string) ([]string, []string, error) {
+	var out, closing []string
 
 	for _, t := range markdown.Tables(md, markdown.StripMarkup()) {
 		id := t.Column("region id")
@@ -471,22 +475,28 @@ func parseRegions(md string) ([]string, error) {
 			continue
 		}
 
+		list := &out
+
+		if t.Column("destination") > 0 {
+			list = &closing
+		}
+
 		for _, row := range t.Rows {
 			region := strings.ToLower(collector.Cell(row, id))
 
 			if !regionCode.MatchString(region) {
-				return nil, collector.Fail(collector.ClassParse)
+				return nil, nil, collector.Fail(collector.ClassParse)
 			}
 
-			out = append(out, region)
+			*list = append(*list, region)
 		}
 	}
 
 	if len(out) < minRegions {
-		return nil, collector.Fail(collector.ClassFormat)
+		return nil, nil, collector.Fail(collector.ClassFormat)
 	}
 
-	return out, nil
+	return out, closing, nil
 }
 
 // parseRAMRate returns the price of a GB of additional RAM per hour: the rate per second the pricing docs state times 3600,

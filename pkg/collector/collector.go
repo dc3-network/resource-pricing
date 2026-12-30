@@ -57,6 +57,9 @@ type Result struct {
 	Prices []*model.HardwarePrice
 	// Rates is an FX reference file; the pipeline sets its publisher and sorts its rates.
 	Rates *model.FxRateFile
+	// Retain names regions a cloud provider still runs but no longer prices, such as regions it is closing: the pipeline
+	// republishes the source's previous offers there, marked stale, rather than removing them.
+	Retain []string
 }
 
 // Collector collects one source.

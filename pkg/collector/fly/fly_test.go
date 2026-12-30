@@ -21,6 +21,7 @@ package fly
 import (
 	"context"
 	"maps"
+	"slices"
 	"testing"
 	"time"
 
@@ -53,9 +54,14 @@ func TestCollectFixtures(t *testing.T) {
 		}
 	}
 
-	// Today: 14 presets, additional RAM, a Volume, three egress destination groups and a dedicated IPv4 address in 17 regions.
-	if len(byID) < 300 || len(byID) > 1000 || len(regions) < minRegions {
+	// Today: 14 presets, additional RAM, a Volume, three egress destination groups and a dedicated IPv4 address in 6 regions.
+	if len(byID) < 100 || len(byID) > 1000 || len(regions) < minRegions {
 		t.Fatalf("%d offers in %d regions", len(byID), len(regions))
+	}
+
+	// The 11 regions the region list schedules to close are retained, not priced.
+	if want := []string{"ams", "arn", "cdg", "dfw", "ewr", "gru", "jnb", "lax", "ord", "syd", "yyz"}; !slices.Equal(res.Retain, want) || slices.ContainsFunc(want, func(r string) bool { return regions[r] }) {
+		t.Fatalf("retain %v", res.Retain)
 	}
 
 	components := []struct {
@@ -65,13 +71,13 @@ func TestCollectFixtures(t *testing.T) {
 		attrs      map[string]string
 	}{
 		// $0.15 per GB-month is 0.1610612736 per GiB-month, over 728 hours, rounded once to 12 places; no region multiplier
-		{"fly:gru:volume:on_demand:storage_gib", "0.000221238013", model.Component_COMPONENT_STORAGE_GIB, model.PriceUnit_PRICE_UNIT_HOUR, map[string]string{"storage_type": "local", "stated_price": "0.15", "stated_unit": "GB-month", "price_scope": "global"}},
+		{"fly:nrt:volume:on_demand:storage_gib", "0.000221238013", model.Component_COMPONENT_STORAGE_GIB, model.PriceUnit_PRICE_UNIT_HOUR, map[string]string{"storage_type": "local", "stated_price": "0.15", "stated_unit": "GB-month", "price_scope": "global"}},
 		// $2.00 per month over 728 hours
 		{"fly:iad:dedicated-ipv4:on_demand:ipv4", "0.002747252747", model.Component_COMPONENT_IPV4, model.PriceUnit_PRICE_UNIT_HOUR, map[string]string{"stated_price": "2.00", "stated_unit": "month", "price_scope": "global"}},
 		// per GB to per GiB, exactly, never per hour
 		{"fly:sin:internet-north-america-europe:on_demand:egress_gib", "0.02147483648", model.Component_COMPONENT_EGRESS_GIB, model.PriceUnit_PRICE_UNIT_GIB, map[string]string{"destination": "North America and Europe", "stated_price": "0.02", "stated_unit": "GB", "price_scope": "global"}},
 		{"fly:iad:internet-asia-pacific-oceania-south-america:on_demand:egress_gib", "0.04294967296", model.Component_COMPONENT_EGRESS_GIB, model.PriceUnit_PRICE_UNIT_GIB, map[string]string{"destination": "Asia Pacific, Oceania and South America", "stated_price": "0.04", "stated_unit": "GB", "price_scope": "global"}},
-		{"fly:jnb:internet-africa-india:on_demand:egress_gib", "0.12884901888", model.Component_COMPONENT_EGRESS_GIB, model.PriceUnit_PRICE_UNIT_GIB, map[string]string{"destination": "Africa and India", "stated_price": "0.12", "stated_unit": "GB", "price_scope": "global"}},
+		{"fly:lhr:internet-africa-india:on_demand:egress_gib", "0.12884901888", model.Component_COMPONENT_EGRESS_GIB, model.PriceUnit_PRICE_UNIT_GIB, map[string]string{"destination": "Africa and India", "stated_price": "0.12", "stated_unit": "GB", "price_scope": "global"}},
 	}
 
 	for _, c := range components {
@@ -98,11 +104,11 @@ func TestCollectFixtures(t *testing.T) {
 	}{
 		// the base region prices at the page's preset price; memory is the label's MB or GB taken literally
 		{"fly:iad:shared-cpu-1x-256mb:on_demand", "0.003", "1", model.OfferKind_OFFER_KIND_INSTANCE, model.PriceUnit_PRICE_UNIT_HOUR, 1, 0.2384185791015625},
-		{"fly:ord:shared-cpu-6x-1536mb:on_demand", "0.022875", "1.25", model.OfferKind_OFFER_KIND_INSTANCE, model.PriceUnit_PRICE_UNIT_HOUR, 6, 1.3969838619232178},
-		{"fly:ams:performance-1x-2048mb:on_demand", "0.0475404", "1.038", model.OfferKind_OFFER_KIND_INSTANCE, model.PriceUnit_PRICE_UNIT_HOUR, 1, 1.862645149230957},
+		{"fly:lhr:shared-cpu-6x-1536mb:on_demand", "0.0207705", "1.135", model.OfferKind_OFFER_KIND_INSTANCE, model.PriceUnit_PRICE_UNIT_HOUR, 6, 1.3969838619232178},
+		{"fly:fra:performance-1x-2048mb:on_demand", "0.0528532", "1.154", model.OfferKind_OFFER_KIND_INSTANCE, model.PriceUnit_PRICE_UNIT_HOUR, 1, 1.862645149230957},
 		// additional RAM per GB-hour: the docs' rate per second times 3600, times the multiplier
 		{"fly:iad:additional-ram:on_demand", "0.0083376", "1", model.OfferKind_OFFER_KIND_COMPONENT, model.PriceUnit_PRICE_UNIT_HOUR, 0, 0},
-		{"fly:gru:additional-ram:on_demand", "0.013465224", "1.615", model.OfferKind_OFFER_KIND_COMPONENT, model.PriceUnit_PRICE_UNIT_HOUR, 0, 0},
+		{"fly:nrt:additional-ram:on_demand", "0.0109055808", "1.308", model.OfferKind_OFFER_KIND_COMPONENT, model.PriceUnit_PRICE_UNIT_HOUR, 0, 0},
 	}
 
 	for _, c := range cases {

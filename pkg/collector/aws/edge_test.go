@@ -390,6 +390,9 @@ func TestLocationOffersChecks(t *testing.T) {
 		"currency":            {"AWS Local Zone", 1, func(f *priceFile) { f.Manifest.CurrencyCode = "EUR" }, false, 0},
 		"plan":                {"AWS Local Zone", 1, func(f *priceFile) { f.Manifest.Source = "ec2-other" }, false, 0},
 		"missing region rows": {"AWS Local Zone", 1, func(f *priceFile) { f.Regions = map[string]map[string]row{"Other": {}} }, false, 0},
+		"row listed twice": {"AWS Local Zone", 2, func(f *priceFile) {
+			f.Regions["Test (000)"]["RegionlessRateCode0"] = f.Regions["Test (000)"]["key 0"]
+		}, true, 0},
 		"odd storage counted": {"AWS Local Zone", 2, func(f *priceFile) {
 			r := f.Regions["Test (000)"]["key 0"]
 			r.Storage = "2 x 900 GB Optane"
@@ -422,9 +425,18 @@ func TestCollectRejectsDuplicateIDs(t *testing.T) {
 		t.Fatalf("valid site: %v", err)
 	}
 
-	// Two rows of one location with the same instance type would publish one id twice.
+	// A row listed again under another key, as the files list each row under its RegionlessRateCode too, is read once.
 	f := s.files["Test (000)"]
-	f.Regions["Test (000)"]["key 1"] = f.Regions["Test (000)"]["key 0"]
+	f.Regions["Test (000)"]["RegionlessRateCode0"] = f.Regions["Test (000)"]["key 0"]
+
+	if err := collect(t, s, true); err != nil {
+		t.Fatalf("identical row under a second key: %v", err)
+	}
+
+	// Two rows of one location that differ but price the same instance type would publish one id twice.
+	r := f.Regions["Test (000)"]["key 0"]
+	r.RateCode = "OTHERRATECODE000.JRTCKXETXF.6YS6EN2CT7"
+	f.Regions["Test (000)"]["key 1"] = r
 
 	if err := collect(t, s, true); err == nil || err.Error() != collector.ClassFormat {
 		t.Fatalf("got %v", err)

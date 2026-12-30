@@ -25,10 +25,12 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 
 	"github.com/dc3-network/resource-pricing/pkg/collector"
+	"github.com/dc3-network/resource-pricing/pkg/model"
 )
 
 const fixtures = "../../../testdata/fly"
@@ -86,7 +88,7 @@ func TestParsePresetLabels(t *testing.T) {
 		t.Fatalf("got %v", got)
 	}
 
-	if p.ram.FloatString(2) != "6.00" || p.multipliers["gru"] != "1.615" || p.multipliers["iad"] != "1" {
+	if p.ram.FloatString(2) != "6.00" || p.multipliers["nrt"] != "1.308" || p.multipliers["iad"] != "1" {
 		t.Fatalf("ram %v, multipliers %v", p.ram, p.multipliers)
 	}
 }
@@ -109,17 +111,17 @@ func TestParseErrors(t *testing.T) {
 
 	for name, broken := range map[string]string{
 		"preset price":     strings.Replace(md, "| shared-cpu-1x · 256MB | $0.0030 |", "| shared-cpu-1x · 256MB | n/a |", 1),
-		"region code":      strings.Replace(md, "| ams | 1.038 |", "| AMS 1 | 1.038 |", 1),
-		"multiplier":       strings.Replace(md, "| ams | 1.038 |", "| ams | x |", 1),
-		"zero multiplier":  strings.Replace(md, "| ams | 1.038 |", "| ams | 0 |", 1),
-		"sample price":     strings.Replace(md, "| ams | 1.038 | $2.28 |", "| ams | 1.038 | — |", 1),
+		"region code":      strings.Replace(md, "| lhr | 1.135 |", "| LHR 1 | 1.135 |", 1),
+		"multiplier":       strings.Replace(md, "| lhr | 1.135 |", "| lhr | x |", 1),
+		"zero multiplier":  strings.Replace(md, "| lhr | 1.135 |", "| lhr | 0 |", 1),
+		"sample price":     strings.Replace(md, "| lhr | 1.135 | $2.49 |", "| lhr | 1.135 | — |", 1),
 		"ram price format": strings.Replace(md, "more RAM at $6.00 per GB", "more RAM at $0 per GB", 1),
 	} {
 		_, pErr := parsePricing(broken)
 		failsWith(t, name, collector.ClassParse, pErr)
 	}
 
-	_, rErr := parseRegions(strings.Replace(fixture(t, regionsURL), "| ams | Amsterdam", "| a m s | Amsterdam", 1))
+	_, _, rErr := parseRegions(strings.Replace(fixture(t, regionsURL), "| fra | Frankfurt", "| f r a | Frankfurt", 1))
 	failsWith(t, "listed region code", collector.ClassParse, rErr)
 }
 
@@ -133,12 +135,12 @@ func TestFormatChecks(t *testing.T) {
 		"preset floor":     without(md, `\| performance-`),
 		"preset columns":   strings.Replace(md, "| Preset | Per hour | Per month |", "| Preset | Hourly | Monthly |", 1),
 		"region table":     strings.Replace(md, "| Region | Code | Multiplier |", "| Region | Id | Factor |", 1),
-		"region floor":     without(md, `\| [A-Z][^|]*\| (ams|arn|yyz|cdg|lhr|fra) \|`),
+		"region floor":     without(md, `\| [A-Z][^|]*\| (lhr|fra) \|`),
 		"base multiplier":  strings.Replace(md, "| iad | 1.000 |", "| iad | 1.005 |", 1),
 		"no base region":   strings.Replace(md, "Compute prices are for Ashburn (iad)", "Compute prices are for Ashburn", 1),
-		"sample disagrees": strings.Replace(md, "| gru | 1.615 |", "| gru | 1.515 |", 1),
+		"sample disagrees": strings.Replace(md, "| nrt | 1.308 |", "| nrt | 1.208 |", 1),
 		"duplicate preset": duplicated(md, "| shared-cpu-1x · 256MB |"),
-		"duplicate region": duplicated(md, "| Amsterdam, Netherlands |"),
+		"duplicate region": duplicated(md, "| London, United Kingdom |"),
 		"volume markup":    strings.Replace(md, "Volumes and snapshots do not take this markup", "Volumes and snapshots take this markup", 1),
 		"egress by region": strings.Replace(md, "priced by destination", "priced by region", 1),
 		"no volume":        without(md, `\| Volumes, per GB`),
@@ -156,10 +158,10 @@ func TestFormatChecks(t *testing.T) {
 		failsWith(t, name, collector.ClassFormat, pErr)
 	}
 
-	_, rErr := parseRegions(without(fixture(t, regionsURL), `\| (ams|arn|cdg|dfw|ewr|fra) \|`))
+	_, _, rErr := parseRegions(without(fixture(t, regionsURL), `\| (fra|lhr) \|`))
 	failsWith(t, "listed region floor", collector.ClassFormat, rErr)
 
-	_, cErr := parseRegions(strings.Replace(fixture(t, regionsURL), "| Region ID |", "| Code |", 1))
+	_, _, cErr := parseRegions(strings.Replace(fixture(t, regionsURL), "| Region ID | Region Location | Gateway", "| Code | Region Location | Gateway", 1))
 	failsWith(t, "region list column", collector.ClassFormat, cErr)
 }
 
@@ -182,19 +184,19 @@ func collectWith(t *testing.T, regions string) (*collector.Result, error) {
 
 // TestRegionWithoutMultiplier fails the run when the region list names a region the pricing page does not price.
 func TestRegionWithoutMultiplier(t *testing.T) {
-	_, cErr := collectWith(t, strings.Replace(fixture(t, regionsURL), "| ams | Amsterdam", "| bom | Mumbai, India | | |\n| ams | Amsterdam", 1))
+	_, cErr := collectWith(t, strings.Replace(fixture(t, regionsURL), "| fra | Frankfurt", "| bom | Mumbai, India | | |\n| fra | Frankfurt", 1))
 	failsWith(t, "bom", collector.ClassFormat, cErr)
 }
 
 // TestDuplicateListedRegion prices a region the region list repeats once.
 func TestDuplicateListedRegion(t *testing.T) {
-	res, cErr := collectWith(t, duplicated(fixture(t, regionsURL), "| ams | Amsterdam"))
+	res, cErr := collectWith(t, duplicated(fixture(t, regionsURL), "| fra | Frankfurt"))
 
 	if cErr != nil {
 		t.Fatal(cErr)
 	}
 
-	ids, ams := map[string]bool{}, 0
+	ids, fra := map[string]bool{}, 0
 
 	for _, o := range res.Offers {
 		if ids[o.GetId()] {
@@ -203,14 +205,33 @@ func TestDuplicateListedRegion(t *testing.T) {
 
 		ids[o.GetId()] = true
 
-		if o.GetRegion() == "ams" {
-			ams++
+		if o.GetRegion() == "fra" {
+			fra++
 		}
 	}
 
 	// 14 presets, additional RAM, a Volume, three egress destination groups and a dedicated IPv4 address.
-	if ams != 20 {
-		t.Fatalf("%d ams records", ams)
+	if fra != 20 {
+		t.Fatalf("%d fra records", fra)
+	}
+}
+
+// TestClosingRegions retains the regions the region list schedules to close, except one it also offers new apps, which is
+// priced.
+func TestClosingRegions(t *testing.T) {
+	regions := strings.Replace(fixture(t, regionsURL), "| ams | Amsterdam, Netherlands | Frankfurt (fra) |", "| fra | Frankfurt, Germany | Frankfurt (fra) |", 1)
+	res, cErr := collectWith(t, regions)
+
+	if cErr != nil {
+		t.Fatal(cErr)
+	}
+
+	if want := []string{"arn", "cdg", "dfw", "ewr", "gru", "jnb", "lax", "ord", "syd", "yyz"}; !slices.Equal(res.Retain, want) {
+		t.Fatalf("retain %v", res.Retain)
+	}
+
+	if !slices.ContainsFunc(res.Offers, func(o *model.CloudOffer) bool { return o.GetRegion() == "fra" }) {
+		t.Fatal("fra not priced")
 	}
 }
 

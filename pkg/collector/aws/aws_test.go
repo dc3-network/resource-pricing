@@ -47,13 +47,14 @@ func TestCollectFixtures(t *testing.T) {
 		components[o.GetComponent()]++
 	}
 
-	// Replay reads the first five locations by code: 2,363 rows, all of which become offers, and 54 component records (four
-	// regions with seven volume types, four egress tiers and an IPv4 price; the Lagos Local Zone with gp2, the tiers and IPv4).
-	if len(byID) != 2417 || len(res.Offers) != len(byID) {
+	// Replay reads the first five locations by code: 2,363 distinct rows (each listed twice), all of which but Tokyo's seven
+	// P2, P3 and G3s rows, whose GPUs no guide describes any more, become offers, and 54 component records (four regions with
+	// seven volume types, four egress tiers and an IPv4 price; the Lagos Local Zone with gp2, the tiers and IPv4).
+	if len(byID) != 2410 || len(res.Offers) != len(byID) {
 		t.Fatalf("%d offers, %d distinct", len(res.Offers), len(byID))
 	}
 
-	if want := map[model.Component]int{model.Component_COMPONENT_UNSPECIFIED: 2363, model.Component_COMPONENT_STORAGE_GIB: 29, model.Component_COMPONENT_EGRESS_GIB: 20, model.Component_COMPONENT_IPV4: 5}; !maps.Equal(components, want) {
+	if want := map[model.Component]int{model.Component_COMPONENT_UNSPECIFIED: 2356, model.Component_COMPONENT_STORAGE_GIB: 29, model.Component_COMPONENT_EGRESS_GIB: 20, model.Component_COMPONENT_IPV4: 5}; !maps.Equal(components, want) {
 		t.Fatalf("components %v", components)
 	}
 
@@ -90,11 +91,10 @@ func TestCollectFixtures(t *testing.T) {
 		{"aws:ap-northeast-1:t3.micro:on_demand:linux", "0.0136", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 2, MemoryGib: 1}, linux("General purpose")},
 		// local instance storage, disk count times disk size ("2 x 300 NVMe SSD")
 		{"aws:ap-northeast-1:m5d.4xlarge:on_demand:linux", "1.168", model.ResourceClass_RESOURCE_CLASS_VM, &model.Resources{Vcpu: 16, MemoryGib: 64, StorageGb: 600}, linux("General purpose")},
-		// a GPU instance only the Batch and Deep Learning AMI guides describe
-		{"aws:ap-northeast-1:p3.2xlarge:on_demand:linux", "4.194", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 8, MemoryGib: 61, Gpu: &model.Gpu{Model: "V100", Count: 1, VramGb: gib(16)}}, linux("GPU instance")},
-		// GPU instances only the Batch table and AWS's product pages describe
-		{"aws:ap-northeast-1:p2.xlarge:on_demand:linux", "1.542", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 4, MemoryGib: 61, Gpu: &model.Gpu{Model: "K80", Count: 1, VramGb: gib(12)}}, linux("GPU instance")},
-		{"aws:ap-northeast-1:g3s.xlarge:on_demand:linux", "1.04", model.ResourceClass_RESOURCE_CLASS_GPU, &model.Resources{Vcpu: 4, MemoryGib: 30.5, Gpu: &model.Gpu{Model: "M60", Count: 1, VramGb: gib(8)}}, linux("GPU instance")},
+		// priced GPU instances whose GPUs no guide describes any more (P2, P3 and G3s) are left out
+		{"aws:ap-northeast-1:p3.2xlarge:on_demand:linux", "", 0, nil, nil},
+		{"aws:ap-northeast-1:p2.xlarge:on_demand:linux", "", 0, nil, nil},
+		{"aws:ap-northeast-1:g3s.xlarge:on_demand:linux", "", 0, nil, nil},
 	}
 
 	for _, c := range cases {
