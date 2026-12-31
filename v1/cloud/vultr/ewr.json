@@ -537,28 +537,28 @@
         "storage_type": "local_storage"
       },
       "class": "RESOURCE_CLASS_GPU",
-      "id": "vultr:ewr:vcg-a16-12c-120g-32vram:on_demand",
+      "id": "vultr:ewr:vcg-a100-12c-120g-80vram:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.942",
+        "amount": "2.397",
         "currency": "USD",
         "model": "PRICING_MODEL_ON_DEMAND",
-        "monthly_cap": "688",
+        "monthly_cap": "1750",
         "unit": "PRICE_UNIT_HOUR"
       },
       "provider": "vultr",
       "region": "ewr",
       "resources": {
         "gpu": {
-          "count": 2,
-          "model": "A16",
-          "vram_gb": 16
+          "count": 1,
+          "model": "A100",
+          "vram_gb": 80
         },
         "memory_gib": 114.44091796875,
-        "storage_gb": 700,
+        "storage_gb": 1400,
         "vcpu": 12
       },
-      "sku": "vcg-a16-12c-120g-32vram",
+      "sku": "vcg-a100-12c-120g-80vram",
       "source": "vultr"
     },
     {

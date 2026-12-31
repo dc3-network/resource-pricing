@@ -198,62 +198,6 @@
     },
     {
       "attrs": {
-        "plan_class": "gpu"
-      },
-      "class": "RESOURCE_CLASS_GPU",
-      "id": "linode:us-sea:g2-gpu-rtx4000a4-m:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "3.57",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "linode",
-      "region": "us-sea",
-      "resources": {
-        "gpu": {
-          "count": 4,
-          "model": "RTX 4000 Ada",
-          "vram_gb": 20
-        },
-        "memory_gib": 186.920166015625,
-        "storage_gb": 2097.152,
-        "vcpu": 48
-      },
-      "sku": "g2-gpu-rtx4000a4-m",
-      "source": "linode"
-    },
-    {
-      "attrs": {
-        "plan_class": "gpu"
-      },
-      "class": "RESOURCE_CLASS_GPU",
-      "id": "linode:us-sea:g2-gpu-rtx4000a4-s:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "2.96",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "linode",
-      "region": "us-sea",
-      "resources": {
-        "gpu": {
-          "count": 4,
-          "model": "RTX 4000 Ada",
-          "vram_gb": 20
-        },
-        "memory_gib": 122.0703125,
-        "storage_gb": 2097.152,
-        "vcpu": 32
-      },
-      "sku": "g2-gpu-rtx4000a4-s",
-      "source": "linode"
-    },
-    {
-      "attrs": {
         "plan_class": "dedicated"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -1193,29 +1137,6 @@
         "plan_class": "dedicated"
       },
       "class": "RESOURCE_CLASS_VM",
-      "id": "linode:us-sea:g8-dedicated-128-32:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.68",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "linode",
-      "region": "us-sea",
-      "resources": {
-        "memory_gib": 122.0703125,
-        "storage_gb": 1342.464,
-        "vcpu": 32
-      },
-      "sku": "g8-dedicated-128-32",
-      "source": "linode"
-    },
-    {
-      "attrs": {
-        "plan_class": "dedicated"
-      },
-      "class": "RESOURCE_CLASS_VM",
       "id": "linode:us-sea:g8-dedicated-16-4:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
@@ -1347,29 +1268,6 @@
         "vcpu": 16
       },
       "sku": "g8-dedicated-64-16",
-      "source": "linode"
-    },
-    {
-      "attrs": {
-        "plan_class": "dedicated"
-      },
-      "class": "RESOURCE_CLASS_VM",
-      "id": "linode:us-sea:g8-dedicated-64-32:on_demand",
-      "kind": "OFFER_KIND_INSTANCE",
-      "price": {
-        "amount": "1.08",
-        "currency": "USD",
-        "model": "PRICING_MODEL_ON_DEMAND",
-        "unit": "PRICE_UNIT_HOUR"
-      },
-      "provider": "linode",
-      "region": "us-sea",
-      "resources": {
-        "memory_gib": 61.03515625,
-        "storage_gb": 670.72,
-        "vcpu": 32
-      },
-      "sku": "g8-dedicated-64-32",
       "source": "linode"
     },
     {
