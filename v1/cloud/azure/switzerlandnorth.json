@@ -32221,6 +32221,33 @@
     },
     {
       "attrs": {
+        "product": "Virtual Machines NDsrH200v5 Series"
+      },
+      "class": "RESOURCE_CLASS_GPU",
+      "id": "azure:switzerlandnorth:Standard_ND96isr_H200_v5:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "121.264",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "switzerlandnorth",
+      "resources": {
+        "gpu": {
+          "count": 8,
+          "model": "H200",
+          "vram_gb": 141
+        },
+        "memory_gib": 1850,
+        "vcpu": 96
+      },
+      "sku": "Standard_ND96isr_H200_v5",
+      "source": "azure"
+    },
+    {
+      "attrs": {
         "product": "Virtual Machines NVadsA10v5 Series"
       },
       "class": "RESOURCE_CLASS_GPU",

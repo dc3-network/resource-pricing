@@ -13,7 +13,7 @@
       "id": "scaleway:pl-waw-3:EM-A116X-SSD:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.077",
+        "amount": "0.08",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -41,7 +41,7 @@
       "id": "scaleway:pl-waw-3:EM-A315X-SSD:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.153",
+        "amount": "0.158",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -69,7 +69,7 @@
       "id": "scaleway:pl-waw-3:EM-A410X-SSD:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.153",
+        "amount": "0.158",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -97,7 +97,7 @@
       "id": "scaleway:pl-waw-3:EM-A610R-NVMe:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.11",
+        "amount": "0.121",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -125,7 +125,7 @@
       "id": "scaleway:pl-waw-3:EM-B220E-NVMe:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.333",
+        "amount": "0.367",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -153,7 +153,7 @@
       "id": "scaleway:pl-waw-3:EM-B320E-NVMe:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.417",
+        "amount": "0.459",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -181,7 +181,7 @@
       "id": "scaleway:pl-waw-3:EM-B420E-NVMe:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.444",
+        "amount": "0.489",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -209,7 +209,7 @@
       "id": "scaleway:pl-waw-3:EM-B520E-NVMe:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.528",
+        "amount": "0.581",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -237,7 +237,7 @@
       "id": "scaleway:pl-waw-3:EM-I120E-NVMe:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.37",
+        "amount": "0.424",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -265,7 +265,7 @@
       "id": "scaleway:pl-waw-3:EM-I220E-NVMe:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.63",
+        "amount": "0.756",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -293,7 +293,7 @@
       "id": "scaleway:pl-waw-3:EM-I320E-NVMe:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.959",
+        "amount": "1.151",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -321,7 +321,7 @@
       "id": "scaleway:pl-waw-3:EM-I420E-NVMe:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "1.233",
+        "amount": "1.48",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -349,7 +349,7 @@
       "id": "scaleway:pl-waw-3:EM-I520E-NVMe:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "1.562",
+        "amount": "1.875",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -377,7 +377,7 @@
       "id": "scaleway:pl-waw-3:EM-I525E-NVMe:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "2.877",
+        "amount": "3.453",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -405,7 +405,7 @@
       "id": "scaleway:pl-waw-3:EM-I620E-NVMe:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "1.863",
+        "amount": "2.236",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -433,7 +433,7 @@
       "id": "scaleway:pl-waw-3:EM-L101X-SATA:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.122",
+        "amount": "0.126",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -461,7 +461,7 @@
       "id": "scaleway:pl-waw-3:EM-L105X-SATA:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.213",
+        "amount": "0.22",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -489,7 +489,7 @@
       "id": "scaleway:pl-waw-3:EM-L110X-SATA:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.366",
+        "amount": "0.377",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -516,7 +516,7 @@
       "id": "scaleway:pl-waw-3:PLAY2-MICRO:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.05508",
+        "amount": "0.057559",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -542,7 +542,7 @@
       "id": "scaleway:pl-waw-3:PLAY2-NANO:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.02754",
+        "amount": "0.028779",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -568,7 +568,7 @@
       "id": "scaleway:pl-waw-3:PLAY2-PICO:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.01428",
+        "amount": "0.014923",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -594,7 +594,7 @@
       "id": "scaleway:pl-waw-3:POP2-12C-48G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.435",
+        "amount": "0.454575",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -620,7 +620,7 @@
       "id": "scaleway:pl-waw-3:POP2-16C-64G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.59",
+        "amount": "0.61655",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -646,7 +646,7 @@
       "id": "scaleway:pl-waw-3:POP2-24C-96G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.885",
+        "amount": "0.924825",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -672,7 +672,7 @@
       "id": "scaleway:pl-waw-3:POP2-2C-8G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.0735",
+        "amount": "0.076808",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -698,7 +698,7 @@
       "id": "scaleway:pl-waw-3:POP2-32C-128G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "1.18",
+        "amount": "1.2331",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -724,7 +724,7 @@
       "id": "scaleway:pl-waw-3:POP2-48C-192G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "1.77",
+        "amount": "1.84965",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -750,7 +750,7 @@
       "id": "scaleway:pl-waw-3:POP2-4C-16G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.147",
+        "amount": "0.153615",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -776,7 +776,7 @@
       "id": "scaleway:pl-waw-3:POP2-64C-256G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "2.35",
+        "amount": "2.45575",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -802,7 +802,7 @@
       "id": "scaleway:pl-waw-3:POP2-6C-24G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.2205",
+        "amount": "0.230423",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -828,7 +828,7 @@
       "id": "scaleway:pl-waw-3:POP2-8C-32G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.29",
+        "amount": "0.30305",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -854,7 +854,7 @@
       "id": "scaleway:pl-waw-3:POP2-HC-12C-24G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.3192",
+        "amount": "0.333564",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -880,7 +880,7 @@
       "id": "scaleway:pl-waw-3:POP2-HC-16C-32G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.4256",
+        "amount": "0.444752",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -906,7 +906,7 @@
       "id": "scaleway:pl-waw-3:POP2-HC-24C-48G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.6384",
+        "amount": "0.667128",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -932,7 +932,7 @@
       "id": "scaleway:pl-waw-3:POP2-HC-2C-4G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.0532",
+        "amount": "0.055594",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -958,7 +958,7 @@
       "id": "scaleway:pl-waw-3:POP2-HC-32C-64G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.8512",
+        "amount": "0.889504",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -984,7 +984,7 @@
       "id": "scaleway:pl-waw-3:POP2-HC-48C-96G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "1.27",
+        "amount": "1.32715",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1010,7 +1010,7 @@
       "id": "scaleway:pl-waw-3:POP2-HC-4C-8G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.1064",
+        "amount": "0.111188",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1036,7 +1036,7 @@
       "id": "scaleway:pl-waw-3:POP2-HC-64C-128G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "1.7024",
+        "amount": "1.779008",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1062,7 +1062,7 @@
       "id": "scaleway:pl-waw-3:POP2-HC-6C-12G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.1596",
+        "amount": "0.166782",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1088,7 +1088,7 @@
       "id": "scaleway:pl-waw-3:POP2-HC-8C-16G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.2128",
+        "amount": "0.222376",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1114,7 +1114,7 @@
       "id": "scaleway:pl-waw-3:POP2-HM-12C-96G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.618",
+        "amount": "0.64581",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1140,7 +1140,7 @@
       "id": "scaleway:pl-waw-3:POP2-HM-16C-128G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.824",
+        "amount": "0.86108",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1166,7 +1166,7 @@
       "id": "scaleway:pl-waw-3:POP2-HM-24C-192G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "1.236",
+        "amount": "1.29162",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1192,7 +1192,7 @@
       "id": "scaleway:pl-waw-3:POP2-HM-2C-16G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.103",
+        "amount": "0.107635",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1218,7 +1218,7 @@
       "id": "scaleway:pl-waw-3:POP2-HM-32C-256G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "1.648",
+        "amount": "1.72216",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1244,7 +1244,7 @@
       "id": "scaleway:pl-waw-3:POP2-HM-48C-384G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "2.47",
+        "amount": "2.58115",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1270,7 +1270,7 @@
       "id": "scaleway:pl-waw-3:POP2-HM-4C-32G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.206",
+        "amount": "0.21527",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1296,7 +1296,7 @@
       "id": "scaleway:pl-waw-3:POP2-HM-64C-512G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "3.296",
+        "amount": "3.44432",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1322,7 +1322,7 @@
       "id": "scaleway:pl-waw-3:POP2-HM-6C-48G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.309",
+        "amount": "0.322905",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1348,7 +1348,7 @@
       "id": "scaleway:pl-waw-3:POP2-HM-8C-64G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.412",
+        "amount": "0.43054",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1374,7 +1374,7 @@
       "id": "scaleway:pl-waw-3:POP2-HN-10:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.7264",
+        "amount": "0.759088",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1400,7 +1400,7 @@
       "id": "scaleway:pl-waw-3:POP2-HN-3:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.2554",
+        "amount": "0.266893",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1426,7 +1426,7 @@
       "id": "scaleway:pl-waw-3:POP2-HN-5:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.4524",
+        "amount": "0.472758",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1452,7 +1452,7 @@
       "id": "scaleway:pl-waw-3:PRO2-L:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.89454",
+        "amount": "0.934794",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1478,7 +1478,7 @@
       "id": "scaleway:pl-waw-3:PRO2-M:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.44676",
+        "amount": "0.466864",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1504,7 +1504,7 @@
       "id": "scaleway:pl-waw-3:PRO2-S:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.22338",
+        "amount": "0.233432",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1530,7 +1530,7 @@
       "id": "scaleway:pl-waw-3:PRO2-XS:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.1122",
+        "amount": "0.117249",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1556,7 +1556,7 @@
       "id": "scaleway:pl-waw-3:PRO2-XXS:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.0561",
+        "amount": "0.058625",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1613,7 +1613,7 @@
     },
     {
       "attrs": {
-        "stated_price": "0.000129999",
+        "stated_price": "0.000143",
         "stated_unit": "GB-hour",
         "status": "general_availability",
         "storage_type": "block"
@@ -1623,7 +1623,7 @@
       "id": "scaleway:pl-waw-3:volume-low-latency-5k:on_demand:storage_gib",
       "kind": "OFFER_KIND_COMPONENT",
       "price": {
-        "amount": "0.000139585363378176",
+        "amount": "0.000153545080832",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"

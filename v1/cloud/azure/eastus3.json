@@ -859,6 +859,28 @@
     },
     {
       "attrs": {
+        "product": "Virtual Machines Daldsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D16alds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.762",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16alds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
         "product": "Virtual Machines Daldsv7 Series"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -877,6 +899,28 @@
         "vcpu": 16
       },
       "sku": "Standard_D16alds_v7",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dalsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D16als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.643",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 32,
+        "vcpu": 16
+      },
+      "sku": "Standard_D16als_v6",
       "source": "azure"
     },
     {
@@ -2003,6 +2047,28 @@
     },
     {
       "attrs": {
+        "product": "Virtual Machines Daldsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D2alds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0952",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2alds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
         "product": "Virtual Machines Daldsv7 Series"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -2021,6 +2087,28 @@
         "vcpu": 2
       },
       "sku": "Standard_D2alds_v7",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dalsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D2als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.0804",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 4,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2als_v6",
       "source": "azure"
     },
     {
@@ -2241,6 +2329,28 @@
         "vcpu": 2
       },
       "sku": "Standard_D2ds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Ddsv7-series Linux"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D2ds_v7:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.163",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 2
+      },
+      "sku": "Standard_D2ds_v7",
       "source": "azure"
     },
     {
@@ -2861,6 +2971,28 @@
     },
     {
       "attrs": {
+        "product": "Virtual Machines Daldsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D32alds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.523",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32alds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
         "product": "Virtual Machines Daldsv7 Series"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -2879,6 +3011,28 @@
         "vcpu": 32
       },
       "sku": "Standard_D32alds_v7",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dalsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D32als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.286",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 64,
+        "vcpu": 32
+      },
+      "sku": "Standard_D32als_v6",
       "source": "azure"
     },
     {
@@ -3785,6 +3939,28 @@
     },
     {
       "attrs": {
+        "product": "Virtual Machines Daldsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D48alds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.285",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48alds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
         "product": "Virtual Machines Daldsv7 Series"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -3803,6 +3979,28 @@
         "vcpu": 48
       },
       "sku": "Standard_D48alds_v7",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dalsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D48als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "1.93",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 96,
+        "vcpu": 48
+      },
+      "sku": "Standard_D48als_v6",
       "source": "azure"
     },
     {
@@ -4621,6 +4819,28 @@
     },
     {
       "attrs": {
+        "product": "Virtual Machines Daldsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D4alds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.19",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4alds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
         "product": "Virtual Machines Daldsv7 Series"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -4639,6 +4859,28 @@
         "vcpu": 4
       },
       "sku": "Standard_D4alds_v7",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dalsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D4als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.161",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 8,
+        "vcpu": 4
+      },
+      "sku": "Standard_D4als_v6",
       "source": "azure"
     },
     {
@@ -5501,6 +5743,28 @@
     },
     {
       "attrs": {
+        "product": "Virtual Machines Daldsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D64alds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.046",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64alds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
         "product": "Virtual Machines Daldsv7 Series"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -5519,6 +5783,28 @@
         "vcpu": 64
       },
       "sku": "Standard_D64alds_v7",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dalsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D64als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "2.573",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 128,
+        "vcpu": 64
+      },
+      "sku": "Standard_D64als_v6",
       "source": "azure"
     },
     {
@@ -6337,6 +6623,28 @@
     },
     {
       "attrs": {
+        "product": "Virtual Machines Daldsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D8alds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.381",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8alds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
         "product": "Virtual Machines Daldsv7 Series"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -6355,6 +6663,28 @@
         "vcpu": 8
       },
       "sku": "Standard_D8alds_v7",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dalsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D8als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.322",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 8
+      },
+      "sku": "Standard_D8als_v6",
       "source": "azure"
     },
     {
@@ -7129,6 +7459,28 @@
     },
     {
       "attrs": {
+        "product": "Virtual Machines Daldsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D96alds_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "4.57",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96alds_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
         "product": "Virtual Machines Daldsv7 Series"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -7147,6 +7499,28 @@
         "vcpu": 96
       },
       "sku": "Standard_D96alds_v7",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Dalsv6 Series"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_D96als_v6:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "3.859",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 192,
+        "vcpu": 96
+      },
+      "sku": "Standard_D96als_v6",
       "source": "azure"
     },
     {
@@ -10891,6 +11265,28 @@
     },
     {
       "attrs": {
+        "product": "Virtual Machines Edsv7-series Linux"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_E2ds_v7:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.208",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 16,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2ds_v7",
+      "source": "azure"
+    },
+    {
+      "attrs": {
         "product": "Virtual Machines Epdsv6 Series"
       },
       "class": "RESOURCE_CLASS_VM",
@@ -11063,6 +11459,28 @@
         "vcpu": 2
       },
       "sku": "Standard_E2s_v6",
+      "source": "azure"
+    },
+    {
+      "attrs": {
+        "product": "Virtual Machines Esv7-series Linux"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "azure:eastus3:Standard_E2s_v7:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.174",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "azure",
+      "region": "eastus3",
+      "resources": {
+        "memory_gib": 14.901161193847656,
+        "vcpu": 2
+      },
+      "sku": "Standard_E2s_v7",
       "source": "azure"
     },
     {

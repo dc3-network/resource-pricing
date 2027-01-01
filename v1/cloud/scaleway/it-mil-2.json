@@ -64,7 +64,7 @@
       "id": "scaleway:it-mil-2:BASIC3-X16C-32G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.355247",
+        "amount": "0.380114",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -90,7 +90,7 @@
       "id": "scaleway:it-mil-2:BASIC3-X16C-64G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.473285",
+        "amount": "0.506414999",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -116,7 +116,7 @@
       "id": "scaleway:it-mil-2:BASIC3-X2C-4G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.039449",
+        "amount": "0.04221",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -142,7 +142,7 @@
       "id": "scaleway:it-mil-2:BASIC3-X2C-8G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.059225",
+        "amount": "0.063371",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -168,7 +168,7 @@
       "id": "scaleway:it-mil-2:BASIC3-X4C-16G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.11845",
+        "amount": "0.126742",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -194,7 +194,7 @@
       "id": "scaleway:it-mil-2:BASIC3-X4C-8G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.079001",
+        "amount": "0.084531",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -272,7 +272,7 @@
       "id": "scaleway:it-mil-2:BASIC3-X8C-16G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.177675",
+        "amount": "0.190112",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -298,7 +298,7 @@
       "id": "scaleway:it-mil-2:BASIC3-X8C-32G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.236797",
+        "amount": "0.253373",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -350,7 +350,7 @@
       "id": "scaleway:it-mil-2:COMPUTE3-X16C-32G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.4682",
+        "amount": "0.500974",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -402,7 +402,7 @@
       "id": "scaleway:it-mil-2:COMPUTE3-X2C-4G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.0585",
+        "amount": "0.062595",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -428,7 +428,7 @@
       "id": "scaleway:it-mil-2:COMPUTE3-X32C-64G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.9363",
+        "amount": "1.001841",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -454,7 +454,7 @@
       "id": "scaleway:it-mil-2:COMPUTE3-X48C-96G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "1.397",
+        "amount": "1.49479",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -480,7 +480,7 @@
       "id": "scaleway:it-mil-2:COMPUTE3-X4C-8G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.117",
+        "amount": "0.12519",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -506,7 +506,7 @@
       "id": "scaleway:it-mil-2:COMPUTE3-X64C-128G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "1.8726",
+        "amount": "2.003682",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -558,7 +558,7 @@
       "id": "scaleway:it-mil-2:COMPUTE3-X8C-16G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.2341",
+        "amount": "0.250487",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -584,7 +584,7 @@
       "id": "scaleway:it-mil-2:COMPUTE3-X96C-192G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "2.794",
+        "amount": "2.98958",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -636,7 +636,7 @@
       "id": "scaleway:it-mil-2:MEMORY3-X16C-128G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.9064",
+        "amount": "0.969848",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -688,7 +688,7 @@
       "id": "scaleway:it-mil-2:MEMORY3-X2C-16G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.1133",
+        "amount": "0.121231",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -714,7 +714,7 @@
       "id": "scaleway:it-mil-2:MEMORY3-X32C-256G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "1.8128",
+        "amount": "1.939696",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -740,7 +740,7 @@
       "id": "scaleway:it-mil-2:MEMORY3-X48C-384G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "2.717",
+        "amount": "2.90719",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -766,7 +766,7 @@
       "id": "scaleway:it-mil-2:MEMORY3-X4C-32G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.2266",
+        "amount": "0.242462",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -818,7 +818,7 @@
       "id": "scaleway:it-mil-2:MEMORY3-X8C-64G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.4532",
+        "amount": "0.484924",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -870,7 +870,7 @@
       "id": "scaleway:it-mil-2:STANDARD3-X16C-64G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.649",
+        "amount": "0.69443",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -922,7 +922,7 @@
       "id": "scaleway:it-mil-2:STANDARD3-X2C-8G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.0809",
+        "amount": "0.086563",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -948,7 +948,7 @@
       "id": "scaleway:it-mil-2:STANDARD3-X32C-128G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "1.298",
+        "amount": "1.38886",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -974,7 +974,7 @@
       "id": "scaleway:it-mil-2:STANDARD3-X48C-192G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "1.947",
+        "amount": "2.08329",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1000,7 +1000,7 @@
       "id": "scaleway:it-mil-2:STANDARD3-X4C-16G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.1617",
+        "amount": "0.173019",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1026,7 +1026,7 @@
       "id": "scaleway:it-mil-2:STANDARD3-X64C-256G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "2.585",
+        "amount": "2.76595",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1078,7 +1078,7 @@
       "id": "scaleway:it-mil-2:STANDARD3-X8C-32G:on_demand",
       "kind": "OFFER_KIND_INSTANCE",
       "price": {
-        "amount": "0.319",
+        "amount": "0.34133",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"
@@ -1116,7 +1116,7 @@
     },
     {
       "attrs": {
-        "stated_price": "0.000129999",
+        "stated_price": "0.000143",
         "stated_unit": "GB-hour",
         "status": "general_availability",
         "storage_type": "block"
@@ -1126,7 +1126,7 @@
       "id": "scaleway:it-mil-2:volume-low-latency-5k:on_demand:storage_gib",
       "kind": "OFFER_KIND_COMPONENT",
       "price": {
-        "amount": "0.000139585363378176",
+        "amount": "0.000153545080832",
         "currency": "EUR",
         "model": "PRICING_MODEL_ON_DEMAND",
         "unit": "PRICE_UNIT_HOUR"

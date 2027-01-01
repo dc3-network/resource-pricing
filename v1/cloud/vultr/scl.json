@@ -135,6 +135,34 @@
     },
     {
       "attrs": {
+        "bare_metal": "true",
+        "cpu_cores": "8",
+        "cpu_model": "E-2388G",
+        "disk_type": "NVMe",
+        "invoice_type": "monthly"
+      },
+      "class": "RESOURCE_CLASS_BAREMETAL",
+      "id": "vultr:scl:vbm-8c-132gb-v2:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.479",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "monthly_cap": "350",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "scl",
+      "resources": {
+        "memory_gib": 122.0703125,
+        "storage_gb": 3840,
+        "vcpu": 16
+      },
+      "sku": "vbm-8c-132gb-v2",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
         "invoice_type": "monthly",
         "plan_type": "vc2",
         "storage_type": "local_storage"
@@ -364,6 +392,31 @@
         "vcpu": 8
       },
       "sku": "vc2-8c-32gb",
+      "source": "vultr"
+    },
+    {
+      "attrs": {
+        "invoice_type": "monthly",
+        "plan_type": "vhf",
+        "storage_type": "local_storage"
+      },
+      "class": "RESOURCE_CLASS_VM",
+      "id": "vultr:scl:vhf-1c-1gb:on_demand",
+      "kind": "OFFER_KIND_INSTANCE",
+      "price": {
+        "amount": "0.008",
+        "currency": "USD",
+        "model": "PRICING_MODEL_ON_DEMAND",
+        "unit": "PRICE_UNIT_HOUR"
+      },
+      "provider": "vultr",
+      "region": "scl",
+      "resources": {
+        "memory_gib": 0.95367431640625,
+        "storage_gb": 32,
+        "vcpu": 1
+      },
+      "sku": "vhf-1c-1gb",
       "source": "vultr"
     },
     {
